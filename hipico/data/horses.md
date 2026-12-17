@@ -9,7 +9,7 @@ Names as the club writes them. All treated as school horses until Mara says othe
 | Chocolate | chocolate | | |
 | Cacao | cacao | | |
 | Lucy | lucy | | |
-| Suri | suri | | |
+| Suri | suri | suri-1 | Chestnut (alazán) with a wide white blaze, pink muzzle. Photo 1: head and neck in profile in the paddock (public OK; good main photo for the card and the round avatar; a full-body photo would still help on the website). |
 | Rosa Negra | rosa-negra | | |
 | Ziva | ziva | ziva-1 | Chestnut-and-white pinto, bald white face, one blue eye. Photo 1: a funny close-up of the face over the stall door (public OK; good as the round avatar and a fun second photo; a full-body photo is still needed as the main one for the website). Earlier list said "Ziba": Ivana now writes Ziva. |
 | Holy Moly | holy-moly | | |
