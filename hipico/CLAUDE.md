@@ -163,7 +163,7 @@ To check a deploy: `curl https://api.github.com/repos/ivanamex/weber-buric/commi
 ## Working with this user
 
 - They're not a developer. Give short, numbered, click-by-click steps. They reply with screenshots.
-- Work on branch `claude/modest-turing-inrxo9`. When it's been merged, restart it from `main`. The user has approved opening and merging a PR for each finished change.
+- Work on `main` and push after every step (see `steps/README.md`).
 
 ## Run order and steps
 
