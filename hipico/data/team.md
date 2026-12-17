@@ -4,7 +4,7 @@ Photos in `public/img/team/club/<slug>.webp` (portrait) and `<slug>-riding.webp`
 
 | Person | Slug | Role | Photos | Notes |
 |---|---|---|---|---|
-| Mara Wills | mara-wills | owner | | Fundadora · Hípico Riviera Maya. Waiting for a portrait and a riding photo. |
+| Mara Wills | mara-wills | owner | mara-wills-podium (extra / highlight) | Fundadora · Hípico Riviera Maya. Photo `mara-wills-podium.webp`: on the podium, 3rd place, raising a trophy at a FEM championship (Federación Ecuestre Mexicana banners): use it as a highlight on her card's lightbox and in Competencias. Confirm with Mara the event's name and year before writing them anywhere. Still needed: a portrait and a riding photo. |
 | Emi | emi | instructor | emi (portrait), emi-candid (extra) | Instructor. Portrait `emi.webp`: facing the camera, smiling, at the arena, with Día de Muertos face paint: use it as her portrait (public OK) until a plain one arrives, then the plain one becomes the portrait and this one an extra. `emi-candid.webp`: laughing beside a chestnut horse, side view: extra photo only. Still needed: a riding photo, her full name, disciplines and years. |
 | Ro | ro | instructor (head) | ro-riding (horse photo) | Head instructor ("Instructor principal"). Photo `ro-riding.webp`: standing beside a chestnut horse with its rider after a win at the Campeonato Nacional (purple rosette), in breeches, cap and sunglasses: use it as his "with a horse" photo and as a highlight for Competencias. The rider on the horse is another person: confirm with Mara she's fine being on the website. Still needed: a portrait (face visible, no sunglasses), his full name, years, and his line (below). |
 
@@ -13,6 +13,6 @@ Ivana wants every person's card to carry their name and one short, fun line abou
 
 | Person | Línea (ES) | Line (EN) |
 |---|---|---|
-| Mara Wills | | |
+| Mara Wills | La gran amazona del club: compite, sube al podio y te contagia las ganas de llegar ahí. | The club's grand horsewoman: she competes, reaches the podium, and makes you want to get there too. |
 | Ro | | |
-| Emi | | |
+| Emi | Estricta en la pista, por eso tus bases quedan firmes; su sonrisa llega cuando lo haces bien. | Strict in the arena, which is why your basics stick; her smile comes when you get it right. |
