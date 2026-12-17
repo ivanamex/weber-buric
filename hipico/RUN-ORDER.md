@@ -4,7 +4,8 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. Present the app to Mara with the guide, then fill in what she gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-83**: Equipo y caballos: staff profiles with a portrait + a riding photo (Mara first, 5 in the demo), the club's 16 horses by name in live, "Quién te enseña" on the website (cards swap to the riding photo on hover, horse strip), instructor photos in the app, Dirección → Equipo editor
+2. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
