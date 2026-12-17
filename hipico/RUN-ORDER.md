@@ -4,13 +4,18 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83**: Equipo y caballos: staff profiles with a portrait + a riding photo (Mara first, 5 in the demo), the club's 16 horses by name in live, "Quién te enseña" on the website (cards swap to the riding photo on hover, horse strip), instructor photos in the app, Dirección → Equipo editor
-2. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-83**: Equipo y caballos data: staff (two photos each) and the 16 horses in the database, app and panel (no website part)
+2. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
+3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
+4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+5. **STEP-87**: Caballos page + one page per horse, two photos each, placeholders from the club's photos
+6. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
 ## Next
 
+- **STEP-88** (spec after the copy is written): Clases, Competencias, Pensión, Equinoterapia, Campamentos y Pony Friday, Preguntas frecuentes as pages; chat Claude writes the ES/EN copy in `data/copy/` first, from facts we have
 - **Reminder emails and the contact form:** add the email sender in Vercel (SMTP_USER + SMTP_PASS for Gmail) so the daily reminders and the website's messages go out by email, not only in the app
 - **Device test:** `hipico/TEST-INSTALL.md` on a real iPhone and a real Android, before inviting families
 - STEP-06: the club's real data (after the 27 Sep meeting)

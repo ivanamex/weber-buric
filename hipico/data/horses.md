@@ -24,3 +24,7 @@ Names as the club writes them. All treated as school horses until Mara says othe
 ## Rules for photos
 - A photo with a child in it is **app only** (`photos_public = false` for that photo): shown to families and management, never on the public website.
 - Costume / painted photos are fine as a second photo, not as the main one on the website.
+
+## Placeholders (17 Dec, demo look)
+Ivana wants the page full for the demo. A horse with no public photo shows **placeholder photos from the club's own set** on the website only (never stored on the horse, never in the app): a pair per horse, rotating through `img/club/horse-blaze`, `horse-fence`, `jump-bay`, `jump-grey`, `paddock-herd`, `rider-buckskin`, `img/gallery/horse-rope-jungle`, `img/horse-beach-standing`, `img/horse-beach-running`, so neighbouring cards never share a photo. A horse with one real photo gets a placeholder as its second. Each placeholder disappears by itself as soon as Mara uploads that horse's photo. Panel → Caballos marks those horses "Foto de muestra en la página".
+Text is never a placeholder: level, coat and the "Le encanta" line show only when Mara fills them.
