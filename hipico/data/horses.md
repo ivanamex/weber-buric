@@ -11,7 +11,7 @@ Names as the club writes them. All treated as school horses until Mara says othe
 | Lucy | lucy | | |
 | Suri | suri | | |
 | Rosa Negra | rosa-negra | | |
-| Ziba | ziba | | |
+| Ziva | ziva | ziva-1 | Chestnut-and-white pinto, bald white face, one blue eye. Photo 1: a funny close-up of the face over the stall door (public OK; good as the round avatar and a fun second photo; a full-body photo is still needed as the main one for the website). Earlier list said "Ziba": Ivana now writes Ziva. |
 | Holy Moly | holy-moly | | |
 | Fabian | fabian | | |
 | Ginto | ginto | | |
