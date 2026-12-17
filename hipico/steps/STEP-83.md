@@ -20,7 +20,7 @@ Ivana (17 Dec): Mara said yes, the project goes forward. First: profiles for the
 Not in this step: the public pages come in STEP-86 (Nosotros, with the team) and STEP-87 (Caballos). This step only makes `public_site()` return the data they need.
 
 ## App
-- **Families:** in the class card and the booking card, the instructor's round portrait next to the name (tap → a small sheet with both photos, title, disciplines); the horse already shows its photo.
+- **Families:** the same profiles as the public website (STEP-86/87), inside the app. In the class card, the booking card and Hoy, the instructor's round portrait next to the name and the horse's round photo; a tap opens a **profile sheet**: both photos (the second one beside the first on a computer, swipe on a phone), name, title or coat · age · level, the line, disciplines, years, bio, "Le encanta…". Empty fields are not shown. Families also get **Equipo y caballos** in Más (and the computer sidebar): the team and the school horses as cards, each opening the same sheet. App-only photos (a child in them) show here, never on the website.
 - **Panel:** Horario → Instructores becomes **Equipo** (`direccion/equipo`, in the sidebar after Caballos): a table (portrait, name, role, disciplines, active, en la página) and an editor (`EditKit`): Datos (name, role, title ES/EN, disciplines chips, years, bio ES/EN), **Fotos** (two drop zones side by side: "Retrato" and "Montando", resized in the browser like the shop's photos), "Mostrar en la página" switch. Caballos gets "Mostrar en la página" and the bio ES/EN fields.
 
 ## Check
