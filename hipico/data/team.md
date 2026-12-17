@@ -6,3 +6,13 @@ Photos in `public/img/team/club/<slug>.webp` (portrait) and `<slug>-riding.webp`
 |---|---|---|---|---|
 | Mara Wills | mara-wills | owner | | Fundadora · Hípico Riviera Maya. Waiting for a portrait and a riding photo. |
 | Emi | emi | instructor | emi (portrait), emi-candid (extra) | Instructor. Portrait `emi.webp`: facing the camera, smiling, at the arena, with Día de Muertos face paint: use it as her portrait (public OK) until a plain one arrives, then the plain one becomes the portrait and this one an extra. `emi-candid.webp`: laughing beside a chestnut horse, side view: extra photo only. Still needed: a riding photo, her full name, disciplines and years. |
+| Ro | ro | instructor (head) | ro-riding (horse photo) | Head instructor ("Instructor principal"). Photo `ro-riding.webp`: standing beside a chestnut horse with its rider after a win at the Campeonato Nacional (purple rosette), in breeches, cap and sunglasses: use it as his "with a horse" photo and as a highlight for Competencias. The rider on the horse is another person: confirm with Mara she's fine being on the website. Still needed: a portrait (face visible, no sunglasses), his full name, years, and his line (below). |
+
+## Each person's line ("Cómo enseña")
+Ivana wants every person's card to carry their name and one short, fun line about their character or the way they teach, in their own words or Mara's (ES + EN). Fill it here as Ivana sends it; leave it empty until then (an empty line is not shown).
+
+| Person | Línea (ES) | Line (EN) |
+|---|---|---|
+| Mara Wills | | |
+| Ro | | |
+| Emi | | |
