@@ -1,9 +1,10 @@
+import { responsive } from './snapshot.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { SiteIcon } from '../components/site/Icons.jsx'
 import { BIG, GALLERY_CLIPS, GALLERY_FILTERS, GALLERY_TAGS, PHOTOS } from './content.js'
-import { reducedMotion } from './motion.jsx'
+import { reducedMotion, useNearby } from './motion.jsx'
 import GALLERY from 'virtual:gallery'
 import { lockScroll } from '../lib/scrollLock.js'
 
@@ -46,10 +47,9 @@ function buildItems() {
 const ITEMS = buildItems()
 
 /** A clip in the strip: muted, looping, playing only while on screen (reduced motion: the poster). */
-function StripClip({ g }) {
+function StripClip({ g, alt }) {
   const ref = useRef(null)
-  const [still, setStill] = useState(true)
-  useEffect(() => { setStill(reducedMotion()) }, [])
+  const still = !useNearby(ref) || reducedMotion()
   useEffect(() => {
     const v = ref.current
     if (still || !v) return undefined
@@ -57,7 +57,7 @@ function StripClip({ g }) {
     io.observe(v)
     return () => { io.disconnect(); v.pause() }
   }, [still])
-  if (still) return <img src={g.src} width={g.w} height={g.h} alt="" loading="lazy" decoding="async" draggable="false" />
+  if (still) return <img ref={ref} src={g.src} {...responsive(g.src, '360px')} width={g.w} height={g.h} alt={alt} loading="lazy" decoding="async" draggable="false" />
   return <video ref={ref} src={g.video} poster={g.src} muted loop playsInline preload="none" aria-hidden="true" />
 }
 
@@ -141,7 +141,7 @@ export function FilmStrip() {
           <li key={g.src} style={{ '--ratio': g.w / g.h }}>
             <button type="button" className="sfilm__item" aria-label={t('site.gallery.open', { name: alt(g) })}
               onClick={(e) => setOpen({ i, from: e.currentTarget })}>
-              {g.video ? <StripClip g={g} /> : <img src={g.src} width={g.w} height={g.h} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false" />}
+              {g.video ? <StripClip g={g} alt={alt(g)} /> : <img src={g.src} {...responsive(g.src, '360px')} width={g.w} height={g.h} alt={alt(g)} loading="lazy" decoding="async" draggable="false" />}
               {g.video && <span className="sfilm__play" aria-hidden="true"><SiteIcon name="play" size={16} /></span>}
             </button>
           </li>

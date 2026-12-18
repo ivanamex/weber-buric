@@ -1,3 +1,5 @@
+import { responsive } from '../snapshot.js'
+import { snapshot } from '../snapshot.js'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
@@ -12,7 +14,6 @@ import {
 import { cartApi, fetchFre, openCart, openWish, sendWishlist, useCart, useSheet, useWish, wishApi, wishItems, wishView } from './shopApi.js'
 import { wishText, wishTotal } from '../../data/shop.js'
 import { FloatField } from '../FloatField.jsx'
-import './shop.css'
 import { lockScroll } from '../../lib/scrollLock.js'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -55,7 +56,6 @@ export const productTitle = (p) => `${p.name} ${p.colorName}`.trim()
 
 /** The photo, or a sand card with the pictogram and the product's color while there's none. */
 // Phones that ask to save data get the photo alone (no blurred copy behind it).
-const SAVE_DATA = typeof navigator !== 'undefined' && Boolean(navigator.connection?.saveData)
 /** A shop photo filling its box. Its background was read from its edges when it was copied or uploaded (photosBg):
  *  one even color ('#F2F1EF': white, off-white, studio grey) fills the box with exactly that color, so the photo melts
  *  into it; 'blur' (outdoors) puts the same image blurred behind it; not read yet → a plain light box. The photo itself
@@ -74,12 +74,12 @@ export function ProductPhoto({ product, index = 0, alt = '', thumb = false, clas
   }
   const bg = photoBg(product.photosBg?.[index])
   const solid = bg.startsWith('#')
-  const backdrop = !thumb && bg === 'blur' && !SAVE_DATA
+  const backdrop = !thumb && bg === 'blur'
   const look = thumb ? 'pimg--thumb' : solid ? 'pimg--solid' : bg === 'blur' ? (backdrop ? '' : 'pimg--lite') : 'pimg--plain'
   return (
     <span className={`pimg ${look} ${className}`} style={solid && !thumb ? { background: bg } : undefined}>
-      {backdrop && <img className="pimg__bg" src={src} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
-      <img className="pimg__fg" src={src} alt={alt} loading="lazy" decoding="async" onError={() => setBroken(true)} />
+      {backdrop && <img width="600" height="800" className="pimg__bg" src={src} {...responsive(src, '(max-width: 700px) 46vw, 250px')} alt={alt} aria-hidden="true" loading="lazy" decoding="async" />}
+      <img width="600" height="800" className="pimg__fg" src={src} {...responsive(src, '(max-width: 700px) 46vw, 250px')} alt={alt} loading="lazy" decoding="async" onError={() => setBroken(true)} />
     </span>
   )
 }
@@ -142,7 +142,7 @@ function ProductCard({ group, hrefFor }) {
       <article className={`pcard ${current.photos?.[1] ? '' : 'pcard--one'}`}>
         <Link to={hrefFor(current)} className="pcard__photo" aria-label={title}>
           <ProductPhoto product={current} alt={title} />
-          {current.photos?.[1] && <ProductPhoto product={current} index={1} className="pimg--alt" />}
+          {current.photos?.[1] && <ProductPhoto product={current} alt={title} index={1} className="pimg--alt" />}
           <Stickers product={current} className="pcard__stickers" />
         </Link>
         <div className="pcard__body">
@@ -172,7 +172,9 @@ export function ProductCardPreview({ product }) {
 /** FreeRide's catalog a page at a time (24), with the same filters; "Ver más" and reaching the bottom load the next. */
 export function useFreList(filters) {
   const key = JSON.stringify(filters)
-  const [state, setState] = useState({ key: null, items: [], total: 0, loading: true, facets: null })
+  const [state, setState] = useState(() => snapshot.fre ? {
+    key, items: snapshot.fre.items, total: snapshot.fre.total, loading: false, facets: snapshot.fre,
+  } : { key: null, items: [], total: 0, loading: true, facets: null })
   const busy = useRef(false)
   const load = useCallback(async (offset, reset) => {
     if (busy.current && !reset) return
@@ -180,6 +182,7 @@ export function useFreList(filters) {
     setState((st) => ({ ...st, loading: true }))
     const r = await fetchFre({ ...JSON.parse(key), offset, limit: 24 })
     busy.current = false
+    if (r.failed) { setState(st => ({ ...st, loading: false })); return }
     setState((st) => ({
       key, loading: false, total: r.total,
       items: reset ? r.items : [...st.items, ...r.items.filter((x) => !st.items.some((y) => y.handle === x.handle))],
@@ -205,7 +208,11 @@ export function readFilters(params) {
  */
 export function ShopCatalog({ products, inApp, onAsk, gridRef, actions }) {
   const { t, lang } = useI18n()
-  const [params, setParams] = useSearchParams()
+  const [query, setParams] = useSearchParams()
+  // A shared filter or product URL starts with the same catalog HTML as the shop.
+  const [ready, setReady] = useState(!!inApp)
+  useEffect(() => setReady(true), [])
+  const params = ready ? query : new URLSearchParams()
   const cat = categoryFromSlug(params.get('cat')) || 'all'
   const open = params.get('p')
   const f = readFilters(params)
@@ -312,7 +319,7 @@ export function ShopCatalog({ products, inApp, onAsk, gridRef, actions }) {
       )}
       {groups.length > 0 && (
         <section className="shopsect" aria-labelledby="shop-mine">
-          {freOn && <h2 id="shop-mine" className="shopsect__title">{t('shop.mine.title')} <span>{t('shop.mine.line')}</span></h2>}
+          {<h2 id="shop-mine" className={freOn ? 'shopsect__title' : 'visually-hidden'}>{t('shop.mine.title')} <span>{t('shop.mine.line')}</span></h2>}
           <ul className="shopgrid" ref={gridRef}>
             {groups.map((g) => <ProductCard key={`${cat}:${g.key}`} group={g} hrefFor={(p) => hrefFor(p.slug)} />)}
           </ul>
@@ -360,7 +367,7 @@ function FreCard({ item, href }) {
       <article className={`pcard pcard--fre ${item.images?.[1] ? '' : 'pcard--one'}`}>
         <Link to={href} className="pcard__photo" aria-label={item.title}>
           <ProductPhoto product={p} alt={item.title} />
-          {item.images?.[1] && <ProductPhoto product={p} index={1} className="pimg--alt" />}
+          {item.images?.[1] && <ProductPhoto product={p} alt={item.title} index={1} className="pimg--alt" />}
           <span className="pcard__stickers">
             <span className="sticker sticker--order">{t('shop.fre.tag')}</span>
             {item.onSale && <span className="sticker sticker--terracotta">{t('shop.sticker.promo')}</span>}
@@ -942,11 +949,12 @@ function WishLine({ line }) {
 
 const PHONE = '(max-width: 599px)'
 function usePhone() {
-  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia?.(PHONE).matches)
+  const [phone, setPhone] = useState(false)
   useEffect(() => {
     const m = window.matchMedia?.(PHONE)
     if (!m) return undefined
     const on = () => setPhone(m.matches)
+    on()
     m.addEventListener?.('change', on)
     return () => m.removeEventListener?.('change', on)
   }, [])

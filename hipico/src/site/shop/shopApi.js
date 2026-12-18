@@ -1,3 +1,4 @@
+import { snapshot } from '../snapshot.js'
 // The shop on the website: the catalog from the database's public_shop() (nothing personal), orders through the
 // serverless function (it adds the visitor's address for the rate limit and sends the emails) or straight to the
 // database function if that's unreachable. Without a database (a local build) everything lands in the demo's data,
@@ -30,14 +31,14 @@ export function loadShop(force = false) {
   if (!pending || force) {
     pending = (LIVE_CONFIGURED ? fromDatabase() : fromDemo())
       .then((d) => { cache = d; listeners.forEach((l) => l(d)); return d })
-      .catch((err) => { console.error('[shop] catalog failed', err.message); pending = null; return cache || { on: true, products: [], failed: true } })
+      .catch((err) => { console.error('[shop] catalog failed', err.message); pending = null; return cache || snapshot.shop || { on: true, products: [], failed: true } })
   }
   return pending
 }
 
 /** The catalog: null while loading, then { on, products }. Reloads after an order (stock changed). */
 export function useShop() {
-  const [data, setData] = useState(cache)
+  const [data, setData] = useState(cache || snapshot.shop)
   useEffect(() => {
     let on = true
     const l = (d) => { if (on) setData(d) }
@@ -159,12 +160,12 @@ export async function fetchFre(params = {}) {
   }
 }
 export function useCart() {
-  const [c, setC] = useState(cart)
+  const [c, setC] = useState([])
   useEffect(() => { cartListeners.add(setC); setC(cart); return () => cartListeners.delete(setC) }, [])
   return c
 }
 export function useWish() {
-  const [w, setW] = useState(wish)
+  const [w, setW] = useState([])
   useEffect(() => { wishListeners.add(setW); setW(wish); return () => wishListeners.delete(setW) }, [])
   return w
 }

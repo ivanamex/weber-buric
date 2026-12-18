@@ -1,3 +1,5 @@
+import { copyFileSync, existsSync, readFileSync } from 'node:fs'
+import { publicRoutes } from './src/site/routes.js'
 import { clubPhotos } from './scripts/club-photos.mjs'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -27,10 +29,12 @@ function buildStamp() {
   return { label: `${part({ day: 'numeric', month: 'short' }).replace('.', '')} · ${part({ hour: '2-digit', minute: '2-digit', hour12: false })}`, id: String(now.getTime()) }
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   const supabase = supabaseEnv(mode)
   const build = buildStamp()
   return {
+  appType: 'mpa',
+  build: { copyPublicDir: !isSsrBuild },
   define: {
     __SUPABASE_URL__: JSON.stringify(supabase.url),
     __SUPABASE_KEY__: JSON.stringify(supabase.key),
@@ -40,8 +44,36 @@ export default defineConfig(({ mode }) => {
   plugins: [
     react(),
     gallery(),
-    clubPhotos(),
-    VitePWA({
+    !isSsrBuild && clubPhotos(),
+    {
+      name: 'site-pages',
+      writeBundle({ dir }) {
+        if (!isSsrBuild) copyFileSync(dir + '/index.html', dir + '/client.html')
+      },
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.headers.accept?.includes('text/html')) req.url = '/index.html'
+          next()
+        })
+      },
+      configurePreviewServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const path = new URL(req.url, 'http://localhost').pathname
+          if (/^\/(app|admin|demo|vista|descargar|pago|en\/payment)(\/|$)/.test(path)) req.url = '/client.html'
+          else if (publicRoutes.some(r => r.path === path)) req.url = (path === '/' ? '' : path) + '/index.html'
+          else if (req.headers.accept?.includes('text/html') && !existsSync('dist' + path)) {
+            res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' })
+            return res.end(readFileSync('dist/404.html'))
+          }
+          next()
+        })
+      },
+    },
+    isSsrBuild ? {
+      name: 'server-install',
+      resolveId: id => id === 'virtual:pwa-register' ? id : null,
+      load: id => id === 'virtual:pwa-register' ? 'export function registerSW() {}' : null,
+    } : VitePWA({
       // Registered by src/lib/update.js: a new version waits until the app is idle (or "Actualizar"), then reloads.
       registerType: 'prompt',
       injectRegister: false,
@@ -64,8 +96,9 @@ export default defineConfig(({ mode }) => {
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png}', '**/*-latin-*.woff2'],
-        navigateFallback: '/index.html',
+        globPatterns: ['client.html', '**/*.{js,css,svg,png}', '**/*-latin-*.woff2'],
+        navigateFallback: '/client.html',
+        navigateFallbackAllowlist: [/^\/(app|demo|vista|descargar|admin)([/?]|$)/],
         navigateFallbackDenylist: [/^\/api\//],
         clientsClaim: true,
         cleanupOutdatedCaches: true,

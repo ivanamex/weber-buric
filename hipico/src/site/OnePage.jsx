@@ -1,3 +1,4 @@
+import { responsive } from './snapshot.js'
 import { ClubProfiles } from './ClubProfiles.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nProvider.jsx'
@@ -6,7 +7,7 @@ import { LivePhone } from '../components/LivePhone.jsx'
 import { waLink } from '../components/ui.jsx'
 import { todayKey } from '../lib/time.js'
 import { AppButton } from './SiteLayout.jsx'
-import { ClubPhoto, Kinetic, Letters, reducedMotion } from './motion.jsx'
+import { ClubPhoto, Kinetic, Letters, reducedMotion, useNearby } from './motion.jsx'
 import { SECTIONS, sectionId } from './routes.js'
 import { CLIPS, CONTACT, HERO_SCENES, PHOTOS, SERVICE_PHOTOS, mapDirections, mapEmbed } from './content.js'
 import { PageHoofprints } from './Hoofprints.jsx'
@@ -18,7 +19,8 @@ import { PACKS } from './Enroll.jsx'
 const wa = (text) => ({ href: waLink(text), target: '_blank', rel: 'noopener noreferrer' })
 const RATE = 0.75 // every clip plays in a soft slow motion
 const saveData = () => typeof navigator !== 'undefined' && navigator.connection?.saveData === true
-const stillOnly = () => reducedMotion() || saveData()
+const stillOnly = () => reducedMotion() || saveData() ||
+  (window.matchMedia('(max-width: 767px)').matches && (['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType) || navigator.connection?.downlink < 2))
 
 /** A section. `rail`: the side number and name ("01 El club"), sticky on a computer while the section scrolls. */
 function Sec({ k, className = '', rail = false, after = null, children }) {
@@ -48,8 +50,8 @@ function Split({ media, side = 'left', bare = false, children }) {
 /** A muted clip that loops only while it's on screen. Reduced motion or Save-Data: the poster only. */
 function Clip({ clip, className = '', alt = '' }) {
   const ref = useRef(null)
-  const [still, setStill] = useState(true)
-  useEffect(() => { setStill(stillOnly()) }, [])
+  const nearby = useNearby(ref)
+  const still = !nearby || stillOnly()
   useEffect(() => {
     const v = ref.current
     if (still || !v) return undefined
@@ -60,7 +62,7 @@ function Clip({ clip, className = '', alt = '' }) {
     io.observe(v)
     return () => { io.disconnect(); v.pause() }
   }, [still])
-  if (still) return <img className={className} src={clip.poster} alt={alt} width={clip.w} height={clip.h} loading="lazy" decoding="async" />
+  if (still) return <img ref={ref} className={className} src={clip.poster} {...responsive(clip.poster, '(max-width: 900px) 100vw, 60vw')} alt={alt} width={clip.w} height={clip.h} loading="lazy" decoding="async" />
   return (
     <video ref={ref} className={className} muted playsInline loop preload="metadata" poster={clip.poster}
       width={clip.w} height={clip.h} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'}>
@@ -94,7 +96,13 @@ function Hero() {
   const [visible, setVisible] = useState(true)
   const videos = useRef([])
   const root = useRef(null)
-  useEffect(() => { setStill(stillOnly()) }, [])
+  useEffect(() => {
+    if (stillOnly()) return
+    const play = () => setStill(false)
+    if (document.readyState === 'complete') play()
+    else window.addEventListener('load', play, { once: true })
+    return () => window.removeEventListener('load', play)
+  }, [])
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.05 })
     io.observe(root.current)
@@ -132,8 +140,8 @@ function Hero() {
       <div className="shero__media">
         {HERO_SCENES.map((sc, i) => (
           <div key={sc.key} className={`shero__scene ${i === on ? 'is-on' : ''}`} aria-hidden={i === on ? undefined : 'true'}>
-            {still ? (
-              <img src={sc.poster} alt={t(`site.hero.scenes.${sc.key}.alt`)} width="1280" height="700" decoding="async"
+            {still ? i === 0 && (
+              <img src={sc.poster} {...responsive(sc.poster, '100vw')} alt={t(`site.hero.scenes.${sc.key}.alt`)} width="1280" height="700" decoding="async"
                 loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} />
             ) : (
               <video ref={(el) => { videos.current[i] = el }} muted playsInline poster={sc.poster}
@@ -197,7 +205,7 @@ function Services({ onOpen }) {
           return (
             <button key={c.key} type="button" className={`scard scard--${c.key}`} data-reveal="" aria-haspopup="dialog"
               aria-label={t('site.services.open', { name: c.title })} onClick={() => onOpen({ key: c.key, photo: ph, alt: t(`site.alt.${ph.alt}`), position: ph.position })}>
-              <img src={ph.src} width={ph.w} height={ph.h} alt="" loading="lazy" decoding="async" style={{ objectPosition: ph.position }} />
+              <img src={ph.src} {...responsive(ph.src, '(max-width: 700px) 46vw, 320px')} width={ph.w} height={ph.h} alt={t('site.alt.' + ph.alt)} loading="lazy" decoding="async" style={{ objectPosition: ph.position }} />
               <span className="scard__plus" aria-hidden="true">+</span>
               <span className="scard__text"><span className="scard__title">{c.title}</span><span>{c.text}</span><span className="scard__more">{t('site.services.more')} →</span></span>
             </button>
@@ -446,11 +454,18 @@ function Prices({ onOpen }) {
 export default function OnePage() {
   const { t } = useI18n()
   const classes = SERVICE_PHOTOS.classes
+  const [prints, setPrints] = useState(false)
+  useEffect(() => {
+    const show = () => setPrints(true)
+    if (window.scrollY || window.matchMedia('(pointer:fine)').matches) show()
+    else window.addEventListener('scroll', show, { once: true, passive: true })
+    return () => window.removeEventListener('scroll', show)
+  }, [])
   const [sheet, setSheet] = useState(null)
   const [writing, setWriting] = useState(false)
   return (
     <>
-      <PageHoofprints />
+      {prints && <PageHoofprints />}
       <Hero />
       <Prices onOpen={setSheet} />
       <Services onOpen={setSheet} />

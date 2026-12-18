@@ -2,7 +2,7 @@
 // (Archivo is variable), manifesto words that go from faint to ink with the scroll. Image zooms and the
 // progress line use CSS scroll-driven animations where the browser has them (site.css).
 // prefers-reduced-motion: everything is shown at once, nothing moves.
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export const reducedMotion = () => typeof window === 'undefined' || !window.matchMedia
   || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)
@@ -106,4 +106,18 @@ export function ClubPhoto({ photo, alt, className = '', position }) {
     <img className={className} src={photo.src} width={photo.w} height={photo.h} alt={alt} loading="lazy" decoding="async"
       style={position ? { objectPosition: position } : undefined} />
   )
+}
+
+// Keep the static poster until the media is close to the viewport.
+export function useNearby(ref) {
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    if (!ref.current || !window.IntersectionObserver) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setNear(true); observer.disconnect() }
+    }, { rootMargin: '400px' })
+    observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [ref])
+  return near
 }

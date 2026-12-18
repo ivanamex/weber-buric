@@ -5,11 +5,10 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 ## Now
 
 1. **STEP-83I**: Facebook link, Instagram handle fixed (@hipicorivieramayaq.roo), "Síguenos" strip with the latest posts/reels above the footer (source: Behold or Instagram API, Ivana decides)
-2. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
-3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
-4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-6. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+2. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
+3. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+4. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+5. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -33,6 +32,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+- **STEP-84** — Prerendered bilingual home and shop, metadata, sitemap, indexing switch, redirects, real 404 and SEO checks.
 STEP-83H Hero without scene pills · clear hovers on photo cards (also with animations off) · no tag chips in the website horse grid · Mara without surname · Renta de caballo in the Clases window style · Nati in Equipo.
 STEP-83G Clases y precios as 01 under the hero · plans, packages, single classes, each row opens the booking window on that choice; CLASES first in the nav.
 STEP-83F Back office in order · invented people/classes/test charges deleted, /admin, grouped narrower sidebar, A–Z + first 12 in Caballos/Equipo, Oficina, horse weight, Mañana/Tarde presets, thumbnails, demo with the real team.

@@ -3,9 +3,9 @@ export const CONTACT = {
   phone: '+52 984 143 6457',
   phoneHref: 'tel:+529841436457',
   email: 'hipicorivieramaya@gmail.com',
-  instagram: 'https://www.instagram.com/hipicoriveramaya/',
-  instagramHandle: '@hipicoriveramaya',
-  facebook: 'https://www.facebook.com/hipicorivieramaya',
+  instagram: 'https://www.instagram.com/hipicorivieramayaq.roo/',
+  instagramHandle: '@hipicorivieramayaq.roo',
+  facebook: 'https://www.facebook.com/share/1JoauGRbNt/',
   address: 'Carretera Cancún–Chetumal km 273, int. Rancho San Francisco, 77735 Paamul, Q. Roo',
   hours: null, // opening hours as the club gives them (e.g. 'Martes a domingo, 7:00 a 18:00'); null hides the line
   mapQuery: 'Hípico Riviera Maya, Rancho San Francisco, Paamul, Quintana Roo',

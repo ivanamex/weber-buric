@@ -1,3 +1,25 @@
+// Each entry supplies both language versions for routing, navigation and the static build.
+export const pages = [
+  {
+    key: 'home', image: '/video/hero-1-jump.webp',
+    es: { path: '/', label: 'Inicio', title: 'Equitación en Playa del Carmen · Hípico Riviera Maya',
+      description: 'Aprende a montar en Paamul, cerca de Playa del Carmen. Explora clases de equitación para niños y adultos, salto, equinoterapia y pensión para caballos.' },
+    en: { path: '/en', label: 'Home', title: 'Riding lessons in Playa del Carmen · Hípico Riviera Maya',
+      description: 'Learn to ride in Paamul near Playa del Carmen. Explore riding lessons for children and adults, show jumping, equine therapy and boarding for your horse.' },
+  },
+  {
+    key: 'shop', image: '/img/shop/hero.webp',
+    es: { path: '/tienda', label: 'Tienda', title: 'Tienda de equitación en Paamul · Hípico Riviera Maya',
+      description: 'Elige pantalones, camisas y accesorios de equitación FreeRide para tus clases. Consulta tallas, colores y precios, y recoge tu pedido en el club en Paamul.' },
+    en: { path: '/en/shop', label: 'Shop', title: 'Equestrian shop in Paamul · Hípico Riviera Maya',
+      description: 'Shop FreeRide riding breeches, shirts and accessories for your lessons. Check colours, sizes and prices online and pick up your order at the club in Paamul.' },
+  },
+]
+export const languages = ['es', 'en']
+export const publicRoutes = pages.flatMap(page => languages.map(lang => ({ ...page[lang], lang, page })))
+export const routeFor = path => publicRoutes.find(r => r.path === (path.replace(/\/+$/, '') || '/'))
+export const pagePath = (key, lang) => pages.find(p => p.key === key)[lang].path
+
 // The club website is one page (/ in Spanish, /en in English) with numbered sections.
 export const SECTIONS = [
   { key: 'classes', n: '01', es: 'clases', en: 'classes' },
@@ -15,7 +37,7 @@ export const SECTIONS = [
 export const ANCHORS = { sales: { es: 'venta-de-caballos', en: 'horses-for-sale' } }
 
 export const sectionId = (key, lang) => (SECTIONS.find((s) => s.key === key) || ANCHORS[key])?.[lang] || ''
-export const homePath = (lang) => (lang === 'en' ? '/en' : '/')
+export const homePath = (lang) => pagePath('home', lang)
 
 // The old separate pages (and printed links to them) land on their section.
 export const OLD_PAGES = {
@@ -33,6 +55,7 @@ export function translateHash(hash, from, to) {
 /** The language a website address asks for (the app and the download page keep the visitor's own). */
 export function siteLangOf(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/'
+  if (routeFor(path)) return routeFor(path).lang
   if (path === '/en' || path.startsWith('/en/')) return 'en'
   if (OLD_PAGES.es[path.slice(1)]) return 'es'
   return null

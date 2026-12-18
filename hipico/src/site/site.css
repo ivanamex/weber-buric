@@ -1045,3 +1045,18 @@
 .eplan .rent__price { margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--ink); white-space: normal; }
 .eplan .rent__note { font-size: 13px; line-height: 1.35; color: var(--bark); white-space: normal; }
 @media (max-width: 599px) { .rent__kinds { grid-template-columns: 1fr; } }
+.missing-page { min-height: 100svh; text-align: center; padding: 20vh 20px; }
+.missing-page h1 { margin-bottom: 1em; }
+.missing-page a { margin: 8px; }
+
+/* Cards have fixed proportions, so offscreen images can wait without moving the grid. */
+@media (max-width: 767px) {
+  .club-tile__images, .scard > img, .pcard__photo { content-visibility: auto; }
+}
+/* Keep anchor destinations fully laid out for direct links and section navigation. */
+@media (max-width: 767px) {
+  .site:not(:has(:target)) :is(.sec, .club-profiles, .sfooter) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 1100px;
+  }
+}

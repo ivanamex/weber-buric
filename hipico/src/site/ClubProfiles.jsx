@@ -1,3 +1,4 @@
+import { responsive } from './snapshot.js'
 import { useMemo, useState } from 'react'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { HorsePicker } from '../components/Picker.jsx'
@@ -22,13 +23,14 @@ const MALE = new Set(['Ro', 'Nico'])
 
 function ProfileCard({ item, open }) {
   const { t } = useI18n()
+  const alt = [item.name, item.title, ...(item.disciplines || []).map(key => t('disciplines.' + key))].filter(Boolean).join(' · ')
   const [first, second] = item.photos
   return <button className={'club-tile' + (second ? ' paired' : '') + (item.drawn ? ' club-tile--drawn' : '')} aria-haspopup="dialog" onClick={() => open(item)}>
     {item.drawn && <span className="club-tile__soon">{t('profiles.photoSoon')}</span>}
     <span className="club-tile__images">
-      {first ? <img src={first} alt="" loading="lazy" draggable={false} /> : <Icon name="helmet" size={72} />}
+      {first ? <img src={first} {...responsive(first, '(max-width: 699px) 45vw, 340px')} width="600" height="800" alt={alt} loading="lazy" draggable={false} /> : <Icon name="helmet" size={72} />}
       {second && <picture><source media="(min-width: 768px)" srcSet={second} />
-        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" loading="lazy" draggable={false} /></picture>}
+        <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="600" height="800" alt={alt} loading="lazy" draggable={false} /></picture>}
     </span>
     <span className="club-tile__arrow"><span>{t(item.role && !MALE.has(item.name) && item.role !== 'groom' ? 'profiles.meet' : 'profiles.meetHorse')}</span>→</span>
     <span className="club-tile__text">

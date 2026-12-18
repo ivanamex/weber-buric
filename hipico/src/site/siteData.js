@@ -1,3 +1,4 @@
+import { snapshot } from './snapshot.js'
 // What the website shows from the club's own data: plan prices, upcoming events and horses for sale.
 // The live site asks the database's public_site() (nothing personal); without a database it uses the demo data.
 import { useEffect, useState } from 'react'
@@ -57,14 +58,14 @@ export function loadSiteData() {
   if (!pending) {
     pending = (LIVE_CONFIGURED ? fromDatabase() : fromDemo())
       .then((d) => { cache = d; return d })
-      .catch(() => { pending = null; return { prices: {}, events: [], sales: null, bank: {} } })
+      .catch(() => { pending = null; return snapshot.site || { prices: {}, events: [], sales: null, bank: {} } })
   }
   return pending
 }
 
 /** null while loading. */
 export function useSiteData() {
-  const [data, setData] = useState(cache)
+  const [data, setData] = useState(cache || snapshot.site)
   useEffect(() => {
     let on = true
     if (!cache) loadSiteData().then((d) => { if (on) setData(d) })

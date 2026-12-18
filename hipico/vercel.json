@@ -1,8 +1,32 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|icons/|api/|.*\\..*).*)",
-      "destination": "/index.html"
+      "source": "/app/:path*",
+      "destination": "/client.html"
+    },
+    {
+      "source": "/demo/:path*",
+      "destination": "/client.html"
+    },
+    {
+      "source": "/vista/:path*",
+      "destination": "/client.html"
+    },
+    {
+      "source": "/descargar",
+      "destination": "/client.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/client.html"
+    },
+    {
+      "source": "/pago/:estado",
+      "destination": "/client.html"
+    },
+    {
+      "source": "/en/payment/:estado",
+      "destination": "/client.html"
     }
   ],
   "headers": [
@@ -116,6 +140,104 @@
     {
       "path": "/api/fre-sync",
       "schedule": "0 12 * * *"
+    }
+  ],
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/clases",
+      "destination": "/#clases",
+      "statusCode": 301
+    },
+    {
+      "source": "/precios",
+      "destination": "/#clases",
+      "statusCode": 301
+    },
+    {
+      "source": "/pension",
+      "destination": "/#pension",
+      "statusCode": 301
+    },
+    {
+      "source": "/competencias",
+      "destination": "/#competencias",
+      "statusCode": 301
+    },
+    {
+      "source": "/equinoterapia",
+      "destination": "/#equinoterapia",
+      "statusCode": 301
+    },
+    {
+      "source": "/eventos",
+      "destination": "/#familias",
+      "statusCode": 301
+    },
+    {
+      "source": "/caballos",
+      "destination": "/#caballos",
+      "statusCode": 301
+    },
+    {
+      "source": "/equipo",
+      "destination": "/#equipo",
+      "statusCode": 301
+    },
+    {
+      "source": "/contacto",
+      "destination": "/#visitanos",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/lessons",
+      "destination": "/en#classes",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/prices",
+      "destination": "/en#classes",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/boarding",
+      "destination": "/en#boarding",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/show-jumping",
+      "destination": "/en#show-jumping",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/equine-therapy",
+      "destination": "/en#equine-therapy",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/events-and-camps",
+      "destination": "/en#families",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/horses-for-sale",
+      "destination": "/en#horses-for-sale",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/horses",
+      "destination": "/en#horses",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/team",
+      "destination": "/en#team",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/en#visit",
+      "statusCode": 301
     }
   ]
 }

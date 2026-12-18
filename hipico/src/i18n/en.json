@@ -1414,6 +1414,7 @@
     "seeAll": "See all ({n})"
   },
   "site": {
+    "notFound": "Page not found",
     "appButton": "Club app",
     "homeLabel": "Hípico Riviera Maya, home",
     "navLabel": "Club sections",
@@ -2161,6 +2162,7 @@
     "balanceTitle": "Shop · rest of order #{n}",
     "eyebrow": "THE CLUB'S SHOP",
     "title": "FreeRide Equestrian in the Riviera Maya",
+    "heroAlt": "FreeRide equestrian clothing in the club shop",
     "heroLine": "Technical riding wear at opening prices. Pick it up at the club.",
     "heroBtn": "See the products",
     "catLabel": "Categories",

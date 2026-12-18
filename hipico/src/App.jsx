@@ -3,7 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import SiteLayout from './site/SiteLayout.jsx'
 import OnePage from './site/OnePage.jsx'
 import PayResult from './site/PayResult.jsx'
-import { OLD_PAGES, homePath, sectionId } from './site/routes.js'
+import { publicRoutes, pages } from './site/routes.js'
 import { useI18n } from './i18n/I18nProvider.jsx'
 import { lazyRetry } from './lib/update.js'
 import { ScreenBoundary } from './components/ScreenError.jsx'
@@ -21,34 +21,33 @@ function DownloadPage() {
   return <Landing />
 }
 
-// The old separate pages land on their section of the one page.
-const oldPages = (lang) => Object.entries(OLD_PAGES[lang]).map(([slug, key]) => (
-  <Route key={slug} path={slug} element={<Navigate to={`${homePath(lang)}#${sectionId(key, lang)}`} replace />} />
-))
+function NotFound() {
+  const { t, lang } = useI18n()
+  return <main className="site missing-page">
+    <h1>{t('site.notFound')}</h1>
+    {pages.map(page => <a className="sbtn sbtn--deep" key={page.key} href={page[lang].path}>{page[lang].label}</a>)}
+  </main>
+}
 
-export default function App() {
+export default function App({ shop = ShopPage }) {
   return (
     <ScreenBoundary>
     <Suspense fallback={<div className="route-wait" />}>
       <Routes>
-        <Route path="/" element={<SiteLayout lang="es" />}>
-          <Route index element={<OnePage />} />
-          <Route path="pago/:estado" element={<PayResult />} />
-          <Route path="tienda" element={<ShopPage />} />
-          {oldPages('es')}
-        </Route>
-        <Route path="/en" element={<SiteLayout lang="en" />}>
-          <Route index element={<OnePage />} />
-          <Route path="payment/:estado" element={<PayResult />} />
-          <Route path="shop" element={<ShopPage />} />
-          {oldPages('en')}
-        </Route>
+        {publicRoutes.map(({ path, lang, page }) => {
+          const View = page.key === 'home' ? OnePage : page.key === 'shop' ? shop : page.component
+          return <Route key={path} path={path} element={<SiteLayout lang={lang} />}>
+            <Route index element={<View />} />
+          </Route>
+        })}
+        <Route element={<SiteLayout lang="es" />}><Route path="/pago/:estado" element={<PayResult />} /></Route>
+        <Route element={<SiteLayout lang="en" />}><Route path="/en/payment/:estado" element={<PayResult />} /></Route>
         <Route path="/descargar" element={<DownloadPage />} />
         <Route path="/admin" element={<Navigate to="/app/direccion" replace />} />
         <Route path="/app/*" element={<Backend mode={LIVE_CONFIGURED ? 'live' : 'demo'} base="/app" />} />
         <Route path="/demo/*" element={<Backend mode="demo" base="/demo" />} />
         <Route path="/vista/*" element={<Backend mode="preview" base="/vista" />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
     </ScreenBoundary>

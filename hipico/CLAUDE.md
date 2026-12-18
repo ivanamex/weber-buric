@@ -65,6 +65,8 @@ To check a deploy: `curl https://api.github.com/repos/ivanamex/weber-buric/commi
 
 ## Status
 
+The public home and shop in Spanish and English are prerendered by Vite SSR and `scripts/prerender.mjs`. Register page pairs in `src/site/routes.js` for navigation, metadata and sitemap. Pages hydrate from a public snapshot, refresh after load and reuse the last good snapshot on build fetch failure. Client routes use `client.html`, unknown addresses return 404. Keep indexing off until the domain moves, then set `SITE_URL` and `SITE_INDEX=1`. Run `npm run check:seo` after building.
+
 **Search, profiles and rentals** (STEP-83B, `20261218_profiles_rentals.sql`). The shared `components/Picker.jsx` handles accents, keyboard navigation and a bottom sheet on phones. Dirección → Caballos and Equipo open full profiles at `caballos/:id` and `equipo/:id`. Grooms and horses link both ways. Profiles include feeding times, instructor schedules and an optional unique employee link to Nómina. Contact details, notes and payroll links stay in Dirección. Families read `family_team()`.
 
 **Website round 2** (STEP-83C, `20261219_site_round2.sql`). Nav has Equipo and Caballos. Horses show as a grid (`Herd` in `site/ClubProfiles.jsx`) with the shared picker, tag chips and an A–Z bar, first 12 then "Ver todos". A horse with no photo shows its coat drawing (`coatArt()` → `public/img/horses/illustrations/`, `-2` on hover) with "Foto pronto". On the website the picker shows the coat, in the app the groom. Never random club photos on a named horse.

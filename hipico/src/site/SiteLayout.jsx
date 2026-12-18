@@ -1,15 +1,15 @@
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { BrandLogo, Logo } from '../components/Logo.jsx'
 import { CourseHorse } from './Course.jsx'
 import { SiteIcon } from '../components/site/Icons.jsx'
 import { waLink } from '../components/ui.jsx'
 import { isStandalone } from '../lib/install.js'
-import { SECTIONS, homePath, sectionId, translateHash } from './routes.js'
-import { CONTACT, SHARE_IMAGE, SHOP_NEW_UNTIL, SLOGAN } from './content.js'
-import { reducedMotion, useReveal } from './motion.jsx'
+import { SECTIONS, pages, pagePath, routeFor, homePath, sectionId, translateHash } from './routes.js'
+import { CONTACT, SHOP_NEW_UNTIL, SLOGAN } from './content.js'
+import { reducedMotion, useReveal, useNearby } from './motion.jsx'
 import { openCart, useCart, useShop } from './shop/shopApi.js'
 import { ScreenBoundary } from '../components/ScreenError.jsx'
 import { useApplyOnRouteChange } from '../lib/update.js'
@@ -41,61 +41,13 @@ export function AppButton({ className = '', children, tone = 'deep' }) {
   return <Link to={to} className={`sbtn sbtn--${tone} ${className}`}><span className="sbtn__in">{children || t('site.appButton')}</span></Link>
 }
 
-export const shopPath = (lang) => (lang === 'en' ? '/en/shop' : '/tienda')
-const isShopPath = (pathname) => /^\/(tienda|en\/shop)\/?$/.test(pathname)
+export const shopPath = (lang) => pagePath('shop', lang)
+const isShopPath = (path) => routeFor(path)?.page.key === 'shop'
 
-/* ───────── <head>: title, description, languages, share image, structured data ───────── */
-const defaults = typeof document === 'undefined' ? {} : {
-  title: document.title,
-  desc: document.querySelector('meta[name="description"]')?.getAttribute('content'),
-}
-function headTag(tag, attrs) {
-  const sel = `${tag}${Object.entries(attrs).filter(([k]) => k !== 'content' && k !== 'href').map(([k, v]) => `[${k}="${v}"]`).join('')}`
-  let el = document.head.querySelector(sel)
-  if (!el) { el = document.createElement(tag); el.dataset.site = ''; document.head.appendChild(el) }
-  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v))
-}
-function useHead(lang, t, shop) {
-  useEffect(() => {
-    const origin = window.location.origin
-    const title = t(shop ? 'shop.meta.title' : 'site.meta.title')
-    const desc = t(shop ? 'shop.meta.desc' : 'site.meta.desc')
-    document.title = title
-    headTag('meta', { name: 'description', content: desc })
-    headTag('meta', { property: 'og:title', content: title })
-    headTag('meta', { property: 'og:description', content: desc })
-    headTag('meta', { property: 'og:image', content: origin + SHARE_IMAGE })
-    headTag('meta', { property: 'og:locale', content: lang === 'en' ? 'en_US' : 'es_MX' })
-    headTag('link', { rel: 'canonical', href: origin + (shop ? shopPath(lang) : homePath(lang)) })
-    headTag('link', { rel: 'alternate', hreflang: 'es', href: `${origin}${shop ? shopPath('es') : '/'}` })
-    headTag('link', { rel: 'alternate', hreflang: 'en', href: `${origin}${shop ? shopPath('en') : '/en'}` })
-    let ld = document.getElementById('site-ld')
-    if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'site-ld'; document.head.appendChild(ld) }
-    ld.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'SportsActivityLocation',
-      name: 'Hípico Riviera Maya',
-      description: desc,
-      url: origin + homePath(lang),
-      image: origin + SHARE_IMAGE,
-      telephone: CONTACT.phone,
-      email: CONTACT.email,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Carretera Cancún–Chetumal km 273, int. Rancho San Francisco',
-        addressLocality: 'Paamul',
-        addressRegion: 'Quintana Roo',
-        postalCode: '77735',
-        addressCountry: 'MX',
-      },
-      sameAs: [CONTACT.instagram, CONTACT.facebook],
-    })
-  }, [lang, t, shop])
-  useEffect(() => () => {
-    if (defaults.title) document.title = defaults.title
-    if (defaults.desc) headTag('meta', { name: 'description', content: defaults.desc })
-    document.head.querySelectorAll('link[data-site], #site-ld').forEach((n) => n.remove())
-  }, [])
+function PageLinks() {
+  const { lang } = useI18n()
+  return pages.filter(p => !['home', 'shop'].includes(p.key)).map(p =>
+    <Link key={p.key} to={p[lang].path}>{p[lang].label}</Link>)
 }
 
 /* ───────── The scroll: which section is on screen, how far down the page, dark or light under the bar ───────── */
@@ -235,7 +187,8 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
     return () => window.removeEventListener('resize', place)
   }, [active, lang, shopOn])
   // On the shop the sections are on the home page: the links go there (the layout scrolls to the section).
-  const sectionLink = (s, props) => (onShop
+  const { pathname } = useLocation()
+  const sectionLink = (s, props) => (pathname !== homePath(lang)
     ? <Link key={s.key} to={{ pathname: homePath(lang), hash: `#${s[lang]}` }} {...props}>{props.children}</Link>
     : <a key={s.key} href={`#${s[lang]}`} {...props}>{props.children}</a>)
   const openBag = () => (onShop ? openCart() : navigate(`${shopPath(lang)}?carrito=1`))
@@ -251,6 +204,7 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
         <div className="sbar__inner">
           <a href={`${homePath(lang)}#top`} className="sbar__logo" aria-label={t('site.homeLabel')}><BrandLogo variant={scroll.dark ? 'white' : 'green'} height={40} /></a>
           <nav className="sbar__nav" ref={nav} aria-label={t('site.navLabel')}>
+            <PageLinks />
             {SECTIONS.filter((s) => s.key !== 'app').map((s) => sectionLink(s, { 'data-key': s.key, className: active === s.key ? 'is-active' : '', 'aria-current': active === s.key ? 'true' : undefined, children: t(`site.nav.${s.key}`) }))}
             {shopOn && <span className="sbar__div" aria-hidden="true" />}
             {shopOn && <ShopNavLink onShop={onShop} />}
@@ -275,6 +229,7 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
             <span className="ssheet__grab" aria-hidden="true" />
             <nav className="ssheet__nav">
                 {shopOn && <ShopNavLink onShop={onShop} sheet onClick={() => setOpen(false)} />}
+              <PageLinks />
               {SECTIONS.map((s) => sectionLink(s, { onClick: () => setOpen(false), className: active === s.key ? 'is-active' : '', children: <><span>{s.n}</span>{t(`site.nav.${s.key}`)}</> }))}
             </nav>
             <div className="ssheet__foot">
@@ -302,13 +257,15 @@ function Bag({ onOpen }) {
 }
 
 function SiteFooter() {
+  const footer = useRef(null)
+  const near = useNearby(footer)
   const { t, lang } = useI18n()
   return (
     <footer className="sfooter" data-tone="light">
       <p className="sfooter__slogan">{SLOGAN[lang] || SLOGAN.es}</p>
-      <div className="sgallop" aria-hidden="true"><CourseHorse /></div>
+      <div ref={footer} className="sgallop" aria-hidden="true">{near && <CourseHorse />}</div>
       <div className="scontainer sfooter__row">
-        <a href={`${homePath(lang)}#top`} aria-label={t('site.homeLabel')}><Logo /></a>
+        <a href={`${homePath(lang)}#top`} ><Logo /></a>
         <div className="sfooter__social">
           <a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><SiteIcon name="whatsapp" /></a>
           <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><SiteIcon name="instagram" /></a>
@@ -327,9 +284,13 @@ function SiteFooter() {
 export default function SiteLayout({ lang }) {
   const { t, lang: current, setLang } = useI18n()
   const { pathname, hash, state } = useLocation()
+  const previous = useRef(pathname)
   const root = useRef(null)
+  const [motion, setMotion] = useState(false)
+  useEffect(() => { setMotion(!reducedMotion()) }, [])
   const toEnglish = !redirected && lang === 'es' && pathname === '/' && initialPath === '/' && storedLang() === 'en'
-  useEffect(() => { redirected = true }, [])
+  const navigate = useNavigate()
+  useEffect(() => { if (toEnglish) navigate('/en', { replace: true }); redirected = true }, [])
   useEffect(() => { if (!toEnglish && current !== lang) setLang(lang) }, [lang, current, setLang, toEnglish])
   // Land on the section in the address (old page links and the language switch use it).
   useEffect(() => {
@@ -347,13 +308,22 @@ export default function SiteLayout({ lang }) {
   useApplyOnRouteChange(pathname) // a new version waiting: taken on the next page change
   const shop = useShop()
   const shopOn = shop?.on !== false
-  useHead(lang, t, onShop)
+  useEffect(() => {
+    if (previous.current === pathname) return
+    previous.current = pathname
+    const head = document.getElementById('page-heads')
+    if (!head) return
+    const html = JSON.parse(head.textContent)[routeFor(pathname)?.path]
+    if (html) {
+      document.head.querySelectorAll('[data-seo]').forEach(node => node.remove())
+      document.head.insertAdjacentHTML('beforeend', html)
+    }
+  }, [pathname])
   useReveal(root, current)
   const [scroll, progress] = useScrollState(lang)
   const cta = scroll.heroGone && !scroll.nearEnd && !onShop
-  if (toEnglish) return <Navigate to="/en" replace />
   return (
-    <div className={`site ${reducedMotion() ? '' : 'has-motion'}`} ref={root} id="top">
+    <div className={`site ${motion ? 'has-motion' : ''}`} ref={root} id="top">
       <a href="#main" className="skip">{t('site.skip')}</a>
       <SiteBar scroll={scroll} progress={progress} onShop={onShop} shopOn={shopOn} />
       <main id="main">{current === lang ? <ScreenBoundary key={pathname}><Suspense fallback={<div className="route-wait" />}><Outlet /></Suspense></ScreenBoundary> : null}</main>

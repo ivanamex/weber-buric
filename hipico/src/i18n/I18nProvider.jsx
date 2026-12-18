@@ -18,11 +18,11 @@ const readLang = () => {
 }
 const lookup = (dict, key) => key.split('.').reduce((o, k) => (o == null ? o : o[k]), dict)
 
-export function I18nProvider({ children }) {
-  const [lang, setLangState] = useState(readLang)
+export function I18nProvider({ children, initialLang }) {
+  const [lang, setLangState] = useState(initialLang || readLang)
 
   useEffect(() => {
-    document.documentElement.lang = lang
+    document.documentElement.lang = lang === 'es' ? 'es-MX' : 'en'
     try { localStorage.setItem(LANG_KEY, lang) } catch { /* ignore */ }
   }, [lang])
 
