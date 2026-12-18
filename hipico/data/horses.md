@@ -34,9 +34,15 @@ The board lists every horse in the stables, school and boarded (pensión) alike.
 | Churrito | churrito | churrito-1, churrito-2 | Bay (castaño) with a star and a pink snip, head over the door; door label "CHURRITO". Por confirmar (Pepe's). |
 | Dante | dante | dante-1 + clip `video/dante.mp4` | Bay (castaño) with a star, head over the door; plate "DANTE · CRIS" (likely boarded, owner Cris). Por confirmar (Hector's). |
 | Ginto | ginto | ginto-1, ginto-2 | Dark bay (castaño oscuro) with a star and a snip, pink nose. Matched by the door label "GINTO" photographed right after. 1: reaching for a tin on the table; 2: head over the door with a smiling man beside it (who he is: to confirm with Ivana). |
-| Cristiano | cristiano | cristiano-1 | Chestnut (alazán) with a wide blaze, close-up over the door; door label "CRISTIANO". Por confirmar (Pepe's). |
+| Cristiano | cristiano | cristiano-1, cristiano-2 | Chestnut (alazán) with a wide blaze; 1: close-up over the door, 2: profile with the door label "CRISTIANO". Por confirmar (Pepe's). |
 | Cassandra | cassandra | cassandra-1, cassandra-2 | Bay (castaño), black mane, head over the door; door label "CASSANDRA". 2: a man stroking her (who he is: to confirm). Por confirmar (David's). |
 | Nylah | nylah | nylah-1, nylah-2 | Dark bay / brown, head over the door; metal door plate "Nylah". 1: front, 2: profile with the plate. Por confirmar (David's). |
+| Capish | capish | capish-1, capish-2, capish-3 | Chestnut (alazán) with a wide blaze and a pink nose, very curious; door label "Capish". 1: nose to the camera with the label, 2–3: head over the door. Por confirmar (Pepe's). |
+| Duquesa | duquesa | duquesa-1, duquesa-2 | Bay (castaño) with a star and a thin strip, head over the wall; matched by the door label "DUQUESA" photographed right after. Por confirmar (Pepe's). |
+| Monty | monty | monty-1 | Bay (castaño), head in the stall (a bit blurry: replace when a sharper one comes); matched by the door label "MONTY" photographed right after. Por confirmar (David's). |
+| Libertador | libertador | libertador-1, libertador-2 | Black (negro), sun-reddened forelock; 1: in the stall with the door label "LIBERTADOR", 2: head over the wall, a hand stroking him. Por confirmar (Carlos's). |
+| Ibalak | ibalak | ibalak-1, ibalak-2 | Grey (tordo), almost white; 1: head over the door with the label "IBALAK", 2: front. Por confirmar (Carlos's). |
+| Finidi | finidi | finidi-1 | Chestnut (alazán) with a strip, funny lip over the door; label "FINIDI". Por confirmar (Carlos's). |
 
 ## Photos without a name yet (`public/img/horses/club/sin-nombre/`)
 Ivana names them when she sees them (`data/sources/sin-nombre.jpg` has them side by side with their letters). Not used anywhere until named.
@@ -57,6 +63,9 @@ Ivana names them when she sees them (`data/sources/sin-nombre.jpg` has them side
 | L | l-1 | Bay in profile through a stall window, arena behind (maybe Ginto: taken just before Ginto's photos) |
 | M | m-1, m-2 | Bay (castaño) wearing a blue fly mask, in the stall, back and side |
 | N | n-1, n-2 | Chestnut-and-white pinto with a white tail, ridden by a child in front of the bougainvillea: **app only** (a child in it) |
+| O | o-1 | Bay (castaño) with a blaze and white socks, whole body in the stall (taken just before Cristiano's photos) |
+| P | p-1 | Dapple grey (tordo rodado), whole body in the stall (taken just after Monty's label) |
+| Q | q-1, q-2 | Chestnut, funny nose close-ups over the door (maybe Finidi: taken just before his photo) |
 
 ## Rules for photos
 - A photo with a child in it is **app only** (`photos_public = false` for that photo): shown to families and management, never on the public website.
