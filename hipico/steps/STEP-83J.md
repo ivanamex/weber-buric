@@ -54,3 +54,32 @@ Each card is one horse, so the text is singular. Migration: update `bio_es` / `b
   - Use `horses.sex` when it's set (mare → La).
   - For Suri and Lucy, set `sex = 'mare'` in the same migration.
   - Unknown sex keeps "Lo cuida".
+
+## 5. Buy packages online (Ivana, 18 Dec)
+Packages (5 · 10 · 15 · 20) are bought and paid on the website like plans. Then the app counts them, because money taken with nothing to count it against isn't acceptable.
+
+**Website (`Enroll.jsx`):**
+- Paquetes tab: the main button becomes **Comprar paquete →**, which opens the same details step as plans:
+  - fields: rider, parent, phone, email (no start date);
+  - payment: **Tarjeta · Transferencia · En el club**, exactly as today.
+  - A text link "Prefiero escribir" → contact form prefilled.
+- The Clases y precios card's button "Lo quiero" → **Comprar**, opening the lightbox on that package.
+
+**Database (migration):**
+- `web_enroll` accepts `option = 'pack_5|10|15|20'` → a `payments` row with `service = 'pack'`, the amount from `prices`, `meta.kind = 'pack'`, and `meta.classes = N`.
+- New table `class_packs`: id, family_id, classes, used, starts_on, expires_on (= paid date + 6 months), payment_id. RLS: management all; a family reads its own.
+- When a pack charge is paid (`apply_plan_payment()`, card result, approve receipt, cash): insert its `class_packs` row once.
+
+**Booking:**
+- A rider with no plan classes left, whose family has an active pack (not expired, used < classes), can **Confirmar clase (paquete)**.
+- `book_pack_class()` takes one class from the family's pack that expires first. Cancelling ≥12 h before returns it; a no-show uses it.
+- The demo mirrors this.
+
+**App:**
+- Family Mi plan / Inicio: a pack card, "Paquete · 7 de 10 clases · vence 18 jun", shared by the whole family.
+- Dirección:
+  - Familias shows the pack balance;
+  - Cobros concept "Paquete";
+  - "Agregar paquete" in a family, for packs sold at the club.
+
+**Check:** buy a 5-class pack on the website (demo), book a class with it, cancel it, and confirm the balance at each step.

@@ -4,7 +4,7 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83J**: Ivana's feedback round (items added as she sends them): contact card under the prices, hovers without media-query gating + stronger button hovers, Pensión window (no example price, 7 meals a day intro, separators), Suri & Lucy in the singular + "La cuida" for mares, …
+1. **STEP-83J**: Ivana's feedback round (items added as she sends them): contact card under the prices, hovers without media-query gating + stronger button hovers, Pensión window (no example price, 7 meals a day intro, separators), Suri & Lucy in the singular + "La cuida" for mares, packages bought online + counted in the app, …
 2. **STEP-83I**: Facebook link, Instagram handle fixed (@hipicorivieramayaq.roo), "Síguenos" strip with the latest posts/reels above the footer (source: Behold or Instagram API, Ivana decides)
 3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
 4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
@@ -15,7 +15,7 @@ One at a time, check in the browser, then "ok".
 
 ## Next
 
-- **Packages, yearly fee and rentals in the app** (after STEP-83E): family-shared 6-month packages, inscripción pro rata, monthly plans due days 1–5, rentals as monthly charges
+- **Yearly fee and rentals in the app**: inscripción pro rata, monthly plans due days 1–5, rentals as monthly charges (packages: STEP-83J)
 - **STEP-88** (spec after the copy is written): Clases, Competencias, Pensión, Equinoterapia, Campamentos y Pony Friday, Preguntas frecuentes as pages; chat Claude writes the ES/EN copy in `data/copy/` first, from facts we have
 - **Reminder emails and the contact form:** add the email sender in Vercel (SMTP_USER + SMTP_PASS for Gmail) so the daily reminders and the website's messages go out by email, not only in the app
 - **Device test:** `hipico/TEST-INSTALL.md` on a real iPhone and a real Android, before inviting families
