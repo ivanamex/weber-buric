@@ -20,16 +20,17 @@ Ivana (17 Dec, after STEP-83): the data is in, but using it is confusing. Nobody
 
 ## 3. Families (the app)
 **Rentar un caballo** (Eventos → Renta, and "Rentar este caballo" on a horse's sheet):
-- One screen: `HorsePicker` filtered to horses tagged `renta` → the chosen horse's card right under it (photo, name, coat, character line, rent terms, caballerango) → date, start time, hours → price → **Reservar**. Changing the horse in the picker swaps the card in place. No list of horses to scroll.
-- If no horse is tagged `renta`: "Por ahora no hay caballos en renta. Escríbele a Mara" + WhatsApp.
+- **Which horses (Ivana, 17 Dec):** for now every horse can be rented; Mara confirms later. One setting in Ajustes, **"Todos los caballos se pueden rentar"** (on by default), plus a per-horse "No se renta" switch in the horse profile. With the setting off, only horses tagged `renta` are offered. Escuela horses busy in a class at that time are not offered for that time.
+- One screen: `HorsePicker` with the rentable horses → the chosen horse's card right under it (photo, name, coat, character line, rent terms, caballerango) → date, start time, hours → price → **Reservar**. Changing the horse in the picker swaps the card in place. No list of horses to scroll.
+- If no horse is rentable: "Por ahora no hay caballos en renta. Escríbele a Mara" + WhatsApp.
 
-**Equipo y caballos** (Más / sidebar): `HorsePicker` and `PersonPicker` at the top, then the cards. A horse's sheet shows its tags, the caballerango ("Lo cuida Pepe") and, when tagged `renta`, **Rentar este caballo**.
+**Equipo y caballos** (Más / sidebar): `HorsePicker` and `PersonPicker` at the top, then the cards. A horse's sheet shows its tags, the caballerango ("Lo cuida Pepe") and, when it can be rented, **Rentar este caballo**.
 
 ## 4. Website: "Conoce al equipo" and "Conoce a los caballos" on the home page
 These go on the home page now (the separate pages, SEO and filters still come in STEP-84 to STEP-87):
 - After Competencias: **Conoce al equipo**: the team cards with the Eco Tours hover (second photo cross-fades in 400 ms, lift 4 px, "Conócela →"; STEP-86 has the card's details). Owner and instructors first, then the caballerangos who have a photo.
 - Right after: **Conoce a los caballos**: a horizontal strip of horse cards (two photos each, same hover, tags as colored pills), drag/swipe like the film strip, plus a `HorsePicker` "Busca un caballo" above it. Only `public` horses; app-only photos never appear; placeholders as in `data/horses.md`.
-- A card opens the horse's sheet: both photos big, name, coat, tags, character line, caballerango, and one action by tag: **Me interesa** (any horse) → the contact form prefilled "Me interesa {caballo}" with "Escríbele a Mara" + WhatsApp; En renta → "Quiero rentarlo"; En venta → price + "Me interesa comprarlo"; Escuela → "Agenda una clase con {caballo}" (opens the Clases lightbox). The message names the horse so Mara sees it in Mensajes.
+- A card opens the horse's sheet: both photos big, name, coat, tags, character line, caballerango, and one action by tag: **Me interesa** (any horse) → the contact form prefilled "Me interesa {caballo}" with "Escríbele a Mara" + WhatsApp; rentable → "Quiero rentarlo" (next to Me interesa); En venta → price + "Me interesa comprarlo"; Escuela → "Agenda una clase con {caballo}" (opens the Clases lightbox). The message names the horse so Mara sees it in Mensajes.
 - The person's sheet: both photos, name, title, line, disciplines; instructors get "Agenda una clase".
 
 ## Demo
