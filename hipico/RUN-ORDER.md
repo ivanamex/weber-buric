@@ -4,16 +4,18 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
-2. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
-3. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-4. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-5. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-83E**: Mara's 2027 prices on the website: plans 3,200/5,500/7,900 + inscripción, Paquetes tab, 4 individual classes, Renta de caballo lightbox, no "Mejor precio"
+2. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
+3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
+4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+6. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
 ## Next
 
+- **Packages, yearly fee and rentals in the app** (after STEP-83E): family-shared 6-month packages, inscripción pro rata, monthly plans due days 1–5, rentals as monthly charges
 - **STEP-88** (spec after the copy is written): Clases, Competencias, Pensión, Equinoterapia, Campamentos y Pony Friday, Preguntas frecuentes as pages; chat Claude writes the ES/EN copy in `data/copy/` first, from facts we have
 - **Reminder emails and the contact form:** add the email sender in Vercel (SMTP_USER + SMTP_PASS for Gmail) so the daily reminders and the website's messages go out by email, not only in the app
 - **Device test:** `hipico/TEST-INSTALL.md` on a real iPhone and a real Android, before inviting families
