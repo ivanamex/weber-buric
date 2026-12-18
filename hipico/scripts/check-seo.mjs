@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import { parse } from 'parse5'
 import sharp from 'sharp'
-import { publicRoutes, OLD_PAGES, sectionId, homePath } from '../src/site/routes.js'
+import { publicRoutes, OLD_PAGES, legacyTarget } from '../src/site/routes.js'
 
 const read = path => fs.readFile(path, 'utf8')
 const sitemap = await read('dist/sitemap.xml')
@@ -65,8 +65,8 @@ for (const { path, page, lang, title, description } of publicRoutes) {
 for (const [lang, old] of Object.entries(OLD_PAGES)) {
   for (const [slug, key] of Object.entries(old)) {
     const source = (lang === 'es' ? '/' : '/en/') + slug
-    const destination = homePath(lang) + '#' + sectionId(key, lang)
-    if (!redirects.some(r => r.source === source && r.destination === destination && r.statusCode === 301)) errors.push('Missing redirect ' + source)
+    const destination = legacyTarget(key, lang)
+    if (!redirects.some(r => r.source === source && r.destination === destination && r.statusCode === (key === 'community' ? 307 : 301))) errors.push('Missing redirect ' + source)
   }
 }
 if (errors.length) {

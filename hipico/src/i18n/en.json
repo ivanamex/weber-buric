@@ -1422,6 +1422,19 @@
     "seeAll": "See all ({n})"
   },
   "site": {
+    "pages": {
+      "more": "More",
+      "about": "About us",
+      "club": "The club",
+      "activities": "Activities",
+      "details": "Learn more",
+      "crumbs": "Breadcrumbs",
+      "eyebrow": "Hípico Riviera Maya",
+      "line": "Find the club in Paamul and plan your visit.",
+      "trial": "Book your trial lesson",
+      "related": "You may also like",
+      "whatsapp": "WhatsApp"
+    },
     "notFound": "Page not found",
     "appButton": "Club app",
     "homeLabel": "Hípico Riviera Maya, home",

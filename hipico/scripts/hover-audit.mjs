@@ -63,7 +63,8 @@ async function ensureServer() {
 // Family and management screens, then the website and the download page.
 const FAMILY = ['', 'reservar', 'plan', 'caballo', 'pagos', 'eventos', 'equipo', 'tienda', 'perfil', 'instalar', 'ajustes', 'mas'].map((p) => `/demo/familia${p ? `/${p}` : ''}`)
 const ADMIN = ['', 'hoy', 'horario', 'horario?vista=caballos', 'equipo', 'cobros', 'familias', 'mensajes', 'tienda', 'tienda?vista=listas', 'tienda?vista=productos', 'tienda?vista=freeride', 'nomina', 'rentabilidad', 'reportes', 'ajustes'].map((p) => `/demo/direccion${p ? `/${p}` : ''}`)
-const SITE = ['/', '/en', '/tienda', '/en/shop', '/descargar']
+import { publicRoutes } from '../src/site/routes.js'
+const SITE = [...publicRoutes.map(route => route.path), '/descargar']
 
 const PICK = [
   'button', 'a[href]', '[role="tab"]', '[role="button"]', '[role="link"]', '[role="option"]', '[role="switch"]', 'summary',

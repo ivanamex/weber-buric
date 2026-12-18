@@ -1096,3 +1096,41 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 .sfollow__handle { margin: 2px 0 0; font-size: 15px; color: var(--bark); }
 .sfollow__btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .sfollow .sbtn__in { display: inline-flex; align-items: center; gap: 8px; }
+
+.bar-more { height: 100%; display: flex; align-items: center; }
+.bar-more > button {
+  display: inline-flex; align-items: center; gap: 5px; padding: 0 9px; height: 100%;
+  font: 600 12px var(--font-head); letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; background: none; border: 0; color: inherit;
+}
+.bar-more > button:is(:hover, :focus-visible, [aria-expanded=true]) {
+  color: var(--hover-text); text-decoration: underline; text-underline-offset: 7px;
+}
+.sbar.is-dark .bar-more > button:is(:hover, :focus-visible, [aria-expanded=true]) { color: var(--hover-text-dark); }
+.bar-more__links {
+  position: absolute; right: 0; top: 100%; background: var(--mist); color: var(--deep);
+  border-radius: 16px; padding: 12px; box-shadow: 0 12px 30px #332f2526; display: grid; text-shadow: none;
+}
+.sbar__nav .bar-more__links a { height: 46px; padding: 0 14px; opacity: 1; }
+.sbar .sbar__nav .bar-more__links a:is(:hover, :focus-visible, .is-active) {
+  color: var(--jungle); text-decoration: underline; text-underline-offset: 5px;
+}
+.sbar__nav .bar-more__links a::after { display: none; }
+.ssheet__nav strong { margin-top: 16px; font-size: 14px; color: var(--jungle); }
+.ssheet__nav a { font-size: 22px; }
+.ssheet__nav a:is(:hover, :focus-visible, .is-active) { color: var(--jungle); text-decoration: underline; text-underline-offset: 4px; }
+.ssheet__panel > .sbtn { margin-top: 18px; }
+.svisit2__panel .topic-more { display: flex; width: fit-content; margin-top: 16px; }
+.shophero.inner-hero { height: auto; min-height: clamp(300px, 38vh, 400px); padding-top: 94px; }
+.inner-hero .shophero__in .shophero__eyebrow { display: block; font-size: 13px; font-weight: 700; }
+.inner-crumbs { display: flex; gap: 10px; align-items: center; font-size: 14px; margin-bottom: 8px; }
+.inner-crumbs a { color: inherit; }
+.inner-crumbs a:is(:hover, :focus-visible) { color: var(--mustard); text-decoration: underline; text-underline-offset: 4px; }
+.inner-next, .inner-related { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px; }
+.inner-next { padding: 38px 20px; background: #EADFCD; }
+.inner-related { padding-block: 54px; gap: 24px; }
+.inner-related h2 { width: 100%; text-align: center; font-size: clamp(28px, 4vw, 44px); }
+@media (max-width: 599px) {
+  .inner-related { flex-direction: column; gap: 18px; }
+  .inner-hero.shophero::after { background: linear-gradient(0deg, #28291fed, #28291f80 75%, transparent); }
+}

@@ -1,3 +1,4 @@
+import { InnerPage } from './InnerPage.jsx'
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
@@ -7,7 +8,7 @@ import { CourseHorse } from './Course.jsx'
 import { SiteIcon } from '../components/site/Icons.jsx'
 import { waLink } from '../components/ui.jsx'
 import { isStandalone } from '../lib/install.js'
-import { SECTIONS, pages, pagePath, routeFor, homePath, sectionId, translateHash } from './routes.js'
+import { SECTIONS, pages, topicPath, pagePath, routeFor, homePath, sectionId, translateHash } from './routes.js'
 import { CONTACT, SHOP_NEW_UNTIL, SLOGAN } from './content.js'
 import { reducedMotion, useReveal, useNearby } from './motion.jsx'
 import { openCart, useCart, useShop } from './shop/shopApi.js'
@@ -44,14 +45,41 @@ export function AppButton({ className = '', children, tone = 'deep' }) {
 export const shopPath = (lang) => pagePath('shop', lang)
 const isShopPath = (path) => routeFor(path)?.page.key === 'shop'
 
-function PageLinks() {
-  const { lang } = useI18n()
-  return pages.filter(p => !['home', 'shop'].includes(p.key)).map(p =>
-    <Link key={p.key} to={p[lang].path}>{p[lang].label}</Link>)
+const primary = ['classes', 'horses', 'team', 'competitions', 'boarding']
+const extra = ['therapy', ...pages.filter(p => !['home', 'shop', ...primary].includes(p.key)).map(p => p.key)]
+
+function MoreMenu({ active, children }) {
+  const { t } = useI18n()
+  const [open, setOpen] = useState(false)
+  const box = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const away = e => { if (!box.current?.contains(e.target)) setOpen(false) }
+    const escape = e => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        box.current?.querySelector('button').focus()
+      }
+    }
+    document.addEventListener('pointerdown', away)
+    document.addEventListener('focusin', away)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', away)
+      document.removeEventListener('focusin', away)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
+  return <div className="bar-more" ref={box}>
+    <button type="button" data-key="more" aria-expanded={open} className={active ? 'is-active' : ''} onClick={() => setOpen(!open)}>
+      {t('site.pages.more')} <SiteIcon name="chevronDown" size={12} />
+    </button>
+    {open && <div className="bar-more__links" onClick={() => setOpen(false)}>{children}</div>}
+  </div>
 }
 
 /* ───────── The scroll: which section is on screen, how far down the page, dark or light under the bar ───────── */
-function useScrollState(lang) {
+function useScrollState(lang, pathname) {
   const [state, setState] = useState({ active: null, dark: true, heroGone: false, nearEnd: false, scrolled: false })
   const progress = useRef(null)
   useEffect(() => {
@@ -84,7 +112,7 @@ function useScrollState(lang) {
     move()
     const late = setTimeout(move, 600)
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); clearTimeout(late) }
-  }, [lang])
+  }, [lang, pathname])
   return [state, progress]
 }
 
@@ -95,13 +123,15 @@ function useLangGo(active, onDone) {
   const { pathname, search } = useLocation()
   return (l) => {
     if (l === lang) { onDone?.(); return }
+    const page = routeFor(pathname)?.page
     let to
     if (isShopPath(pathname)) {
       const q = new URLSearchParams(search)
       const cat = categoryFromSlug(q.get('cat'))
       if (cat) q.set('cat', CATEGORY_SLUGS[l][cat])
       to = shopPath(l) + (q.toString() ? `?${q}` : '')
-    } else to = homePath(l) + (active ? `#${sectionId(active, l)}` : translateHash(window.location.hash, lang, l))
+    } else if (page && page.key !== 'home') to = page[l].path
+    else to = homePath(l) + (active ? `#${sectionId(active, l)}` : translateHash(window.location.hash, lang, l))
     const swap = () => flushSync(() => { setLang(l); navigate(to, { replace: false, state: { keep: true } }) })
     onDone?.()
     if (document.startViewTransition && !reducedMotion()) document.startViewTransition(swap)
@@ -173,24 +203,29 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
   const { t, lang } = useI18n()
   const navigate = useNavigate()
   const nav = useRef(null)
-  const active = onShop ? 'shop' : scroll.active
+  const { pathname } = useLocation()
+  const page = routeFor(pathname)?.page
+  const inner = page && page.key !== 'home'
+  const active = inner ? page.key : scroll.active
+  const underline = extra.includes(active) ? 'more' : active
   const [line, setLine] = useState(null)
   const [open, setOpen] = useState(false)
   useLayoutEffect(() => {
     const place = () => {
-      const a = active && nav.current?.querySelector(`[data-key="${active}"]`)
+      const a = underline && nav.current?.querySelector(`[data-key="${underline}"]`)
       setLine(a ? { left: a.offsetLeft, width: a.offsetWidth } : null)
     }
     place()
     window.addEventListener('resize', place)
     document.fonts?.ready.then(place)
     return () => window.removeEventListener('resize', place)
-  }, [active, lang, shopOn])
-  // On the shop the sections are on the home page: the links go there (the layout scrolls to the section).
-  const { pathname } = useLocation()
-  const sectionLink = (s, props) => (pathname !== homePath(lang)
-    ? <Link key={s.key} to={{ pathname: homePath(lang), hash: `#${s[lang]}` }} {...props}>{props.children}</Link>
-    : <a key={s.key} href={`#${s[lang]}`} {...props}>{props.children}</a>)
+  }, [underline, lang, shopOn])
+  const navLink = key => {
+    const entry = pages.find(p => p.key === key)
+    const label = entry?.[lang].label || t(key === 'team' ? 'site.pages.about' : 'site.nav.' + key)
+    return <Link key={key} to={topicPath(key, lang)} data-key={key} onClick={() => setOpen(false)}
+      className={active === key ? 'is-active' : ''} aria-current={active === key ? entry ? 'page' : 'location' : undefined}>{label}</Link>
+  }
   const openBag = () => (onShop ? openCart() : navigate(`${shopPath(lang)}?carrito=1`))
   useEffect(() => {
     if (!open) return undefined
@@ -200,14 +235,13 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
   }, [open])
   return (
     <>
-      <header className={`sbar ${scroll.dark ? 'is-dark' : ''} ${scroll.scrolled ? 'is-solid' : ''}`}>
+      <header className={`sbar ${scroll.dark ? 'is-dark' : ''} ${inner || scroll.scrolled ? 'is-solid' : ''}`}>
         <div className="sbar__inner">
           <a href={`${homePath(lang)}#top`} className="sbar__logo" aria-label={t('site.homeLabel')}><BrandLogo variant={scroll.dark ? 'white' : 'green'} height={40} /></a>
           <nav className="sbar__nav" ref={nav} aria-label={t('site.navLabel')}>
-            <PageLinks />
-            {SECTIONS.filter((s) => s.key !== 'app').map((s) => sectionLink(s, { 'data-key': s.key, className: active === s.key ? 'is-active' : '', 'aria-current': active === s.key ? 'true' : undefined, children: t(`site.nav.${s.key}`) }))}
-            {shopOn && <span className="sbar__div" aria-hidden="true" />}
+            {primary.map(navLink)}
             {shopOn && <ShopNavLink onShop={onShop} />}
+            <MoreMenu active={extra.includes(active)}>{extra.map(navLink)}</MoreMenu>
             <span className="sbar__line" style={line ? { transform: `translateX(${line.left}px)`, width: line.width } : { opacity: 0 }} aria-hidden="true" />
           </nav>
           <div className="sbar__end">
@@ -228,10 +262,15 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
           <div className="ssheet__panel">
             <span className="ssheet__grab" aria-hidden="true" />
             <nav className="ssheet__nav">
-                {shopOn && <ShopNavLink onShop={onShop} sheet onClick={() => setOpen(false)} />}
-              <PageLinks />
-              {SECTIONS.map((s) => sectionLink(s, { onClick: () => setOpen(false), className: active === s.key ? 'is-active' : '', children: <><span>{s.n}</span>{t(`site.nav.${s.key}`)}</> }))}
+              <strong>{t('site.pages.club')}</strong>
+              {['home', 'team', 'horses'].map(navLink)}
+              <strong>{t('site.pages.activities')}</strong>
+              {['classes', 'competitions', 'boarding', ...extra.filter(key => key !== 'visit')].map(navLink)}
+              <strong>{t('site.nav.visit')}</strong>
+              {navLink('visit')}
+              {shopOn && <ShopNavLink onShop={onShop} sheet onClick={() => setOpen(false)} />}
             </nav>
+            <AppButton tone="sage" />
             <div className="ssheet__foot">
               <LangMenu active={scroll.active} onDone={() => setOpen(false)} long up />
               <Link to="/app" className="sbar__login">{t('landing.signIn')}</Link>
@@ -331,13 +370,16 @@ export default function SiteLayout({ lang }) {
     }
   }, [pathname])
   useReveal(root, current)
-  const [scroll, progress] = useScrollState(lang)
-  const cta = scroll.heroGone && !scroll.nearEnd && !onShop
+  const [scroll, progress] = useScrollState(lang, pathname)
+  const page = routeFor(pathname)?.page
+  const inner = page && page.key !== 'home'
+  const cta = scroll.heroGone && !scroll.nearEnd && !inner
+  const body = inner ? <InnerPage page={page} shopOn={shopOn}><Outlet /></InnerPage> : <Outlet />
   return (
     <div className={`site ${motion ? 'has-motion' : ''}`} ref={root} id="top">
       <a href="#main" className="skip">{t('site.skip')}</a>
       <SiteBar scroll={scroll} progress={progress} onShop={onShop} shopOn={shopOn} />
-      <main id="main">{current === lang ? <ScreenBoundary key={pathname}><Suspense fallback={<div className="route-wait" />}><Outlet /></Suspense></ScreenBoundary> : null}</main>
+      <main id="main">{current === lang ? <ScreenBoundary key={pathname}><Suspense fallback={<div className="route-wait" />}>{body}</Suspense></ScreenBoundary> : null}</main>
       <a className={`smobilecta sbtn sbtn--deep ${cta ? 'is-on' : ''}`} href={waLink(t('site.wa.trial'))}
         target="_blank" rel="noopener noreferrer" aria-hidden={cta ? undefined : 'true'}
         tabIndex={cta ? undefined : -1}><span className="sbtn__in"><SiteIcon name="whatsapp" size={20} /> {t('site.ctaTrial')}</span></a>

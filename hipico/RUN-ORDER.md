@@ -6,10 +6,9 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 0. **STEP-83K**: styling fixes Ivana collects (after STEP-85 is pushed): contact card text overflow, …
 1. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
-2. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
-3. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-4. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-5. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+2. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+3. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+4. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -33,6 +32,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+- **STEP-85** — Bilingual visit page, shared inner layout, grouped navigation, home links and legacy redirects.
 STEP-83J Feedback round · contact card under the prices · hovers always on + stronger buttons · Pensión without the example price, 7-meals intro · Suri & Lucy singular, "La cuida" for mares · packages bought online and counted in the app.
 STEP-83I (part) Síguenos block with Instagram + Facebook buttons above the footer (links were fixed in STEP-84).
 - **STEP-84** — Prerendered bilingual home and shop, metadata, sitemap, indexing switch, redirects, real 404 and SEO checks.

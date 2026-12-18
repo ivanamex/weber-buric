@@ -171,8 +171,13 @@
     },
     {
       "source": "/eventos",
-      "destination": "/#familias",
+      "destination": "/campamentos",
       "statusCode": 301
+    },
+    {
+      "source": "/campamentos",
+      "destination": "/#familias",
+      "statusCode": 307
     },
     {
       "source": "/caballos",
@@ -186,7 +191,7 @@
     },
     {
       "source": "/contacto",
-      "destination": "/#visitanos",
+      "destination": "/visitanos",
       "statusCode": 301
     },
     {
@@ -216,8 +221,13 @@
     },
     {
       "source": "/en/events-and-camps",
-      "destination": "/en#families",
+      "destination": "/en/camps",
       "statusCode": 301
+    },
+    {
+      "source": "/en/camps",
+      "destination": "/en#families",
+      "statusCode": 307
     },
     {
       "source": "/en/horses-for-sale",
@@ -236,7 +246,7 @@
     },
     {
       "source": "/en/contact",
-      "destination": "/en#visit",
+      "destination": "/en/visit",
       "statusCode": 301
     }
   ]

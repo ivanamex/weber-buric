@@ -65,6 +65,8 @@ To check a deploy: `curl https://api.github.com/repos/ivanamex/weber-buric/commi
 
 ## Status
 
+**Website pages** (STEP-85). `/visitanos` and `/en/visit` share the map and contact panel with home. The shop and visit pages use `InnerPage.jsx` for the photo header, breadcrumbs, trial booking, WhatsApp and related links. Navigation falls back to home sections until each topic has a route. Event links go to the camps addresses, temporarily redirected to Familias until the camps page ships. Remove those temporary redirects when adding it.
+
 The public home and shop in Spanish and English are prerendered by Vite SSR and `scripts/prerender.mjs`. Register page pairs in `src/site/routes.js` for navigation, metadata and sitemap. Pages hydrate from a public snapshot, refresh after load and reuse the last good snapshot on build fetch failure. Client routes use `client.html`, unknown addresses return 404. Keep indexing off until the domain moves, then set `SITE_URL` and `SITE_INDEX=1`. Run `npm run check:seo` after building.
 
 **Search, profiles and rentals** (STEP-83B, `20261218_profiles_rentals.sql`). The shared `components/Picker.jsx` handles accents, keyboard navigation and a bottom sheet on phones. Dirección → Caballos and Equipo open full profiles at `caballos/:id` and `equipo/:id`. Grooms and horses link both ways. Profiles include feeding times, instructor schedules and an optional unique employee link to Nómina. Contact details, notes and payroll links stay in Dirección. Families read `family_team()`.

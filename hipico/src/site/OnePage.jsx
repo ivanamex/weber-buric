@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { responsive } from './snapshot.js'
 import { ClubProfiles } from './ClubProfiles.jsx'
 import { useEffect, useRef, useState } from 'react'
@@ -8,7 +9,7 @@ import { waLink } from '../components/ui.jsx'
 import { todayKey } from '../lib/time.js'
 import { AppButton } from './SiteLayout.jsx'
 import { ClubPhoto, Kinetic, Letters, reducedMotion, useNearby } from './motion.jsx'
-import { SECTIONS, sectionId } from './routes.js'
+import { SECTIONS, sectionId, pages } from './routes.js'
 import { CLIPS, CONTACT, HERO_SCENES, PHOTOS, SERVICE_PHOTOS, mapDirections, mapEmbed } from './content.js'
 import { PageHoofprints } from './Hoofprints.jsx'
 import { planList, useSiteData } from './siteData.js'
@@ -22,6 +23,14 @@ const saveData = () => typeof navigator !== 'undefined' && navigator.connection?
 const stillOnly = () => reducedMotion() || saveData() ||
   (window.matchMedia('(max-width: 767px)').matches && (['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType) || navigator.connection?.downlink < 2))
 
+function MoreLink({ topic }) {
+  const { t, lang } = useI18n()
+  const page = pages.find(p => p.key === topic)
+  return page && <Link className="slinkarrow topic-more" to={page[lang].path} aria-label={t('site.pages.details') + ' · ' + page[lang].label}>
+    {t('site.pages.details')} <span aria-hidden="true">→</span>
+  </Link>
+}
+
 /** A section. `rail`: the side number and name ("01 El club"), sticky on a computer while the section scrolls. */
 function Sec({ k, className = '', rail = false, after = null, children }) {
   const { t, lang } = useI18n()
@@ -30,7 +39,7 @@ function Sec({ k, className = '', rail = false, after = null, children }) {
     <section id={sectionId(k, lang)} className={`sec ${className}`} data-tone="light" aria-labelledby={`${k}-title`}>
       <div className={`scontainer ${rail ? 'sec__in' : ''}`}>
         {rail && <p className="srail" aria-hidden="true"><b>{n}</b>{t(`site.rail.${k}`)}</p>}
-        <div className="sec__body">{children}</div>
+        <div className="sec__body">{children}<MoreLink topic={k === 'services' ? 'classes' : k} /></div>
       </div>
       {after}
     </section>
@@ -361,7 +370,15 @@ function TheApp() {
 }
 
 /** Te esperamos en Paamul: the map full width and flat; the address, contact and the "¿Dudas?" pills (WhatsApp, the form) on a parchment panel on it. */
-function Visit({ onWrite }) {
+export function VisitPage() {
+  const [writing, setWriting] = useState(false)
+  return <>
+    <Visit standalone onWrite={() => setWriting(true)} />
+    {writing && <ContactSheet onClose={() => setWriting(false)} />}
+  </>
+}
+
+function Visit({ onWrite, standalone }) {
   const { t, lang } = useI18n()
   return (
     <section id={sectionId('visit', lang)} className="sec svisit2" data-tone="light" aria-labelledby="visit-title">
@@ -380,6 +397,7 @@ function Visit({ onWrite }) {
           </ul>
           <InfoPills waText={t('site.wa.general')} onMessage={onWrite} />
           <a className="slinkarrow" href={mapDirections} target="_blank" rel="noopener noreferrer"><SiteIcon name="map" size={20} /> {t('site.directions')}</a>
+          {!standalone && <MoreLink topic="visit" />}
         </div>
       </div>
     </section>

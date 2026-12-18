@@ -14,13 +14,20 @@ export const pages = [
     en: { path: '/en/shop', label: 'Shop', title: 'Equestrian shop in Paamul · Hípico Riviera Maya',
       description: 'Shop FreeRide riding breeches, shirts and accessories for your lessons. Check colours, sizes and prices online and pick up your order at the club in Paamul.' },
   },
+  {
+    key: 'visit', image: '/video/paddock-herd.webp',
+    es: { path: '/visitanos', label: 'Visítanos', title: 'Cómo llegar a Paamul · Hípico Riviera Maya',
+      description: 'Encuentra el Hípico Riviera Maya en Paamul, cerca de Playa del Carmen. Consulta el mapa, pide indicaciones o escríbenos para agendar tu clase muestra.' },
+    en: { path: '/en/visit', label: 'Visit us', title: 'Directions to Paamul · Hípico Riviera Maya',
+      description: 'Find Hípico Riviera Maya in Paamul, near Playa del Carmen. See the map, get directions to the riding club or contact us to book your first riding lesson.' },
+  },
 ]
 export const languages = ['es', 'en']
 export const publicRoutes = pages.flatMap(page => languages.map(lang => ({ ...page[lang], lang, page })))
 export const routeFor = path => publicRoutes.find(r => r.path === (path.replace(/\/+$/, '') || '/'))
 export const pagePath = (key, lang) => pages.find(p => p.key === key)[lang].path
 
-// The club website is one page (/ in Spanish, /en in English) with numbered sections.
+// Numbered sections of the home tour.
 export const SECTIONS = [
   { key: 'classes', n: '01', es: 'clases', en: 'classes' },
   { key: 'services', n: '02', es: 'que-hacemos', en: 'what-we-do' },
@@ -39,10 +46,20 @@ export const ANCHORS = { sales: { es: 'venta-de-caballos', en: 'horses-for-sale'
 export const sectionId = (key, lang) => (SECTIONS.find((s) => s.key === key) || ANCHORS[key])?.[lang] || ''
 export const homePath = (lang) => pagePath('home', lang)
 
-// The old separate pages (and printed links to them) land on their section.
+// Keep printed links useful until each topic has a dedicated page.
+export function topicPath(key, lang) {
+  return pages.find(p => p.key === key)?.[lang].path || homePath(lang) + '#' + sectionId(key, lang)
+}
+
 export const OLD_PAGES = {
-  es: { clases: 'classes', precios: 'classes', pension: 'boarding', competencias: 'competitions', equinoterapia: 'therapy', eventos: 'community', caballos: 'horses', equipo: 'team', contacto: 'visit' },
-  en: { lessons: 'classes', prices: 'classes', boarding: 'boarding', 'show-jumping': 'competitions', 'equine-therapy': 'therapy', 'events-and-camps': 'community', 'horses-for-sale': 'sales', horses: 'horses', team: 'team', contact: 'visit' },
+  es: { clases: 'classes', precios: 'classes', pension: 'boarding', competencias: 'competitions', equinoterapia: 'therapy', eventos: 'camps', campamentos: 'community', caballos: 'horses', equipo: 'team', contacto: 'visit' },
+  en: { lessons: 'classes', prices: 'classes', boarding: 'boarding', 'show-jumping': 'competitions', 'equine-therapy': 'therapy', 'events-and-camps': 'camps', camps: 'community', 'horses-for-sale': 'sales', horses: 'horses', team: 'team', contact: 'visit' },
+}
+
+// Event bookmarks keep the permanent camps address. While camps are on the
+// home tour, a temporary redirect lets that address become a page later.
+export function legacyTarget(key, lang) {
+  return key === 'camps' ? (lang === 'es' ? '/campamentos' : '/en/camps') : topicPath(key, lang)
 }
 
 /** The same place in the other language: a section id in one language → its id in the other. */
