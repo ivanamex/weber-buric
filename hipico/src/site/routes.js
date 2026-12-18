@@ -1,3 +1,4 @@
+import { LIVE_POSTS, learnIndexPath, postPath } from './learn/posts.js'
 // Each entry supplies both language versions for routing, navigation and the static build.
 export const pages = [
   {
@@ -21,6 +22,19 @@ export const pages = [
     en: { path: '/en/visit', label: 'Visit us', title: 'Directions to Paamul · Hípico Riviera Maya',
       description: 'Find Hípico Riviera Maya in Paamul, near Playa del Carmen. See the map, get directions to the riding club or contact us to book your first riding lesson.' },
   },
+  {
+    key: 'learn', image: '/video/hero-2-face.webp', alt: 'hero',
+    es: { path: learnIndexPath('es'), label: 'Aprende', title: 'Aprende sobre caballos · Hípico Riviera Maya',
+      description: 'Guías sobre caballos escritas desde el club: razas, alimentación, equipo, estilos de monta y cuidados, con fuentes de veterinarios y federaciones ecuestres.' },
+    en: { path: learnIndexPath('en'), label: 'Learn', title: 'Learn about horses · Hípico Riviera Maya',
+      description: 'Horse guides written at the club: breeds, feeding, tack, riding styles and care, with sources from vet schools and equestrian federations, in plain words.' },
+  },
+  // One page per published post (STEP-89): off the menus, under Aprende in the crumbs.
+  ...LIVE_POSTS.map((post) => ({
+    key: 'post-' + post.id, post: post.id, parent: 'learn', hidden: true, image: post.photo.src,
+    es: { path: postPath(post, 'es'), label: post.es.label, title: post.es.title + ' · Hípico Riviera Maya', description: post.es.description },
+    en: { path: postPath(post, 'en'), label: post.en.label, title: post.en.title + ' · Hípico Riviera Maya', description: post.en.description },
+  })),
 ]
 export const languages = ['es', 'en']
 export const publicRoutes = pages.flatMap(page => languages.map(lang => ({ ...page[lang], lang, page })))

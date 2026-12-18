@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { loadEnv } from 'vite'
 import sharp from 'sharp'
 import { publicRoutes, pages, homePath } from '../src/site/routes.js'
+import { POSTS } from '../src/site/learn/posts.js'
 import { CONTACT } from '../src/site/content.js'
 import { render, publicData, source, stockNum, unitPrice, shopPhoto } from '../node_modules/.site-ssr/entry-server.js'
 
@@ -96,9 +97,14 @@ function structured(route) {
         image: person.photo ? absolute(person.photo) : undefined })
     }
   } else {
-    graph.push({ '@type': 'BreadcrumbList', itemListElement: [pages[0][lang], route].map((r, i) =>
+    const parent = page.parent && pages.find(p => p.key === page.parent)
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: [pages[0][lang], ...(parent ? [parent[lang]] : []), route].map((r, i) =>
       ({ '@type': 'ListItem', position: i + 1, name: r.label, item: absolute(r.path) })) })
   }
+  const post = page.post && POSTS.find(p => p.id === page.post)
+  if (post) graph.push({ '@type': 'Article', headline: post[lang].title, description: route.description, inLanguage: lang === 'es' ? 'es-MX' : 'en',
+    image: absolute(post.photo.src), datePublished: post.date, dateModified: post.date, mainEntityOfPage: url,
+    author: { '@id': club['@id'] }, publisher: { '@id': club['@id'] }, citation: post.sources.map(s => s.url) })
   if (page.key === 'shop' && data.shop.on) {
     for (const p of data.shop.products) {
       const variant = p.variants?.find(v => stockNum(v) > 0)

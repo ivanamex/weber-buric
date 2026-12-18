@@ -1448,7 +1448,9 @@
         "horses": "Meet the herd that will teach you.",
         "team": "The people who run the club.",
         "visit": "How to get to Paamul.",
-        "shop": "Riding clothes and gear."
+        "shop": "Riding clothes and gear.",
+        "learn": "Guides on breeds, care, tack and riding styles.",
+        "boarding": "Your horse, cared for every day."
       }
     },
     "notFound": "Page not found",
@@ -2617,5 +2619,17 @@
     "none": "No class package",
     "add": "Add package",
     "added": "{n}-class package charge created: once marked paid, the package is active."
+  },
+  "learn": {
+    "title": "Learn about horses",
+    "line": "Guides written at the club, with sources from vet schools and equestrian federations.",
+    "read": "Read",
+    "all": "All",
+    "filter": "Filter by topic",
+    "listLabel": "Articles",
+    "sources": "Sources",
+    "updated": "Updated {date}",
+    "reviewed": "Reviewed by {name}",
+    "more": "Keep learning"
   }
 }

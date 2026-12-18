@@ -1448,7 +1448,9 @@
         "horses": "Conoce a la manada que te va a enseñar.",
         "team": "Las personas que cuidan el club.",
         "visit": "Cómo llegar a Paamul.",
-        "shop": "Ropa y accesorios para montar."
+        "shop": "Ropa y accesorios para montar.",
+        "learn": "Guías sobre razas, cuidados, equipo y estilos de monta.",
+        "boarding": "Tu caballo, cuidado todos los días."
       }
     },
     "notFound": "No encontramos esta página",
@@ -2617,5 +2619,17 @@
     "none": "Sin paquete de clases",
     "add": "Agregar paquete",
     "added": "Cargo del paquete de {n} clases creado: al marcarlo pagado, el paquete queda activo."
+  },
+  "learn": {
+    "title": "Aprende sobre caballos",
+    "line": "Guías escritas desde el club, con fuentes de veterinarios y federaciones ecuestres.",
+    "read": "Leer",
+    "all": "Todo",
+    "filter": "Filtrar por tema",
+    "listLabel": "Artículos",
+    "sources": "Fuentes",
+    "updated": "Actualizado el {date}",
+    "reviewed": "Revisado por {name}",
+    "more": "Sigue aprendiendo"
   }
 }

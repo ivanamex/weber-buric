@@ -1183,3 +1183,85 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 
 /* STEP-83M */
 .slead__lead { font-weight: 600; color: var(--ink); }
+
+/* STEP-89: Aprende */
+.inner-hero--plain { padding: 130px 0 32px; background: var(--card, #FFFBF5); border-bottom: 1px solid var(--line); }
+.inner-hero--plain .inner-crumbs { flex-wrap: wrap; color: var(--bark); margin-bottom: 16px; }
+.inner-crumbs__step { display: inline-flex; gap: 10px; align-items: center; }
+.inner-hero--plain h1 { margin: 12px 0 12px; max-width: 880px; font-size: clamp(36px, 5.4vw, 64px); line-height: 1.02; color: var(--ink); }
+.inner-hero__lead { margin: 0; max-width: 720px; font-size: clamp(18px, 2vw, 21px); color: var(--bark); }
+.learn { padding-block: 48px 16px; }
+.learn__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.learn__filter { padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--card, #FFFBF5); color: var(--ink); font: inherit; font-weight: 650; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.learn__filter:is(:hover, :focus-visible) { border-color: var(--deep); background: #EFE8DA; }
+.learn__filter.is-on { background: var(--deep); border-color: var(--deep); color: #fff; }
+.learn__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.lcard { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--card, #FFFBF5); box-shadow: var(--card-shadow); color: var(--ink); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+.lcard__ph { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.lcard__ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.lcard__body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 22px 24px; flex: 1; }
+.lcard__title { margin: 0; font-family: var(--site-font); font-stretch: 72%; font-weight: 800; font-size: 26px; line-height: 1.08; text-decoration: underline 2px transparent; text-underline-offset: 6px; transition: text-decoration-color .25s; }
+.lcard__lead { font-size: 16px; color: var(--bark); }
+.lcard__go { margin-top: auto; padding-top: 4px; font-weight: 700; font-size: 15px; }
+@media all { .lcard:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: 0 18px 40px #28291f26; }
+  .lcard:is(:hover, :focus-visible) .lcard__ph img { transform: scale(1.04); }
+  .lcard:is(:hover, :focus-visible) .lcard__title { text-decoration-color: var(--mustard); } }
+.lpost { padding-block: 40px 8px; }
+.lpost__photo { margin: 0 auto 36px; max-width: 760px; overflow: hidden; border-radius: 22px; box-shadow: var(--card-shadow); }
+.lpost__photo img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; }
+.lpost__body { max-width: 720px; margin: 0 auto; }
+.prose { font-size: 18px; line-height: 1.7; color: var(--ink); }
+.prose > :first-child { margin-top: 0; }
+.prose p, .prose ul, .prose ol { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose li { margin-bottom: 8px; }
+.prose li::marker { color: var(--jungle); }
+.prose h2 { margin: 44px 0 14px; font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; }
+.prose h3 { margin: 30px 0 10px; font-size: 24px; line-height: 1.15; }
+.prose strong { font-weight: 700; }
+.prose a { color: var(--jungle); text-decoration: underline; text-underline-offset: 3px; }
+.prose a:is(:hover, :focus-visible) { color: var(--deep); text-decoration-color: var(--mustard); }
+.prose blockquote { margin: 0 0 24px; padding: 18px 22px; border-radius: 16px; background: #F3E3D3; border-left: 5px solid #B4532A; }
+.prose blockquote p { margin: 0; }
+.prose table { width: 100%; margin: 0 0 24px; border-collapse: collapse; font-size: 16px; }
+.prose th, .prose td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.prose th { font-weight: 700; background: #EFE8DA; }
+.lpost__foot { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+.lpost__foot h2 { margin: 0 0 12px; font-size: 24px; }
+.lpost__sources { margin: 0 0 16px; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+.lpost__sources a { color: var(--bark); text-decoration: underline; text-underline-offset: 3px; }
+.lpost__sources a:is(:hover, :focus-visible) { color: var(--ink); text-decoration-color: var(--mustard); }
+.lpost__meta { margin: 0; font-size: 14px; color: var(--bark); }
+.lpost__more { margin-top: 64px; }
+.lpost__more h2 { margin: 0 0 24px; font-size: 32px; }
+.breedchart { margin: 8px 0 32px; padding: 22px 22px 16px; border-radius: 18px; background: var(--card, #FFFBF5); box-shadow: var(--card-shadow); }
+.breedchart__rows { display: grid; }
+.breedchart__row { display: grid; grid-template-columns: 150px 1fr 100px; align-items: center; gap: 12px; min-height: 40px; border-radius: 8px; transition: background-color .2s, opacity .2s; }
+.breedchart__row.is-on { background: #EFE8DA; }
+.breedchart__row.is-dim .breedchart__bar, .breedchart__row.is-dim .breedchart__dot, .breedchart__row.is-dim .breedchart__upto { opacity: .35; }
+.breedchart__row--head, .breedchart__row--axis { min-height: 26px; }
+.breedchart__label { text-align: right; font-size: 15px; font-weight: 650; color: var(--ink); }
+.breedchart__value { font-size: 14px; color: var(--ink); white-space: nowrap; }
+.breedchart__row.is-on .breedchart__value { font-weight: 700; }
+.breedchart__track { position: relative; align-self: stretch; }
+.breedchart__track::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--pony); border-left: 1.5px dashed var(--bark); }
+.breedchart__row--axis .breedchart__track::after { display: none; }
+.breedchart__bar { position: absolute; top: 50%; height: 14px; margin-top: -7px; border-radius: 4px; background: var(--jungle); }
+.breedchart__upto { position: absolute; top: 50%; left: 0; height: 0; border-top: 2px dotted #A9AE97; }
+.breedchart__dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--jungle); }
+.breedchart__side { position: absolute; bottom: 4px; font-size: 13px; font-weight: 700; color: var(--bark); white-space: nowrap; }
+.breedchart__tick { position: absolute; top: 4px; transform: translateX(-50%); font-size: 13px; color: var(--bark); }
+.breedchart__unit { font-size: 13px; color: var(--bark); }
+.breedchart figcaption { margin-top: 10px; font-size: 14px; color: var(--bark); }
+@media (max-width: 899px) {
+  .learn__grid { grid-template-columns: 1fr; }
+  .inner-hero--plain { padding-top: 104px; }
+  .prose { font-size: 17px; }
+  .breedchart { padding: 16px 12px 12px; }
+  .breedchart__row { grid-template-columns: 84px 1fr 78px; gap: 8px; }
+  .breedchart__label { font-size: 13px; line-height: 1.2; }
+  .breedchart__value { font-size: 12px; }
+  .breedchart__unit { visibility: hidden; }
+  .lpost__photo img { max-height: 360px; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .learn__grid { grid-template-columns: repeat(2, 1fr); } }

@@ -46,7 +46,7 @@ export const shopPath = (lang) => pagePath('shop', lang)
 const isShopPath = (path) => routeFor(path)?.page.key === 'shop'
 
 const primary = ['classes', 'horses', 'team', 'competitions', 'boarding']
-const extra = ['therapy', ...pages.filter(p => !['home', 'shop', ...primary].includes(p.key)).map(p => p.key)]
+const extra = ['therapy', ...pages.filter(p => !p.hidden && !['home', 'shop', ...primary].includes(p.key)).map(p => p.key)]
 
 function MoreMenu({ active, children }) {
   const { t } = useI18n()
@@ -206,7 +206,7 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
   const { pathname } = useLocation()
   const page = routeFor(pathname)?.page
   const inner = page && page.key !== 'home'
-  const active = inner ? page.key : scroll.active
+  const active = inner ? page.parent || page.key : scroll.active
   const underline = extra.includes(active) ? 'more' : active
   const [line, setLine] = useState(null)
   const [open, setOpen] = useState(false)
