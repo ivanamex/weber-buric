@@ -4,7 +4,7 @@ Ivana, 18 Dec.
 
 ## 1. Links
 - Facebook: `CONTACT.facebook` = `https://www.facebook.com/share/1JoauGRbNt/`. That's Ivana's share link; swap it for the page's own address (facebook.com/<page>) once known.
-- Instagram: Mara's flyers say **@hipicorivieramayaq.roo**, but the site has `@hipicoriveramaya` (no "i" in riviera). **Confirm with Ivana**, then fix `instagram` + `instagramHandle` in `content.js`. The JSON-LD `sameAs` uses the same values.
+- Instagram (confirmed by Ivana, 18 Dec): `https://www.instagram.com/hipicorivieramayaq.roo/`, handle `@hipicorivieramayaq.roo`. Fix `instagram` + `instagramHandle` in `content.js` (the old `hipicoriveramaya` is wrong); JSON-LD `sameAs` follows.
 
 ## 2. "Síguenos" strip above the footer slogan
 - A row of the club's latest Instagram posts and reels (6 on a computer, scrolling sideways on phones), 3:4 tiles with the site's radius and shadow. Reels show a small play mark.

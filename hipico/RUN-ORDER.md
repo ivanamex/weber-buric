@@ -4,7 +4,7 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83I**: Facebook link fixed, Instagram handle confirmed, "Síguenos" strip with the latest posts/reels above the footer (source: Behold or Instagram API, Ivana decides)
+1. **STEP-83I**: Facebook link, Instagram handle fixed (@hipicorivieramayaq.roo), "Síguenos" strip with the latest posts/reels above the footer (source: Behold or Instagram API, Ivana decides)
 2. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
 3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
 4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
