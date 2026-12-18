@@ -226,7 +226,7 @@ async function edgeCheck(page, route) {
       const items = []
       const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-        if (!n.textContent.trim() || !n.parentElement || !visible(n.parentElement) || n.parentElement.closest('.visually-hidden, [aria-hidden="true"]')) continue
+        if (!n.textContent.trim() || !n.parentElement || !visible(n.parentElement) || n.parentElement.closest('.visually-hidden, [aria-hidden="true"], details:not([open]) > :not(summary)')) continue // a closed <details> shows only its summary
         const r = document.createRange(); r.selectNodeContents(n)
         for (const rect of r.getClientRects()) if (rect.width > 1) items.push({ el: n.parentElement, rect, what: n.textContent })
       }
