@@ -13,6 +13,7 @@ import { PageHoofprints } from './Hoofprints.jsx'
 import { planList, useSiteData } from './siteData.js'
 import { FilmStrip } from './Gallery.jsx'
 import { ContactSheet, InfoPills, ServiceSheet } from './ServiceSheet.jsx'
+import { PACKS } from './Enroll.jsx'
 
 const wa = (text) => ({ href: waLink(text), target: '_blank', rel: 'noopener noreferrer' })
 const RATE = 0.75 // every clip plays in a soft slow motion
@@ -150,7 +151,7 @@ function Hero() {
           <p className="shero__sub">{t('site.hero.sub')}</p>
           <div className="shero__ctas">
             <a className="sbtn sbtn--deep sbtn--lg" {...wa(t('site.wa.trial'))}><span className="sbtn__in"><SiteIcon name="whatsapp" size={20} /> {t('site.ctaTrial')}</span></a>
-            <a className="sbtn sbtn--sage sbtn--lg" href={`#${sectionId('services', lang)}`}>{t('site.hero.prices')}</a>
+            <a className="sbtn sbtn--sage sbtn--lg" href={`#${sectionId('classes', lang)}`}>{t('site.hero.prices')}</a>
           </div>
         </div>
         <div className="shero__chips" role="group" aria-label={t('site.hero.scenesLabel')}>
@@ -383,6 +384,72 @@ function Visit({ onWrite }) {
   )
 }
 
+/** 01 Clases y precios: plans, packages and single classes with their prices, each card with a button that opens
+ *  the Clases lightbox on that choice. Mara's numbers (STEP-83E), nothing worked out here. */
+function Prices({ onOpen }) {
+  const { t, fmtMoney } = useI18n()
+  const data = useSiteData()
+  const prices = data?.prices || {}
+  const plans = planList(prices)
+  const money = (n) => (n > 0 ? fmtMoney(n) : t('site.sheet.ask'))
+  const photo = SERVICE_PHOTOS.classes
+  const open = (initial) => onOpen({ key: 'classes', photo, alt: t('site.alt.' + photo.alt), position: photo.position, initial })
+  const singles = [
+    { key: 'trial', name: t('site.enroll.trialName'), note: t('site.prices.trialNote'), amount: prices.class_trial },
+    { key: 'single', name: t('site.enroll.singleName'), note: t('site.enroll.singleNote'), amount: prices.class_single },
+    { key: 'intro', name: t('site.enroll.introName'), note: t('site.enroll.introNote'), amount: prices.class_intro },
+    { key: 'private', name: t('site.enroll.privateName'), note: t('site.enroll.privateNote'), amount: prices.class_private },
+  ]
+  const Row = ({ name, note, value, tag, onClick }) => (
+    <li><button type="button" className="prow" onClick={onClick}>
+      <span className="prow__name"><b>{name}</b>{tag && <em className="prow__tag">{tag}</em>}{note && <small>{note}</small>}</span>
+      <span className="prow__price">{value}</span>
+    </button></li>
+  )
+  return (
+    <Sec k="classes" rail>
+      <div className="shead">
+        <Kinetic id="classes-title" text={t('site.prices.title')} />
+        <p className="slead">{t('site.prices.lead')}</p>
+      </div>
+      <div className="pcols">
+        <article className="pcol c-mustard">
+          <h3 className="pcol__title"><SiteIcon name="trophy" size={24} />{t('site.enroll.tabPlan')}</h3>
+          <ul className="prows">
+            {plans.map((p) => <Row key={p.classes} name={t('site.sheet.classes.plan', { n: p.classes })} note={t('site.prices.perWeek', { n: p.classes / 4 })}
+              tag={p.classes === 12 ? t('planCard.popular') : null} value={<>{money(p.price)}<small>{t('site.enroll.perMonth')}</small></>} onClick={() => open({ tab: 'plan', plan: p.classes })} />)}
+          </ul>
+          <p className="pcol__note">{t('site.prices.planNote', { price: fmtMoney(prices.enrollment_yearly || 0) })}</p>
+          <button type="button" className="sbtn sbtn--deep pcol__cta" onClick={() => open({ tab: 'plan', plan: 12 })}><span className="sbtn__in">{t('site.prices.planCta')}</span></button>
+        </article>
+        <article className="pcol c-sage">
+          <h3 className="pcol__title"><SiteIcon name="horseshoe" size={24} />{t('site.enroll.tabPacks')}</h3>
+          <ul className="prows">
+            {PACKS.map((p) => <Row key={p.n} name={t('site.enroll.packName', { n: p.n })} note={t('site.prices.perClass', { per: fmtMoney(p.per) })}
+              value={money(prices[`pack_${p.n}`])} onClick={() => open({ tab: 'packs', pack: p.n })} />)}
+          </ul>
+          <p className="pcol__note">{t('site.prices.packNote')}</p>
+          <button type="button" className="sbtn sbtn--line pcol__cta" onClick={() => open({ tab: 'packs', pack: 20 })}><span className="sbtn__in">{t('site.enroll.want')}</span></button>
+        </article>
+        <article className="pcol c-slate">
+          <h3 className="pcol__title"><SiteIcon name="helmet" size={24} />{t('site.enroll.tabSingle')}</h3>
+          <ul className="prows">
+            {singles.map((o) => <Row key={o.key} name={o.name} note={o.note} tag={o.key === 'trial' ? t('site.prices.start') : null}
+              value={money(o.amount)} onClick={() => open({ tab: 'single', single: o.key })} />)}
+          </ul>
+          <p className="pcol__note">{t('site.prices.singleNote')}</p>
+          <button type="button" className="sbtn sbtn--line pcol__cta" onClick={() => open({ tab: 'single', single: 'trial' })}><span className="sbtn__in">{t('site.prices.trialCta')}</span></button>
+        </article>
+      </div>
+      <div className="pcontact">
+        <span>{t('site.prices.ask')}</span>
+        <a className="sbtn sbtn--pill" {...wa(t('site.wa.classes'))}><SiteIcon name="whatsapp" size={18} /><span>WhatsApp</span></a>
+        <a className="sbtn sbtn--pill" href={CONTACT.phoneHref}><SiteIcon name="call" size={18} /><span>{t('site.prices.call')}</span></a>
+      </div>
+    </Sec>
+  )
+}
+
 export default function OnePage() {
   const { t } = useI18n()
   const classes = SERVICE_PHOTOS.classes
@@ -392,6 +459,7 @@ export default function OnePage() {
     <>
       <PageHoofprints />
       <Hero />
+      <Prices onOpen={setSheet} />
       <Services onOpen={setSheet} />
       <Competitions onOpen={setSheet} />
       <ClubProfiles onClasses={() => setSheet({ key: 'classes', photo: classes, alt: t('site.alt.' + classes.alt), position: classes.position })} />

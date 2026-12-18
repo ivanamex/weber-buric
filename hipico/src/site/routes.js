@@ -1,14 +1,15 @@
 // The club website is one page (/ in Spanish, /en in English) with numbered sections.
 export const SECTIONS = [
-  { key: 'services', n: '01', es: 'que-hacemos', en: 'what-we-do' },
-  { key: 'competitions', n: '02', es: 'competencias', en: 'show-jumping' },
-  { key: 'team', n: '03', es: 'equipo', en: 'team' },
-  { key: 'horses', n: '04', es: 'caballos', en: 'horses' },
-  { key: 'therapy', n: '05', es: 'equinoterapia', en: 'equine-therapy' },
-  { key: 'boarding', n: '06', es: 'pension', en: 'boarding' },
-  { key: 'community', n: '07', es: 'familias', en: 'families' },
-  { key: 'app', n: '08', es: 'app', en: 'app' },
-  { key: 'visit', n: '09', es: 'visitanos', en: 'visit' },
+  { key: 'classes', n: '01', es: 'clases', en: 'classes' },
+  { key: 'services', n: '02', es: 'que-hacemos', en: 'what-we-do' },
+  { key: 'competitions', n: '03', es: 'competencias', en: 'show-jumping' },
+  { key: 'team', n: '04', es: 'equipo', en: 'team' },
+  { key: 'horses', n: '05', es: 'caballos', en: 'horses' },
+  { key: 'therapy', n: '06', es: 'equinoterapia', en: 'equine-therapy' },
+  { key: 'boarding', n: '07', es: 'pension', en: 'boarding' },
+  { key: 'community', n: '08', es: 'familias', en: 'families' },
+  { key: 'app', n: '09', es: 'app', en: 'app' },
+  { key: 'visit', n: '10', es: 'visitanos', en: 'visit' },
 ]
 // Places inside a section that old links point to.
 export const ANCHORS = { sales: { es: 'venta-de-caballos', en: 'horses-for-sale' } }
@@ -18,8 +19,8 @@ export const homePath = (lang) => (lang === 'en' ? '/en' : '/')
 
 // The old separate pages (and printed links to them) land on their section.
 export const OLD_PAGES = {
-  es: { clases: 'services', pension: 'boarding', competencias: 'competitions', equinoterapia: 'therapy', eventos: 'community', caballos: 'horses', equipo: 'team', contacto: 'visit' },
-  en: { lessons: 'services', boarding: 'boarding', 'show-jumping': 'competitions', 'equine-therapy': 'therapy', 'events-and-camps': 'community', 'horses-for-sale': 'sales', horses: 'horses', team: 'team', contact: 'visit' },
+  es: { clases: 'classes', precios: 'classes', pension: 'boarding', competencias: 'competitions', equinoterapia: 'therapy', eventos: 'community', caballos: 'horses', equipo: 'team', contacto: 'visit' },
+  en: { lessons: 'classes', prices: 'classes', boarding: 'boarding', 'show-jumping': 'competitions', 'equine-therapy': 'therapy', 'events-and-camps': 'community', 'horses-for-sale': 'sales', horses: 'horses', team: 'team', contact: 'visit' },
 }
 
 /** The same place in the other language: a section id in one language → its id in the other. */

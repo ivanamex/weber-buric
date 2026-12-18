@@ -1435,7 +1435,8 @@
       "visit": "Visit us",
       "enjoy": "Gallery",
       "team": "Team",
-      "horses": "Horses"
+      "horses": "Horses",
+      "classes": "Classes"
     },
     "meta": {
       "title": "Hípico Riviera Maya · Horse riding lessons in Playa del Carmen and Paamul",
@@ -1714,7 +1715,8 @@
       "community": "Families",
       "app": "The app",
       "team": "Team",
-      "horses": "Horses"
+      "horses": "Horses",
+      "classes": "Prices"
     },
     "boxes": {
       "camps": {
@@ -1976,6 +1978,21 @@
     "langName": {
       "es": "Español",
       "en": "English"
+    },
+    "prices": {
+      "title": "Classes and prices",
+      "lead": "From beginner to advanced, from age 2. Choose how you want to ride and book it online.",
+      "perWeek": "{n} a week",
+      "perClass": "{per} a class",
+      "planNote": "+ {price} yearly enrollment. You pick day and time in the app.",
+      "packNote": "No enrollment fee, no fixed schedule. The family shares it; valid 6 months.",
+      "singleNote": "No plan, no enrollment: ideal to get to know us.",
+      "planCta": "Sign up",
+      "trialCta": "Book a trial class",
+      "start": "Ideal to start",
+      "ask": "Questions? We answer today:",
+      "call": "Call",
+      "trialNote": "15 to 20 min"
     }
   },
   "wa": {

@@ -71,7 +71,7 @@ export function ServiceSheet({ service, onClose }) {
   let body
   if (service.key === 'classes') {
     body = (
-      <Enroll data={data} onWrite={write} />
+      <Enroll data={data} onWrite={write} initial={service.initial} />
     )
   } else if (service.key === 'boarding') {
     body = (

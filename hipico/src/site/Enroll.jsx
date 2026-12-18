@@ -29,16 +29,16 @@ const familyRef = (contact) => { const last = nameCase(contact).split(/\s+/).fil
  * spot. The footer stays at the bottom of the sheet: what was chosen on the left, the one main button on the right.
  */
 // Mara's packages as printed on her 2027 flyer (price per class and saving vs. a single class): shown, never worked out.
-const PACKS = [{ n: 5, per: 900, save: 50 }, { n: 10, per: 850, save: 100 }, { n: 15, per: 800, save: 150 }, { n: 20, per: 750, save: 200 }]
+export const PACKS = [{ n: 5, per: 900, save: 50 }, { n: 10, per: 850, save: 100 }, { n: 15, per: 800, save: 150 }, { n: 20, per: 750, save: 200 }]
 const ONLINE = ['trial', 'single'] // paid on the website; the rest goes to a message for now
 
-export function Enroll({ data, onWrite }) {
+export function Enroll({ data, onWrite, initial }) {
   const { t, fmtMoney, fmtDate, lang } = useI18n()
   const [step, setStep] = useState('pick') // pick → details → done
-  const [tab, setTab] = useState('plan') // plan | packs | single
-  const [packN, setPackN] = useState(20)
-  const [planN, setPlanN] = useState(null) // null = the best price per class (12 today)
-  const [single, setSingle] = useState('trial')
+  const [tab, setTab] = useState(initial?.tab || 'plan') // plan | packs | single
+  const [packN, setPackN] = useState(initial?.pack || 20)
+  const [planN, setPlanN] = useState(initial?.plan || null) // null = the plan we push (12 today)
+  const [single, setSingle] = useState(initial?.single || 'trial')
   const [f, setF] = useState({ rider: '', age: '', contact: '', phone: '', email: '', start: todayKey(), website: '' })
   const [errors, setErrors] = useState({})
   const [tried, setTried] = useState(false)

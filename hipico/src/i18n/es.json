@@ -1435,7 +1435,8 @@
       "visit": "Visítanos",
       "enjoy": "Galería",
       "team": "Equipo",
-      "horses": "Caballos"
+      "horses": "Caballos",
+      "classes": "Clases"
     },
     "meta": {
       "title": "Hípico Riviera Maya · Clases de equitación en Playa del Carmen y Paamul",
@@ -1714,7 +1715,8 @@
       "community": "Familias",
       "app": "La app",
       "team": "Equipo",
-      "horses": "Caballos"
+      "horses": "Caballos",
+      "classes": "Precios"
     },
     "boxes": {
       "camps": {
@@ -1976,6 +1978,21 @@
     "langName": {
       "es": "Español",
       "en": "English"
+    },
+    "prices": {
+      "title": "Clases y precios",
+      "lead": "De principiante a avanzado, desde los 2 años. Elige cómo quieres montar y apártalo en línea.",
+      "perWeek": "{n} por semana",
+      "perClass": "{per} por clase",
+      "planNote": "+ inscripción anual {price}. Eliges día y hora en la app.",
+      "packNote": "Sin inscripción ni horario fijo. Lo comparte la familia y vale 6 meses.",
+      "singleNote": "Sin plan ni inscripción: ideal para conocernos.",
+      "planCta": "Inscribirme",
+      "trialCta": "Agenda tu clase muestra",
+      "start": "Ideal para empezar",
+      "ask": "¿Dudas? Te contestamos hoy:",
+      "call": "Llamar",
+      "trialNote": "15 a 20 min"
     }
   },
   "wa": {

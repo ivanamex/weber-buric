@@ -4,7 +4,7 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83G**: Clases y precios as section 01 under the hero: plans, packages, single classes with prices and a booking button each; CLASES first in the nav
+1. **STEP-83H**: hero without the Saltos · Caballos · Niños pills (they look clickable)
 2. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
 3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
 4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
@@ -33,6 +33,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-83G Clases y precios as 01 under the hero · plans, packages, single classes, each row opens the booking window on that choice; CLASES first in the nav.
 STEP-83F Back office in order · invented people/classes/test charges deleted, /admin, grouped narrower sidebar, A–Z + first 12 in Caballos/Equipo, Oficina, horse weight, Mañana/Tarde presets, thumbnails, demo with the real team.
 STEP-83E Mara's 2027 prices on the website · Plan mensual (3,200/5,500/7,900 + inscripción, Más popular), Paquetes, Clases individuales, Renta de caballo; no "Mejor precio".
 STEP-83D Nico in Equipo · Café del club, photo, after the instructors.
