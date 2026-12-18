@@ -1,27 +1,36 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { marked } from 'marked'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
+import { waLink } from '../../components/ui.jsx'
+import { SiteIcon } from '../../components/site/Icons.jsx'
+import { CLASS_PRICES } from '../../data/prices.js'
+import { SERVICE_PHOTOS } from '../content.js'
+import { ServiceSheet } from '../ServiceSheet.jsx'
 import { routeFor } from '../routes.js'
-import { CATEGORIES, LIVE_POSTS, POSTS, postPath } from './posts.js'
+import { CATEGORIES, LIVE_POSTS, POSTS, learnIndexPath, postPath } from './posts.js'
 import { BreedChart } from './BreedChart.jsx'
 
-// STEP-89 Aprende. Bodies are markdown in content/aprende; [[chart:razas]] on its own line places the breed chart.
+// STEP-89B: the blog, with the Eco Tours structure. Bodies are markdown in content/aprende;
+// [[chart:razas]] on its own line places the breed chart; the club card goes before the second section.
 const BODIES = import.meta.glob('../../../content/aprende/*.md', { query: '?raw', import: 'default', eager: true })
 const body = (file) => BODIES[`../../../content/aprende/${file}`] || ''
 const CHARTS = { razas: BreedChart }
+const words = (text) => text.split(/\s+/).filter(Boolean).length
+const slugify = (text) => text.replace(/<[^>]+>/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-function PostCard({ post, lang, heading: H = 'h2' }) {
+function PostCard({ post, lang, heading: H = 'h3', wide }) {
   const { t } = useI18n()
   const m = post[lang]
   return (
-    <Link className="lcard" to={postPath(post, lang)}>
+    <Link className={`lcard ${wide ? 'lcard--wide' : ''}`} to={postPath(post, lang)}>
       <span className="lcard__ph"><img src={post.photo.src} width={post.photo.w} height={post.photo.h} loading="lazy"
         alt={t('site.alt.' + post.photo.alt)} style={{ objectPosition: post.photo.position || '50% 50%' }} /></span>
       <span className="lcard__body">
         <span className="spill">{CATEGORIES[post.category][lang]}</span>
         <H className="lcard__title">{m.title}</H>
         <span className="lcard__lead">{m.lead}</span>
+        <span className="lcard__meta">{t('learn.minRead', { n: Math.max(1, Math.round(words(body(m.file)) / 200)) })}</span>
         <span className="lcard__go">{t('learn.read')} <span aria-hidden="true">→</span></span>
       </span>
     </Link>
@@ -31,21 +40,53 @@ function PostCard({ post, lang, heading: H = 'h2' }) {
 export function LearnIndex() {
   const { t, lang } = useI18n()
   const [cat, setCat] = useState('all')
-  const cats = Object.keys(CATEGORIES).filter((c) => LIVE_POSTS.some((p) => p.category === c))
-  const shown = LIVE_POSTS.filter((p) => cat === 'all' || p.category === cat)
+  const posts = [...LIVE_POSTS].sort((a, b) => b.date.localeCompare(a.date))
+  const [latest, ...rest] = posts
+  const cats = Object.keys(CATEGORIES).filter((c) => posts.some((p) => p.category === c))
+  const shown = (cat === 'all' ? rest : posts).filter((p) => cat === 'all' || p.category === cat)
   return (
-    <section className="scontainer learn" aria-label={t('learn.listLabel')}>
-      <div className="learn__filters" role="group" aria-label={t('learn.filter')}>
-        {['all', ...cats].map((c) => (
-          <button key={c} type="button" className={`learn__filter ${cat === c ? 'is-on' : ''}`} aria-pressed={cat === c} onClick={() => setCat(c)}>
-            {c === 'all' ? t('learn.all') : CATEGORIES[c][lang]}
-          </button>
-        ))}
-      </div>
-      <div className="learn__grid">
-        {shown.map((p) => <PostCard key={p.id} post={p} lang={lang} />)}
-      </div>
-    </section>
+    <div className="scontainer learn">
+      {latest && cat === 'all' && (
+        <section className="learn__latest" aria-labelledby="learn-latest">
+          <h2 id="learn-latest" className="learn__kicker">{t('learn.latest')}</h2>
+          <PostCard post={latest} lang={lang} wide />
+        </section>
+      )}
+      <section aria-labelledby="learn-topics">
+        <h2 id="learn-topics" className="learn__section">{t('learn.topics')}</h2>
+        <div className="learn__filters" role="group" aria-label={t('learn.filter')}>
+          {['all', ...cats].map((c) => (
+            <button key={c} type="button" className={`learn__filter ${cat === c ? 'is-on' : ''}`} aria-pressed={cat === c} onClick={() => setCat(c)}>
+              {c === 'all' ? t('learn.all') : CATEGORIES[c][lang]}
+            </button>
+          ))}
+        </div>
+        <div className="learn__grid">{shown.map((p) => <PostCard key={p.id} post={p} lang={lang} />)}</div>
+      </section>
+    </div>
+  )
+}
+
+/** The club's offer for this post: the trial lesson, or the pensión for care and health posts. */
+function ClubCard({ kind, end, onTrial }) {
+  const { t, fmtMoney } = useI18n()
+  const trial = kind === 'trial'
+  const photo = trial ? SERVICE_PHOTOS.classes : SERVICE_PHOTOS.boarding
+  const Title = end ? 'h2' : 'strong'
+  return (
+    <aside className={`lclub ${end ? 'lclub--end' : ''}`} aria-label={t('learn.atClub')}>
+      <span className="lclub__ph"><img src={photo.src} width={photo.w} height={photo.h} loading="lazy" alt={t('site.alt.' + photo.alt)}
+        style={{ objectPosition: photo.position || '50% 50%' }} /></span>
+      <span className="lclub__copy">
+        <span className="learn__kicker">{t('learn.atClub')}</span>
+        <Title className="lclub__title">{t(trial ? 'learn.trialTitle' : 'learn.boardingTitle')}</Title>
+        <span className="lclub__text">{t(trial ? 'learn.trialText' : 'learn.boardingText')}</span>
+        {trial && CLASS_PRICES.trial > 0 && <span className="lclub__price">{fmtMoney(CLASS_PRICES.trial)}</span>}
+        {trial
+          ? <button type="button" className="sbtn sbtn--deep" onClick={onTrial}><span className="sbtn__in">{t('learn.trialCta')}</span></button>
+          : <a className="sbtn sbtn--deep" href={waLink(t('site.wa.boarding'))} target="_blank" rel="noopener noreferrer"><span className="sbtn__in"><SiteIcon name="whatsapp" size={18} />{t('learn.boardingCta')}</span></a>}
+      </span>
+    </aside>
   )
 }
 
@@ -53,41 +94,125 @@ export function LearnPost() {
   const { t, lang, fmtDate } = useI18n()
   const { pathname } = useLocation()
   const post = POSTS.find((p) => p.id === routeFor(pathname)?.page.post)
-  const parts = useMemo(() => {
-    if (!post) return []
-    return marked.parse(body(post[lang].file)).split(/<p>\[\[chart:(\w+)\]\]<\/p>/)
-  }, [post, lang])
+  const [booking, setBooking] = useState(false)
+  const [origin, setOrigin] = useState('')
+  const [copied, setCopied] = useState(false)
+  const bar = useRef(null)
+  const reading = useRef(null)
+  const tocRef = useRef(null)
+  const { parts, toc, minutes } = useMemo(() => {
+    if (!post) return { parts: [], toc: [] }
+    const md = body(post[lang].file)
+    const toc = []
+    let n = 0
+    let html = marked.parse(md)
+      .replace(/<p>\[\[chart:(\w+)\]\]<\/p>/g, '§chart:$1§')
+      .replace(/<table>[\s\S]*?<\/table>/g, (table) => `<div class="lpost__table" tabindex="0" role="region" aria-label="${t('learn.table')}">${table}</div>`)
+      .replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, depth, text) => {
+        const id = slugify(text)
+        toc.push({ id, depth: Number(depth), text: text.replace(/<[^>]+>/g, '') })
+        return `<h${depth} id="${id}">${text}</h${depth}>`
+      })
+      .replace(/<h2 /g, (m) => (++n === 2 ? '§offer§' + m : m))
+    if (n < 2) html = html.replace('</p>', '</p>§offer§')
+    return { parts: html.split(/§([\w:]+)§/), toc, minutes: Math.max(1, Math.round(words(md) / 200)) }
+  }, [post, lang, t])
+  useEffect(() => {
+    setOrigin(window.location.origin)
+    if (tocRef.current) tocRef.current.open = window.matchMedia('(min-width: 1040px)').matches
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const el = reading.current
+      if (!el || !bar.current) return
+      const end = el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight
+      bar.current.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / Math.max(end, 1)))})`
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    update()
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame) }
+  }, [pathname])
   if (!post) return null
-  const more = LIVE_POSTS.filter((p) => p.id !== post.id).slice(0, 3)
+  const m = post[lang]
+  const url = origin + pathname
+  const related = LIVE_POSTS.filter((p) => p.id !== post.id)
+    .sort((a, b) => (b.category === post.category) - (a.category === post.category)).slice(0, 3)
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url); setCopied(true) } catch { setCopied(false) }
+  }
+  const cat = CATEGORIES[post.category][lang]
+  const trialSheet = () => setBooking(true)
   return (
-    <article className="scontainer lpost">
-      <figure className="lpost__photo">
-        <img src={post.photo.src} width={post.photo.w} height={post.photo.h} fetchPriority="high"
-          alt={t('site.alt.' + post.photo.alt)} style={{ objectPosition: post.photo.position || '50% 50%' }} />
-      </figure>
-      <div className="lpost__body">
-        {parts.map((part, i) => {
-          if (i % 2 === 0) return <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: part }} />
-          const Chart = CHARTS[part]
-          return Chart ? <Chart key={i} /> : null
-        })}
-        <footer className="lpost__foot">
-          <h2>{t('learn.sources')}</h2>
-          <ol className="lpost__sources">
-            {post.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>)}
-          </ol>
-          <p className="lpost__meta">
-            {t('learn.updated', { date: fmtDate(post.date, { day: 'numeric', month: 'long', year: 'numeric' }) })}
-            {post.reviewedBy && <> · {t('learn.reviewed', { name: post.reviewedBy })}</>}
-          </p>
-        </footer>
+    <div className="lpost">
+      <div className="lpost__progress" aria-hidden="true"><span ref={bar} /></div>
+      <div ref={reading}>
+        <header className="lpost__opening">
+          <div className="lpost__cover">
+            <img src={post.photo.src} width={post.photo.w} height={post.photo.h} fetchPriority="high"
+              alt={t('site.alt.' + post.photo.alt)} style={{ objectPosition: post.photo.position || '50% 50%' }} />
+          </div>
+          <div className="scontainer lpost__band">
+            <nav className="lpost__crumbs" aria-label={t('site.pages.crumbs')}>
+              <Link to={learnIndexPath(lang)}>{t('learn.blog')}</Link><span aria-hidden="true">/</span><span>{cat}</span>
+            </nav>
+            <h1>{m.title}</h1>
+            <p className="lpost__meta">
+              <time dateTime={post.date}>{fmtDate(post.date, { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+              <span>{t('learn.minRead', { n: minutes })}</span>
+            </p>
+          </div>
+        </header>
+        <div className="scontainer lpost__layout">
+          {toc.length >= 3 && (
+            <div className="lpost__rail">
+              <details className="lpost__toc" ref={tocRef} open>
+                <summary>{t('learn.toc')}</summary>
+                <nav aria-label={t('learn.toc')}>
+                  <ol>{toc.map((h) => <li key={h.id} className={h.depth > 2 ? 'is-nested' : ''}><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+                </nav>
+              </details>
+            </div>
+          )}
+          <article className="lpost__reading" aria-label={m.title}>
+            <p className="lpost__lead">{m.lead}</p>
+            {parts.map((part, i) => {
+              if (i % 2 === 0) return part ? <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: part }} /> : null
+              if (part === 'offer') return <ClubCard key={i} kind={post.offer} onTrial={trialSheet} />
+              const Chart = CHARTS[part.replace('chart:', '')]
+              return Chart ? <Chart key={i} /> : null
+            })}
+            <footer className="lpost__foot">
+              <h2>{t('learn.sources')}</h2>
+              <ol className="lpost__sources">
+                {post.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>)}
+              </ol>
+              {post.reviewedBy && <p className="lpost__reviewed">{t('learn.reviewed', { name: post.reviewedBy })}</p>}
+            </footer>
+          </article>
+        </div>
       </div>
-      {more.length > 0 && (
-        <section className="lpost__more" aria-labelledby="lpost-more">
-          <h2 id="lpost-more">{t('learn.more')}</h2>
-          <div className="learn__grid">{more.map((p) => <PostCard key={p.id} post={p} lang={lang} heading="h3" />)}</div>
+      <div className="scontainer lpost__tail">
+        <ClubCard kind={post.offer} end onTrial={trialSheet} />
+        <section className="lpost__share" aria-labelledby="lpost-share">
+          <h2 id="lpost-share">{t('learn.share')}</h2>
+          <div className="lpost__sharelinks">
+            <a href={`https://wa.me/?text=${encodeURIComponent(m.title + ' ' + url)}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><SiteIcon name="whatsapp" size={20} /></a>
+            <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><SiteIcon name="facebook" size={20} /></a>
+            <button type="button" onClick={copy} aria-label={t('learn.copy')}><SiteIcon name="link" size={20} /></button>
+          </div>
+          <p role="status" className="lpost__copied">{copied ? t('learn.copied') : ''}</p>
         </section>
-      )}
-    </article>
+        {related.length > 0 && (
+          <section aria-labelledby="lpost-more">
+            <h2 id="lpost-more" className="learn__section">{t('learn.related')}</h2>
+            <div className="learn__grid">{related.map((p) => <PostCard key={p.id} post={p} lang={lang} />)}</div>
+          </section>
+        )}
+      </div>
+      {booking && <ServiceSheet service={{ key: 'classes', photo: SERVICE_PHOTOS.classes, alt: t('site.alt.riding'), position: SERVICE_PHOTOS.classes.position,
+        initial: { tab: 'single', single: 'trial' } }} onClose={() => setBooking(false)} />}
+    </div>
   )
 }

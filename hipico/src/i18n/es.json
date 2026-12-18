@@ -1449,7 +1449,7 @@
         "team": "Las personas que cuidan el club.",
         "visit": "Cómo llegar a Paamul.",
         "shop": "Ropa y accesorios para montar.",
-        "learn": "Guías sobre razas, cuidados, equipo y estilos de monta.",
+        "learn": "Guías claras sobre razas, cuidados, equipo y estilos de monta.",
         "boarding": "Tu caballo, cuidado todos los días."
       }
     },
@@ -2621,8 +2621,8 @@
     "added": "Cargo del paquete de {n} clases creado: al marcarlo pagado, el paquete queda activo."
   },
   "learn": {
-    "title": "Aprende sobre caballos",
-    "line": "Guías escritas desde el club, con fuentes de veterinarios y federaciones ecuestres.",
+    "title": "Blog: todo sobre caballos",
+    "line": "Guías para jinetes y dueños de caballos: razas, alimentación, salud, equipo y estilos de monta. Escritas en el club, con fuentes de veterinarios y federaciones ecuestres.",
     "read": "Leer",
     "all": "Todo",
     "filter": "Filtrar por tema",
@@ -2630,6 +2630,24 @@
     "sources": "Fuentes",
     "updated": "Actualizado el {date}",
     "reviewed": "Revisado por {name}",
-    "more": "Sigue aprendiendo"
+    "more": "Sigue aprendiendo",
+    "latest": "Lo más reciente",
+    "topics": "Explora por tema",
+    "blog": "Blog",
+    "minRead": "{n} min de lectura",
+    "toc": "En este artículo",
+    "share": "Comparte",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "related": "Sigue leyendo",
+    "progress": "Progreso de lectura",
+    "atClub": "En el club",
+    "trialTitle": "Clase muestra",
+    "trialText": "De 15 a 20 minutos para conocer a los caballos y subirte por primera vez.",
+    "trialCta": "Agenda tu clase muestra",
+    "boardingTitle": "Pensión para caballos",
+    "boardingText": "Tu caballo, cuidado todos los días: 7 comidas al día, veterinario y herrador al día.",
+    "boardingCta": "Preguntar por la pensión",
+    "table": "Tabla, desliza para ver todo"
   }
 }

@@ -248,6 +248,26 @@
       "source": "/en/contact",
       "destination": "/en/visit",
       "statusCode": 301
+    },
+    {
+      "source": "/aprende",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/aprende/:slug",
+      "destination": "/blog/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/learn",
+      "destination": "/en/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/learn/:slug",
+      "destination": "/en/blog/:slug",
+      "statusCode": 301
     }
   ]
 }

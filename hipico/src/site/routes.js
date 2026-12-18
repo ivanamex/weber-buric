@@ -24,12 +24,12 @@ export const pages = [
   },
   {
     key: 'learn', image: '/video/hero-2-face.webp', alt: 'hero',
-    es: { path: learnIndexPath('es'), label: 'Aprende', title: 'Aprende sobre caballos · Hípico Riviera Maya',
-      description: 'Guías sobre caballos escritas desde el club: razas, alimentación, equipo, estilos de monta y cuidados, con fuentes de veterinarios y federaciones ecuestres.' },
-    en: { path: learnIndexPath('en'), label: 'Learn', title: 'Learn about horses · Hípico Riviera Maya',
-      description: 'Horse guides written at the club: breeds, feeding, tack, riding styles and care, with sources from vet schools and equestrian federations, in plain words.' },
+    es: { path: learnIndexPath('es'), label: 'Blog', title: 'Blog: guías sobre caballos · Hípico Riviera Maya',
+      description: 'Blog del club con guías claras sobre caballos: razas, alimentación, salud, equipo y estilos de monta, con fuentes de veterinarios y federaciones ecuestres.' },
+    en: { path: learnIndexPath('en'), label: 'Blog', title: 'Blog: horse guides · Hípico Riviera Maya',
+      description: 'The club blog with clear guides about horses: breeds, feeding, health, tack and riding styles, with sources from vet schools and equestrian federations.' },
   },
-  // One page per published post (STEP-89): off the menus, under Aprende in the crumbs.
+  // One page per published post (STEP-89): off the menus, under Blog in the crumbs.
   ...LIVE_POSTS.map((post) => ({
     key: 'post-' + post.id, post: post.id, parent: 'learn', hidden: true, image: post.photo.src,
     es: { path: postPath(post, 'es'), label: post.es.label, title: post.es.title + ' · Hípico Riviera Maya', description: post.es.description },

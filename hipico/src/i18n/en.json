@@ -1449,7 +1449,7 @@
         "team": "The people who run the club.",
         "visit": "How to get to Paamul.",
         "shop": "Riding clothes and gear.",
-        "learn": "Guides on breeds, care, tack and riding styles.",
+        "learn": "Clear guides on breeds, care, tack and riding styles.",
         "boarding": "Your horse, cared for every day."
       }
     },
@@ -2621,8 +2621,8 @@
     "added": "{n}-class package charge created: once marked paid, the package is active."
   },
   "learn": {
-    "title": "Learn about horses",
-    "line": "Guides written at the club, with sources from vet schools and equestrian federations.",
+    "title": "Blog: all about horses",
+    "line": "Guides for riders and horse owners: breeds, feeding, health, tack and riding styles. Written at the club, with sources from vet schools and equestrian federations.",
     "read": "Read",
     "all": "All",
     "filter": "Filter by topic",
@@ -2630,6 +2630,24 @@
     "sources": "Sources",
     "updated": "Updated {date}",
     "reviewed": "Reviewed by {name}",
-    "more": "Keep learning"
+    "more": "Keep learning",
+    "latest": "Latest",
+    "topics": "Explore by topic",
+    "blog": "Blog",
+    "minRead": "{n} min read",
+    "toc": "In this article",
+    "share": "Share",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "related": "Keep reading",
+    "progress": "Reading progress",
+    "atClub": "At the club",
+    "trialTitle": "Trial lesson",
+    "trialText": "15 to 20 minutes to meet the horses and get on for the first time.",
+    "trialCta": "Book your trial lesson",
+    "boardingTitle": "Horse boarding",
+    "boardingText": "Your horse cared for every day: 7 meals a day, vet and farrier kept up to date.",
+    "boardingCta": "Ask about boarding",
+    "table": "Table, scroll to see it all"
   }
 }

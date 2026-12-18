@@ -1,4 +1,4 @@
-// STEP-89 Aprende: the knowledge base. Bodies are in content/aprende/<file>.<lang>.md (read by LearnPost through Vite);
+// STEP-89 Blog (knowledge base; named Aprende until STEP-89B). Bodies are in content/aprende/<file>.<lang>.md (read by LearnPost through Vite);
 // this file is plain JS so the prerender script can read it too. Health posts stay off the site (`live: false`)
 // until Mara or the club's vet has read them; then set `reviewedBy` and `live: true`.
 export const CATEGORIES = {
@@ -37,7 +37,7 @@ const src = (...keys) => keys.map((k) => ({ title: S[k][0], url: S[k][1] }))
 
 export const POSTS = [
   {
-    id: 'breeds', category: 'breeds', live: true, date: '2026-12-18', chart: 'razas',
+    id: 'breeds', offer: 'trial', category: 'breeds', live: true, date: '2026-12-18', chart: 'razas',
     photo: { src: '/img/club/paddock-herd.webp', w: 1002, h: 668, alt: 'paddock' },
     sources: src('okAzteca', 'ufPre', 'hiHeights', 'aspcaBreeds', 'shetland'),
     es: { slug: 'razas-de-caballos', file: 'razas-de-caballos.es.md', label: 'Razas de caballos', title: 'Razas de caballos y sus tamaños',
@@ -48,7 +48,7 @@ export const POSTS = [
       description: 'Meet the horse breeds you see most in Mexico, learn how height is measured in centimetres and hands, and find out which breed suits someone learning to ride.' },
   },
   {
-    id: 'feeding', category: 'care', live: true, date: '2026-12-18',
+    id: 'feeding', offer: 'boarding', category: 'care', live: true, date: '2026-12-18',
     photo: { src: '/img/club/mare-foal.webp', w: 824, h: 1080, alt: 'mareFoal', position: '50% 60%' },
     sources: src('osuGut', 'bhsGut', 'ufUlcers', 'unlGut', 'umnColic'),
     es: { slug: 'alimentacion-del-caballo', file: 'alimentacion-del-caballo.es.md', label: 'Alimentación', title: 'Alimentación: por qué 7 veces al día',
@@ -59,7 +59,7 @@ export const POSTS = [
       description: 'Why our horses eat 7 times a day: how a horse\'s stomach works, how much forage and water it needs, and the signs that tell you something is wrong.' },
   },
   {
-    id: 'riding', category: 'riding', live: true, date: '2026-12-18',
+    id: 'riding', offer: 'trial', category: 'riding', live: true, date: '2026-12-18',
     photo: { src: '/img/gallery/jump-sunset.webp', w: 2000, h: 1091, alt: 'jumpSunset', position: '37% 40%' },
     sources: src('disciplines', 'fei', 'unesco'),
     es: { slug: 'estilos-de-monta', file: 'estilos-de-monta.es.md', label: 'Estilos de monta', title: 'Monta inglesa, doma y vaquera',
@@ -70,7 +70,7 @@ export const POSTS = [
       description: 'How English riding differs from western, charrería and doma vaquera, what show jumping, dressage and eventing involve, and which style we teach at the club.' },
   },
   {
-    id: 'tack', category: 'tack', live: true, date: '2026-12-18',
+    id: 'tack', offer: 'trial', category: 'tack', live: true, date: '2026-12-18',
     photo: { src: '/img/club/rider-buckskin.webp', w: 451, h: 673, alt: 'rider', position: '50% 30%' },
     sources: src('usuSnaffle', 'msuBits', 'rutgers', 'disciplines'),
     es: { slug: 'equipo-del-caballo', file: 'equipo-del-caballo.es.md', label: 'Equipo del caballo', title: 'Equipo del caballo: guía básica',
@@ -81,7 +81,7 @@ export const POSTS = [
       description: 'A head-to-hoof guide to horse tack: the bridle, snaffle and curb bits, types of English saddle, the girth, leg protection and what the rider needs to wear.' },
   },
   {
-    id: 'colic', category: 'health', live: false, date: '2026-12-18',
+    id: 'colic', offer: 'boarding', category: 'health', live: false, date: '2026-12-18',
     photo: { src: '/img/club/horse-fence.webp', w: 504, h: 678, alt: 'fence', position: '50% 30%' },
     sources: src('ufColic', 'ucdColic', 'umnColic', 'vitals', 'psuVitals'),
     es: { slug: 'colicos-en-caballos', file: 'colicos-en-caballos.es.md', label: 'Cólicos', title: 'Cólicos en caballos: qué hacer',
@@ -92,7 +92,7 @@ export const POSTS = [
       description: 'How to recognise colic in your horse, what to do and avoid while the vet is on the way, normal vital signs, and how good management lowers the risk of colic.' },
   },
   {
-    id: 'heat', category: 'health', live: false, date: '2026-12-18',
+    id: 'heat', offer: 'boarding', category: 'health', live: false, date: '2026-12-18',
     photo: { src: '/img/club/horse-grazing.webp', w: 808, h: 1080, alt: 'grazing', position: '50% 55%' },
     sources: src('ufHeat', 'ufAnhidrosis', 'vitals'),
     es: { slug: 'caballos-y-calor', file: 'caballos-y-calor.es.md', label: 'Caballos y calor', title: 'El caballo y el calor del Caribe',
@@ -105,5 +105,5 @@ export const POSTS = [
 ]
 
 export const LIVE_POSTS = POSTS.filter((p) => p.live)
-export const learnIndexPath = (lang) => (lang === 'es' ? '/aprende' : '/en/learn')
+export const learnIndexPath = (lang) => (lang === 'es' ? '/blog' : '/en/blog')
 export const postPath = (post, lang) => `${learnIndexPath(lang)}/${post[lang].slug}`

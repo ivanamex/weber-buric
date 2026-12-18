@@ -6,7 +6,7 @@ import { SiteIcon } from '../components/site/Icons.jsx'
 import { SERVICE_PHOTOS, PHOTOS } from './content.js'
 import { CLASS_PRICES } from '../data/prices.js'
 import { pages, topicPath } from './routes.js'
-import { POSTS, CATEGORIES } from './learn/posts.js'
+import { POSTS } from './learn/posts.js'
 import { responsive } from './snapshot.js'
 import { ServiceSheet } from './ServiceSheet.jsx'
 
@@ -23,19 +23,9 @@ export function InnerPage({ page, children, shopOn }) {
   const trial = CLASS_PRICES.trial
   const label = key => pages.find(p => p.key === key)?.[lang].label ||
     t(key === 'team' ? 'site.pages.about' : 'site.nav.' + key)
-  const crumbs = ['home', ...(page.parent ? [page.parent] : [])]
+  if (post) return children
   return <>
-    {post ? <header className="inner-hero inner-hero--plain" data-tone="light">
-      <div className="scontainer">
-        <nav className="inner-crumbs" aria-label={t('site.pages.crumbs')}>
-          {crumbs.map(key => <span key={key} className="inner-crumbs__step"><Link to={topicPath(key, lang)}>{label(key)}</Link><span aria-hidden="true">›</span></span>)}
-          <span aria-current="page">{label(page.key)}</span>
-        </nav>
-        <p className="spill">{CATEGORIES[post.category][lang]}</p>
-        <h1>{post[lang].title}</h1>
-        <p className="inner-hero__lead">{post[lang].lead}</p>
-      </div>
-    </header> : <header className="shophero inner-hero" data-tone="dark">
+    <header className="shophero inner-hero" data-tone="dark">
       <img className="shophero__img" src={hero} sizes="100vw" fetchPriority="high"
         width={fallback ? photo.w : shop ? 1916 : 1280} height={fallback ? photo.h : shop ? 821 : 720}
         {...(shop && !fallback ? { srcSet: '/img/shop/hero-960.webp 960w, /img/shop/hero.webp 1916w' } : responsive(hero, '100vw'))}
@@ -51,7 +41,7 @@ export function InnerPage({ page, children, shopOn }) {
           <p>{t(shop ? 'shop.heroLine' : page.key === 'learn' ? 'learn.line' : 'site.pages.line')}</p>
         </div>
       </div>
-    </header>}
+    </header>
     {children}
     {!shop && <section className="scontainer inner-next">
       <div className="inner-next__card">
