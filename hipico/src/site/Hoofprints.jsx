@@ -250,7 +250,7 @@ export function Hoofprints({ band }) {
       last = { x, y }
     }
     const leave = () => { last = null }
-    const fine = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches
+    const fine = window.matchMedia?.('(any-hover: hover) and (any-pointer: fine)').matches
     if (fine) { host.addEventListener('pointermove', move); host.addEventListener('pointerleave', leave) }
     const ro = new ResizeObserver(() => { size(); wake() })
     ro.observe(host)
@@ -291,7 +291,7 @@ export function PageHoofprints() {
       canvas.height = Math.round(h * dpr)
     }
     size()
-    const fine = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches
+    const fine = window.matchMedia?.('(any-hover: hover) and (any-pointer: fine)').matches
     let raf = 0
     const draw = () => {
       raf = 0

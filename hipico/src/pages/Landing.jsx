@@ -53,7 +53,7 @@ function useScrollEffects(root) {
     items.forEach((i) => io.observe(i))
 
     const parallax = [...el.querySelectorAll('[data-parallax]')]
-    const desktop = window.matchMedia('(hover: hover) and (min-width: 900px)')
+    const desktop = window.matchMedia('(any-hover: hover) and (min-width: 900px)')
     let raf = 0
     const move = () => {
       raf = 0

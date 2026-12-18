@@ -69,6 +69,7 @@ function StripClip({ g }) {
 export function FilmStrip() {
   const { t } = useI18n()
   const row = useRef(null)
+  const [atStart, setAtStart] = useState(true) // the strip starts at the left edge: no "back" arrow there
   const drag = useRef(null)
   const glide = useRef(0)
   const [open, setOpen] = useState(null)
@@ -135,7 +136,7 @@ export function FilmStrip() {
     <div className="sfilm">
       <ul className="sfilm__row" ref={row} aria-label={t('site.families.label')}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
-        onClickCapture={onClickCapture} onDragStart={(e) => e.preventDefault()}>
+        onClickCapture={onClickCapture} onDragStart={(e) => e.preventDefault()} onScroll={(e) => setAtStart(e.currentTarget.scrollLeft < 8)}>
         {ITEMS.map((g, i) => (
           <li key={g.src} style={{ '--ratio': g.w / g.h }}>
             <button type="button" className="sfilm__item" aria-label={t('site.gallery.open', { name: alt(g) })}
@@ -146,7 +147,7 @@ export function FilmStrip() {
           </li>
         ))}
       </ul>
-      <button type="button" className="sfilm__arrow sfilm__arrow--prev" aria-label={t('site.gallery.prev')} onClick={() => by(-1)}><SiteIcon name="arrowRight" size={22} /></button>
+      {!atStart && <button type="button" className="sfilm__arrow sfilm__arrow--prev" aria-label={t('site.gallery.prev')} onClick={() => by(-1)}><SiteIcon name="arrowRight" size={22} /></button>}
       <button type="button" className="sfilm__arrow sfilm__arrow--next" aria-label={t('site.gallery.next')} onClick={() => by(1)}><SiteIcon name="arrowRight" size={22} /></button>
       {open != null && <Lightbox items={ITEMS} start={open.i} alt={alt} onClose={() => { const f = open.from; setOpen(null); f?.focus?.() }} />}
     </div>

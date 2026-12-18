@@ -71,7 +71,7 @@
 .pcard__name a:hover { color: var(--hover-text); background-size: 100% 2px; }
 .pcard__see { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 4px; font: 700 13px/1 var(--font-head); letter-spacing: .04em; color: var(--jungle, #5E6650); opacity: 0; transition: opacity .22s ease, transform .22s ease; transform: translateX(-4px); pointer-events: none; }
 .pcard--fre .pcard__see { color: var(--bark, #68604D); }
-@media (hover: hover) {
+@media (any-hover: hover) {
   .pcard:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-up); }
   .pcard:hover .pcard__photo .pimg--alt { opacity: 1; }
   .pcard--one:hover .pcard__photo .pimg, .pcard--one:hover .pcard__photo .pph { transform: scale(1.04); }
@@ -79,7 +79,7 @@
   .pcard:hover .pcard__see { opacity: 1; transform: none; }
   .pcard .psizes { padding-right: 52px; }
 }
-@media (hover: none) {
+@media (any-hover: none) {
   .pcard { transition: transform .12s ease; }
   .pcard:active { transform: scale(.98); }
 }
