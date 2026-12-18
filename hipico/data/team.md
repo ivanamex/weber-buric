@@ -34,3 +34,4 @@ Ivana wants the team to show the caballerangos too ("conoce a nuestros caballera
 | Hector | groom | 8 horses |
 | Trino | groom | 8 horses |
 | Oscar | staff (mantenimiento) | corrales, camas, apoyo de mantenimiento; no horses |
+| Nico | staff (café del club) | runs the café; public card in Equipo (STEP-83D), photo `nico.webp` (navy shirt, on the dark horse with the painted skeleton) |
