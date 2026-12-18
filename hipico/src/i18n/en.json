@@ -46,7 +46,11 @@
     "buy": "I’m interested in buying",
     "buyMsg": "I’m interested in buying {name}",
     "lesson": "Book a lesson",
-    "lessonWith": "Book a lesson with {name}"
+    "lessonWith": "Book a lesson with {name}",
+    "photoSoon": "Photo soon",
+    "seeAll": "See all horses ({n})",
+    "byLetter": "By letter",
+    "allLetters": "All"
   },
   "common": {
     "language": "Language",
@@ -1413,7 +1417,9 @@
       "community": "Families",
       "app": "The app",
       "visit": "Visit us",
-      "enjoy": "Gallery"
+      "enjoy": "Gallery",
+      "team": "Team",
+      "horses": "Horses"
     },
     "meta": {
       "title": "Hípico Riviera Maya · Horse riding lessons in Playa del Carmen and Paamul",
@@ -1687,7 +1693,9 @@
       "therapy": "Therapy",
       "boarding": "Boarding",
       "community": "Families",
-      "app": "The app"
+      "app": "The app",
+      "team": "Team",
+      "horses": "Horses"
     },
     "boxes": {
       "camps": {

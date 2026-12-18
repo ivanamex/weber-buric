@@ -92,6 +92,14 @@ export function activate(setState, inMemory = false) {
     ]
     state = persist({ ...state, version: 10, horses: merge(state.horses, seed.horses), instructors: merge(state.instructors, seed.instructors) })
   }
+  // Demo states saved before the coat drawings: the sample horses take their real photos and coats (or none), uploads stay.
+  if (state.version < 11 && !memoryOnly) {
+    const seed = createSeed()
+    state = persist({ ...state, version: 11, horses: state.horses.map((h) => {
+      const s = byId(seed.horses, h.id)
+      return s ? { ...h, coat: s.coat, photos: [...s.photos, ...(h.photos || []).filter((p) => !p.startsWith('/img/club/') && !p.startsWith('/img/gallery/') && !s.photos.includes(p))] } : h
+    }) })
+  }
   // Demo states saved before FreeRide's catalog: add the sample piece of it once.
   if (!state.freCatalog && !memoryOnly) {
     state = persist({ ...state, freCatalog: freCatalogSeed(), settings: { freMxnFactor: FRE_DEFAULTS.factor, freDiscount: FRE_DEFAULTS.discount, freHiddenTypes: [], freLastSync: now(), freLastCount: 19, ...state.settings } })

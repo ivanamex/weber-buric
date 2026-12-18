@@ -46,7 +46,11 @@
     "buy": "Me interesa comprarlo",
     "buyMsg": "Me interesa comprar a {name}",
     "lesson": "Agenda una clase",
-    "lessonWith": "Agenda una clase con {name}"
+    "lessonWith": "Agenda una clase con {name}",
+    "photoSoon": "Foto pronto",
+    "seeAll": "Ver todos los caballos ({n})",
+    "byLetter": "Por letra",
+    "allLetters": "Todos"
   },
   "common": {
     "language": "Idioma",
@@ -1413,7 +1417,9 @@
       "community": "Familias",
       "app": "La app",
       "visit": "Visítanos",
-      "enjoy": "Galería"
+      "enjoy": "Galería",
+      "team": "Equipo",
+      "horses": "Caballos"
     },
     "meta": {
       "title": "Hípico Riviera Maya · Clases de equitación en Playa del Carmen y Paamul",
@@ -1687,7 +1693,9 @@
       "therapy": "Terapia",
       "boarding": "Pensión",
       "community": "Familias",
-      "app": "La app"
+      "app": "La app",
+      "team": "Equipo",
+      "horses": "Caballos"
     },
     "boxes": {
       "camps": {

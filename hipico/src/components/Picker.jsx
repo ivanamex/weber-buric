@@ -92,7 +92,7 @@ export function Picker({ items, value, onPick, placeholder, filter, horse, resol
       return <button key={item.id} type="button" tabIndex={-1} role="option" id={id + n} aria-selected={n === index}
         onMouseDown={(e) => e.preventDefault()} onClick={() => choose(item)}>
         {path ? <img className="staff-face" src={resolve(path)} alt="" loading="lazy" /> : <span className="staff-face"><Icon name={horse ? 'horseHead' : 'helmet'} size={22} /></span>}
-        <span className="grow"><strong>{item.name}</strong><small className="muted">{horse ? groom : item.subtitle || (item.role && t('team.' + item.role))}</small></span>
+        <span className="grow"><strong>{item.name}</strong><small className="muted">{horse ? (item.subtitle ?? groom) : item.subtitle || (item.role && t('team.' + item.role))}</small></span>
         {horse && <HorseTags horse={item} />}
       </button>
     })}

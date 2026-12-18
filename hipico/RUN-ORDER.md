@@ -4,12 +4,11 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83C**: website round 2: EQUIPO and CABALLOS in the nav, horses as a grid with search + A–Z letters, coat illustrations instead of random photos, picker shows coat · tags, sheet says "Lo cuida…", Ro = Instructor de salto
-2. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
-3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
-4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-6. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
+2. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
+3. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+4. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+5. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -32,6 +31,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-83C Website round 2 · Equipo and Caballos in the nav, horse grid with search, A–Z and tag chips, coat drawings when there is no photo, "Lo cuida…" on the sheet, Ro = Instructor de salto.
 STEP-83B Equipo y caballos · searchable pickers, management profiles with groom assignments and payroll, family rentals by availability, and public team and horse cards on the home page.
 
 STEP-83 Equipo y caballos · 64 horses, eight caballerangos, staff profiles, tags and bulk assignments in Dirección, family profiles, Escuela-only class assignments and app-only photo protection.

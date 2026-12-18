@@ -32,6 +32,12 @@ const instructors = [
   { id: 'maintenance', name: 'Oscar', role: 'staff', titleEs: 'Mantenimiento', titleEn: 'Maintenance', active: true, public: false, sort: 30 },
 ]
 
+const REAL_HORSES = {
+  Vainilla: ['Pinto', []], Suri: ['Alazán', ['suri-1']], Ziva: ['Pinto alazán', ['ziva-2', 'ziva-1']], 'Rosa Negra': ['Negra', ['rosa-negra-1']],
+  Ginto: ['Castaño oscuro', ['ginto-1', 'ginto-2']], Fabian: ['Castaño oscuro', ['fabian-1', 'fabian-2']], 'Holy Moly': ['Ruano', ['holy-moly-1']],
+  Luminous: ['Pinto alazán', []],
+}
+
 const horses = [
   { id: 'h1', name: 'Vainilla', type: 'school', birthYear: 2014, sex: 'mare', breed: 'Cuarto de milla', coat: 'Alazán', heightCm: 150, level: 'beginner', photos: ['/img/club/horse-fence.webp'] },
   { id: 'h2', name: 'Mad Hatter', type: 'school', birthYear: 2012, sex: 'gelding', breed: 'Criollo mexicano', coat: 'Tordo', heightCm: 148, level: 'beginner', photos: ['/img/club/jump-grey.webp'] },
@@ -44,7 +50,11 @@ const horses = [
   ...['Holy Moly', 'Fabian', 'Ginto', 'Mani', 'Luminous', 'Raitos', 'Chula', 'Elias'].map((name, index) => ({
     id: 'h' + (index + 9), name, type: 'school',
   })),
-].map((horse, i) => ({
+].map((horse) => {
+  // The club's real horses: only their own photos and coats (data/horses.md); no photo → the coat drawing on the website.
+  const real = REAL_HORSES[horse.name]
+  return real ? { ...horse, coat: real[0], photos: real[1].map((f) => '/img/horses/club/' + f + '.webp') } : { ...horse, coat: undefined, photos: [] }
+}).map((horse, i) => ({
   ...horse, noRent: horse.name === 'Rosa Negra', public: true, groomId: grooms[[7, 7, 5, 5, 6, 0, 2, 1, 2, 0, 1, 5, 7, 7, 7, 5][i]].id,
   tags: ['Ginto', 'Fabian'].includes(horse.name) || horse.type === 'boarded' ? ['privado']
     : horse.status === 'for_sale' ? ['venta'] : ['escuela'],
@@ -365,7 +375,7 @@ export function createSeed() {
   payments.push(...shop.payments)
 
   return {
-    version: 10,
+    version: 11,
     seededAt: new Date().toISOString(),
     session: null,
     instructors,
