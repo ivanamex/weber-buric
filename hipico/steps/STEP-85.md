@@ -2,6 +2,12 @@
 
 Ivana (17 Dec): the demo convinced Mara; now a fuller website. The home page stays as it is (the tour of the club), and each topic gets its own page that people can find on Google, share and land on.
 
+## State on 18 Dec (read before building)
+- The home page is still one page with sections: 01 Clases y precios, Qué hacemos, Competencias, Equipo, Caballos, Equinoterapia, Pensión, Familias, La app, Visítanos (`SECTIONS` in `routes.js`).
+- STEP-84 prerenders the pages listed in `routes.js`. Every new page goes there, so it gets real HTML, metadata and a sitemap entry.
+- The home's Equipo and Caballos sections stay as they are for now. STEP-86 and STEP-87 turn them into short teasers ("Conoce al equipo →", "Conoce a los caballos →") once their pages exist. So the "Quién te enseña" band below is done in those steps, not here.
+- The nav today starts with CLASES, then the sections. Replace it with the page nav below only for pages that exist; until a page is built its item keeps pointing to the home section.
+
 ## Pages (ES · EN)
 | Page | Spanish | English | Built in |
 |---|---|---|---|
@@ -31,6 +37,7 @@ This step builds the frame: routes, nav, the shared page layout, the home's link
 - The active page underlined. The language switch goes to the same page in the other language.
 
 ## Home
+- ("Quién te enseña" band: see the state note above; done in STEP-86/87.)
 - Each home section ends with a "Ver más →" link to its page (Qué hacemos → Clases, Competencias, Pensión, Equinoterapia). New home band after Competencias: **"Quién te enseña"** — the team's three cards (STEP-86's card) + "Conoce al equipo →", and a row of 4 horses (STEP-87's card) + "Conoce a los caballos →".
 - The one-page anchors keep working (`/#pension` scrolls as today) but the nav now points to pages.
 - `OLD_PAGES` in `routes.js` stop redirecting `/caballos`, `/clases`, `/pension`, `/competencias`, `/equinoterapia` to sections once their page is built; `/eventos` → `/campamentos`, `/contacto` → `/visitanos`.
