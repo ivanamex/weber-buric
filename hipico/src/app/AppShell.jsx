@@ -71,10 +71,13 @@ function useScrollMemory() {
     window.addEventListener('scroll', save, { passive: true })
     return () => window.removeEventListener('scroll', save)
   }, [location.key])
+  const lastPath = useRef(location.pathname)
   useLayoutEffect(() => {
     const y = navType === 'POP' ? scrollMemory[location.key] : null
+    const samePage = lastPath.current === location.pathname
+    lastPath.current = location.pathname
     if (y != null) requestAnimationFrame(() => window.scrollTo(0, y))
-    else window.scrollTo(0, 0)
+    else if (!samePage) window.scrollTo(0, 0) // a filter changes only the address's ?…: stay where you are
   }, [location.key, navType])
 }
 

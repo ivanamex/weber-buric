@@ -2046,3 +2046,12 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .letterbar__btn.is-on { background: var(--green); border-color: var(--green); color: #fff; }
 .list__more-btn { width: 100%; margin-top: 8px; }
 @media (max-width: 599px) { .letterbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .letterbar__btn { flex: none; } }
+.letterbar__btn:disabled { opacity: .35; cursor: default; background: transparent; }
+.letterbar__btn:disabled:hover { background: transparent; border-color: var(--border); }
+.nowrap { white-space: nowrap; }
+@media (min-width: 1024px) {
+  .desk { grid-template-columns: 196px minmax(0, 1fr); }
+  .desk__link { padding: 7px 10px; font-size: .85rem; }
+  .letterbar__btn { min-width: 30px; height: 30px; padding: 0 6px; font-size: .8rem; }
+  .letterbar { gap: 3px; }
+}

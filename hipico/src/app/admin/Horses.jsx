@@ -37,7 +37,7 @@ function SellForm({ horse, onDone }) {
 function SampleLabel({ horse }) {
   const { t } = useI18n()
   const count = horse.photos?.filter((p, i) => horse.photosPublic?.[i] !== false && !horse.hiddenPhotos?.includes(p)).length || 0
-  return horse.public && count < 2 ? <small className="muted">{t('profiles.sample')}</small> : null
+  return horse.public && count === 0 ? <small className="muted nowrap">{t('profiles.drawn')}</small> : null
 }
 
 /** Caballos: the list by status; tap a horse for its profile (basics, photos, daily ration, health). */
