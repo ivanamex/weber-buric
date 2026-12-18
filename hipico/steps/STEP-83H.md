@@ -47,3 +47,14 @@ Today it uses the large lightbox: a huge photo, a 64 px title, long single rows.
 - **Footer:** the same sticky footer as Clases ("Elegiste … · price" + **Quiero rentar** → the contact form prefilled with the chosen type).
 - **No scroll inside the panel:** at 1440×900 and 1280×720; at 390×844 it stacks.
 - Reuse the Clases lightbox's classes (`eplan`, `esum`, `efoot`) instead of new styles.
+
+## Nati in Equipo (Ivana, 18 Dec)
+- Photo: `public/img/team/club/nati.webp`, cropped from Ivana's screenshot (600×800, the jump over the green dragon fence). Swap it for the original when she sends it.
+- Migration: add an `instructors` row if missing, with these values:
+  - `name 'Nati'` (one T), `role 'instructor'`, `public true`, `sort 3` (after Emi);
+  - `title_es 'Instructora'`, `title_en 'Instructor'`;
+  - `tagline_es 'Joven, pero ya es una amazona estelar: compite y gana.'`, `tagline_en 'Young, but already a stellar rider: she competes and wins.'`;
+  - `photo '/img/team/club/nati.webp'`.
+- Demo seed: same person (seed version bump).
+- `data/team.md`: add her.
+- Name no competitions until Ivana gives them.
