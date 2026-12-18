@@ -31,3 +31,19 @@ On her touch-screen laptop, the four photo cards (Clases · Competencias · Pens
 - Demo seed: `name: 'Mara'`, with a seed version bump.
 - `data/team.md` gets the same change.
 - Photo file names (`mara-wills*.webp`) stay as they are; nobody sees them.
+
+## Renta de caballo window like the Clases window (Ivana, 18 Dec, screenshot)
+Today it uses the large lightbox: a huge photo, a 64 px title, long single rows. It should match the Clases lightbox.
+- **Size:** use the `ssheet2--classes` size. The photo is the narrower 1fr column (2fr text), as in Clases at ≤ 900 px tall.
+- **Title:** 40–48 px, with the intro line beside or under it in body size.
+- **Qué incluye:**
+  - a compact 2-column grid of ✓ items, 14–15 px, with no rule between rows;
+  - the long medicine line shortened to "Medicina preventiva (vacunas, Coggins, dientes, desparasitación, 2 consultas)".
+- **Qué no incluye:** the same compact list with ✗ items, in one column.
+- **Rental types:** three option cards like the plan cards (accent bar, icon, name, one line, price):
+  - Renta completa · "Según el caballo";
+  - Media renta · $13,500/mes · 6 meses mín.;
+  - Renta parcial · $10,500/mes · 4 meses mín.
+- **Footer:** the same sticky footer as Clases ("Elegiste … · price" + **Quiero rentar** → the contact form prefilled with the chosen type).
+- **No scroll inside the panel:** at 1440×900 and 1280×720; at 390×844 it stacks.
+- Reuse the Clases lightbox's classes (`eplan`, `esum`, `efoot`) instead of new styles.

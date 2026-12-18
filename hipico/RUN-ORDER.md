@@ -4,7 +4,7 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83H**: hero without the Saltos · Caballos · Niños pills; clear hovers on the Qué hacemos photo cards, boxes and price rows (also with reduced motion); no tag chips in the website horse grid; "Mara" without surname
+1. **STEP-83H**: hero without the Saltos · Caballos · Niños pills; clear hovers on the Qué hacemos photo cards, boxes and price rows (also with reduced motion); no tag chips in the website horse grid; "Mara" without surname; Renta de caballo window in the Clases style
 2. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
 3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
 4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
