@@ -292,7 +292,7 @@ function Boarding({ onOpen }) {
     <Sec k="boarding" rail>
       <Split side="right" media={<Clip clip={CLIPS.herd} alt={t('site.alt.paddock')} />}>
         <Kinetic id="boarding-title" text={t('site.boarding.title')} />
-        <p className="slead">{t('site.boarding.intro')}</p>
+        <p className="slead"><strong className="slead__lead">{t('site.boarding.introLead')}</strong> {t('site.boarding.intro')}</p>
         <ul className="slist">
           {['feed', 'daily', 'vet', 'farrier', 'app'].map((k) => (
             <li key={k}><SiteIcon name={{ daily: 'heart', feed: 'hay', vet: 'shield', farrier: 'horseshoe', app: 'phone' }[k]} size={22} /><span>{t(`site.boarding.care.${k}`)}</span></li>
@@ -468,7 +468,6 @@ function Prices({ onOpen, onWrite }) {
         </div>
         <div className="pask__opts">
           <a className="pask__opt c-sage" {...wa(t('site.wa.classes'))}><span className="pask__icon"><SiteIcon name="whatsapp" size={22} /></span><span><b>WhatsApp</b><small className="pask__num">{CONTACT.phone}</small></span></a>
-          <a className="pask__opt c-slate" href={CONTACT.phoneHref}><span className="pask__icon"><SiteIcon name="call" size={22} /></span><span><b>{t('site.prices.call')}</b><small className="pask__num">{CONTACT.phone.replace(/^\+52\s*/, '')}</small></span></a>
           <button type="button" className="pask__opt c-mustard" onClick={onWrite}><span className="pask__icon"><SiteIcon name="mail" size={22} /></span><span><b>{t('site.prices.write')}</b><small>{t('site.prices.writeNote')}</small></span></button>
         </div>
       </div>

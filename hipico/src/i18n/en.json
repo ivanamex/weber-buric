@@ -1614,7 +1614,7 @@
       "lead": "Equine therapy for children from age 3, with a certified equine therapist and a health professional."
     },
     "boarding": {
-      "title": "Boarding and horses for sale",
+      "title": "Horse boarding and sales",
       "panel": "Boarding",
       "care": {
         "daily": "Care and checks every day",
@@ -1625,7 +1625,8 @@
       },
       "cta": "Ask about boarding",
       "rentCta": "Horse rental",
-      "intro": "We look after your horse like our own, with special attention to feeding: our horses eat 7 times a day. It takes work and dedication, but it respects how horses naturally eat, little and often through the day, and it looks after their digestion and health."
+      "intro": "We look after your horse like our own, with special attention to feeding: our horses eat 7 times a day. It takes work and dedication, but it respects how horses naturally eat, little and often through the day, and it looks after their digestion and health.",
+      "introLead": "Already have a horse, or thinking of getting one? Here in the Riviera Maya, it has a home."
     },
     "sales": {
       "title": "Horses for sale",
@@ -2044,10 +2045,9 @@
       "planCta": "Sign up",
       "trialCta": "Book a trial class",
       "start": "Ideal to start",
-      "call": "Call",
       "trialNote": "15 to 20 min",
       "askTitle": "Questions? We answer today.",
-      "askLead": "Write to us, send a WhatsApp or give us a call.",
+      "askLead": "Send us a WhatsApp or write to us.",
       "write": "Write to us",
       "writeNote": "We reply by email",
       "buy": "Sign up"

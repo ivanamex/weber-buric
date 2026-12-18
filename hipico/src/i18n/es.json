@@ -1614,7 +1614,7 @@
       "lead": "Equinoterapia para niños desde los 3 años, con un equinoterapeuta certificado y un profesional de la salud."
     },
     "boarding": {
-      "title": "Pensión y venta de caballos",
+      "title": "Pensión para caballos y venta",
       "panel": "Pensión",
       "care": {
         "daily": "Cuidado y revisión todos los días",
@@ -1625,7 +1625,8 @@
       },
       "cta": "Preguntar por la pensión",
       "rentCta": "Renta de caballo",
-      "intro": "Cuidamos a tu caballo como al nuestro, con atención especial a su alimentación: comen 7 veces al día. Requiere trabajo y dedicación, pero respeta su forma natural de comer, en porciones pequeñas a lo largo del día, y cuida su digestión y su salud."
+      "intro": "Cuidamos a tu caballo como al nuestro, con atención especial a su alimentación: comen 7 veces al día. Requiere trabajo y dedicación, pero respeta su forma natural de comer, en porciones pequeñas a lo largo del día, y cuida su digestión y su salud.",
+      "introLead": "¿Ya tienes caballo o estás pensando en tener uno? Aquí, en la Riviera Maya, tiene su casa."
     },
     "sales": {
       "title": "Caballos en venta",
@@ -2044,10 +2045,9 @@
       "planCta": "Inscribirme",
       "trialCta": "Agenda tu clase muestra",
       "start": "Ideal para empezar",
-      "call": "Llamar",
       "trialNote": "15 a 20 min",
       "askTitle": "¿Dudas? Te contestamos hoy.",
-      "askLead": "Escríbenos, mándanos un WhatsApp o llámanos.",
+      "askLead": "Mándanos un WhatsApp o escríbenos.",
       "write": "Escríbenos",
       "writeNote": "Te respondemos por correo",
       "buy": "Apúntate"
