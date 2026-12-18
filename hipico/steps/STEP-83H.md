@@ -5,3 +5,17 @@ The hero's three pills (Saltos · Caballos · Niños) only show which clip is pl
 - Nothing else on the hero changes.
 - Remove the `site.hero.scenes.*` strings and the chip CSS.
 - Check: build, `check:hover`.
+
+## Hovers that read as hovers (Ivana, 18 Dec, screenshot of Qué hacemos)
+On her touch-screen laptop, the four photo cards (Clases · Competencias · Pensión · Estimulación temprana) and the four boxes below them show no visible hover.
+- The `any-hover` fix (0e189aa) may not have been live yet when she checked. First confirm on the live build: tell her to open it in a fresh incognito window.
+- **Photo cards (`.scard`):** today's hover is only a slow 4 % photo zoom and a turning "+", which is too subtle and is lost when Windows "Animation effects" is off. Make it clear without relying on motion:
+  - the card lifts 4 px with the deeper card shadow;
+  - the dark gradient lightens;
+  - a "Ver más →" label fades in under the text;
+  - a 2 px mustard ring appears.
+  - The zoom stays as an extra.
+  - With reduced motion: the ring, shadow and label only.
+- **Boxes (`.sbox`):** keep the color tint, and make sure it also applies with reduced motion. Today reduced motion removes the lift; the color change must stay.
+- Same treatment for the Clases y precios rows (`.prow`) and cards (`.pcol` buttons).
+- Check with Playwright in three setups: hover with a mouse; `reducedMotion: 'reduce'`; and `hasTouch` together with a mouse. `check:hover` must stay clean.
