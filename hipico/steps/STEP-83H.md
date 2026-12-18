@@ -24,3 +24,10 @@ On her touch-screen laptop, the four photo cards (Clases · Competencias · Pens
 - Remove the tag chips (Escuela · Privado · En renta · En venta) next to the horse search in `Herd` (`site/ClubProfiles.jsx`). What stays: the search and the A–Z bar.
 - The horse's own tags still show on its card and in its sheet, so visitors see there whether it is Escuela, Privado, En renta or En venta.
 - Dirección keeps its tag filters: they are for management.
+
+## Just "Mara" (Ivana, 18 Dec)
+- Show her as **Mara** everywhere: the website's Equipo, the Dirección panel, the families' Equipo, the demo, and any text or JSON-LD that says "Mara Wills".
+- Migration: `update instructors set name = 'Mara' where name = 'Mara Wills'`.
+- Demo seed: `name: 'Mara'`, with a seed version bump.
+- `data/team.md` gets the same change.
+- Photo file names (`mara-wills*.webp`) stay as they are; nobody sees them.
