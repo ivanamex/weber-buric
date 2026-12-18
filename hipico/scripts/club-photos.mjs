@@ -1,7 +1,7 @@
 import { rmSync } from 'node:fs'
 import { join } from 'node:path'
 
-export const appPhotos = ['vainilla-1', 'luminous-1', 'luminous-2'].map(name => 'img/horses/club/' + name + '.webp')
+export const appPhotos = ['luminous-1', 'luminous-2'].map(name => 'img/horses/club/' + name + '.webp')
 const excluded = [...appPhotos, 'img/horses/club/sin-nombre']
 
 // Vite copies public/ verbatim. Keep these originals out of the static deployment.

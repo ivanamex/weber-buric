@@ -34,7 +34,7 @@ Owners of private horses: Mara confirms they're fine with their horse on the web
 ## Photos
 | Horse | Slug | Photos | Notes |
 |---|---|---|---|
-| Vainilla | vainilla | vainilla-1 (app only) | White-and-light-bay pinto pony, flaxen mane and tail. Photo 1: painted with flowers for Día de Muertos, with a young rider on her: **app only, never on the public website** (a child is in it). A plain photo is still needed for the website. |
+| Vainilla | vainilla | vainilla-1 (public since 17 Dec: the rider is Zara, Ivana's daughter, and Ivana OK'd it) | White-and-light-bay pinto pony, flaxen mane and tail. Photo 1: painted with flowers for Día de Muertos, with a young rider on her: **app only, never on the public website** (a child is in it). A plain photo is still needed for the website. |
 | Suri | suri | suri-1 | Chestnut (alazán) with a wide white blaze, pink muzzle. Head and neck in profile in the paddock (public OK). |
 | Ziva | ziva | ziva-1, ziva-2 | Chestnut-and-white pinto, bald white face, one blue eye. 1: funny close-up over the stall door; 2: head over the door, door label "ZIVA" (main for the website: it shows the whole head). Public OK. |
 | Pacífico | pacifico | pacifico-1, pacifico-2 | Chestnut (alazán), head over the stall door; the door has the sign "Pacífico Azul" and four plaques (incl. "Primer lugar · Libre 1.00 · 2025" and "Segundo lugar · Libre .90 · 2025"). Two near-identical shots: one is enough on the website, the second as a placeholder until another arrives. Full name "Pacífico Azul" to confirm with Mara; the plaques can go on its page once she confirms them. Por confirmar (Mario's). |
