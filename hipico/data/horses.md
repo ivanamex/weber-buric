@@ -19,8 +19,17 @@ Every horse in the stables and the caballerango who looks after it. Names as wri
 64 horses. **Mario:** the board writes another caballerango's name next to each of his horses (Cometa → Carlos, Riskal → David, Pacífico → Hector, Darry's → Carlos, Wizard → Trino, Perla → Fran, Troya → Pepe, Kamelia → Jorgito), so others seem to be covering for him. Ivana (17 Dec): keep all eight with Mario for now. Store the cover as a note on the horse ("Lo cubre: Carlos"), not as the assignment.
 **Oscar** is on the board with no horses (corrales, camas, apoyo de mantenimiento): staff, not a caballerango of horses.
 
-## Which horses are the club's
+## Which horses are the club's (superseded 17 Dec evening, see "All horses on the website")
 The board lists every horse in the stables, school and boarded (pensión) alike. Only these 16 are confirmed by Ivana as club horses: Mad Hatter, Vainilla, Chocolate, Cacao, Lucy, Suri, Rosa Negra, Ziva, Holy Moly, Fabian, Ginto, Mani, Luminous, Raitos, Chula, Elias. **The other 48 wait for Mara** ("Por confirmar"): never public, never picked for a class, until she marks each one as the club's or a pensión horse. Signs that some are boarded: Dante's door plate reads "DANTE · CRIS" (an owner's name), and Pacífico's door carries its own competition plaques.
+
+## All horses on the website (Ivana, 17 Dec evening)
+Every horse in the stables is presented on the website and in the app, not only school horses. Each horse carries a **tag** in its own color:
+- **Escuela** (sage): rides in classes.
+- **Privado** (slate): has its own owner; never picked for a class. Known so far: **Ginto, Fabian, Ibalak** (Ivana; she said "Igbalam/Egbalam" = Ibalak on the board). Ivana also named "Equinox": no horse by that name on the board, to confirm which one.
+- **En renta** (mustard): available to rent (Mara sets the terms).
+- **En venta** (terracotta): for sale, with price or "Precio a consultar".
+A horse may have more than one (Privado + En renta). Until Mara sets it, a horse has no tag and is shown without one; it is still never picked for a class unless it is Escuela. The earlier list of 16 is not "school horses": Ginto and Fabian are private.
+Owners of private horses: Mara confirms they're fine with their horse on the website; she can hide any horse with one switch.
 
 ## Photos
 | Horse | Slug | Photos | Notes |
