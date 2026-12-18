@@ -27,12 +27,16 @@ The board lists every horse in the stables, school and boarded (pensión) alike.
 |---|---|---|---|
 | Vainilla | vainilla | vainilla-1 (app only) | White-and-light-bay pinto pony, flaxen mane and tail. Photo 1: painted with flowers for Día de Muertos, with a young rider on her: **app only, never on the public website** (a child is in it). A plain photo is still needed for the website. |
 | Suri | suri | suri-1 | Chestnut (alazán) with a wide white blaze, pink muzzle. Head and neck in profile in the paddock (public OK). |
-| Ziva | ziva | ziva-1 | Chestnut-and-white pinto, bald white face, one blue eye. Funny close-up over the stall door (public OK). |
+| Ziva | ziva | ziva-1, ziva-2 | Chestnut-and-white pinto, bald white face, one blue eye. 1: funny close-up over the stall door; 2: head over the door, door label "ZIVA" (main for the website: it shows the whole head). Public OK. |
 | Pacífico | pacifico | pacifico-1, pacifico-2 | Chestnut (alazán), head over the stall door; the door has the sign "Pacífico Azul" and four plaques (incl. "Primer lugar · Libre 1.00 · 2025" and "Segundo lugar · Libre .90 · 2025"). Two near-identical shots: one is enough on the website, the second as a placeholder until another arrives. Full name "Pacífico Azul" to confirm with Mara; the plaques can go on its page once she confirms them. Por confirmar (Mario's). |
 | Alaska | alaska | alaska-1, alaska-2, alaska-3 | Grey (tordo), dark mane. 1: funny face over the door (main), 2: whole body in the stall (second), 3: extreme nose close-up (extra, fun). Por confirmar (Hector's). |
 | Alexander | alexander | alexander-1 | Bay (castaño) with a blaze, halter, in the stall. Matched by the door label that follows it ("ALEXANDER", feeding chart). Por confirmar (Fran's). |
 | Churrito | churrito | churrito-1, churrito-2 | Bay (castaño) with a star and a pink snip, head over the door; door label "CHURRITO". Por confirmar (Pepe's). |
 | Dante | dante | dante-1 + clip `video/dante.mp4` | Bay (castaño) with a star, head over the door; plate "DANTE · CRIS" (likely boarded, owner Cris). Por confirmar (Hector's). |
+| Ginto | ginto | ginto-1, ginto-2 | Dark bay (castaño oscuro) with a star and a snip, pink nose. Matched by the door label "GINTO" photographed right after. 1: reaching for a tin on the table; 2: head over the door with a smiling man beside it (who he is: to confirm with Ivana). |
+| Cristiano | cristiano | cristiano-1 | Chestnut (alazán) with a wide blaze, close-up over the door; door label "CRISTIANO". Por confirmar (Pepe's). |
+| Cassandra | cassandra | cassandra-1, cassandra-2 | Bay (castaño), black mane, head over the door; door label "CASSANDRA". 2: a man stroking her (who he is: to confirm). Por confirmar (David's). |
+| Nylah | nylah | nylah-1, nylah-2 | Dark bay / brown, head over the door; metal door plate "Nylah". 1: front, 2: profile with the plate. Por confirmar (David's). |
 
 ## Photos without a name yet (`public/img/horses/club/sin-nombre/`)
 Ivana names them when she sees them (`data/sources/sin-nombre.jpg` has them side by side with their letters). Not used anywhere until named.
@@ -45,6 +49,14 @@ Ivana names them when she sees them (`data/sources/sin-nombre.jpg` has them side
 | D | d-1 | Chestnut with a wide irregular blaze, close to the camera in the stall |
 | E | e-1, e-2 | Black-and-white pinto (tobiano), white mane, blaze, halter, in the stall |
 | F | f-1 | Bay (castaño) with a small star, black legs, in the stall |
+| G | g-1 | Roan / grey-bay (ruano), dark mane, sawdust on its head, head over the door |
+| H | h-1 | Buckskin / dun (bayo) with a pink snip, funny nose close-up over a grey door |
+| I | i-1 | Dun with a pink snip under a fan, head through a window in a beige wall (maybe the same horse as H) |
+| J | j-1 | Bay (castaño), head over the door |
+| K | k-1 | Black (negro) with a small star, red halter, whole body in the stall |
+| L | l-1 | Bay in profile through a stall window, arena behind (maybe Ginto: taken just before Ginto's photos) |
+| M | m-1, m-2 | Bay (castaño) wearing a blue fly mask, in the stall, back and side |
+| N | n-1, n-2 | Chestnut-and-white pinto with a white tail, ridden by a child in front of the bougainvillea: **app only** (a child in it) |
 
 ## Rules for photos
 - A photo with a child in it is **app only** (`photos_public = false` for that photo): shown to families and management, never on the public website.
