@@ -9,7 +9,7 @@ import { SiteDialog } from './ServiceSheet.jsx'
 import { ContactForm } from './ContactForm.jsx'
 import { sectionId } from './routes.js'
 
-const fold = (text = '') => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+const fold = (text) => String(text ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 /** A horse without a public photo shows the drawing of its coat (never another horse's photo). */
 export function coatArt(coat) {
   const c = fold(coat)
@@ -113,7 +113,7 @@ export function ClubProfiles({ onClasses }) {
   const horses = (data?.horses || []).map((h) => ({ ...h, title: [h.coat, h.level && t('levels.' + h.level)].filter(Boolean).join(' · '),
     subtitle: h.coat || '', line: lang === 'es' ? h.bioEs : h.bioEn, drawn: !h.photos?.length,
     photos: h.photos?.length ? h.photos.slice(0, 2) : coatArt(h.coat) }))
-    .sort((a, b) => a.name.localeCompare(b.name, lang))
+    .sort((a, b) => String(a.name ?? '').localeCompare(String(b.name ?? ''), lang))
   return <>
     {!!staff.length && <section className="club-profiles" id={sectionId('team', lang)} aria-labelledby="team-title">
       <h2 className="kinetic is-in" id="team-title">{t('profiles.team')}</h2>

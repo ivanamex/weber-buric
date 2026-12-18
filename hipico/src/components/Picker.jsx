@@ -5,7 +5,7 @@ import { lockScroll } from '../lib/scrollLock.js'
 import { HorseTags } from './HorseTags.jsx'
 import { Icon } from './Icon.jsx'
 
-const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+const fold = (text) => String(text ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 
 export function Picker({ items, value, onPick, placeholder, filter, horse, resolve = (p) => p, people = [], clearable }) {
   const { t, lang } = useI18n()
@@ -22,7 +22,7 @@ export function Picker({ items, value, onPick, placeholder, filter, horse, resol
   const rank = (item) => needle ? (fold(item.name) === needle ? 0 : fold(item.name).startsWith(needle) ? 1 : 2)
     : Number(!(horse ? item.tags?.includes('escuela') : ['owner', 'instructor'].includes(item.role)))
   const rows = items.filter((item) => (!filter || filter(item)) && fold(item.name).includes(needle))
-    .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, lang))
+    .sort((a, b) => rank(a) - rank(b) || String(a.name ?? '').localeCompare(String(b.name ?? ''), lang))
   const close = () => { setOpen(false); setQuery(''); setIndex(0) }
   const show = () => {
     if (open) return
