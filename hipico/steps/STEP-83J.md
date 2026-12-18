@@ -28,3 +28,16 @@ Replace it with one warm-white contact card under the three price cards: full wi
 - **Check:**
   - Playwright with `hasTouch: true` (which reports no hover, like her laptop) must still change these buttons' style on `page.hover()`.
   - Add that profile to `check:hover`, which must pass.
+
+## 3. Pensión window (Ivana, 18 Dec, screenshot)
+- **Price:** "$9,500" is the example price from the first build (`boarding_monthly` in `prices.js` and the `prices` table). Mara never gave it.
+  - Until she does, show no price: the row reads "Pensión mensual · Pregúntanos por disponibilidad y precio", with WhatsApp.
+  - Set `boarding_monthly` to null in the database (migration) and in `prices.js`. The demo keeps its example.
+  - Every place that shows the pensión price (the Pensión section, this window, the app's Mi caballo for real data) hides the line when the price is empty. No "$0".
+- **Separators:** the list rows end with a rule, and the price row adds two more rules at the bottom. Fix it so there's no rule after the last list item and one rule above the price block only.
+- **New intro** (under the title, replacing "Tu caballo, cuidado todos los días en el club."):
+  - ES: "Cuidamos a tu caballo como al nuestro, con atención especial a su alimentación: comen 7 veces al día. Requiere trabajo y dedicación, pero respeta su forma natural de comer, en porciones pequeñas a lo largo del día, y cuida su digestión y su salud."
+  - EN: "We look after your horse like our own, with special attention to feeding: our horses eat 7 times a day. It takes work and dedication, but it respects how horses naturally eat, little and often through the day, and it looks after their digestion and health."
+  - The first list item becomes "Alimentación 7 veces al día, a la medida de tu caballo". Drop the separate "Alimentación a la medida…" line.
+  - No medical promises (no "evita cólicos"); Mara can add specifics later.
+- The same intro goes on the website's Pensión section.
