@@ -46,6 +46,7 @@ Owners of private horses: Mara confirms they're fine with their horse on the web
 | Cristiano | cristiano | cristiano-1, cristiano-2 | Chestnut (alazán) with a wide blaze; 1: close-up over the door, 2: profile with the door label "CRISTIANO". Por confirmar (Pepe's). |
 | Cassandra | cassandra | cassandra-1, cassandra-2 | Bay (castaño), black mane, head over the door; door label "CASSANDRA". 2: a man stroking her (who he is: to confirm). Por confirmar (David's). |
 | Nylah | nylah | nylah-1, nylah-2 | Dark bay / brown, head over the door; metal door plate "Nylah". 1: front, 2: profile with the plate. Ivana (17 Dec): "Mara's mare" (to confirm: Mara's own horse, so not a school horse, and on the website only if Mara wants). Por confirmar (David's). |
+| Rio | rio | rio-1, rio-2 | Bay (castaño) wearing a blue fly mask, in the stall (was unnamed M). Named by Ivana 17 Dec. **Privado**. David's. A photo without the mask would be better for the main one. |
 | Rosa Negra | rosa-negra | rosa-negra-1 | Black (negra) with a small star, red halter, whole body in the stall (was unnamed K). Named by Ivana 17 Dec. David's (board "R.N."). |
 | Tucán | tucan | tucan-1, tucan-2 | Black-and-white pinto (pinto tobiano), white mane, blaze, pink nose, halter, in the stall (was unnamed E). Named by Ivana 17 Dec; board writes "Tucan". Por confirmar (Hector's). |
 | Luminous | luminous | luminous-1, luminous-2 (both app only) | Chestnut-and-white pinto (pinto alazán), white tail, white legs; ridden by Zara in front of the bougainvillea (was unnamed N). **App only**: a child in both photos. A photo of Luminous alone is still needed for the website. Club horse (Trino's). |
@@ -72,7 +73,6 @@ Ivana names them when she sees them (`data/sources/sin-nombre.jpg` has them side
 | I | i-1 | Dun with a pink snip under a fan, head through a window in a beige wall (maybe the same horse as H) |
 | J | j-1 | Bay (castaño), head over the door |
 | L | l-1 | Bay in profile through a stall window, arena behind (maybe Ginto: taken just before Ginto's photos) |
-| M | m-1, m-2 | Bay (castaño) wearing a blue fly mask, in the stall, back and side |
 | O | o-1 | Bay (castaño) with a blaze and white socks, whole body in the stall (taken just before Cristiano's photos) |
 | P | p-1 | Dapple grey (tordo rodado), whole body in the stall (taken just after Monty's label) |
 | Q | q-1, q-2 | Chestnut, funny nose close-ups over the door (maybe Finidi: taken just before his photo) |
