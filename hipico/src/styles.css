@@ -2017,3 +2017,32 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
   .photos__add:hover { background: var(--hover-soft); border-color: var(--hover-line); color: var(--ink); }
   .photos__remove:hover { background: var(--ink); box-shadow: 0 0 0 2px var(--mustard); }
 }
+
+/* STEP-83F: photos in Dirección are thumbnails (a tap opens the full photo) */
+.staff-thumbs { display: flex; flex-wrap: wrap; gap: 12px; }
+.staff-thumbs a { display: block; border-radius: 12px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.staff-thumbs a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--hover-line), 0 8px 20px rgba(51,53,42,.14); }
+.staff-thumbs img { display: block; width: 128px; height: 160px; object-fit: cover; }
+
+/* STEP-83F: a narrower, grouped management sidebar */
+@media (min-width: 1024px) {
+  .desk { grid-template-columns: 216px minmax(0, 1fr); }
+  .desk__side { gap: 6px; padding: 16px 10px 12px; }
+  .desk__nav { gap: 1px; }
+  .desk__link { gap: 10px; padding: 8px 10px; font-size: .88rem; }
+  .desk__group { margin: 12px 10px 4px; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
+  .desk__group:first-child { margin-top: 2px; }
+  .desk.is-small .desk__group { display: block; height: 1px; margin: 8px 12px; padding: 0; overflow: hidden; font-size: 0; background: rgba(255, 255, 255, .14); }
+  /* tables: names and labels on one line, a little tighter */
+  .dtable th { padding: 10px 12px; letter-spacing: .04em; }
+  .dtable td { padding: 10px 12px; }
+  .dtable td:first-child { white-space: nowrap; }
+}
+
+/* STEP-83F: A–Z bar and "Ver todos" under long lists in Dirección */
+.letterbar { display: flex; flex-wrap: wrap; gap: 4px; }
+.letterbar__btn { min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s; }
+.letterbar__btn:hover { background: var(--hover-soft); border-color: var(--hover-line); }
+.letterbar__btn.is-on { background: var(--green); border-color: var(--green); color: #fff; }
+.list__more-btn { width: 100%; margin-top: 8px; }
+@media (max-width: 599px) { .letterbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .letterbar__btn { flex: none; } }

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useBase } from '../Backend.jsx'
 import { PersonPicker } from '../../components/Picker.jsx'
+import { LetterBar, firstLetter } from '../../components/Letters.jsx'
 import { useState } from 'react'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useStore, saveInstructor, uploadTeamPhoto, teamPhotoUrl } from '../../data/store.js'
@@ -10,7 +11,7 @@ import { SaveBar, Sheet, useFormState, useDiscardGuard } from '../../components/
 import { DataTable, useDesktop, useDeskAction, useDeskSearch } from '../../components/Desk.jsx'
 import { useSave } from './useSave.js'
 
-const roles = ['owner', 'instructor', 'groom', 'staff']
+const roles = ['owner', 'instructor', 'groom', 'staff', 'office']
 const disciplines = ['jumping', 'dressage', 'basics', 'ponies', 'therapy']
 const empty = { name: '', role: 'instructor', active: true, public: false, disciplines: [] }
 
@@ -94,8 +95,10 @@ export default function Team() {
   const base = useBase()
   const navigate = useNavigate()
   const [filter, setFilter] = useState('all')
+  const [letter, setLetter] = useState(null)
+  const [all, setAll] = useState(false)
   const open = (person) => navigate(base + '/direccion/equipo/' + person.id)
-  const rows = instructors.filter((i) => filter === 'all' || (filter === 'teachers' ? ['owner','instructor'].includes(i.role) : i.role === filter)).filter((i) => !q || i.name.toLowerCase().includes(q)).sort((a, b) => (a.sort ?? 100) - (b.sort ?? 100))
+  const rows = instructors.filter((i) => filter === 'all' || (filter === 'teachers' ? ['owner','instructor'].includes(i.role) : filter === 'staff' ? ['staff','office'].includes(i.role) : i.role === filter)).filter((i) => !q || i.name.toLowerCase().includes(q)).filter((i) => !letter || firstLetter(i.name) === letter).sort((a, b) => (a.sort ?? 100) - (b.sort ?? 100))
   const add = () => edit(empty)
   useDeskAction({ label: t('team.add'), icon: 'plus', onClick: add }, [t])
   const yes = (value) => t(value ? 'horseProfile.yes' : 'horseProfile.no')
@@ -113,15 +116,17 @@ export default function Team() {
         {t(({ all: 'desk.all', teachers: 'profiles.teachers', groom: 'stable.grooms', staff: 'team.staff' })[key])}
       </button>)}
     </div>
+    <LetterBar names={instructors.map((i) => i.name)} value={letter} onChange={setLetter} />
     {desktop ? <DataTable rows={rows} columns={columns} onRow={open} selected={editing?.id} /> : <>
       <button className="btn btn--primary" onClick={add}>{t('team.add')}</button>
       <div className="card">
-        {rows.map((i) => <button key={i.id} className="staff-row list__row" onClick={() => open(i)}>
+        {(all ? rows : rows.slice(0, 12)).map((i) => <button key={i.id} className="staff-row list__row" onClick={() => open(i)}>
           <Portrait path={i.photo} />
           <span><strong>{i.name}</strong><br />{[columns[1].value(i), columns[2].value(i)].filter(Boolean).join(' · ')}
             <br /><small>{columns.slice(3).map((c) => c.label + ' ' + c.value(i)).join(' · ')}</small>
           </span>
         </button>)}
+        {!all && rows.length > 12 && <button type="button" className="btn btn--outline btn--sm list__more-btn" onClick={() => setAll(true)}>{t('desk.seeAll', { n: rows.length })}</button>}
       </div>
     </>}
     {editing && <Editor person={editing} close={() => edit(null)} />}

@@ -100,6 +100,15 @@ export function activate(setState, inMemory = false) {
       return s ? { ...h, coat: s.coat, photos: [...s.photos, ...(h.photos || []).filter((p) => !p.startsWith('/img/club/') && !p.startsWith('/img/gallery/') && !s.photos.includes(p))] } : h
     }) })
   }
+  // Demo states saved before the real team: the club's own people replace the invented ones (classes and payroll follow).
+  if (state.version < 12 && !memoryOnly) {
+    const seed = createSeed()
+    const ids = new Set(seed.instructors.map((i) => i.id))
+    const added = state.instructors.filter((i) => !ids.has(i.id) && !['i3', 'i5'].includes(i.id) && !/^i\d$/.test(i.id))
+    state = persist({ ...state, version: 12, instructors: [...seed.instructors, ...added],
+      slots: state.slots.map((sl) => ({ ...sl, instructorId: sl.instructorId === 'i3' ? 'i1' : sl.instructorId === 'i5' ? 'i4' : sl.instructorId })),
+      employees: seed.employees, salaryPayments: seed.salaryPayments })
+  }
   // Demo states saved before FreeRide's catalog: add the sample piece of it once.
   if (!state.freCatalog && !memoryOnly) {
     state = persist({ ...state, freCatalog: freCatalogSeed(), settings: { freMxnFactor: FRE_DEFAULTS.factor, freDiscount: FRE_DEFAULTS.discount, freHiddenTypes: [], freLastSync: now(), freLastCount: 19, ...state.settings } })
@@ -776,6 +785,7 @@ function saveHorse(h) {
       birthYear: h.birthYear === '' || h.birthYear == null ? null : Number(h.birthYear),
       sex: h.sex || null, coat: h.coat?.trim() || null,
       heightCm: h.heightCm === '' || h.heightCm == null ? null : Number(h.heightCm),
+      weightKg: h.weightKg === '' || h.weightKg == null ? null : Number(h.weightKg),
       photos: existing?.photos || [], // photos change only through upload / remove
     }
     if (existing) { Object.assign(existing, row); return { ok: true, id: existing.id } }

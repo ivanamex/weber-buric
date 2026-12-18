@@ -211,7 +211,8 @@
     "web": "En la página",
     "add": "Agregar integrante",
     "photo": "Retrato",
-    "photoRiding": "Montando"
+    "photoRiding": "Montando",
+    "office": "Oficina"
   },
   "disciplines": {
     "therapy": "Equinoterapia",
@@ -879,7 +880,12 @@
     "copyPreview_one": "Se copiará 1 clase.",
     "copyBtn_one": "Copiar 1 clase",
     "copied_one": "1 clase copiada",
-    "gridTaken": "{n} de {cap} lugares"
+    "gridTaken": "{n} de {cap} lugares",
+    "presets": "Horarios del club",
+    "preset": {
+      "morning": "Mañana",
+      "afternoon": "Tarde"
+    }
   },
   "install": {
     "iphone": "Descargar para iPhone",
@@ -1239,7 +1245,8 @@
     "ownerViewTitle": "Así lo ve {name}",
     "yes": "Sí",
     "no": "No",
-    "rationsDay_one": "1 ración al día"
+    "rationsDay_one": "1 ración al día",
+    "weight": "Peso (kg)"
   },
   "demoBar": {
     "label": "Barra de la demo",
@@ -1395,7 +1402,15 @@
     "status": "Estado",
     "filters": "Filtros",
     "crumbAdmin": "Dirección",
-    "back": "Volver"
+    "back": "Volver",
+    "groups": {
+      "day": "Día a día",
+      "club": "Club",
+      "money": "Dinero",
+      "web": "Web",
+      "settings": "Ajustes"
+    },
+    "seeAll": "Ver todos ({n})"
   },
   "site": {
     "appButton": "App del club",
@@ -1641,7 +1656,8 @@
     },
     "footer": {
       "place": "Paamul, Riviera Maya",
-      "download": "Descargar la app"
+      "download": "Descargar la app",
+      "admin": "Acceso del club"
     },
     "learn": {
       "title": "Aprende a montar",

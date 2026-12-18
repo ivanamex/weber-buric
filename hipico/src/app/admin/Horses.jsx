@@ -1,4 +1,5 @@
 import { HorsePicker } from '../../components/Picker.jsx'
+import { LetterBar, firstLetter } from '../../components/Letters.jsx'
 import { horsePhotoUrl } from '../../data/store.js'
 import { StableTools } from './Stable.jsx'
 import { HorseTags } from '../../components/HorseTags.jsx'
@@ -103,7 +104,8 @@ export default function HorsesView() {
   const [ids, setIds] = useState([])
   const groom = params.get('caballerango')
   const tag = params.get('etiqueta')
-  const matches = (h) => (!groom || h.groomId === groom) &&
+  const letter = params.get('letra')
+  const matches = (h) => (!groom || h.groomId === groom) && (!letter || firstLetter(h.name) === letter) &&
     (!tag || (tag === 'none' ? !h.tags?.length : h.tags?.includes(tag)))
   const change = (key, value) => {
     const next = new URLSearchParams(params)
@@ -123,11 +125,13 @@ export default function HorsesView() {
     <HorsePicker items={s.horses} people={s.instructors} resolve={horsePhotoUrl} placeholder={t('profiles.searchAll', { n: s.horses.length })}
       onPick={(h) => navigate(base + '/direccion/caballos/' + h.id, { state: { from: { label: t('schedule.horses') } } })} />
     <StableTools params={params} change={change} ids={ids} clear={() => setIds([])} />
+    <LetterBar names={s.horses.map((h) => h.name)} value={letter} onChange={(l) => change('letra', l)} />
     <List matches={matches} select={select} />
   </>
 }
 
 function HorsesList({ matches, select }) {
+  const [open, setOpen] = useState({})
   const { pathname, search } = useLocation()
   const { t, fmtMoney } = useI18n()
   const s = useStore()
@@ -137,10 +141,11 @@ function HorsesList({ matches, select }) {
   const statuses = ['school', 'boarded', ...(sales ? ['for_sale'] : []), 'retired']
   const groups = [...statuses, 'sold'].map((st) => ({ st, list: s.horses.filter(matches).filter((h) => horseStatus(h) === st) }))
     .filter((g) => g.list.length || ['school', 'boarded'].includes(g.st))
+    .map((g) => ({ ...g, all: g.list.length, list: open[g.st] ? g.list : g.list.slice(0, 12) }))
   const due = healthDueSoon(s, 14)
   return (
     <>
-      {groups.map(({ st, list }) => (
+      {groups.map(({ st, list, all }) => (
         <div key={st} className="card">
           <p className="card__label">{t(`horses.group.${st}`)}</p>
           <ul className="list">
@@ -177,6 +182,7 @@ function HorsesList({ matches, select }) {
             })}
             {list.length === 0 && <li className="list__row small muted">{t('schedule.noHorses')}</li>}
           </ul>
+          {all > list.length && <button type="button" className="btn btn--outline btn--sm list__more-btn" onClick={() => setOpen({ ...open, [st]: true })}>{t('desk.seeAll', { n: all })}</button>}
         </div>
       ))}
       <Link to={`${base}/direccion/caballos/nuevo`} className="btn btn--outline btn--sm btn--block"><Icon name="plus" size={16} /> {t('schedule.addHorse')}</Link>

@@ -211,7 +211,8 @@
     "web": "On website",
     "add": "Add team member",
     "photo": "Portrait",
-    "photoRiding": "Riding"
+    "photoRiding": "Riding",
+    "office": "Office"
   },
   "disciplines": {
     "therapy": "Equine therapy",
@@ -879,7 +880,12 @@
     "copyPreview_one": "1 class will be copied.",
     "copyBtn_one": "Copy 1 class",
     "copied_one": "1 class copied",
-    "gridTaken": "{n} of {cap} spots"
+    "gridTaken": "{n} of {cap} spots",
+    "presets": "Club times",
+    "preset": {
+      "morning": "Morning",
+      "afternoon": "Afternoon"
+    }
   },
   "install": {
     "iphone": "Download for iPhone",
@@ -1239,7 +1245,8 @@
     "ownerViewTitle": "What {name} sees",
     "yes": "Yes",
     "no": "No",
-    "rationsDay_one": "1 ration a day"
+    "rationsDay_one": "1 ration a day",
+    "weight": "Weight (kg)"
   },
   "demoBar": {
     "label": "Demo bar",
@@ -1395,7 +1402,15 @@
     "status": "Status",
     "filters": "Filters",
     "crumbAdmin": "Management",
-    "back": "Back"
+    "back": "Back",
+    "groups": {
+      "day": "Day to day",
+      "club": "Club",
+      "money": "Money",
+      "web": "Website",
+      "settings": "Settings"
+    },
+    "seeAll": "See all ({n})"
   },
   "site": {
     "appButton": "Club app",
@@ -1641,7 +1656,8 @@
     },
     "footer": {
       "place": "Paamul, Riviera Maya",
-      "download": "Get the app"
+      "download": "Get the app",
+      "admin": "Club staff"
     },
     "learn": {
       "title": "Learn to ride",

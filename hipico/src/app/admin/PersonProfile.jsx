@@ -87,7 +87,7 @@ export default function PersonProfile() {
   return <div className="page">
     {back}
     <SectionTitle action={button('photos')}>{t('horses.photos')}</SectionTitle>
-    {photos.length ? <div className="staff-pair staff-gallery">{photos.map((photo) => <img key={photo} alt={p.name} src={teamPhotoUrl(photo)} />)}</div> : <Portrait />}
+    {photos.length ? <div className="staff-thumbs">{photos.map((photo) => <a key={photo} href={teamPhotoUrl(photo)} target="_blank" rel="noreferrer"><img alt={p.name} src={teamPhotoUrl(photo)} /></a>)}</div> : <Portrait />}
     <div className="row between staff-title"><h1 className="page__title">{p.name}</h1>{button('details')}</div>
     <p>{[...new Set([t('team.' + p.role), lang === 'es' ? p.titleEs : p.titleEn, disciplineLabels(p, t)].filter(Boolean))].join(' · ')}</p>
     <p>{lang === 'es' ? p.bioEs : p.bioEn}</p>

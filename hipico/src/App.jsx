@@ -44,6 +44,7 @@ export default function App() {
           {oldPages('en')}
         </Route>
         <Route path="/descargar" element={<DownloadPage />} />
+        <Route path="/admin" element={<Navigate to="/app/direccion" replace />} />
         <Route path="/app/*" element={<Backend mode={LIVE_CONFIGURED ? 'live' : 'demo'} base="/app" />} />
         <Route path="/demo/*" element={<Backend mode="demo" base="/demo" />} />
         <Route path="/vista/*" element={<Backend mode="preview" base="/vista" />} />

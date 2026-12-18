@@ -402,7 +402,7 @@ const saveHorse = (h) => {
     sale_price: numOrNull(h.salePrice), age: numOrNull(h.age), breed: h.breed?.trim() || null, level: h.level || null,
     public: h.public, bio_es: h.bioEs || null, bio_en: h.bioEn || null,
     description: h.description?.trim() || null,
-    birth_year: numOrNull(h.birthYear), sex: h.sex || null, coat: h.coat?.trim() || null, height_cm: numOrNull(h.heightCm),
+    birth_year: numOrNull(h.birthYear), sex: h.sex || null, coat: h.coat?.trim() || null, height_cm: numOrNull(h.heightCm), weight_kg: numOrNull(h.weightKg),
   })
 }
 async function saveHorseCare({ horseId, feed = [], feedTimes, rationsPerDay, supplements, notes }) {

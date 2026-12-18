@@ -9,25 +9,25 @@ import { freCatalogSeed, wishlistsSeed } from './freSeed.js'
 
 export const DEMO_FAMILY_ID = 'f1'
 
-function member(id, name, specialty, years, bioEs, bioEn) {
-  const owner = id === 'i4'
-  return {
-    ...(['i1', 'i2'].includes(id) && { employeeId: 'e' + id.slice(1) }),
-    ...(owner && { photo: '/img/team/club/mara-wills.webp', photoRiding: '/img/team/club/mara-wills-podium.webp' }),
-    id, name, specialty, years, bioEs, bioEn, sort: owner ? 0 : Number(id.slice(1)), active: true, public: true, disciplines: [specialty],
-    role: owner ? 'owner' : 'instructor', titleEs: owner ? 'Fundadora · Hípico Riviera Maya' : id === 'i2' ? 'Instructor' : 'Instructora',
-    titleEn: owner ? 'Founder · Hípico Riviera Maya' : 'Instructor',
-  }
-}
 const grooms = ['Carlos', 'Pepe', 'David', 'Mario', 'Fran', 'Jorgito', 'Hector', 'Trino'].map((name, i) => ({
   id: 'g' + i, name, role: 'groom', titleEs: 'Caballerango', titleEn: 'Groom', active: true, public: false, sort: 10 + i,
 }))
+// The club's real team (data/team.md, live database): never invented people, also in the demo.
+const person = (id, name, role, sort, titleEs, titleEn, taglineEs, taglineEn, photo, photoRiding) => ({
+  id, name, role, sort, titleEs, titleEn, taglineEs, taglineEn, bioEs: taglineEs, bioEn: taglineEn, photo, photoRiding, active: true, public: true, disciplines: [],
+})
 const instructors = [
-  member('i4', 'Mara Wills', 'jumping', 20, 'Compite y comparte su pasión por el salto.', 'She competes and shares her love of jumping.'),
-  member('i1', 'Mariana López', 'dressage', 12, 'Trabaja el ritmo al paso y al trote.', 'She teaches rhythm at the walk and trot.'),
-  member('i2', 'Diego Ramírez', 'jumping', 9, 'Guía a cada jinete en sus primeros recorridos.', 'He guides riders through their first courses.'),
-  member('i3', 'Sofía Castillo', 'basics', 7, 'Ayuda a los niños a montar con confianza.', 'She helps children ride with confidence.'),
-  member('i5', 'Ana Torres', 'basics', 6, 'Enseña a mantener el equilibrio en la silla.', 'She teaches balance in the saddle.'),
+  person('i4', 'Mara Wills', 'owner', 0, 'Fundadora · Hípico Riviera Maya', 'Founder · Hípico Riviera Maya',
+    'La gran amazona del club: compite, sube al podio y te contagia las ganas de llegar ahí.', "The club's grand horsewoman: she competes, reaches the podium, and makes you want to get there too.",
+    '/img/team/club/mara-wills.webp', '/img/team/club/mara-wills-podium.webp'),
+  person('i2', 'Ro', 'instructor', 1, 'Instructor de salto', 'Show jumping instructor',
+    'Si quieres saltar más alto, es con él.', "If you want to jump higher, he's your coach.", '/img/team/club/ro.webp', '/img/team/club/ro-riding.webp'),
+  person('i1', 'Emi', 'instructor', 2, 'Instructora', 'Instructor',
+    'Estricta en la pista, por eso tus bases quedan firmes; su sonrisa llega cuando lo haces bien.', 'Strict in the arena, which is why your basics stick; her smile comes when you get it right.',
+    '/img/team/club/emi.webp', '/img/team/club/emi-candid.webp'),
+  person('nico', 'Nico', 'staff', 5, 'Café del club', 'Club café',
+    'Gracias a él nadie se queda con hambre ni con sed. Su café es donde el club se junta a platicar.', 'Thanks to him, nobody goes hungry or thirsty. His café is where the club gathers to talk.',
+    '/img/team/club/nico.webp', null),
   ...grooms,
   { id: 'maintenance', name: 'Oscar', role: 'staff', titleEs: 'Mantenimiento', titleEn: 'Maintenance', active: true, public: false, sort: 30 },
 ]
@@ -140,24 +140,24 @@ const S = (id, weekday, time, discipline, level, instructorId, arena, capacity) 
   ({ id, weekday, time, duration: 60, discipline, level, instructorId, arena, capacity })
 const CAP = { beginner: 3, intermediate: 4, advanced: 3 }
 const slots = [
-  S('s1', 0, '10:00', 'basics', 'beginner', 'i3', 'covered', CAP.beginner),
+  S('s1', 0, '10:00', 'basics', 'beginner', 'i1', 'covered', CAP.beginner),
   S('s2', 0, '11:00', 'dressage', 'intermediate', 'i1', 'main', CAP.intermediate),
   S('s3', 0, '12:00', 'jumping', 'advanced', 'i2', 'jumping', CAP.advanced),
-  S('s4', 2, '16:00', 'basics', 'beginner', 'i3', 'covered', CAP.beginner),
+  S('s4', 2, '16:00', 'basics', 'beginner', 'i1', 'covered', CAP.beginner),
   S('s5', 2, '17:00', 'jumping', 'intermediate', 'i2', 'jumping', CAP.intermediate),
   S('s6', 2, '18:00', 'dressage', 'advanced', 'i1', 'main', CAP.advanced),
-  S('s7', 3, '16:00', 'basics', 'beginner', 'i3', 'covered', CAP.beginner),
+  S('s7', 3, '16:00', 'basics', 'beginner', 'i1', 'covered', CAP.beginner),
   S('s8', 3, '17:00', 'dressage', 'intermediate', 'i1', 'main', CAP.intermediate),
   S('s9', 3, '18:00', 'jumping', 'advanced', 'i4', 'jumping', CAP.advanced),
-  S('s10', 4, '16:00', 'basics', 'beginner', 'i5', 'covered', CAP.beginner),
+  S('s10', 4, '16:00', 'basics', 'beginner', 'i4', 'covered', CAP.beginner),
   S('s11', 4, '17:00', 'jumping', 'intermediate', 'i2', 'jumping', CAP.intermediate),
   S('s12', 4, '18:00', 'dressage', 'advanced', 'i1', 'main', CAP.advanced),
-  S('s13', 5, '16:00', 'basics', 'beginner', 'i3', 'covered', CAP.beginner),
+  S('s13', 5, '16:00', 'basics', 'beginner', 'i1', 'covered', CAP.beginner),
   S('s14', 5, '17:00', 'dressage', 'intermediate', 'i1', 'main', CAP.intermediate),
   S('s15', 5, '18:00', 'jumping', 'advanced', 'i2', 'jumping', CAP.advanced),
-  S('s16', 6, '09:00', 'ponies', 'beginner', 'i3', 'covered', CAP.beginner),
+  S('s16', 6, '09:00', 'ponies', 'beginner', 'i1', 'covered', CAP.beginner),
   S('s17', 6, '10:00', 'jumping', 'intermediate', 'i2', 'jumping', CAP.intermediate),
-  S('s18', 6, '10:00', 'basics', 'beginner', 'i3', 'main', CAP.beginner),
+  S('s18', 6, '10:00', 'basics', 'beginner', 'i1', 'main', CAP.beginner),
   S('s19', 6, '11:00', 'dressage', 'advanced', 'i1', 'main', CAP.advanced),
   S('s20', 6, '12:00', 'jumping', 'advanced', 'i2', 'jumping', CAP.advanced),
 ]
@@ -182,17 +182,14 @@ function ownerSample(today) {
   const nextHalf = day <= 15 ? `${month}-15` : monthEnd(month)
   const lastHalf = day > 15 ? `${month}-15` : lastMonthEnd
   return {
+    // Sample payroll: no real person with a made-up salary (Ivana, 18 Dec), rows named by role.
     employees: [
-      { id: 'e1', name: 'Mariana López', role: 'instructor', salary: 9000, frequency: 'quincenal', nextPayDate: nextHalf, active: true, workingDays: 'L–V' },
-      { id: 'e2', name: 'Diego Ramírez', role: 'instructor', salary: 8500, frequency: 'quincenal', nextPayDate: nextHalf, active: true, workingDays: 'Ma–S' },
-      { id: 'e3', name: 'Pedro Canul', role: 'groom', salary: 7200, frequency: 'mensual', nextPayDate: monthEnd(month), active: true, workingDays: 'L–S' },
-      { id: 'e4', name: 'Rosa Pech', role: 'office', salary: 6800, frequency: 'mensual', nextPayDate: monthEnd(month), active: true, workingDays: 'L–V' },
+      { id: 'e1', name: 'Instructor · ejemplo', role: 'instructor', salary: 9000, frequency: 'quincenal', nextPayDate: nextHalf, active: true, workingDays: 'Ma–D' },
+      { id: 'e3', name: 'Caballerango · ejemplo', role: 'groom', salary: 7200, frequency: 'mensual', nextPayDate: monthEnd(month), active: true, workingDays: 'L–S' },
     ],
     salaryPayments: [
       { id: 'sp1', employeeId: 'e1', paidOn: lastHalf, amount: 9000, method: 'transfer' },
-      { id: 'sp2', employeeId: 'e2', paidOn: lastHalf, amount: 8500, method: 'transfer' },
       { id: 'sp3', employeeId: 'e3', paidOn: lastMonthEnd, amount: 7200, method: 'cash' },
-      { id: 'sp4', employeeId: 'e4', paidOn: lastMonthEnd, amount: 6800, method: 'transfer' },
     ],
     expenseCategories: ['Alimento', 'Veterinario', 'Herrero', 'Renta', 'Servicios', 'Otros'].map((name, i) => ({ id: `ec${i + 1}`, name, active: true })),
     expenses: [
@@ -375,7 +372,7 @@ export function createSeed() {
   payments.push(...shop.payments)
 
   return {
-    version: 11,
+    version: 12,
     seededAt: new Date().toISOString(),
     session: null,
     instructors,

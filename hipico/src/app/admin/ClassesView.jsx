@@ -97,6 +97,9 @@ function ClassFields({ f, set, idPrefix, withTime = false }) {
   )
 }
 
+// The club's usual class times (Ivana, 18 Dec): one tap adds the morning or the afternoon block.
+const CLUB_TIMES = [{ key: 'morning', times: ['07:00', '08:00', '09:00'] }, { key: 'afternoon', times: ['16:00', '17:00'] }]
+
 /** "+ Nueva clase": several days and times in one go, valid from a date (and until one, or with no end). */
 function BulkForm({ preset, onDone }) {
   const { t, fmtDate, fmtTime } = useI18n()
@@ -155,6 +158,15 @@ function BulkForm({ preset, onDone }) {
         </div>
       </div>
       <div className="field"><span>{t('schedule.times')}</span>
+        <div className="row gap-sm wrap" role="group" aria-label={t('schedule.presets')}>
+          {CLUB_TIMES.map((g) => {
+            const on = g.times.every((x) => f.times.includes(x))
+            return <button key={g.key} type="button" className={`chip ${on ? 'is-active' : ''}`} aria-pressed={on}
+              onClick={() => set({ times: on ? (f.times.filter((x) => !g.times.includes(x)).length ? f.times.filter((x) => !g.times.includes(x)) : f.times) : [...new Set([...f.times, ...g.times])].sort() })}>
+              {t(`schedule.preset.${g.key}`)} · {g.times.map((x) => Number(x.slice(0, 2))).join(' · ')}
+            </button>
+          })}
+        </div>
         <div className="row gap-sm wrap">
           {f.times.map((x) => (
             <span key={x} className="timechip">{fmtTime(x)}

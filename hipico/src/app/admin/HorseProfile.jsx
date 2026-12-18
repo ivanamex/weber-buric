@@ -145,6 +145,9 @@ function BasicsForm({ horse, onDone, onCancel, onDirty }) {
         <label className="field"><span>{t('horseProfile.height')}</span>
           <input className="input" type="number" inputMode="numeric" min={60} max={220} value={f.heightCm ?? ''} onChange={(e) => set({ heightCm: e.target.value })} />
         </label>
+        <label className="field"><span>{t('horseProfile.weight')}</span>
+          <input className="input" type="number" inputMode="numeric" min={50} max={1200} value={f.weightKg ?? ''} onChange={(e) => set({ weightKg: e.target.value })} />
+        </label>
         {(f.status === 'school' || f.status === 'for_sale') && (
           <label className="field"><span>{t('horses.level')}</span>
             <select className="input" value={f.level || ''} onChange={(e) => set({ level: e.target.value })}>
@@ -355,7 +358,7 @@ export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
   const facts = [
     age != null ? t('horses.years', { n: age }) : null,
     horse.sex ? t(`horseProfile.sexes.${horse.sex}`) : null,
-    horse.breed, horse.coat, horse.heightCm ? `${horse.heightCm} cm` : null,
+    horse.breed, horse.coat, horse.heightCm ? `${horse.heightCm} cm` : null, horse.weightKg ? `${horse.weightKg} kg` : null,
   ].filter(Boolean)
   const editLink = (section) => editable && edit !== section && (
     <button type="button" className="link" onClick={() => open(section)}>{t('more.profile.edit')}</button>
@@ -368,6 +371,7 @@ export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
     horse.breed && [t('horses.breed'), horse.breed],
     horse.coat && [t('horseProfile.coat'), horse.coat],
     horse.heightCm && [t('horseProfile.height'), `${horse.heightCm}`],
+    horse.weightKg && [t('horseProfile.weight'), `${horse.weightKg}`],
     (status === 'for_sale' || horse.tags?.includes('venta')) && horse.salePrice && [t('horses.salePrice'), fmtMoney(horse.salePrice)],
     (status === 'school' || status === 'for_sale') && [t('horses.inClasses'), t(horse.active === false || !horse.tags?.includes('escuela') ? 'horseProfile.no' : 'horseProfile.yes')],
   ].filter(Boolean)

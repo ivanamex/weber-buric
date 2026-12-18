@@ -40,6 +40,14 @@ Never a full list of 64 as the first thing on screen.
 - Horse profile: **Peso (kg)**: `horses.weight_kg`, optional, in Datos and on the profile.
 - Horario → Nueva clase: time presets as chips: **Mañana 7 · 8 · 9** and **Tarde 16 · 17**, all toggled with one tap, still editable.
 
+## 6. Look (Ivana, 18 Dec, screenshot of Nómina)
+- Sidebar narrower (it takes ~340 px of a 1920 screen): 248 px wide, 44 px rows.
+- Tables fit the page: compact header labels, names on one line, no sideways scroll at 1440 for Nómina, Caballos, Familias, Cobros.
+- Photos in Dirección are thumbnails (Equipo cards and profiles: round 48–64 px in lists, max 160 px in a profile), never full size.
+
+## 7. The demo uses the real team too
+`/demo` shows Mara, Ro, Emi, Nico and the 8 caballerangos and real horses, never invented people. Nómina in the demo: no real person with a made-up salary; two sample rows named by role ("Instructor · ejemplo", "Caballerango · ejemplo"). Bump the seed version so saved demos refresh.
+
 ## Check
 - Live: no invented names anywhere in Dirección.
 - `/admin` signs in.

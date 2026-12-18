@@ -30,18 +30,23 @@ const TABS = {
 }
 // Management on a big screen: a sidebar with every section.
 const SIDEBAR = [
+  { group: 'day' },
   { to: 'direccion', icon: 'chart', label: 'tabs.summary', end: true },
   { to: 'direccion/hoy', icon: 'helmet', label: 'tabs.today' },
   { to: 'direccion/horario', icon: 'calendar', label: 'tabs.schedule', match: (p, q) => p.endsWith('/horario') && q.get('vista') !== 'caballos' && q.get('vista') !== 'instructores' },
-  { to: 'direccion/cobros', icon: 'receipt', label: 'tabs.payments', badge: 'review' },
-  { to: 'direccion/familias', icon: 'family', label: 'tabs.families' },
-  { to: 'direccion/mensajes', icon: 'mail', label: 'messages.title', badge: 'messages' },
-  { to: 'direccion/tienda', icon: 'hanger', label: 'shop.nav', badge: 'shop', module: 'moduleShop' },
+  { group: 'club' },
   { to: 'direccion/caballos', icon: 'horseHead', label: 'schedule.horses', match: (p, q) => p.endsWith('/caballos') || p.includes('/caballos/') || (p.endsWith('/horario') && q.get('vista') === 'caballos') },
   { to: 'direccion/equipo', icon: 'users', label: 'team.heading' },
+  { to: 'direccion/familias', icon: 'family', label: 'tabs.families' },
+  { group: 'money' },
+  { to: 'direccion/cobros', icon: 'receipt', label: 'tabs.payments', badge: 'review' },
   { to: 'direccion/nomina', icon: 'users', label: 'payroll.title', module: 'modulePayroll' },
   { to: 'direccion/rentabilidad', icon: 'trophy', label: 'profit.title', module: 'moduleProfit' },
   { to: 'direccion/reportes', icon: 'book', label: 'tabs.reports' },
+  { group: 'web' },
+  { to: 'direccion/mensajes', icon: 'mail', label: 'messages.title', badge: 'messages' },
+  { to: 'direccion/tienda', icon: 'hanger', label: 'shop.nav', badge: 'shop', module: 'moduleShop' },
+  { group: 'settings' },
   { to: 'direccion/ajustes', icon: 'plan', label: 'modules.title' },
 ]
 /** The top bar's title for the page on screen. */
@@ -120,7 +125,7 @@ function DeskShell({ onLogout, toReview, demoBar }) {
   }, [])
   const ctx = useMemo(() => ({ desk: true, query, setQuery, setAction, setSearchable }), [query])
   const q = new URLSearchParams(search)
-  const items = SIDEBAR.filter((i) => !i.module || moduleOn(s, i.module))
+  const items = SIDEBAR.filter((i) => !i.module || moduleOn(s, i.module)).filter((i, n, all) => !i.group || (all[n + 1] && !all[n + 1].group)) // a group label only with items under it
   const badges = { review: toReview, messages: newMessages(s), shop: newOrders(s).length + newWishlists(s).length } // counts shown on the sidebar icons
   const actions = [].concat(action || []) // a page may offer one main action or a few (the last one is the main one)
   const horseId = pathname.match(/\/caballos\/([^/]+)$/)?.[1]
@@ -134,6 +139,7 @@ function DeskShell({ onLogout, toReview, demoBar }) {
           <Link to={`${base}/direccion`} className="desk__brand applogo" aria-label={t('site.homeLabel')}><Logo light compact /></Link>
           <nav className="desk__nav">
             {items.map((i) => {
+              if (i.group) return <p key={i.group} className="desk__group desk__label">{t(`desk.groups.${i.group}`)}</p>
               const active = i.match ? i.match(pathname, q) : undefined
               return (
                 <NavLink key={i.to} to={`${base}/${i.to}`} end={i.end} title={t(i.label)}
@@ -177,7 +183,7 @@ function DeskShell({ onLogout, toReview, demoBar }) {
             ))}
           </header>
           <main className="desk__content">
-            <InstallPrompt />
+            {/* no "add to home screen" card on a computer: it belongs on phones */}
             <Outlet context={{ riders: [], riderId: null, setRiderId: () => {} }} />
           </main>
         </div>

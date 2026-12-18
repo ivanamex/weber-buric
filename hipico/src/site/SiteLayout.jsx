@@ -317,7 +317,7 @@ function SiteFooter() {
       </div>
       <div className="scontainer sfooter__legal">
         <span>© {new Date().getFullYear()} Hípico Riviera Maya · {t('site.footer.place')}</span>
-        <span className="sfooter__links"><Link to="/descargar">{t('site.footer.download')}</Link><Link to="/app">{t('landing.signIn')}</Link></span>
+        <span className="sfooter__links"><Link to="/descargar">{t('site.footer.download')}</Link><Link to="/app">{t('landing.signIn')}</Link><Link to="/admin">{t('site.footer.admin')}</Link></span>
       </div>
     </footer>
   )

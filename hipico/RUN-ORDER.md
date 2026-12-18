@@ -4,12 +4,11 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83F**: back office in order: delete invented instructors/classes/test charges, `/admin` door from the website, grouped sidebar, pickers + A–Z instead of long lists, Oficina role, horse weight, time presets
-2. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
-3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
-4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-6. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
+2. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
+3. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+4. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+5. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -33,6 +32,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-83F Back office in order · invented people/classes/test charges deleted, /admin, grouped narrower sidebar, A–Z + first 12 in Caballos/Equipo, Oficina, horse weight, Mañana/Tarde presets, thumbnails, demo with the real team.
 STEP-83E Mara's 2027 prices on the website · Plan mensual (3,200/5,500/7,900 + inscripción, Más popular), Paquetes, Clases individuales, Renta de caballo; no "Mejor precio".
 STEP-83D Nico in Equipo · Café del club, photo, after the instructors.
 STEP-83C Website round 2 · Equipo and Caballos in the nav, horse grid with search, A–Z and tag chips, coat drawings when there is no photo, "Lo cuida…" on the sheet, Ro = Instructor de salto.
