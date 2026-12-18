@@ -57,11 +57,11 @@ export function SiteDialog({ photo, alt, position, labelledBy, onClose, children
 export function ServiceSheet({ service, onClose }) {
   const { t, fmtMoney } = useI18n()
   const data = useSiteData()
-  const [writing, setWriting] = useState(false)
+  const [writing, setWriting] = useState(false) // false | true | a ready message
   const [back, setBack] = useState(false) // coming back from the form: the text slides in from the left
-  const write = () => { setWriting(true); setBack(true) }
+  const write = (msg = true) => { setWriting(msg); setBack(true) }
   // "Más información": WhatsApp with a ready message, or the contact form. The same pair in every lightbox.
-  const info = <InfoPills waText={t(`site.wa.${{ classes: 'classes', competitions: 'competitions', boarding: 'boarding', early: 'early' }[service.key] || 'general'}`)} onMessage={() => write()} />
+  const info = <InfoPills waText={t(`site.wa.${{ classes: 'classes', competitions: 'competitions', boarding: 'boarding', early: 'early', rent: 'rent' }[service.key] || 'general'}`)} onMessage={() => write()} />
 
   const price = (n) => (n > 0 ? fmtMoney(n) : t('site.sheet.ask'))
   const Row = ({ name, note, value }) => (
@@ -71,7 +71,7 @@ export function ServiceSheet({ service, onClose }) {
   let body
   if (service.key === 'classes') {
     body = (
-      <Enroll data={data} />
+      <Enroll data={data} onWrite={write} />
     )
   } else if (service.key === 'boarding') {
     body = (
@@ -84,6 +84,26 @@ export function ServiceSheet({ service, onClose }) {
         {data?.prices?.boarding_monthly > 0 && (
           <ul className="ssheet2__rows"><Row name={t('site.sheet.boarding.monthly')} note={t('site.sheet.boarding.monthlyNote')} value={fmtMoney(data.prices.boarding_monthly)} /></ul>
         )}
+        {info}
+      </>
+    )
+  } else if (service.key === 'rent') {
+    const r = (k) => t(`site.sheet.rent.${k}`)
+    const month = (n) => (n > 0 ? t('site.sheet.rent.perMonth', { price: fmtMoney(n) }) : t('site.sheet.ask'))
+    body = (
+      <>
+        <h3 className="ssheet2__sub">{r('incTitle')}</h3>
+        <ul className="slist">{[0, 1, 2, 3, 4, 5].map((i) => <li key={i}><SiteIcon name="check" size={22} /><span>{r(`inc.${i}`)}</span></li>)}</ul>
+        <h3 className="ssheet2__sub">{r('excTitle')}</h3>
+        <ul className="slist slist--no">{[0, 1, 2].map((i) => <li key={i}><SiteIcon name="x" size={22} /><span>{r(`exc.${i}`)}</span></li>)}</ul>
+        <h3 className="ssheet2__sub">{r('typesTitle')}</h3>
+        <ul className="ssheet2__rows">
+          <Row name={r('full')} note={`${r('fullNote')} · ${r('fullHow')}`} value={r('fullPrice')} />
+          <Row name={r('half')} note={r('halfNote')} value={month(data?.prices?.rent_half)} />
+          <Row name={r('partial')} note={r('partialNote')} value={month(data?.prices?.rent_partial)} />
+        </ul>
+        <p className="small muted">{r('note')}</p>
+        <div className="ssheet2__ctas"><button type="button" className="sbtn sbtn--deep" onClick={() => write(r('cta'))}><span className="sbtn__in">{r('cta')}</span></button></div>
         {info}
       </>
     )
@@ -105,7 +125,7 @@ export function ServiceSheet({ service, onClose }) {
     <SiteDialog photo={service.photo} alt={service.alt} position={service.position} labelledBy="ssheet2-title" onClose={onClose} variant={service.key === 'classes' ? 'classes' : null}>
       {writing ? (
         <div key="form" className="ssheet2__body ssheet2__body--in">
-          <ContactForm service={service.key} titleId="ssheet2-title" onBack={() => setWriting(false)} />
+          <ContactForm service={service.key} prefill={typeof writing === 'string' ? writing : null} titleId="ssheet2-title" onBack={() => setWriting(false)} />
         </div>
       ) : (
         <div key="info" className={`ssheet2__body ${service.key === 'classes' ? 'ssheet2__body--enroll' : ''} ${back ? 'ssheet2__body--back' : ''}`}>

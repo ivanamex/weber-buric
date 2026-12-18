@@ -273,7 +273,7 @@ function Therapy() {
 }
 
 /** Pensión y caballos, as it was: the care list, the button, horses for sale; the herd clip right. */
-function Boarding() {
+function Boarding({ onOpen }) {
   const { t, lang } = useI18n()
   const data = useSiteData()
   const horses = data?.sales || []
@@ -286,7 +286,10 @@ function Boarding() {
             <li key={k}><SiteIcon name={{ daily: 'heart', feed: 'hay', vet: 'shield', farrier: 'horseshoe', app: 'phone' }[k]} size={22} /><span>{t(`site.boarding.care.${k}`)}</span></li>
           ))}
         </ul>
-        <a className="sbtn sbtn--deep" {...wa(t('site.wa.boarding'))}><span className="sbtn__in">{t('site.boarding.cta')}</span></a>
+        <div className="ssheet2__ctas">
+          <a className="sbtn sbtn--deep" {...wa(t('site.wa.boarding'))}><span className="sbtn__in">{t('site.boarding.cta')}</span></a>
+          <button type="button" className="sbtn sbtn--line" onClick={() => onOpen({ key: 'rent', photo: SERVICE_PHOTOS.rent, alt: t('site.sheet.rent.title'), position: SERVICE_PHOTOS.rent.position })}><span className="sbtn__in">{t('site.boarding.rentCta')}</span></button>
+        </div>
         <div className="ssales" id={sectionId('sales', lang)}>
           {horses.length > 0 && (
             <ul className="shorses" aria-label={t('site.sales.title')}>
@@ -393,7 +396,7 @@ export default function OnePage() {
       <Competitions onOpen={setSheet} />
       <ClubProfiles onClasses={() => setSheet({ key: 'classes', photo: classes, alt: t('site.alt.' + classes.alt), position: classes.position })} />
       <Therapy />
-      <Boarding />
+      <Boarding onOpen={setSheet} />
       <Families />
       <TheApp />
       <Visit onWrite={() => setWriting(true)} />

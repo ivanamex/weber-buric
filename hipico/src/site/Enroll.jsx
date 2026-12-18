@@ -28,10 +28,15 @@ const familyRef = (contact) => { const last = nameCase(contact).split(/\s+/).fil
  * of the footer's button checks the details, creates the family, rider and charge, and pays, uploads or saves the
  * spot. The footer stays at the bottom of the sheet: what was chosen on the left, the one main button on the right.
  */
-export function Enroll({ data }) {
+// Mara's packages as printed on her 2027 flyer (price per class and saving vs. a single class): shown, never worked out.
+const PACKS = [{ n: 5, per: 900, save: 50 }, { n: 10, per: 850, save: 100 }, { n: 15, per: 800, save: 150 }, { n: 20, per: 750, save: 200 }]
+const ONLINE = ['trial', 'single'] // paid on the website; the rest goes to a message for now
+
+export function Enroll({ data, onWrite }) {
   const { t, fmtMoney, fmtDate, lang } = useI18n()
   const [step, setStep] = useState('pick') // pick → details → done
-  const [tab, setTab] = useState('plan') // plan | single
+  const [tab, setTab] = useState('plan') // plan | packs | single
+  const [packN, setPackN] = useState(20)
   const [planN, setPlanN] = useState(null) // null = the best price per class (12 today)
   const [single, setSingle] = useState('trial')
   const [f, setF] = useState({ rider: '', age: '', contact: '', phone: '', email: '', start: todayKey(), website: '' })
@@ -62,15 +67,17 @@ export function Enroll({ data }) {
   const singles = [
     { key: 'trial', name: t('site.enroll.trialName'), note: t('site.enroll.trialNote'), amount: prices.class_trial },
     { key: 'single', name: t('site.enroll.singleName'), note: t('site.enroll.singleNote'), amount: prices.class_single },
+    { key: 'intro', name: t('site.enroll.introName'), note: t('site.enroll.introNote'), amount: prices.class_intro },
+    { key: 'private', name: t('site.enroll.privateName'), note: t('site.enroll.privateNote'), amount: prices.class_private },
   ]
+  const pack = PACKS.find((p) => p.n === packN) || PACKS[PACKS.length - 1]
   const option = tab === 'plan' ? String(plan.classes) : single
   const chosen = tab === 'plan'
     ? { name: t('site.sheet.classes.plan', { n: plan.classes }), amount: plan.price }
-    : singles.find((o) => o.key === single)
+    : tab === 'packs' ? { name: t('site.enroll.packName', { n: pack.n }), amount: prices[`pack_${pack.n}`] }
+      : singles.find((o) => o.key === single)
+  const online = tab === 'plan' || (tab === 'single' && ONLINE.includes(single))
   const isClass = tab === 'single'
-  // The price per class and the saving against a single class, from the live prices.
-  const each = plan.price > 0 ? plan.price / plan.classes : 0
-  const saving = each > 0 && prices.class_single > 0 ? Math.round((1 - each / prices.class_single) * 100) : 0
   const summary = `${chosen?.name} · ${price(chosen?.amount)}`
   const arrow = <span className="efoot__arrow" aria-hidden="true">→</span>
   const mode = cardMode({ demo: SITE_DEMO, ...card })
@@ -158,9 +165,9 @@ export function Enroll({ data }) {
       <>
         <div className="enroll enroll--pick" ref={top}>
           <div className="etabs" role="tablist" aria-label={t('site.sheet.classes.title')}>
-            {['plan', 'single'].map((k) => (
+            {['plan', 'packs', 'single'].map((k) => (
               <button key={k} type="button" role="tab" aria-selected={tab === k} className={`etab ${tab === k ? 'is-on' : ''}`} onClick={() => setTab(k)}>
-                {t(k === 'plan' ? 'site.enroll.tabPlan' : 'site.enroll.tabSingle')}
+                {t({ plan: 'site.enroll.tabPlan', packs: 'site.enroll.tabPacks', single: 'site.enroll.tabSingle' }[k])}
               </button>
             ))}
           </div>
@@ -170,7 +177,7 @@ export function Enroll({ data }) {
               <div className="eplans" role="radiogroup" aria-labelledby="enroll-howmany">
                 {plans.map((p) => {
                   const look = planLook(p.classes)
-                  const fact = planFact(p.classes, best)
+                  const fact = planFact(p.classes)
                   return (
                     <button key={p.classes} type="button" role="radio" aria-checked={plan.classes === p.classes} className={`eplan c-${look.color} ${plan.classes === p.classes ? 'is-on' : ''}`} onClick={() => setPlanN(p.classes)}>
                       <span className="eplan__icon" aria-hidden="true"><SiteIcon name={look.icon} size={24} /></span>
@@ -198,11 +205,41 @@ export function Enroll({ data }) {
                   ))}
                 </div>
                 <div className="esum__price">
-                  <b>{price(plan.price)}</b>
-                  {each > 0 && <span>{t('site.enroll.perClass', { price: fmtMoney(Math.round(each)) })}</span>}
-                  {saving > 0 && <em className="esum__save">{t('site.enroll.save', { pct: saving })}</em>}
+                  <b>{price(plan.price)}{plan.price > 0 && <small>{t('site.enroll.perMonth')}</small>}</b>
+                  {prices.enrollment_yearly > 0 && <span>{t('site.enroll.enrollFee', { price: fmtMoney(prices.enrollment_yearly) })}</span>}
                 </div>
               </div>
+              <Rules title={t('site.enroll.rulesTitle')} n={5} k="site.enroll.planRules" />
+            </div>
+          ) : tab === 'packs' ? (
+            <div className="epane" role="tabpanel">
+              <p className="elabel" id="enroll-packs">{t('site.enroll.packsLabel')}</p>
+              <div className="eplans eplans--4" role="radiogroup" aria-labelledby="enroll-packs">
+                {PACKS.map((p, i) => {
+                  const look = planLook([4, 8, 12, 12][i])
+                  return (
+                    <button key={p.n} type="button" role="radio" aria-checked={pack.n === p.n} className={`eplan c-${['slate', 'sage', 'plum', 'mustard'][i]} ${pack.n === p.n ? 'is-on' : ''}`} onClick={() => setPackN(p.n)}>
+                      <span className="eplan__icon" aria-hidden="true"><SiteIcon name={i === 2 ? 'jump' : look.icon} size={24} /></span>
+                      <b>{p.n}</b>
+                      <span className="eplan__line"><span>{t('site.enroll.packLine', { per: fmtMoney(p.per), save: fmtMoney(p.save) })}</span></span>
+                    </button>
+                  )
+                })}
+              </div>
+              <div className="esum">
+                <div className="esum__text">
+                  <div>
+                    <p className="esum__title">{t('site.enroll.packName', { n: pack.n })}</p>
+                    <ul className="esum__list">
+                      <li>{t('site.enroll.packLine1')}</li>
+                      <li>{t('site.enroll.packLine2')}</li>
+                      <li>{t('site.enroll.packLine3')}</li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="esum__price"><b>{price(chosen?.amount)}</b></div>
+              </div>
+              <p className="small muted epack__note">{t('site.enroll.packNote')}</p>
             </div>
           ) : (
             <div className="epane" role="tabpanel">
@@ -220,7 +257,9 @@ export function Enroll({ data }) {
           )}
         </div>
         <EnrollFoot label={t('site.enroll.youChose')} what={summary}>
-          <button type="button" className="sbtn sbtn--deep efoot__btn" onClick={() => setStep('details')}>{t('site.enroll.continue')} {arrow}</button>
+          {online
+            ? <button type="button" className="sbtn sbtn--deep efoot__btn" onClick={() => setStep('details')}>{t('site.enroll.continue')} {arrow}</button>
+            : <button type="button" className="sbtn sbtn--deep efoot__btn" onClick={() => onWrite?.(t('site.enroll.wantMsg', { what: summary }))}>{t('site.enroll.want')} {arrow}</button>}
         </EnrollFoot>
       </>
     )
@@ -298,6 +337,17 @@ export function Enroll({ data }) {
       </div>
       {order?.start && !isClass && <p className="small muted">{fmtDate(order.start)}</p>}
     </div>
+  )
+}
+
+/** A short "Cómo funciona" list that opens on demand, so the choice itself never scrolls. */
+function Rules({ title, n, k }) {
+  const { t } = useI18n()
+  return (
+    <details className="erules">
+      <summary>{title}</summary>
+      <ol>{Array.from({ length: n }, (_, i) => <li key={i}>{t(`${k}.${i}`)}</li>)}</ol>
+    </details>
   )
 }
 

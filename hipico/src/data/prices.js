@@ -4,9 +4,9 @@
 export const CURRENCY = 'MXN'
 
 export const PLANS = [
-  { classes: 4, price: 2900 },
-  { classes: 8, price: 4900 },
-  { classes: 12, price: 6900 },
+  { classes: 4, price: 3200 },
+  { classes: 8, price: 5500 },
+  { classes: 12, price: 7900 },
 ]
 export const planPrice = (classes) => PLANS.find((p) => p.classes === classes)?.price ?? 0
 
@@ -18,8 +18,11 @@ export const RENTAL_HOURS = [1, 2]
 export const CAMP = { price: 12500, deposit: 3000 }
 
 // Classes outside the packages: Clase muestra (one per rider), Clase suelta (no plan), Clase adicional (plan used up)
-export const CLASS_PRICES = { trial: 500, single: 750, extra: 750 }
+export const CLASS_PRICES = { trial: 250, single: 950, extra: 950 }
 export const CLASS_KINDS = ['trial', 'single', 'extra']
+
+// Mara's 2027 list (data/prices-2027.md): shown on the website; packages and rentals are not sold in the app yet.
+export const SITE_PRICES = { enrollment_yearly: 2500, class_intro: 1250, class_private: 1600, pack_5: 4500, pack_10: 8500, pack_15: 12000, pack_20: 15000, rent_partial: 10500, rent_half: 13500 }
 
 // "Desde" prices for quote-based services
 export const FROM_PRICES = {

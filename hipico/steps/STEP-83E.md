@@ -14,7 +14,7 @@ Source: `data/prices-2027.md` (her two flyers + her rental text). Print her numb
 3. **Clases individuales**: Clase muestra $250 (15 a 20 min, tag "Ideal para empezar"), Clase suelta $950, Experiencia de iniciación $1,250 (1 hora), Clase privada $1,600 (1 hora). Muestra and Suelta pay online as today; Iniciación and Privada → contact / WhatsApp prefilled.
 
 ## Renta de caballo (new lightbox, `ServiceSheet`)
-Opened from the Pensión section ("Renta de caballo" button) and from a horse's sheet ("Quiero rentarlo"). Content = Mara's text without emojis/asterisks: intro · Qué incluye · Qué no incluye · three type cards (Renta completa "Precio según el caballo", 6 meses mínimo · Media renta $13,500/mes, 6 meses · Renta parcial $10,500/mes, 4 clases por semana, 4 meses mínimo (her newest text; the flyer said 3, change if Mara says so)) · the closing note. Main button "Quiero rentar un caballo" → contact / WhatsApp.
+Opened from the Pensión section ("Renta de caballo" button). A horse's sheet keeps "Quiero rentarlo" → the contact form with the horse's name (more useful than the general sheet). Content = Mara's text without emojis/asterisks: intro · Qué incluye · Qué no incluye · three type cards (Renta completa "Precio según el caballo", 6 meses mínimo · Media renta $13,500/mes, 6 meses · Renta parcial $10,500/mes, 4 clases por semana, 4 meses mínimo (her newest text; the flyer said 3, change if Mara says so)) · the closing note. Main button "Quiero rentar un caballo" → contact / WhatsApp.
 
 ## App
 Mi plan / Cambiar plan: no "Mejor precio" fact; 12 preselected with "Más popular". Prices come from the table. Packages, the yearly fee and rentals as charges in the app = a later step (not this one).

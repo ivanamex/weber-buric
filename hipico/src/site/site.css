@@ -979,3 +979,20 @@
 @media (prefers-reduced-motion:reduce) {
   .club-tile, .club-tile * { transition: none !important; transform: none !important; }
 }
+
+/* STEP-83E: packages tab (4 cards), the monthly price, "Cómo funciona", the rental sheet */
+.eplans--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 860px) { .eplans--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.eplans--4 .eplan span { white-space: normal; }
+.esum__price b small { margin-left: 2px; font-size: 16px; font-weight: 700; color: var(--bark); }
+.erules { margin-top: 10px; font-size: 13px; color: var(--bark); }
+.erules summary { cursor: pointer; width: fit-content; font-weight: 600; color: #5E6650; transition: color .2s; }
+.erules summary:hover { color: var(--hover-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.erules ol { margin: 8px 0 0; padding-left: 20px; line-height: 1.5; }
+.epack__note { margin: 10px 0 0; }
+.ssheet2__sub { margin: 18px 0 6px; font-family: var(--site-font); font-stretch: 72%; font-weight: 800; font-size: 20px; color: var(--ink); }
+.slist--no svg { color: #B5704F; }
+@media (max-width: 599px) {
+  .etabs { display: flex; justify-self: stretch; min-width: 0; }
+  .etab { flex: 1 1 0; min-width: 0; padding: 0 8px; font-size: 14px; white-space: normal; line-height: 1.15; }
+}

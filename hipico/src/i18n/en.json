@@ -1440,7 +1440,8 @@
       "pony": "Hi, I'd like to save a spot at the next Pony Friday.",
       "horses": "Hi, I'd like to ask about the horses available.",
       "horse": "Hi, I'm interested in {name}, the horse for sale.",
-      "classes": "Hi, I'd like information about riding lessons."
+      "classes": "Hi, I'd like information about riding lessons.",
+      "rent": "Hi, I'm interested in renting a horse."
     },
     "alt": {
       "hero": "A horse with a white blaze looks into the camera",
@@ -1572,7 +1573,8 @@
         "farrier": "Farrier on schedule",
         "app": "See your horse in the app: its ration, its health and this month's boarding"
       },
-      "cta": "Ask about boarding"
+      "cta": "Ask about boarding",
+      "rentCta": "Horse rental"
     },
     "sales": {
       "title": "Horses for sale",
@@ -1767,6 +1769,37 @@
       },
       "shop": {
         "title": "Shop"
+      },
+      "rent": {
+        "title": "Horse rental",
+        "text": "Live the experience of having your own horse without buying one: the horse is yours alone for classes and competitions, you get to know it deeply and you grow together as a pair.",
+        "incTitle": "What's included",
+        "inc": {
+          "0": "Classes at set times (depending on the plan)",
+          "1": "The horse only for you at competitions",
+          "2": "The horse's keep: boarding, feed and shavings",
+          "3": "Shoeing",
+          "4": "Preventive care: vaccines, Coggins every 6 months, teeth floating once a year, deworming and 2 general vet visits",
+          "5": "Tack on loan: saddle, girth, saddle pad, half pad and bridles"
+        },
+        "excTitle": "Not included",
+        "exc": {
+          "0": "Making up cancelled or missed classes",
+          "1": "Vet costs beyond preventive care (paid by the rider; on a shared horse, split in proportion)",
+          "2": "A replacement horse after an injury or vet care"
+        },
+        "typesTitle": "Rental types",
+        "full": "Full rental",
+        "fullNote": "One rider, daily classes · 6 months minimum",
+        "fullPrice": "Depends on the horse",
+        "fullHow": "Keep + classes + 3% of the horse's value",
+        "half": "Half rental",
+        "halfNote": "Shared by 2 riders, daily classes at set times · 6 months minimum",
+        "partial": "Part rental",
+        "partialNote": "A more advanced horse, shared with other riders, 4 classes a week · 4 months minimum",
+        "note": "In every plan, cancelled or missed classes are not made up, the same as for owners.",
+        "cta": "I want to rent a horse",
+        "perMonth": "{price}/month"
       }
     },
     "families": {
@@ -1859,18 +1892,18 @@
       "clubBtn": "Hold my spot",
       "clubDone": "Your spot is held. Pay at the club's office; once the club records it, it shows as Paid in the app.",
       "tabPlan": "Monthly plan",
-      "tabSingle": "No plan",
+      "tabSingle": "Single classes",
       "howMany": "How many classes a month?",
       "perWeek": "{n} a week",
       "planLine1": "{n} a week, you pick the day and time in the app",
-      "planLine2": "Date to date",
-      "planLine3": "Cancel in time and the class comes back",
+      "planLine2": "Paid in the first 5 days of the month",
+      "planLine3": "Cancel 12 hours ahead and the class is made up",
       "save": "You save {pct}% vs. a single class",
       "singleLabel": "One class, no plan",
       "trialName": "Trial class",
-      "trialNote": "To get to know the club · one per rider",
+      "trialNote": "15 to 20 min · ideal to start",
       "singleName": "Single class",
-      "singleNote": "Whenever you want, no plan",
+      "singleNote": "One class, no plan",
       "youChose": "You chose",
       "chooseHow": "Choose how to pay",
       "needReceipt": "Upload your receipt or choose “I'll upload it later from the app”.",
@@ -1881,7 +1914,31 @@
       "refLabel": "Reference",
       "paidDone": "We got your card payment. Thank you!",
       "cardPendingDone": "Mercado Pago is reviewing your payment; we'll email you as soon as it's confirmed.",
-      "emailMore": "you'll sign in to the app with it"
+      "emailMore": "you'll sign in to the app with it",
+      "tabPacks": "Packages",
+      "perMonth": "/month",
+      "enrollFee": "+ {price} yearly enrollment",
+      "rulesTitle": "How it works",
+      "planRules": {
+        "0": "The monthly fee is paid in the first 5 days of the month.",
+        "1": "The club makes up classes in the same month or the next; the fee and the payment date stay the same.",
+        "2": "To make up a class, cancel at least 12 hours ahead, except force majeure or bad weather.",
+        "3": "Holiday months are paid in full; the classes can be made up later.",
+        "4": "The yearly enrollment is paid in January; joining mid-year, you pay the proportional part."
+      },
+      "packsLabel": "How many classes?",
+      "packName": "{n}-class package",
+      "packLine": "{per} a class · you save {save}",
+      "packLine1": "No enrollment fee, no fixed schedule",
+      "packLine2": "The whole family can share it",
+      "packLine3": "Use it within 6 months",
+      "packNote": "A booked class counts unless you cancel 12 hours ahead, force majeure or bad weather.",
+      "want": "I want it",
+      "wantMsg": "I'm interested in: {what}",
+      "introName": "Intro experience",
+      "introNote": "1 hour",
+      "privateName": "Private class",
+      "privateNote": "1 hour"
     },
     "pay": {
       "received": {
@@ -2041,7 +2098,7 @@
     "start": "To get started",
     "steady": "Steady progress",
     "more": "To progress faster",
-    "best": "Best price per class"
+    "popular": "Most popular"
   },
   "promoteDemo": {
     "section": "Opening the app",

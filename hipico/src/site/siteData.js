@@ -31,7 +31,7 @@ async function fromDatabase() {
 }
 
 async function fromDemo() {
-  const [{ createSeed }, { PLANS, CLASS_PRICES, BOARDING_MONTHLY }] = await Promise.all([import('../data/seed.js'), import('../data/prices.js')])
+  const [{ createSeed }, { PLANS, CLASS_PRICES, BOARDING_MONTHLY, SITE_PRICES }] = await Promise.all([import('../data/seed.js'), import('../data/prices.js')])
   const s = createSeed()
   const today = todayKey()
   return {
@@ -42,7 +42,7 @@ async function fromDemo() {
     })),
     prices: {
       ...Object.fromEntries(PLANS.map((p) => [`plan_${p.classes}`, p.price])),
-      class_trial: CLASS_PRICES.trial, class_single: CLASS_PRICES.single, boarding_monthly: BOARDING_MONTHLY,
+      class_trial: CLASS_PRICES.trial, class_single: CLASS_PRICES.single, boarding_monthly: BOARDING_MONTHLY, ...SITE_PRICES,
     },
     events: (s.events || []).filter((e) => e.active !== false && e.endDate >= today),
     sales: s.horses.filter((h) => h.status === 'for_sale').map((h) => ({

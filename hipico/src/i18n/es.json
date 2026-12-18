@@ -1440,7 +1440,8 @@
       "pony": "Hola, quiero apartar lugar en el próximo Pony Friday.",
       "horses": "Hola, quiero preguntar por los caballos disponibles.",
       "horse": "Hola, me interesa el caballo {name} que está en venta.",
-      "classes": "Hola, quiero información sobre las clases de equitación."
+      "classes": "Hola, quiero información sobre las clases de equitación.",
+      "rent": "Hola, me interesa rentar un caballo."
     },
     "alt": {
       "hero": "Un caballo alazán con cordón blanco mira de cerca",
@@ -1572,7 +1573,8 @@
         "farrier": "Herrado a tiempo",
         "app": "En la app ves su ración, su salud y el pago de la pensión"
       },
-      "cta": "Preguntar por la pensión"
+      "cta": "Preguntar por la pensión",
+      "rentCta": "Renta de caballo"
     },
     "sales": {
       "title": "Caballos en venta",
@@ -1767,6 +1769,37 @@
       },
       "shop": {
         "title": "Tienda"
+      },
+      "rent": {
+        "title": "Renta de caballo",
+        "text": "Vive la experiencia de tener caballo propio sin comprarlo: el caballo es exclusivo para tus clases y competencias, lo conoces a fondo y evolucionan juntos como binomio.",
+        "incTitle": "Qué incluye",
+        "inc": {
+          "0": "Clases en horario establecido (según la modalidad)",
+          "1": "Exclusividad en competencias",
+          "2": "Manutención del caballo: pensión, alimentación y viruta",
+          "3": "Herraje",
+          "4": "Medicina preventiva: vacunas, Coggins cada 6 meses, limado de molares una vez al año, desparasitaciones y 2 consultas veterinarias generales",
+          "5": "Préstamo de equipo: albardón, cincho, mantilla, pad y bridas"
+        },
+        "excTitle": "Qué no incluye",
+        "exc": {
+          "0": "Reposición de clases canceladas o no asistidas",
+          "1": "Gastos veterinarios fuera de la medicina preventiva (los paga el jinete; si el caballo es compartido, se dividen en proporción)",
+          "2": "Reposición del caballo por lesión o cuidados veterinarios"
+        },
+        "typesTitle": "Tipos de renta",
+        "full": "Renta completa",
+        "fullNote": "Un solo jinete, clases diarias · mínimo 6 meses",
+        "fullPrice": "Según el caballo",
+        "fullHow": "Manutención + clases + 3 % del valor del caballo",
+        "half": "Media renta",
+        "halfNote": "Compartido entre 2 jinetes, clases diarias en horario establecido · mínimo 6 meses",
+        "partial": "Renta parcial",
+        "partialNote": "Caballo más avanzado, compartido con otros jinetes, 4 clases por semana · mínimo 4 meses",
+        "note": "En todas las modalidades, las clases canceladas o no asistidas no se reponen, igual que con los propietarios.",
+        "cta": "Quiero rentar un caballo",
+        "perMonth": "{price}/mes"
       }
     },
     "families": {
@@ -1859,18 +1892,18 @@
       "clubBtn": "Apartar mi lugar",
       "clubDone": "Tu lugar está apartado. Paga en la oficina del club; cuando el club lo registre, lo verás como Pagado en la app.",
       "tabPlan": "Plan mensual",
-      "tabSingle": "Sin plan",
+      "tabSingle": "Clases individuales",
       "howMany": "¿Cuántas clases al mes?",
       "perWeek": "{n} por semana",
       "planLine1": "{n} por semana, eliges día y hora en la app",
-      "planLine2": "De fecha a fecha",
-      "planLine3": "Si cancelas a tiempo, la clase regresa",
+      "planLine2": "Pagas en los primeros 5 días del mes",
+      "planLine3": "Si cancelas con 12 horas, la clase se repone",
       "save": "Ahorras {pct}% vs. clase suelta",
       "singleLabel": "Una clase, sin plan",
       "trialName": "Clase muestra",
-      "trialNote": "Para conocer el club · una por jinete",
+      "trialNote": "15 a 20 min · ideal para empezar",
       "singleName": "Clase suelta",
-      "singleNote": "Cuando quieras, sin plan",
+      "singleNote": "Una clase, sin plan",
       "youChose": "Elegiste",
       "chooseHow": "Elige cómo pagar",
       "needReceipt": "Sube tu comprobante o elige «Lo subo después desde la app».",
@@ -1881,7 +1914,31 @@
       "refLabel": "Referencia",
       "paidDone": "Recibimos tu pago con tarjeta. ¡Gracias!",
       "cardPendingDone": "Mercado Pago está revisando tu pago; te avisamos por correo en cuanto se confirme.",
-      "emailMore": "con él entras a la app"
+      "emailMore": "con él entras a la app",
+      "tabPacks": "Paquetes",
+      "perMonth": "/mes",
+      "enrollFee": "+ inscripción anual {price}",
+      "rulesTitle": "Cómo funciona",
+      "planRules": {
+        "0": "La mensualidad se paga en los primeros 5 días del mes.",
+        "1": "El club repone clases en el mes o en el siguiente; la mensualidad y la fecha de pago no cambian.",
+        "2": "Para reponer una clase, cancela con al menos 12 horas, salvo fuerza mayor o mal clima.",
+        "3": "Los meses de vacaciones se pagan completos; las clases se pueden reponer después.",
+        "4": "La inscripción anual se paga en enero; si entras a mitad de año, pagas la parte proporcional."
+      },
+      "packsLabel": "¿Cuántas clases?",
+      "packName": "Paquete de {n} clases",
+      "packLine": "{per} por clase · ahorras {save}",
+      "packLine1": "Sin inscripción y sin horario fijo",
+      "packLine2": "Lo comparte toda la familia",
+      "packLine3": "Úsalo en máximo 6 meses",
+      "packNote": "La clase agendada cuenta, salvo que canceles con 12 horas, por fuerza mayor o mal clima.",
+      "want": "Lo quiero",
+      "wantMsg": "Me interesa: {what}",
+      "introName": "Experiencia de iniciación",
+      "introNote": "1 hora",
+      "privateName": "Clase privada",
+      "privateNote": "1 hora"
     },
     "pay": {
       "received": {
@@ -2041,7 +2098,7 @@
     "start": "Para empezar",
     "steady": "Constancia",
     "more": "Para avanzar más",
-    "best": "Mejor precio por clase"
+    "popular": "Más popular"
   },
   "promoteDemo": {
     "section": "Entrada a la app",

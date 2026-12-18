@@ -1,18 +1,17 @@
 // How each monthly plan looks on its card (website and app): its own accent color, a pictogram and one short fact.
-// "Mejor precio por clase" goes to whichever plan is cheapest per class with the live prices.
+// No "Mejor precio por clase" (Ivana, 17 Dec): the 12-class plan is Mara's "Más popular" and comes preselected.
 const LOOK = {
   4: { color: 'slate', icon: 'horseshoe', fact: 'start' },
   8: { color: 'sage', icon: 'rosette', fact: 'steady' },
-  12: { color: 'mustard', icon: 'trophy', fact: 'more' },
+  12: { color: 'mustard', icon: 'trophy', fact: 'popular' },
 }
 export const planLook = (classes) => LOOK[classes] || { color: 'sage', icon: 'horseshoe', fact: null }
 
-/** The plan with the lowest price per class (classes count), or null when no prices are known. */
+/** The plan the club pushes (preselected, "Más popular"): 12 classes when the club offers it, else the largest. */
 export function bestValue(plans) {
-  let best = null
-  for (const p of plans) if (p.price > 0 && (!best || p.price / p.classes < best.price / best.classes)) best = p
-  return best?.classes ?? null
+  if (!plans?.length) return null
+  return plans.some((p) => p.classes === 12) ? 12 : Math.max(...plans.map((p) => p.classes))
 }
 
-/** The fact line's key (under `planCard.`) for a plan, given the best-value plan. */
-export const planFact = (classes, best) => (classes === best ? 'best' : planLook(classes).fact)
+/** The fact line's key (under `planCard.`) for a plan. */
+export const planFact = (classes) => planLook(classes).fact
