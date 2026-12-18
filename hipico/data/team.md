@@ -19,3 +19,18 @@ Ivana wants every person's card to carry their name and one short, fun line abou
 
 ## Two photos per card (17 Dec)
 Every card has a first photo and a second one shown on hover. Until Mara sends plain portraits and riding photos, the pairs are: Mara `mara-wills` → `mara-wills-podium`; Ro `ro` → `ro-riding`; Emi `emi` → `emi-candid`. The two crops (`mara-wills.webp`, `ro.webp`) are placeholders made from the same photos: replace them when real portraits arrive.
+
+## Caballerangos (from the stables' whiteboard, 17 Dec)
+Ivana wants the team to show the caballerangos too ("conoce a nuestros caballerangos"). Each looks after the horses listed in `data/horses.md`. First names only, as on the board; full names, photos (portrait + one with a horse) and a line each still needed.
+
+| Person | Role | Notes |
+|---|---|---|
+| Carlos | groom (caballerango) | 7 horses |
+| Pepe | groom | 8 horses |
+| David | groom | 9 horses |
+| Mario | groom | 8 horses; the board shows others covering his horses. Ivana: keep them with Mario for now |
+| Fran | groom | 8 horses |
+| Jorgito | groom | 8 horses |
+| Hector | groom | 8 horses |
+| Trino | groom | 8 horses |
+| Oscar | staff (mantenimiento) | corrales, camas, apoyo de mantenimiento; no horses |

@@ -1,30 +1,56 @@
 # The club's horses (data from Ivana)
 
-Names as the club writes them. All treated as school horses until Mara says otherwise. Photos in `public/img/horses/club/<slug>-N.webp` (first = main).
+Photos in `public/img/horses/club/<slug>-N.webp` (first = main). Clips in `public/video/<slug>.mp4`.
 
+## Source: the caballerangos' whiteboard (photo 17 Dec, `data/sources/pizarron-caballerangos.jpg`)
+Every horse in the stables and the caballerango who looks after it. Names as written on the board; where Ivana's earlier list spells a name differently, both are given and **Ivana's spelling is used** until Mara says otherwise.
+
+| Caballerango | Horses |
+|---|---|
+| Carlos | Minis · Fabian · Hercules · Finidi · Libertador · Ibalak · Suri |
+| Pepe | Duquesa · Capish · Cristiano · Ginto · Zoe · Churrito · Eek · Ziva |
+| David | Monty · H · Diggy · Cassandra · Nylah · Rosa Negra (board: "R.N.") · Haiku · Holy Moly (board: "Holly", to confirm) · Rio |
+| Mario | Cometa · Riskal · Pacífico · Darry's · Wizard · Perla · Troya · Kamelia |
+| Fran | Apolo · Harley · Caetano · Inox · Eduard · Henry · Paloma · Alexander |
+| Jorgito | Dolly · Lucy · Marengo · Chocolate · Elias · Mani (board: "Maani") · Ritual · Violeta |
+| Hector | Alaska · Antares · Maui · Cubana · Dante · Tekax · Tucan · Cacao |
+| Trino | Mad Hatter (board: "M. Hatter") · Floki · Luminous (board: "Luminus") · Star · Chula · Mafalda · Vainilla · Raitos (board: "Rayito") |
+
+64 horses. **Mario:** the board writes another caballerango's name next to each of his horses (Cometa → Carlos, Riskal → David, Pacífico → Hector, Darry's → Carlos, Wizard → Trino, Perla → Fran, Troya → Pepe, Kamelia → Jorgito), so others seem to be covering for him. Ivana (17 Dec): keep all eight with Mario for now. Store the cover as a note on the horse ("Lo cubre: Carlos"), not as the assignment.
+**Oscar** is on the board with no horses (corrales, camas, apoyo de mantenimiento): staff, not a caballerango of horses.
+
+## Which horses are the club's
+The board lists every horse in the stables, school and boarded (pensión) alike. Only these 16 are confirmed by Ivana as club horses: Mad Hatter, Vainilla, Chocolate, Cacao, Lucy, Suri, Rosa Negra, Ziva, Holy Moly, Fabian, Ginto, Mani, Luminous, Raitos, Chula, Elias. **The other 48 wait for Mara** ("Por confirmar"): never public, never picked for a class, until she marks each one as the club's or a pensión horse. Signs that some are boarded: Dante's door plate reads "DANTE · CRIS" (an owner's name), and Pacífico's door carries its own competition plaques.
+
+## Photos
 | Horse | Slug | Photos | Notes |
 |---|---|---|---|
-| Mad Hatter | mad-hatter | | |
 | Vainilla | vainilla | vainilla-1 (app only) | White-and-light-bay pinto pony, flaxen mane and tail. Photo 1: painted with flowers for Día de Muertos, with a young rider on her: **app only, never on the public website** (a child is in it). A plain photo is still needed for the website. |
-| Chocolate | chocolate | | |
-| Cacao | cacao | | |
-| Lucy | lucy | | |
-| Suri | suri | suri-1 | Chestnut (alazán) with a wide white blaze, pink muzzle. Photo 1: head and neck in profile in the paddock (public OK; good main photo for the card and the round avatar; a full-body photo would still help on the website). |
-| Rosa Negra | rosa-negra | | |
-| Ziva | ziva | ziva-1 | Chestnut-and-white pinto, bald white face, one blue eye. Photo 1: a funny close-up of the face over the stall door (public OK; good as the round avatar and a fun second photo; a full-body photo is still needed as the main one for the website). Earlier list said "Ziba": Ivana now writes Ziva. |
-| Holy Moly | holy-moly | | |
-| Fabian | fabian | | |
-| Ginto | ginto | | |
-| Mani | mani | | |
-| Luminous | luminous | | |
-| Raitos | raitos | | |
-| Chula | chula | | |
-| Elias | elias | | |
+| Suri | suri | suri-1 | Chestnut (alazán) with a wide white blaze, pink muzzle. Head and neck in profile in the paddock (public OK). |
+| Ziva | ziva | ziva-1 | Chestnut-and-white pinto, bald white face, one blue eye. Funny close-up over the stall door (public OK). |
+| Pacífico | pacifico | pacifico-1, pacifico-2 | Chestnut (alazán), head over the stall door; the door has the sign "Pacífico Azul" and four plaques (incl. "Primer lugar · Libre 1.00 · 2025" and "Segundo lugar · Libre .90 · 2025"). Two near-identical shots: one is enough on the website, the second as a placeholder until another arrives. Full name "Pacífico Azul" to confirm with Mara; the plaques can go on its page once she confirms them. Por confirmar (Mario's). |
+| Alaska | alaska | alaska-1, alaska-2, alaska-3 | Grey (tordo), dark mane. 1: funny face over the door (main), 2: whole body in the stall (second), 3: extreme nose close-up (extra, fun). Por confirmar (Hector's). |
+| Alexander | alexander | alexander-1 | Bay (castaño) with a blaze, halter, in the stall. Matched by the door label that follows it ("ALEXANDER", feeding chart). Por confirmar (Fran's). |
+| Churrito | churrito | churrito-1, churrito-2 | Bay (castaño) with a star and a pink snip, head over the door; door label "CHURRITO". Por confirmar (Pepe's). |
+| Dante | dante | dante-1 + clip `video/dante.mp4` | Bay (castaño) with a star, head over the door; plate "DANTE · CRIS" (likely boarded, owner Cris). Por confirmar (Hector's). |
+
+## Photos without a name yet (`public/img/horses/club/sin-nombre/`)
+Ivana names them when she sees them (`data/sources/sin-nombre.jpg` has them side by side with their letters). Not used anywhere until named.
+
+| Letter | Files | What's in it |
+|---|---|---|
+| A | a-1 | Grullo / bayo-ruano with a white stripe, dark mane, head over the door |
+| B | b-1 | Brown-and-white pinto in an outdoor stall, in the rain, head hidden |
+| C | c-1, c-2 | Chestnut with a narrow strip, head over the door; letters carved in the door start with "MA…" (Marengo? to confirm) ; c-2 a blurry close-up |
+| D | d-1 | Chestnut with a wide irregular blaze, close to the camera in the stall |
+| E | e-1, e-2 | Black-and-white pinto (tobiano), white mane, blaze, halter, in the stall |
+| F | f-1 | Bay (castaño) with a small star, black legs, in the stall |
 
 ## Rules for photos
 - A photo with a child in it is **app only** (`photos_public = false` for that photo): shown to families and management, never on the public website.
 - Costume / painted photos are fine as a second photo, not as the main one on the website.
+- A boarded horse goes on the website only when Mara confirms its owner agrees.
 
 ## Placeholders (17 Dec, demo look)
-Ivana wants the page full for the demo. A horse with no public photo shows **placeholder photos from the club's own set** on the website only (never stored on the horse, never in the app): a pair per horse, rotating through `img/club/horse-blaze`, `horse-fence`, `jump-bay`, `jump-grey`, `paddock-herd`, `rider-buckskin`, `img/gallery/horse-rope-jungle`, `img/horse-beach-standing`, `img/horse-beach-running`, so neighbouring cards never share a photo. A horse with one real photo gets a placeholder as its second. Each placeholder disappears by itself as soon as Mara uploads that horse's photo. Panel → Caballos marks those horses "Foto de muestra en la página".
+Ivana wants the page full for the demo. A **confirmed club horse** with no public photo shows **placeholder photos from the club's own set** on the website only (never stored on the horse, never in the app): a pair per horse, rotating through `img/club/horse-blaze`, `horse-fence`, `jump-bay`, `jump-grey`, `paddock-herd`, `rider-buckskin`, `img/gallery/horse-rope-jungle`, `img/horse-beach-standing`, `img/horse-beach-running`, so neighbouring cards never share a photo. A horse with one real photo gets a placeholder as its second. Each placeholder disappears by itself as soon as Mara uploads that horse's photo. Panel → Caballos marks those horses "Foto de muestra en la página".
 Text is never a placeholder: level, coat and the "Le encanta" line show only when Mara fills them.
