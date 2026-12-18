@@ -88,25 +88,7 @@ export function ServiceSheet({ service, onClose }) {
       </>
     )
   } else if (service.key === 'rent') {
-    const r = (k) => t(`site.sheet.rent.${k}`)
-    const month = (n) => (n > 0 ? t('site.sheet.rent.perMonth', { price: fmtMoney(n) }) : t('site.sheet.ask'))
-    body = (
-      <>
-        <h3 className="ssheet2__sub">{r('incTitle')}</h3>
-        <ul className="slist">{[0, 1, 2, 3, 4, 5].map((i) => <li key={i}><SiteIcon name="check" size={22} /><span>{r(`inc.${i}`)}</span></li>)}</ul>
-        <h3 className="ssheet2__sub">{r('excTitle')}</h3>
-        <ul className="slist slist--no">{[0, 1, 2].map((i) => <li key={i}><SiteIcon name="x" size={22} /><span>{r(`exc.${i}`)}</span></li>)}</ul>
-        <h3 className="ssheet2__sub">{r('typesTitle')}</h3>
-        <ul className="ssheet2__rows">
-          <Row name={r('full')} note={`${r('fullNote')} · ${r('fullHow')}`} value={r('fullPrice')} />
-          <Row name={r('half')} note={r('halfNote')} value={month(data?.prices?.rent_half)} />
-          <Row name={r('partial')} note={r('partialNote')} value={month(data?.prices?.rent_partial)} />
-        </ul>
-        <p className="small muted">{r('note')}</p>
-        <div className="ssheet2__ctas"><button type="button" className="sbtn sbtn--deep" onClick={() => write(r('cta'))}><span className="sbtn__in">{r('cta')}</span></button></div>
-        {info}
-      </>
-    )
+    body = <RentPick data={data} onWrite={write} />
   } else {
     const comp = service.key === 'competitions'
     body = (
@@ -122,17 +104,17 @@ export function ServiceSheet({ service, onClose }) {
   }
 
   return (
-    <SiteDialog photo={service.photo} alt={service.alt} position={service.position} labelledBy="ssheet2-title" onClose={onClose} variant={service.key === 'classes' ? 'classes' : null}>
+    <SiteDialog photo={service.photo} alt={service.alt} position={service.position} labelledBy="ssheet2-title" onClose={onClose} variant={['classes', 'rent'].includes(service.key) ? 'classes' : null}>
       {writing ? (
         <div key="form" className="ssheet2__body ssheet2__body--in">
           <ContactForm service={service.key} prefill={typeof writing === 'string' ? writing : null} titleId="ssheet2-title" onBack={() => setWriting(false)} />
         </div>
       ) : (
-        <div key="info" className={`ssheet2__body ${service.key === 'classes' ? 'ssheet2__body--enroll' : ''} ${back ? 'ssheet2__body--back' : ''}`}>
-          {service.key === 'classes' ? (
+        <div key="info" className={`ssheet2__body ${['classes', 'rent'].includes(service.key) ? 'ssheet2__body--enroll' : ''} ${back ? 'ssheet2__body--back' : ''}`}>
+          {['classes', 'rent'].includes(service.key) ? (
             <div className="ssheet2__head">
-              <h2 id="ssheet2-title" className="kinetic is-in">{t('site.sheet.classes.title')}</h2>
-              <p className="slead">{t('site.sheet.classes.text')}</p>
+              <h2 id="ssheet2-title" className="kinetic is-in">{t(`site.sheet.${service.key}.title`)}</h2>
+              <p className="slead">{t(`site.sheet.${service.key}.${service.key === 'rent' ? 'short' : 'text'}`)}</p>
             </div>
           ) : (
             <>
@@ -169,5 +151,51 @@ export function ContactSheet({ onClose }) {
     <SiteDialog photo={{ src: photo.small, w: 800, h: 1067 }} alt={t('site.alt.nose')} position={photo.position} labelledBy="ssheet2-title" onClose={onClose}>
       <div className="ssheet2__body"><ContactForm titleId="ssheet2-title" /></div>
     </SiteDialog>
+  )
+}
+
+/** Renta de caballo in the Clases window's shape: what's included in two compact columns, the three kinds as cards,
+ *  and the same sticky footer ("Elegiste … · price" + Quiero rentar → the contact form with the choice written in). */
+function RentPick({ data, onWrite }) {
+  const { t, fmtMoney } = useI18n()
+  const r = (k) => t(`site.sheet.rent.${k}`)
+  const prices = data?.prices || {}
+  const kinds = [
+    { key: 'half', color: 'mustard', icon: 'users', price: prices.rent_half, note: r('halfShort') },
+    { key: 'partial', color: 'sage', icon: 'horseshoe', price: prices.rent_partial, note: r('partialShort') },
+    { key: 'full', color: 'slate', icon: 'trophy', price: null, note: r('fullShort') },
+  ]
+  const [kind, setKind] = useState('half')
+  const chosen = kinds.find((k) => k.key === kind)
+  const price = (k) => (k.price > 0 ? t('site.sheet.rent.perMonth', { price: fmtMoney(k.price) }) : r('fullPrice'))
+  return (
+    <>
+      <div className="enroll enroll--pick">
+        <div className="rent__lists">
+          <div>
+            <p className="elabel">{r('incTitle')}</p>
+            <ul className="rent__list">{[0, 1, 2, 3, 4, 5].map((i) => <li key={i}>{r(`incShort.${i}`)}</li>)}</ul>
+          </div>
+          <div>
+            <p className="elabel">{r('excTitle')}</p>
+            <ul className="rent__list rent__list--no">{[0, 1, 2].map((i) => <li key={i}>{r(`excShort.${i}`)}</li>)}</ul>
+          </div>
+        </div>
+        <div className="eplans rent__kinds" role="radiogroup" aria-label={r('typesTitle')}>
+          {kinds.map((k) => (
+            <button key={k.key} type="button" role="radio" aria-checked={kind === k.key} className={`eplan c-${k.color} ${kind === k.key ? 'is-on' : ''}`} onClick={() => setKind(k.key)}>
+              <span className="eplan__icon" aria-hidden="true"><SiteIcon name={k.icon} size={24} /></span>
+              <b className="rent__name">{r(k.key)}</b>
+              <span className="rent__price">{price(k)}</span><span className="rent__note">{k.note}</span>
+            </button>
+          ))}
+        </div>
+        <p className="small muted">{r('note')}</p>
+      </div>
+      <div className="efoot">
+        <p className="efoot__what"><span>{t('site.enroll.youChose')}</span><b>{r(kind)} · {price(chosen)}</b></p>
+        <button type="button" className="sbtn sbtn--deep efoot__btn" onClick={() => onWrite?.(t('site.enroll.wantMsg', { what: `${r('title')} · ${r(kind)}` }))}>{r('cta')} →</button>
+      </div>
+    </>
   )
 }

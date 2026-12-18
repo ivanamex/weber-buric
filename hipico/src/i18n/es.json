@@ -1486,18 +1486,14 @@
       "title": "Club hípico en la selva de Paamul",
       "sub": "Clases de equitación desde los 2 años, pensión y salto, a 15 minutos de Playa del Carmen.",
       "prices": "Ver clases y precios",
-      "scenesLabel": "Escenas del club",
       "scenes": {
         "jumps": {
-          "chip": "Saltos",
           "alt": "Un jinete salta un obstáculo con un caballo castaño"
         },
         "horses": {
-          "chip": "Caballos",
           "alt": "Un caballo alazán con cordón blanco mira de cerca"
         },
         "kids": {
-          "chip": "Niños",
           "alt": "Una niña monta a caballo bajo un flamboyán rojo"
         }
       }
@@ -1536,7 +1532,8 @@
         "text": "Talleres con caballos para personas y equipos de trabajo."
       },
       "lead": "Un club en la selva de Paamul donde se aprende a montar desde los 2 años hasta competir. Toca un servicio para ver todo lo que incluye.",
-      "open": "Ver todo sobre {name}"
+      "open": "Ver todo sobre {name}",
+      "more": "Ver más"
     },
     "competitions": {
       "title": "Entrenamos para competir",
@@ -1817,8 +1814,25 @@
         "partial": "Renta parcial",
         "partialNote": "Caballo más avanzado, compartido con otros jinetes, 4 clases por semana · mínimo 4 meses",
         "note": "En todas las modalidades, las clases canceladas o no asistidas no se reponen, igual que con los propietarios.",
-        "cta": "Quiero rentar un caballo",
-        "perMonth": "{price}/mes"
+        "cta": "Quiero rentar",
+        "perMonth": "{price}/mes",
+        "short": "Vive la experiencia de tener caballo propio sin comprarlo: exclusivo para tus clases y competencias.",
+        "incShort": {
+          "0": "Clases en horario establecido",
+          "1": "Exclusividad en competencias",
+          "2": "Pensión, alimentación y viruta",
+          "3": "Herraje",
+          "4": "Medicina preventiva (vacunas, Coggins, dientes, desparasitación, 2 consultas)",
+          "5": "Préstamo de equipo: albardón, cincho, mantilla, pad y bridas"
+        },
+        "excShort": {
+          "0": "Reponer clases canceladas o no asistidas",
+          "1": "Veterinario fuera de la medicina preventiva",
+          "2": "Otro caballo por lesión o cuidados veterinarios"
+        },
+        "halfShort": "2 jinetes · clases diarias · mín. 6 meses",
+        "partialShort": "4 clases por semana · mín. 4 meses",
+        "fullShort": "Un solo jinete · diario · mín. 6 meses"
       }
     },
     "families": {

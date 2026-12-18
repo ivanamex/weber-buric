@@ -17,7 +17,7 @@ const person = (id, name, role, sort, titleEs, titleEn, taglineEs, taglineEn, ph
   id, name, role, sort, titleEs, titleEn, taglineEs, taglineEn, bioEs: taglineEs, bioEn: taglineEn, photo, photoRiding, active: true, public: true, disciplines: [],
 })
 const instructors = [
-  person('i4', 'Mara Wills', 'owner', 0, 'Fundadora · Hípico Riviera Maya', 'Founder · Hípico Riviera Maya',
+  person('i4', 'Mara', 'owner', 0, 'Fundadora · Hípico Riviera Maya', 'Founder · Hípico Riviera Maya',
     'La gran amazona del club: compite, sube al podio y te contagia las ganas de llegar ahí.', "The club's grand horsewoman: she competes, reaches the podium, and makes you want to get there too.",
     '/img/team/club/mara-wills.webp', '/img/team/club/mara-wills-podium.webp'),
   person('i2', 'Ro', 'instructor', 1, 'Instructor de salto', 'Show jumping instructor',
@@ -25,6 +25,8 @@ const instructors = [
   person('i1', 'Emi', 'instructor', 2, 'Instructora', 'Instructor',
     'Estricta en la pista, por eso tus bases quedan firmes; su sonrisa llega cuando lo haces bien.', 'Strict in the arena, which is why your basics stick; her smile comes when you get it right.',
     '/img/team/club/emi.webp', '/img/team/club/emi-candid.webp'),
+  person('nati', 'Nati', 'instructor', 3, 'Instructora', 'Instructor',
+    'Joven, pero ya es una amazona estelar: compite y gana.', 'Young, but already a stellar rider: she competes and wins.', '/img/team/club/nati.webp', null),
   person('nico', 'Nico', 'staff', 5, 'Café del club', 'Club café',
     'Gracias a él nadie se queda con hambre ni con sed. Su café es donde el club se junta a platicar.', 'Thanks to him, nobody goes hungry or thirsty. His café is where the club gathers to talk.',
     '/img/team/club/nico.webp', null),
@@ -372,7 +374,7 @@ export function createSeed() {
   payments.push(...shop.payments)
 
   return {
-    version: 12,
+    version: 13,
     seededAt: new Date().toISOString(),
     session: null,
     instructors,

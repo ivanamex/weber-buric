@@ -85,7 +85,7 @@ export function nextPonyFriday(today = todayKey()) {
 
 /**
  * The hero: the three clips full-bleed, one after the other (each as long as its clip at 0.75×, then a 1 s
- * cross-fade). Only the playing clip and the next one load. The chips follow and jump to a scene.
+ * cross-fade). Only the playing clip and the next one load. No scene buttons: the clips simply follow each other.
  */
 function Hero() {
   const { t, lang } = useI18n()
@@ -154,13 +154,6 @@ function Hero() {
             <a className="sbtn sbtn--sage sbtn--lg" href={`#${sectionId('classes', lang)}`}>{t('site.hero.prices')}</a>
           </div>
         </div>
-        <div className="shero__chips" role="group" aria-label={t('site.hero.scenesLabel')}>
-          {HERO_SCENES.map((sc, i) => (
-            <button key={sc.key} type="button" className={i === on ? 'is-on' : ''} aria-pressed={i === on} onClick={() => setOn(i)}>
-              {t(`site.hero.scenes.${sc.key}.chip`)}
-            </button>
-          ))}
-        </div>
       </div>
     </section>
   )
@@ -206,7 +199,7 @@ function Services({ onOpen }) {
               aria-label={t('site.services.open', { name: c.title })} onClick={() => onOpen({ key: c.key, photo: ph, alt: t(`site.alt.${ph.alt}`), position: ph.position })}>
               <img src={ph.src} width={ph.w} height={ph.h} alt="" loading="lazy" decoding="async" style={{ objectPosition: ph.position }} />
               <span className="scard__plus" aria-hidden="true">+</span>
-              <span className="scard__text"><span className="scard__title">{c.title}</span><span>{c.text}</span></span>
+              <span className="scard__text"><span className="scard__title">{c.title}</span><span>{c.text}</span><span className="scard__more">{t('site.services.more')} →</span></span>
             </button>
           )
         })}

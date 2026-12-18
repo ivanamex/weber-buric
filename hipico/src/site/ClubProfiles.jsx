@@ -19,7 +19,6 @@ export function coatArt(coat) {
 }
 // "Conócela" / "Conócelo": the men on the team (grooms are all men today).
 const MALE = new Set(['Ro', 'Nico'])
-const TAGS = ['escuela', 'privado', 'renta', 'venta']
 
 function ProfileCard({ item, open }) {
   const { t } = useI18n()
@@ -80,18 +79,15 @@ function Details({ item, close, classes, staff }) {
 function Herd({ horses, open }) {
   const { t, lang } = useI18n()
   const [letter, setLetter] = useState('')
-  const [tag, setTag] = useState('')
   const [all, setAll] = useState(false)
   const initial = (h) => fold(h.name)[0]?.toUpperCase() || '#'
   const letters = useMemo(() => [...new Set(horses.map(initial))].sort((a, b) => a.localeCompare(b, lang)), [horses, lang])
-  const tags = TAGS.filter((k) => horses.some((h) => h.tags?.includes(k)))
-  const shown = horses.filter((h) => (!letter || initial(h) === letter) && (!tag || h.tags?.includes(tag)))
-  const list = all || letter || tag ? shown : shown.slice(0, 12)
+  const shown = horses.filter((h) => (!letter || initial(h) === letter))
+  const list = all || letter ? shown : shown.slice(0, 12)
   const chip = (on, label, onClick, key) => <button key={key} type="button" className={'club-chip' + (on ? ' is-on' : '')} aria-pressed={on} onClick={onClick}>{label}</button>
   return <>
     <div className="club-filters">
       <HorsePicker items={horses} placeholder={t('profiles.search')} onPick={open} />
-      {!!tags.length && <div className="club-chips">{tags.map((k) => chip(tag === k, t('stable.' + k), () => setTag(tag === k ? '' : k), k))}</div>}
     </div>
     <div className="club-letters" role="group" aria-label={t('profiles.byLetter')}>
       {chip(!letter, t('profiles.allLetters'), () => setLetter(''), 'all')}

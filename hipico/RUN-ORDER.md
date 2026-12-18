@@ -4,12 +4,11 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83H**: hero without the Saltos · Caballos · Niños pills; clear hovers on the Qué hacemos photo cards, boxes and price rows (also with reduced motion); no tag chips in the website horse grid; "Mara" without surname; Renta de caballo window in the Clases style; Nati (instructora) in Equipo
-2. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
-3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
-4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-6. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
+2. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
+3. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+4. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+5. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -33,6 +32,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-83H Hero without scene pills · clear hovers on photo cards (also with animations off) · no tag chips in the website horse grid · Mara without surname · Renta de caballo in the Clases window style · Nati in Equipo.
 STEP-83G Clases y precios as 01 under the hero · plans, packages, single classes, each row opens the booking window on that choice; CLASES first in the nav.
 STEP-83F Back office in order · invented people/classes/test charges deleted, /admin, grouped narrower sidebar, A–Z + first 12 in Caballos/Equipo, Oficina, horse weight, Mañana/Tarde presets, thumbnails, demo with the real team.
 STEP-83E Mara's 2027 prices on the website · Plan mensual (3,200/5,500/7,900 + inscripción, Más popular), Paquetes, Clases individuales, Renta de caballo; no "Mejor precio".

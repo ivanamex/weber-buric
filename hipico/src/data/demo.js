@@ -109,6 +109,12 @@ export function activate(setState, inMemory = false) {
       slots: state.slots.map((sl) => ({ ...sl, instructorId: sl.instructorId === 'i3' ? 'i1' : sl.instructorId === 'i5' ? 'i4' : sl.instructorId })),
       employees: seed.employees, salaryPayments: seed.salaryPayments })
   }
+  // Demo states saved before Nati, and with Mara's surname: the seed's team again (people added in the demo stay).
+  if (state.version < 13 && !memoryOnly) {
+    const seed = createSeed()
+    const ids = new Set(seed.instructors.map((i) => i.id))
+    state = persist({ ...state, version: 13, instructors: [...seed.instructors, ...state.instructors.filter((i) => !ids.has(i.id))] })
+  }
   // Demo states saved before FreeRide's catalog: add the sample piece of it once.
   if (!state.freCatalog && !memoryOnly) {
     state = persist({ ...state, freCatalog: freCatalogSeed(), settings: { freMxnFactor: FRE_DEFAULTS.factor, freDiscount: FRE_DEFAULTS.discount, freHiddenTypes: [], freLastSync: now(), freLastCount: 19, ...state.settings } })

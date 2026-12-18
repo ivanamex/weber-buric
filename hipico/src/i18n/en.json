@@ -1486,18 +1486,14 @@
       "title": "A riding club in the Paamul jungle",
       "sub": "Riding lessons from age 2, boarding and show jumping, 15 minutes from Playa del Carmen.",
       "prices": "See lessons and prices",
-      "scenesLabel": "Club scenes",
       "scenes": {
         "jumps": {
-          "chip": "Jumping",
           "alt": "A rider jumps a fence on a bay horse"
         },
         "horses": {
-          "chip": "Horses",
           "alt": "A horse with a white blaze looks into the camera"
         },
         "kids": {
-          "chip": "Kids",
           "alt": "A girl rides a horse under a red flamboyant tree"
         }
       }
@@ -1536,7 +1532,8 @@
         "text": "Sessions with horses for people and teams."
       },
       "lead": "A club in the Paamul jungle where you learn to ride from age 2 all the way to competing. Tap a service to see everything it includes.",
-      "open": "See everything about {name}"
+      "open": "See everything about {name}",
+      "more": "See more"
     },
     "competitions": {
       "title": "We train to compete",
@@ -1817,8 +1814,25 @@
         "partial": "Part rental",
         "partialNote": "A more advanced horse, shared with other riders, 4 classes a week · 4 months minimum",
         "note": "In every plan, cancelled or missed classes are not made up, the same as for owners.",
-        "cta": "I want to rent a horse",
-        "perMonth": "{price}/month"
+        "cta": "I want to rent",
+        "perMonth": "{price}/month",
+        "short": "Live the experience of having your own horse without buying one: yours alone for classes and competitions.",
+        "incShort": {
+          "0": "Classes at set times",
+          "1": "The horse only for you at competitions",
+          "2": "Boarding, feed and shavings",
+          "3": "Shoeing",
+          "4": "Preventive care (vaccines, Coggins, teeth, deworming, 2 vet visits)",
+          "5": "Tack on loan: saddle, girth, pads and bridles"
+        },
+        "excShort": {
+          "0": "Making up cancelled or missed classes",
+          "1": "Vet costs beyond preventive care",
+          "2": "A replacement horse after injury or vet care"
+        },
+        "halfShort": "2 riders · daily classes · 6 months min.",
+        "partialShort": "4 classes a week · 4 months min.",
+        "fullShort": "One rider · daily · 6 months min."
       }
     },
     "families": {
