@@ -1434,7 +1434,18 @@
       "line": "Find the club in Paamul and plan your visit.",
       "trial": "Book your trial lesson",
       "related": "You may also like",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "nextTitle": "See you in the arena?",
+      "nextLine": "Your first lesson lasts 15 to 20 minutes and costs ${price}.",
+      "nextLineNoPrice": "Your first lesson lasts 15 to 20 minutes.",
+      "see": "See",
+      "relatedLine": {
+        "classes": "For kids and adults, from day one.",
+        "horses": "Meet the herd that will teach you.",
+        "team": "The people who run the club.",
+        "visit": "How to get to Paamul.",
+        "shop": "Riding clothes and gear."
+      }
     },
     "notFound": "Page not found",
     "appButton": "Club app",
@@ -2042,7 +2053,7 @@
       "buy": "Sign up"
     },
     "follow": {
-      "title": "Follow us",
+      "title": "Follow us on Instagram",
       "instagram": "See on Instagram"
     }
   },

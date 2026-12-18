@@ -4,11 +4,10 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83L**: bottom of inner pages as photo cards, trial card only where it fits (not the shop), Síguenos as a strip of club photos linked to Instagram
-2. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
-3. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-4. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-5. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
+2. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+3. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+4. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -32,6 +31,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-83L Inner page bottoms: trial card with photo (not on the shop), "También te puede interesar" as photo cards, Síguenos as 6 club photos linking to Instagram.
 STEP-83K Styling fixes · contact card wraps · "Apúntate" for packages · hoofprints follow the mouse on touch laptops · grazing photo for Renta de caballo, mare & foal in the film strip · intro under "Conoce a los caballos".
 - **STEP-85** — Bilingual visit page, shared inner layout, grouped navigation, home links and legacy redirects.
 STEP-83J Feedback round · contact card under the prices · hovers always on + stronger buttons · Pensión without the example price, 7-meals intro · Suri & Lucy singular, "La cuida" for mares · packages bought online and counted in the app.

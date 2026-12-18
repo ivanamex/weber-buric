@@ -9,7 +9,7 @@ import { SiteIcon } from '../components/site/Icons.jsx'
 import { waLink } from '../components/ui.jsx'
 import { isStandalone } from '../lib/install.js'
 import { SECTIONS, pages, topicPath, pagePath, routeFor, homePath, sectionId, translateHash } from './routes.js'
-import { CONTACT, SHOP_NEW_UNTIL, SLOGAN } from './content.js'
+import { CONTACT, PHOTOS, SHOP_NEW_UNTIL, SLOGAN } from './content.js'
 import { reducedMotion, useReveal, useNearby } from './motion.jsx'
 import { openCart, useCart, useShop } from './shop/shopApi.js'
 import { ScreenBoundary } from '../components/ScreenError.jsx'
@@ -301,17 +301,24 @@ function SiteFooter() {
   const { t, lang } = useI18n()
   return (
     <footer className="sfooter" data-tone="light">
-      {/* STEP-83I: the posts strip arrives once the feed source is chosen (Behold or Instagram's API); until then, the way to follow */}
-      <div className="scontainer sfollow">
-        <div>
-          <p className="sfollow__title">{t('site.follow.title')}</p>
-          <p className="sfollow__handle">{CONTACT.instagramHandle}</p>
+      {/* STEP-83L: club photos linked to Instagram; STEP-83I swaps them for the real latest posts, same markup */}
+      <section className="scontainer sfollow" aria-labelledby="sfollow-title">
+        <div className="sfollow__head">
+          <h2 id="sfollow-title" className="sfollow__title">{t('site.follow.title')}</h2>
+          <a className="sfollow__handle" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">{CONTACT.instagramHandle}</a>
         </div>
-        <div className="sfollow__btns">
-          <a className="sbtn sbtn--line" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer"><span className="sbtn__in"><SiteIcon name="instagram" size={18} /> {t('site.follow.instagram')}</span></a>
-          <a className="sbtn sbtn--line" href={CONTACT.facebook} target="_blank" rel="noopener noreferrer"><span className="sbtn__in"><SiteIcon name="facebook" size={18} /> Facebook</span></a>
+        <div className="sfollow__row">
+          <ul className="sfollow__tiles">
+            {FOLLOW_TILES.map(p => <li key={p.src}>
+              <a className="sfollow__tile" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label={t('site.follow.instagram')}>
+                <img src={p.src} width={p.w} height={p.h} loading="lazy" alt={t('site.alt.' + p.alt)} />
+                <span className="sfollow__glyph" aria-hidden="true"><SiteIcon name="instagram" size={26} /></span>
+              </a>
+            </li>)}
+          </ul>
+          <a className="sbtn sbtn--line sfollow__cta" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer"><span className="sbtn__in"><SiteIcon name="instagram" size={18} /> {t('site.follow.instagram')}</span></a>
         </div>
-      </div>
+      </section>
       <p className="sfooter__slogan">{SLOGAN[lang] || SLOGAN.es}</p>
       <div ref={footer} className="sgallop" aria-hidden="true">{near && <CourseHorse />}</div>
       <div className="scontainer sfooter__row">
@@ -387,3 +394,5 @@ export default function SiteLayout({ lang }) {
     </div>
   )
 }
+
+const FOLLOW_TILES = ['jumpBay', 'mareFoal', 'rosette', 'paddock', 'rider', 'jumpGrey'].map(k => ({ ...PHOTOS[k], alt: k }))

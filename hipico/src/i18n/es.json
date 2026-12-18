@@ -1434,7 +1434,18 @@
       "line": "Encuentra el club en Paamul y planea tu visita.",
       "trial": "Agenda tu clase muestra",
       "related": "También te puede interesar",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "nextTitle": "¿Te esperamos en la pista?",
+      "nextLine": "Tu primera clase dura de 15 a 20 minutos y cuesta ${price}.",
+      "nextLineNoPrice": "Tu primera clase dura de 15 a 20 minutos.",
+      "see": "Ver",
+      "relatedLine": {
+        "classes": "Para niños y adultos, desde la primera vez.",
+        "horses": "Conoce a la manada que te va a enseñar.",
+        "team": "Las personas que cuidan el club.",
+        "visit": "Cómo llegar a Paamul.",
+        "shop": "Ropa y accesorios para montar."
+      }
     },
     "notFound": "No encontramos esta página",
     "appButton": "App del club",
@@ -2042,7 +2053,7 @@
       "buy": "Apúntate"
     },
     "follow": {
-      "title": "Síguenos",
+      "title": "Síguenos en Instagram",
       "instagram": "Ver en Instagram"
     }
   },
