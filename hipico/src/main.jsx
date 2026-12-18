@@ -8,6 +8,12 @@ import './styles.css'
 import './site/shop/shop.css'
 import { I18nProvider } from './i18n/I18nProvider.jsx'
 import { ToastProvider } from './components/Toast.jsx'
+
+// A real mouse or touchpad moved: some touch laptops report no hover device, so this, not a media query, shows mouse-only bits.
+if (typeof window !== 'undefined') {
+  const onMove = (e) => { if (e.pointerType === 'mouse') { document.documentElement.classList.add('has-mouse'); window.removeEventListener('pointermove', onMove) } }
+  window.addEventListener('pointermove', onMove, { passive: true })
+}
 import App from './App.jsx'
 import { captureInstallPrompt } from './lib/install.js'
 import { BUILD_ID, startUpdates, watchChunkErrors } from './lib/update.js'

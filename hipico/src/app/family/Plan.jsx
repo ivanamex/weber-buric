@@ -6,6 +6,7 @@ import {
 } from '../../data/store.js'
 import { PLANS, BOARDING_MONTHLY } from '../../data/prices.js'
 import { RiderPicker, useFamilyContext } from '../RiderPicker.jsx'
+import { PackCard } from './PackCard.jsx'
 import { Icon } from '../../components/Icon.jsx'
 import { Badge, Empty, SectionTitle } from '../../components/ui.jsx'
 import { useToast } from '../../components/Toast.jsx'
@@ -74,6 +75,7 @@ export default function FamilyPlan() {
       <div className="fcols">
       <div className="fcol">
       <ActivePlanCard riderId={riderId} onChange={() => { setChanging(true); scrollToId('cambiar') }} />
+      <PackCard s={s} familyId={familyId} />
       {upcoming.length > 0 && (
         <>
           <SectionTitle icon="calendar">{t('family.home.upcoming')}</SectionTitle>
@@ -113,7 +115,7 @@ export default function FamilyPlan() {
             <p className="small muted">{t('boarding.includes')}</p>
           </div>
         </div>
-        <p className="pricecard__price">{fmtMoney(BOARDING_MONTHLY)} <span>/ {t('common.month')}</span></p>
+        {BOARDING_MONTHLY > 0 && <p className="pricecard__price">{fmtMoney(BOARDING_MONTHLY)} <span>/ {t('common.month')}</span></p>}
         {boarding.map((b) => (
           <div key={b.horse.id} className="row between small">
             <span>{b.horse.name} · {monthName(b.month)}</span>

@@ -41,7 +41,7 @@ function ProfileSheet({ person, horse, close }) {
         {photos.map((src, i) => <img key={i} src={src} alt={item.name} />)}
       </div> : person ? <Portrait /> : <HorseAvatar horse={horse} size={64} />}
       {horse && <HorseTags horse={horse} />}
-      {horse?.groomId && <p>{t('stable.groomed', { name: byId(s.instructors, horse.groomId)?.name })}</p>}
+      {horse?.groomId && <p>{t(horse.sex === 'mare' ? 'stable.groomedMare' : 'stable.groomed', { name: byId(s.instructors, horse.groomId)?.name })}</p>}
       {rentable && horse.rentTerms && <p>{horse.rentTerms}</p>}
       {horse?.tags?.includes('venta') && <p>{horse.salePrice ? fmtMoney(horse.salePrice) : t('stable.price')}</p>}
       {title && <strong>{title}</strong>}

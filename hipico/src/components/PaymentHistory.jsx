@@ -11,6 +11,7 @@ export function concept(t, p) {
   if (p.service === 'class') return t(`classKind.${p.meta?.kind || 'single'}`)
   if (p.service === 'plan' && p.meta?.kind === 'upgrade') return t('services.planDiff', { from: p.meta.fromClasses, to: p.meta.classes })
   if (p.service === 'shop') return t(p.meta?.kind === 'shop_balance' ? 'shop.balanceTitle' : 'shop.orderTitle', { n: p.meta?.number ?? '' })
+  if (p.service === 'pack') return t('services.packN', { n: p.meta?.classes ?? '' })
   return t(`services.${p.service}`)
 }
 

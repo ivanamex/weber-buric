@@ -162,7 +162,7 @@ export function EventsSection() {
           <div className="grow"><strong>{horse.name}</strong><p>{horse.coat}</p>
             <p>{lang === 'es' ? horse.bioEs : horse.bioEn}</p>
             <p>{horse.rentTerms}</p>
-            {groom && <p className="small muted">{t('stable.groomed', { name: groom.name })}</p>}
+            {groom && <p className="small muted">{t(horse.sex === 'mare' ? 'stable.groomedMare' : 'stable.groomed', { name: groom.name })}</p>}
           </div>
         </div> : free === null ? <p role="alert">{t('profiles.failed')}</p> : free && (!choices.length || rental.horseId) && <p role="status">{t('profiles.busy')}</p>}
         <p className="small muted">{t('more.rental.text', { price: fmtMoney(RENTAL_PER_HOUR) })}</p>

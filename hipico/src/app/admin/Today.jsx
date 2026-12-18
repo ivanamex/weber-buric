@@ -104,7 +104,7 @@ export default function AdminToday() {
                                 else toast(t('errors.' + result.code), 'error')
                               }} />
                           : <button className="link" onClick={() => change(b.id)}>{t('profiles.changeHorse')}</button>)}
-                        {horse?.groomId && <p className="small muted">{t('stable.groomed', { name: byId(s.instructors, horse.groomId)?.name })}</p>}
+                        {horse?.groomId && <p className="small muted">{t(horse.sex === 'mare' ? 'stable.groomedMare' : 'stable.groomed', { name: byId(s.instructors, horse.groomId)?.name })}</p>}
                         <p className="small row gap-sm wrap">
                           <Badge tone={(b.kind || 'plan') === 'plan' ? 'neutral' : 'accent'}>{t(`classKind.tag.${b.kind || 'plan'}`)}</Badge>
                           {(b.kind || 'plan') !== 'plan'

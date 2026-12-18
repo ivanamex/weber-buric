@@ -298,7 +298,7 @@ export const upcomingSalaries = (s, days = 15) => {
 
 /** Income of a calendar month by source, for Rentabilidad. */
 export const INCOME_SOURCES = ['plan', 'boarding', 'classes', 'events', 'rental', 'horses', 'shop']
-const sourceOf = (p) => (p.service === 'class' ? 'classes' : p.service === 'camp' ? 'events' : p.service)
+const sourceOf = (p) => (['class', 'pack'].includes(p.service) ? 'classes' : p.service === 'camp' ? 'events' : p.service)
 export function monthResult(s, month) {
   const income = Object.fromEntries(INCOME_SOURCES.map((k) => [k, 0]))
   for (const p of s.payments) {
@@ -549,3 +549,16 @@ export function remindersFor(s, p, today = todayKey()) {
 export const contactMessages = (s) => [...(s.contactMessages || [])].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''))
 /** How many website messages nobody has answered yet (the badge). */
 export const newMessages = (s) => (s.contactMessages || []).filter((m) => m.status === 'new').length
+
+/** Packages (STEP-83J): a family's packages with classes left on a date, the one that expires first first. */
+export function familyPacks(s, familyId, date = todayKey()) {
+  return (s.classPacks || []).filter((k) => k.familyId === familyId && k.used < k.classes && date >= k.startsOn && date <= k.expiresOn)
+    .sort((a, b) => a.expiresOn.localeCompare(b.expiresOn) || a.startsOn.localeCompare(b.startsOn))
+}
+export const activePack = (s, familyId, date) => familyPacks(s, familyId, date)[0] || null
+/** Classes left across a family's active packages, and the nearest expiry. */
+export function packSummary(s, familyId) {
+  const list = familyPacks(s, familyId)
+  if (!list.length) return null
+  return { left: list.reduce((n, k) => n + k.classes - k.used, 0), total: list.reduce((n, k) => n + k.classes, 0), expiresOn: list[0].expiresOn, count: list.length }
+}

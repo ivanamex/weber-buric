@@ -64,7 +64,7 @@ function Details({ item, close, classes, staff }) {
       {item.bio && <p>{item.bio}</p>}
       {item.groom && <p className="club-groom">{(() => { const g = staff.find((p) => p.name === item.groom); return g?.photo
         ? <img className="staff-face" src={g.photo} alt="" /> : <span className="staff-face"><Icon name="helmet" size={20} /></span> })()}
-        <span>{t('stable.groomed', { name: item.groom })}</span></p>}
+        <span>{t(item.sex === 'mare' ? 'stable.groomedMare' : 'stable.groomed', { name: item.groom })}</span></p>}
       {item.rentable && item.rentTerms && <p>{item.rentTerms}</p>}
       {sale && <strong>{item.salePrice ? fmtMoney(item.salePrice) : t('stable.price')}</strong>}
       <div className="row wrap gap-sm">

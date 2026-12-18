@@ -71,12 +71,12 @@ export function Enroll({ data, onWrite, initial }) {
     { key: 'private', name: t('site.enroll.privateName'), note: t('site.enroll.privateNote'), amount: prices.class_private },
   ]
   const pack = PACKS.find((p) => p.n === packN) || PACKS[PACKS.length - 1]
-  const option = tab === 'plan' ? String(plan.classes) : single
+  const option = tab === 'plan' ? String(plan.classes) : tab === 'packs' ? `pack_${pack.n}` : single
   const chosen = tab === 'plan'
     ? { name: t('site.sheet.classes.plan', { n: plan.classes }), amount: plan.price }
     : tab === 'packs' ? { name: t('site.enroll.packName', { n: pack.n }), amount: prices[`pack_${pack.n}`] }
       : singles.find((o) => o.key === single)
-  const online = tab === 'plan' || (tab === 'single' && ONLINE.includes(single))
+  const online = tab === 'plan' || tab === 'packs' || (tab === 'single' && ONLINE.includes(single))
   const isClass = tab === 'single'
   const summary = `${chosen?.name} · ${price(chosen?.amount)}`
   const arrow = <span className="efoot__arrow" aria-hidden="true">→</span>
@@ -239,7 +239,7 @@ export function Enroll({ data, onWrite, initial }) {
                 </div>
                 <div className="esum__price"><b>{price(chosen?.amount)}</b></div>
               </div>
-              <p className="small muted epack__note">{t('site.enroll.packNote')}</p>
+              <p className="small muted epack__note">{t('site.enroll.packNote')} <button type="button" className="tlink" onClick={() => onWrite?.(t('site.enroll.wantMsg', { what: t('site.enroll.packName', { n: pack.n }) }))}>{t('site.enroll.ratherWrite')}</button></p>
             </div>
           ) : (
             <div className="epane" role="tabpanel">
@@ -258,7 +258,7 @@ export function Enroll({ data, onWrite, initial }) {
         </div>
         <EnrollFoot label={t('site.enroll.youChose')} what={summary}>
           {online
-            ? <button type="button" className="sbtn sbtn--deep efoot__btn" onClick={() => setStep('details')}>{t('site.enroll.continue')} {arrow}</button>
+            ? <button type="button" className="sbtn sbtn--deep efoot__btn" onClick={() => setStep('details')}>{t(tab === 'packs' ? 'site.enroll.buyPack' : 'site.enroll.continue')} {arrow}</button>
             : <button type="button" className="sbtn sbtn--deep efoot__btn" onClick={() => onWrite?.(t('site.enroll.wantMsg', { what: summary }))}>{t('site.enroll.want')} {arrow}</button>}
         </EnrollFoot>
       </>
@@ -284,9 +284,11 @@ export function Enroll({ data, onWrite, initial }) {
           <FloatField error={errors.contact} label={t('site.enroll.contact')} className="efield"><input name="contact" autoComplete="name" value={f.contact} onChange={set('contact')} aria-invalid={inv('contact')} /></FloatField>
           <FloatField error={errors.phone} label={t('site.enroll.phone')} className="efield"><input name="phone" type="tel" inputMode="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} aria-invalid={inv('phone')} /></FloatField>
           <FloatField error={errors.email} label={t('site.enroll.email')} more={t('site.enroll.emailMore')} className="efield"><input name="email" type="email" inputMode="email" autoComplete="email" value={f.email} onChange={set('email')} aria-invalid={inv('email')} /></FloatField>
-          <FloatField error={errors.start} label={t(isClass ? 'site.enroll.startClass' : 'site.enroll.start')} hint={isClass ? t('site.enroll.startHint') : ''} float className="efield">
-            <DateField name="start" min={todayKey()} value={f.start} onChange={set('start')} invalid={Boolean(errors.start)} />
-          </FloatField>
+          {tab !== 'packs' && (
+            <FloatField error={errors.start} label={t(isClass ? 'site.enroll.startClass' : 'site.enroll.start')} hint={isClass ? t('site.enroll.startHint') : ''} float className="efield">
+              <DateField name="start" min={todayKey()} value={f.start} onChange={set('start')} invalid={Boolean(errors.start)} />
+            </FloatField>
+          )}
         </div>
         <div className="cform__hp" aria-hidden="true"><label>{t('site.contact.website')}<input name="website" tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} /></label></div>
 
@@ -335,7 +337,7 @@ export function Enroll({ data, onWrite, initial }) {
         <AppButton>{t('site.enroll.appBtn')}</AppButton>
         <button type="button" className="slinkarrow" onClick={reset}>{t('site.enroll.another')}</button>
       </div>
-      {order?.start && !isClass && <p className="small muted">{fmtDate(order.start)}</p>}
+      {order?.start && !isClass && tab !== 'packs' && <p className="small muted">{fmtDate(order.start)}</p>}
     </div>
   )
 }

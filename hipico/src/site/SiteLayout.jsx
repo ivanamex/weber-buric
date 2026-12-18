@@ -262,6 +262,17 @@ function SiteFooter() {
   const { t, lang } = useI18n()
   return (
     <footer className="sfooter" data-tone="light">
+      {/* STEP-83I: the posts strip arrives once the feed source is chosen (Behold or Instagram's API); until then, the way to follow */}
+      <div className="scontainer sfollow">
+        <div>
+          <p className="sfollow__title">{t('site.follow.title')}</p>
+          <p className="sfollow__handle">{CONTACT.instagramHandle}</p>
+        </div>
+        <div className="sfollow__btns">
+          <a className="sbtn sbtn--line" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer"><span className="sbtn__in"><SiteIcon name="instagram" size={18} /> {t('site.follow.instagram')}</span></a>
+          <a className="sbtn sbtn--line" href={CONTACT.facebook} target="_blank" rel="noopener noreferrer"><span className="sbtn__in"><SiteIcon name="facebook" size={18} /> Facebook</span></a>
+        </div>
+      </div>
       <p className="sfooter__slogan">{SLOGAN[lang] || SLOGAN.es}</p>
       <div ref={footer} className="sgallop" aria-hidden="true">{near && <CourseHorse />}</div>
       <div className="scontainer sfooter__row">

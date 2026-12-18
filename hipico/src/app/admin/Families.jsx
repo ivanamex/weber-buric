@@ -15,7 +15,7 @@ import { SaveBar, useFormState } from '../../components/EditKit.jsx'
 import ShareApp from './ShareApp.jsx'
 import { DataTable, exportCsv, useDesktop, useDeskAction, useDeskSearch, FilterRow } from '../../components/Desk.jsx'
 import { Sheet } from '../../components/EditKit.jsx'
-import { dueOf } from '../../data/store.js'
+import { dueOf, packSummary, addPack } from '../../data/store.js'
 import { LevelPill, StatusPill, riderColor, riderInk, riderFill } from '../../components/Colors.jsx'
 
 const NEW_RIDER = { name: '', level: 'beginner' }
@@ -263,6 +263,7 @@ function FamilyCard({ family }) {
             })}
             {riders.length === 0 && <li className="list__row small muted">{t('admin.families.noRiders')}</li>}
           </ul>
+          <FamilyPack s={s} familyId={family.id} />
           <button type="button" className="link mt8" onClick={() => setHistory(!history)} aria-expanded={history}>
             <Icon name="receipt" size={14} /> {t(history ? 'history.hide' : 'history.show')}
           </button>
@@ -461,6 +462,29 @@ function AdminFamiliesPhone() {
       {families.length > 0 && (
         <p className="small muted center">{t('admin.families.count', { n: activeCount, riders: s.riders.filter((r) => r.active !== false && listed.some((f) => f.id === r.familyId)).length })}</p>
       )}
+    </div>
+  )
+}
+
+/** The family's class package in Dirección: classes left, expiry, and "Agregar paquete" for one sold at the club (STEP-83J). */
+function FamilyPack({ s, familyId }) {
+  const { t, fmtDate } = useI18n()
+  const toast = useToast()
+  const [open, setOpen] = useState(false)
+  const p = packSummary(s, familyId)
+  const add = async (classes) => {
+    const res = await addPack({ familyId, classes })
+    setOpen(false)
+    if (res.ok) toast(t('pack.added', { n: classes })); else toast(t(`errors.${res.code}`), 'error')
+  }
+  return (
+    <div className="familypack mt8">
+      {p
+        ? <p className="small"><b>{t('pack.title')}:</b> {t('pack.left', { left: p.left, total: p.total })} · {t('pack.expires', { date: fmtDate(p.expiresOn, { day: 'numeric', month: 'short' }) })}</p>
+        : <p className="small muted">{t('pack.none')}</p>}
+      {open
+        ? <div className="row gap-sm wrap">{[5, 10, 15, 20].map((n) => <button key={n} type="button" className="chip" onClick={() => add(n)}>{t('services.packN', { n })}</button>)}</div>
+        : <button type="button" className="link" onClick={() => setOpen(true)}><Icon name="plus" size={14} /> {t('pack.add')}</button>}
     </div>
   )
 }

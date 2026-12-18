@@ -16,7 +16,7 @@ import { StatusPill } from '../../components/Colors.jsx'
 
 export const SERVICE_ICON = { plan: 'horseshoe', boarding: 'saddle', camp: 'balloons', rental: 'horseHead', events: 'cake', class: 'helmet' }
 const GROUPS = ['overdue', 'today', 'soon', 'later']
-const FILTERS = ['all', 'plan', 'boarding', 'class', 'rental', 'events', 'shop']
+const FILTERS = ['all', 'plan', 'boarding', 'class', 'rental', 'events', 'shop', 'pack']
 const matches = (filter, x) => filter === 'all' || x.service === filter || (filter === 'events' && x.service === 'camp')
 
 /**

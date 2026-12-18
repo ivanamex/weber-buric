@@ -1,11 +1,11 @@
 // Demo mode: sample data kept in this browser (localStorage). Same rules as the live database.
 import { createSeed, DEMO_FAMILY_ID } from './seed.js'
-import { planPrice, BOARDING_MONTHLY, CAMP, RENTAL_PER_HOUR, CLASS_PRICES, CLASS_KINDS, applyPrices, resetPrices } from './prices.js'
+import { planPrice, BOARDING_MONTHLY, CAMP, RENTAL_PER_HOUR, CLASS_PRICES, CLASS_KINDS, SITE_PRICES, applyPrices, resetPrices } from './prices.js'
 import { monthKeyOf, currentMonthKey, nextMonthKey, hoursUntil, todayKey, periodOf, addDays, daysBetween, weekdayOf } from '../lib/time.js'
 import { shopProductsSeed, shopOrdersSeed, photosOf, bgOf } from './shopSeed.js'
 import { stockNum, unitPrice, listPrice, ORDER_MAX, frePrice, FRE_DEFAULTS, sizeKey, photoBg, matchesWords } from './shop.js'
 import { freCatalogSeed, wishlistsSeed } from './freSeed.js'
-import { canRent, byId, isActiveBooking, getPlan, planRemaining, canCancel, boardingStatus, LEVELS, planStart, planEnd, planRenewal, HORSE_STATUSES, nextPayAfter, HEALTH_KINDS, slotRuns, isClosed, isOneOff, pickHorse, horseBusy, riderBusy, slotMinutes, closedWeekdays, horseStatus } from './queries.js'
+import { canRent, byId, isActiveBooking, getPlan, planRemaining, canCancel, boardingStatus, LEVELS, planStart, planEnd, planRenewal, HORSE_STATUSES, nextPayAfter, HEALTH_KINDS, slotRuns, isClosed, isOneOff, pickHorse, horseBusy, riderBusy, slotMinutes, closedWeekdays, horseStatus, activePack } from './queries.js'
 
 // The demo keeps its data under its own names, apart from the real app. The chosen role is never saved:
 // every visit to /demo starts on the role picker.
@@ -222,13 +222,15 @@ function bookSingleClass({ riderId, slotId, date, kind }) {
   return mutate((s) => {
     const rider = byId(s.riders, riderId)
     const slot = byId(s.slots, slotId)
-    if (!CLASS_KINDS.includes(kind) || !rider || rider.active === false || !slot || slot.active === false || !slotRuns(slot, date)) return fail('notFound')
+    if (!(CLASS_KINDS.includes(kind) || kind === 'pack') || !rider || rider.active === false || !slot || slot.active === false || !slotRuns(slot, date)) return fail('notFound')
     if (hoursUntil(date, slot.time) <= 0) return fail('past')
     if (isClosed(s, date)) return fail('closed')
     if ((s.cancellations || []).some((c) => c.slotId === slotId && c.date === date)) return fail('classCancelled')
     const hasPlan = Boolean(getPlan(s, riderId, date))
     if (kind === 'extra' && !hasPlan) return fail('noPlan')
-    if (kind !== 'extra' && hasPlan) return fail('hasPlan')
+    if (['trial', 'single'].includes(kind) && hasPlan) return fail('hasPlan')
+    const pack = kind === 'pack' ? activePack(s, rider.familyId, date) : null
+    if (kind === 'pack' && !pack) return fail('noPack')
     if (kind === 'trial' && s.bookings.some((b) => b.riderId === riderId && b.kind === 'trial' && isActiveBooking(b))) return fail('trialUsed')
     const active = s.bookings.filter((b) => b.slotId === slotId && b.date === date && isActiveBooking(b))
     if (active.some((b) => b.riderId === riderId)) return fail('already')
@@ -238,6 +240,12 @@ function bookSingleClass({ riderId, slotId, date, kind }) {
     const horseId = pickHorse(s, rider, slot, date)
     if (!horseId) return fail('noHorse')
     const booking = { id: nextId(s, 'b'), slotId, date, riderId, horseId, status: 'booked', kind, createdAt: now() }
+    if (pack) {
+      booking.packId = pack.id
+      pack.used += 1
+      s.bookings.push(booking)
+      return { ok: true, booking, packId: pack.id, left: pack.classes - pack.used }
+    }
     // A class of this kind paid (or charged) on the website and not yet used: this booking takes it.
     let payment = s.payments.filter((p) => p.familyId === rider.familyId && p.service === 'class' && p.meta?.web && p.meta?.kind === kind && p.meta?.riderId === riderId && !p.meta?.bookingId)
       .sort((a, b) => (b.status === 'paid') - (a.status === 'paid') || a.createdAt.localeCompare(b.createdAt))[0]
@@ -260,9 +268,23 @@ function releaseBooking(s, b) {
   if ((b.kind || 'plan') === 'plan') {
     const plan = getPlan(s, b.riderId, b.date)
     if (plan) plan.used = Math.max(plan.used - 1, 0)
+  } else if (b.kind === 'pack') {
+    const pack = byId(s.classPacks || [], b.packId)
+    if (pack) pack.used = Math.max(pack.used - 1, 0)
   } else if (b.paymentId) {
     s.payments = s.payments.filter((p) => !(p.id === b.paymentId && p.status === 'pending' && p.receiptStatus !== 'review'))
   }
+}
+
+/** Management: a package sold at the club, as a pending charge; marking it paid creates the package. */
+function addPack({ familyId, classes }) {
+  const price = SITE_PRICES[`pack_${classes}`]
+  if (!price) return fail('badPlan')
+  return mutate((s) => {
+    const payment = { id: nextId(s, 'pay'), familyId, service: 'pack', amount: price, status: 'pending', method: null, createdAt: now(), paidAt: null, meta: { kind: 'pack', classes } }
+    s.payments.push(payment)
+    return { ok: true, payment_id: payment.id, amount: price }
+  })
 }
 
 function saveClassPrices(prices) {
@@ -396,6 +418,16 @@ function applyPlanPayment(s, p) {
   if (p.service === 'shop') {
     const o = p.meta?.kind === 'shop' && byId(s.shopOrders || [], p.meta.order)
     if (o && ['nuevo', 'apartado'].includes(o.status)) o.status = 'pagado'
+    return
+  }
+  if (p.service === 'pack') {
+    // A paid package: the family's classes, valid 6 months from the payment (once per charge).
+    s.classPacks = s.classPacks || []
+    if (!s.classPacks.some((k) => k.paymentId === p.id) && p.meta?.classes) {
+      const start = todayKey()
+      const end = new Date(`${start}T12:00:00`); end.setMonth(end.getMonth() + 6)
+      s.classPacks.push({ id: nextId(s, 'pk'), familyId: p.familyId, classes: p.meta.classes, used: 0, startsOn: start, expiresOn: end.toISOString().slice(0, 10), paymentId: p.id })
+    }
     return
   }
   if (p.service !== 'plan') return
@@ -1205,7 +1237,7 @@ export function webEnroll(fields) {
   const riderName = String(fields.rider?.name || '').trim().slice(0, 80)
   const age = fields.rider?.age == null || fields.rider.age === '' ? null : Number(fields.rider.age)
   if (String(fields.website || '').trim()) return { ok: true, bot: true }
-  if (!['trial', 'single', '4', '8', '12'].includes(option)) return fail('badPlan')
+  if (!['trial', 'single', '4', '8', '12', 'pack_5', 'pack_10', 'pack_15', 'pack_20'].includes(option)) return fail('badPlan')
   if (!riderName || !contact) return fail('missing')
   if (!EMAIL_RE.test(email)) return fail('badEmail')
   if (phone && phone.replace(/\D/g, '').length < 8) return fail('badPhone')
@@ -1213,8 +1245,9 @@ export function webEnroll(fields) {
   const today = todayKey()
   let start = /^\d{4}-\d{2}-\d{2}$/.test(fields.start || '') ? fields.start : today
   if (start < today) start = today
-  const classes = option === 'trial' || option === 'single' ? null : Number(option)
-  const price = classes ? planPrice(classes) : CLASS_PRICES[option]
+  const pack = option.startsWith('pack_') ? Number(option.slice(5)) : null
+  const classes = pack || option === 'trial' || option === 'single' ? null : Number(option)
+  const price = pack ? SITE_PRICES[option] : classes ? planPrice(classes) : CLASS_PRICES[option]
   if (!price) return fail('badPlan')
   return mutate((s) => {
     const hourAgo = Date.now() - 3600000
@@ -1233,7 +1266,12 @@ export function webEnroll(fields) {
       s.riders.push(rider)
     } else if (age != null && rider.age !== age) rider.age = age
     let payment
-    if (classes) {
+    if (pack) {
+      // A package: one charge; the family's package appears when it's paid (applyPlanPayment).
+      payment = { id: nextId(s, 'pay'), familyId: family.id, service: 'pack', amount: price, status: 'pending', method: null, createdAt: now(), paidAt: null,
+        meta: { kind: 'pack', classes: pack, riderId: rider.id, web: true, lang: fields.lang === 'en' ? 'en' : 'es' } }
+      s.payments.push(payment)
+    } else if (classes) {
       if (s.payments.some((p) => p.familyId === family.id && p.service === 'plan' && p.status === 'pending' && p.meta?.riderId === rider.id && p.receiptStatus === 'review')) return fail('pendingExists')
       const period = periodOf(start, start > today ? start : today)
       const month = monthKeyOf(period.startsOn)
@@ -1636,7 +1674,7 @@ export const actions = {
   createFamily, saveFamily, setFamilyActive, deleteFamily,
   selfSignup: () => fail('notFound'),
   setPassword, resume: liveOnly, signInPassword: liveOnly,
-  uploadReceipt, reviewReceipt, receiptUrl, saveSettings, bookSingleClass, saveClassPrices, payAtClub, saidPaidAtClub, simulateCardPayment,
+  uploadReceipt, reviewReceipt, receiptUrl, saveSettings, bookSingleClass, addPack, saveClassPrices, payAtClub, saidPaidAtClub, simulateCardPayment,
   saveHorseCare, addHealth, updateHealth, deleteHealth,
   sellHorse, uploadHorsePhoto, removeHorsePhoto, addOwnHorsePhoto, setHorsePhotoHidden, horsePhotoUrl, saveEmployee, paySalary, saveExpense, deleteExpense, saveCategory, saveModules, savePromoteDemo,
   saveSlot, saveInstructor, updateHorses, saveHorse, cancelClassDate, reopenClassDate, markClassAttended,

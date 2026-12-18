@@ -43,7 +43,8 @@ export const signInPassword = act('signInPassword') // live: email + optional pa
 export const setPassword = act('setPassword') // family: create or change the optional password
 export const resetDemo = act('resetDemo')
 export const bookClass = act('bookClass')
-export const bookSingleClass = act('bookSingleClass') // trial / single / extra, paid on its own
+export const bookSingleClass = act('bookSingleClass') // trial / single / extra, paid on its own; 'pack' uses the family's package
+export const addPack = act('addPack') // management: a package sold at the club (a charge; paid → the package)
 export const saveClassPrices = act('saveClassPrices') // management: Clase muestra, suelta, adicional
 // Owner's panel (management only)
 export const saveHorseCare = act('saveHorseCare') // daily ration

@@ -179,7 +179,7 @@ p.center { display: block; }
 .iphone__key--power { right: -3px; top: 27%; height: 11%; }
 .iphone__ground { position: absolute; left: 14%; right: 10%; bottom: 10px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); filter: blur(6px); z-index: -1; }
 @media (min-width: 900px) { .iphone-stage { width: 340px; padding: 40px 44px 52px; } }
-@media (any-hover: hover) and (min-width: 900px) { .iphone-stage:hover .iphone { transform: rotateY(-8deg) rotateX(3deg); } }
+@media (min-width: 900px) { .iphone-stage:hover .iphone { transform: rotateY(-8deg) rotateX(3deg); } }
 
 /* Photo bands */
 .pband { position: relative; overflow: hidden; display: grid; place-items: center; min-height: 260px; padding: 48px 16px; background: var(--green-dark); }
@@ -214,7 +214,7 @@ p.center { display: block; }
 .nudge { transition: transform .2s ease; }
 
 /* Hovers: desktop only, all under 300 ms */
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   .feature:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(36, 33, 28, .1); }
   .feature:hover .feature__icon { animation: tilt-once .28s ease; }
   .btn:hover .nudge { transform: translateX(2px); }
@@ -719,7 +719,7 @@ p.center { display: block; }
 .share__link { text-align: center; font-size: .85rem; color: var(--muted); }
 .install__actions { display: grid; gap: 16px; align-items: center; }
 .install__qr { display: none; }
-@media (min-width: 900px) and (any-hover: hover) and (any-pointer: fine) {
+@media (min-width: 900px) {
   .install__actions { grid-template-columns: 1fr auto; }
   .install__qr { display: grid; justify-items: center; gap: 8px; padding: 12px; border-radius: var(--radius); background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow); }
   .install__qr p { display: flex; align-items: center; gap: 6px; margin: 0; font-size: .82rem; font-weight: 600; color: var(--green-dark); }
@@ -1373,7 +1373,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
   background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.45) 50%, transparent 75%) no-repeat;
   background-size: 60% 100%; background-position: -120% 0; transition: background-position .7s ease;
 }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   :is(.btn--primary, .btn--accent, .btn--save, .dlbtn.is-yours, .btn--slate, .btn--sage):hover:not(:disabled) {
     filter: none; transform: translateY(-1px);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -8px 16px rgba(255,255,255,.1), 0 14px 28px -10px color-mix(in srgb, var(--cg) 70%, transparent);
@@ -1424,7 +1424,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .ctile__icon { display: inline-grid; place-items: center; width: 42px; height: 42px; margin-bottom: 10px; border-radius: 12px; background: var(--ct); color: var(--ci); transition: background .25s, color .25s; }
 .ctile__title { font-family: var(--font-head); font-stretch: var(--head-stretch); font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
 .ctile__text { font-size: .84rem; color: var(--muted); line-height: 1.35; transition: color .2s; }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   .ctile:hover { transform: translateY(-4px); color: var(--cx); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 18px 34px -16px color-mix(in srgb, var(--c) 70%, transparent); }
   .ctile:hover::before { opacity: 1; }
   .ctile:hover .ctile__text { color: var(--cx); }
@@ -1480,7 +1480,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .feature.c-mustard::before { --gtop: 72%; }
 .feature .feature__icon, .feature:nth-child(3n+2) .feature__icon { background: var(--ct); color: var(--ci); transition: background .25s, color .25s; }
 .feature h3, .feature p { transition: color .2s; }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   .feature:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 22px 40px -18px color-mix(in srgb, var(--c) 75%, transparent); }
   .feature:hover::before { opacity: 1; }
   .feature:hover h3, .feature:hover p { color: var(--cx); }
@@ -1518,7 +1518,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .stat--link { position: relative; isolation: isolate; text-decoration: none; color: inherit; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
 .stat--link small { font-size: .68rem; line-height: 1.3; }
 .stat__go { display: none; position: absolute; right: 8px; top: 8px; font-size: .72rem; font-weight: 700; color: var(--ink); }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   .stat--link:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--mustard) 80%, transparent); }
   .stat--link:hover .stat__go { display: inline-flex; align-items: center; gap: 2px; }
   .homehead .stats .stat--link:hover { border-color: transparent; }
@@ -1576,7 +1576,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .duegroups--desk .duegroup--soon:not(.is-empty) :is(.duegroup__label, .duegroup__sum) { color: var(--mustard-i); }
 .duegroups--desk .duegroup.is-active { box-shadow: 0 0 0 2px var(--green); border-color: var(--green); }
 .duegroup__go { display: none; position: absolute; right: 12px; bottom: 10px; font-size: .72rem; font-weight: 700; color: var(--ink); align-items: center; gap: 2px; }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   .duegroups--desk .duegroup:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -14px color-mix(in srgb, var(--c, var(--mustard)) 80%, transparent); }
   .duegroups--desk .duegroup.is-active:hover { box-shadow: 0 0 0 2px var(--green), 0 14px 26px -14px color-mix(in srgb, var(--c, var(--mustard)) 80%, transparent); }
   .duegroups--desk .duegroup--overdue:not(.is-empty):hover { background: color-mix(in srgb, var(--danger) 22%, var(--card)); }
@@ -1608,7 +1608,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .dtable__sort .dtable__arrow { color: var(--accent-ink); transition: transform .15s; }
 .dtable__sort.is-sorted { background: var(--mustard-t); color: var(--ink); font-weight: 800; }
 .dtable__sort.is-sorted .dtable__arrow { color: var(--ink); }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   .dtable__sort:hover .dtable__arrow { color: var(--ink); transform: translateY(-1px); }
 }
 .dtable__sort:focus-visible { outline: 2px solid var(--mustard); outline-offset: 1px; }
@@ -1792,7 +1792,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
   transition: background-size .2s ease, color .2s ease; text-decoration: none; }
 .segmented button:not(.is-active), .demobar__switch button:not(.is-active) { background-position: 50% calc(100% - 4px); }
 .dtable__sort.is-sorted { background-image: none; }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   :is(.link, .crumbs a, .dtable__sort, .segmented button:not(.is-active), .demobar__exit, .login__back, .msg__contact a, .sumblock .list__row > a, .tlink):hover { color: var(--hover-text); background-size: 100% 2px; text-decoration: none; box-shadow: none; }
   :is(.segmented button, .demobar__switch button):not(.is-active):hover { color: var(--hover-text); background-color: transparent; background-size: calc(100% - 24px) 2px; }
   :is(.lheader__login, .stat__split a):hover { color: var(--hover-text-dark); background-size: 100% 2px; opacity: 1; }
@@ -1809,7 +1809,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 
 /* the logo: no box, no tooltip; only a little lighter */
 .applogo, .desk__brand, .logo { transition: opacity .2s ease; }
-@media (any-hover: hover) { :is(.applogo, .desk__brand):hover { opacity: .85; background: none; box-shadow: none; } }
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */ :is(.applogo, .desk__brand):hover { opacity: .85; background: none; box-shadow: none; } }
 .applogo:focus-visible, .desk__brand:focus-visible { outline: 2px solid var(--mustard); outline-offset: 4px; border-radius: 8px; }
 
 /* level 2: soft */
@@ -1817,7 +1817,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .iconbtn, .chip, .pill, .package, .scope, .mcal__day, .day, .daychip, .wgrid__class, .wgrid__add, .hgallery__add, .nextdates__tap, .healthrow__tap,
 .check, .reminders__switch, .login__btn, .paycard, .dropzone__pick, .ctile, .feature, .stat--link, .money3 a, .expected__link, .daylabel__refresh, .msgrow__btn, .list__row.is-link, .dlbtn:not(.is-yours) {
   transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease; }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   :is(.btn:not(.btn--primary):not(.btn--accent):not(.btn--save):not(.btn--slate):not(.btn--sage):not(.btn--whatsapp):not(.btn--danger):not(.btn--ghost-light), .dlbtn:not(.is-yours)):hover:not(:disabled) {
     background-color: color-mix(in srgb, var(--mustard) 14%, var(--card)); border-color: var(--hover-line); color: var(--ink); box-shadow: none; filter: none; }
   :is(.iconbtn, .iconbtn--card):hover:not(:disabled) { background-color: var(--hover-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hover-line); }
@@ -1866,10 +1866,10 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .renewhint { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; color: var(--terracotta-i); background: var(--terracotta-t); }
 .horsetag__name { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .ownpill { font-style: normal; font-size: .68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--sage-t); color: var(--sage-i); }
-@media (any-hover: hover) { .duegroups--desk .duegroup.is-empty:hover, .duegroups--desk .duegroup--later:hover { box-shadow: 0 14px 28px -18px rgba(51, 53, 42, .4); } }
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */ .duegroups--desk .duegroup.is-empty:hover, .duegroups--desk .duegroup--later:hover { box-shadow: 0 14px 28px -18px rgba(51, 53, 42, .4); } }
 
 /* /descargar on the three hover levels */
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   .lheader__login:hover { text-decoration: none; }
   .lang button:hover:not(.is-active) { background-color: var(--hover-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hover-line); }
   .lang--light button:hover:not(.is-active) { background-color: rgba(217, 164, 65, .22); color: #fff; box-shadow: inset 0 0 0 1px rgba(233, 194, 122, .6); }
@@ -1910,7 +1910,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 /* A tile or card with its own color hovers in that color, never mustard: its light fill (--ch), the edge deepens to
    --cg, a 2 px lift with a shadow in its color, the icon tile one step deeper; the text stays olivewood. Mustard tint is
    only for elements without a color of their own. */
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   :is(.ctile, .feature)[class*="c-"]:hover { transform: translateY(-2px); background-color: var(--ch); border-color: color-mix(in srgb, var(--c) 35%, var(--border)); color: var(--ink);
     box-shadow: inset 0 4px 0 var(--cg), 0 14px 28px -16px color-mix(in srgb, var(--c) 70%, transparent); }
   :is(.ctile, .feature)[class*="c-"]:hover::before { opacity: 0; }
@@ -1974,7 +1974,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .staff-pair img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
 .staff-drop { display: grid; width: 100%; min-height: 126px; place-items: center; gap: 8px; padding: 12px; border: 1px dashed var(--field-border); border-radius: 16px; cursor: pointer; }
 .staff-drop:focus-within { outline: 2px solid var(--mustard); }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   .staff-link:hover, .staff-row:hover, .staff-drop:hover { background: var(--hover-soft); box-shadow: inset 0 0 0 1px var(--hover-line); }
 }
 .staff-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); align-items: start; }
@@ -1982,7 +1982,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .staff-card .staff-face, .staff-details .staff-face { width: 64px; height: 64px; }
 .isheet__panel:has(.staff-details) { align-content: start; }
 .staff-gallery img:only-child { grid-column: 1 / -1; max-width: 280px; }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   .staff-card:hover { background: var(--hover-soft); border-color: var(--hover-line); transform: translateY(-2px); }
 }
 @media (max-width: 699px) {
@@ -2013,7 +2013,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .profile-gallery .photos__item:nth-child(-n+2) { grid-column: span 3; aspect-ratio: 4/5; max-height: 430px; width: 100%; }
 .desk__content .page > .row.staff-title > .page__title { display: block; }
 #renta, [id^="employee-"] { scroll-margin-top: 140px; }
-@media (any-hover: hover) {
+@media all { /* hovers always on (STEP-83J): some touch laptops report no hover device */
   .photos__add:hover { background: var(--hover-soft); border-color: var(--hover-line); color: var(--ink); }
   .photos__remove:hover { background: var(--ink); box-shadow: 0 0 0 2px var(--mustard); }
 }
@@ -2055,3 +2055,10 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
   .letterbar__btn { min-width: 30px; height: 30px; padding: 0 6px; font-size: .8rem; }
   .letterbar { gap: 3px; }
 }
+
+/* STEP-83J: app buttons lift a little on hover too (always on) */
+.btn:not(:disabled) { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease; }
+.btn:not(:disabled):hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .btn:not(:disabled):hover { transform: none; } }
+.packcard__count { margin: 4px 0 2px; font-size: 1rem; }
+.packcard__count b { font-family: var(--head-font, inherit); font-size: 32px; font-weight: 800; margin-right: 4px; }

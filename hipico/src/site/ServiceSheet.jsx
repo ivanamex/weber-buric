@@ -77,13 +77,15 @@ export function ServiceSheet({ service, onClose }) {
     body = (
       <>
         <ul className="slist">
-          {['daily', 'feed', 'vet', 'farrier', 'app'].map((k) => (
+          {['feed', 'daily', 'vet', 'farrier', 'app'].map((k) => (
             <li key={k}><SiteIcon name={{ daily: 'heart', feed: 'hay', vet: 'shield', farrier: 'horseshoe', app: 'phone' }[k]} size={22} /><span>{t(`site.boarding.care.${k}`)}</span></li>
           ))}
         </ul>
-        {data?.prices?.boarding_monthly > 0 && (
-          <ul className="ssheet2__rows"><Row name={t('site.sheet.boarding.monthly')} note={t('site.sheet.boarding.monthlyNote')} value={fmtMoney(data.prices.boarding_monthly)} /></ul>
-        )}
+        <ul className="ssheet2__rows">
+          {data?.prices?.boarding_monthly > 0
+            ? <Row name={t('site.sheet.boarding.monthly')} note={t('site.sheet.boarding.monthlyNote')} value={fmtMoney(data.prices.boarding_monthly)} />
+            : <Row name={t('site.sheet.boarding.monthly')} note={t('site.sheet.boarding.ask')} />}
+        </ul>
         {info}
       </>
     )

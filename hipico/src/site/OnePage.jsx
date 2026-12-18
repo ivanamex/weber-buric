@@ -283,8 +283,9 @@ function Boarding({ onOpen }) {
     <Sec k="boarding" rail>
       <Split side="right" media={<Clip clip={CLIPS.herd} alt={t('site.alt.paddock')} />}>
         <Kinetic id="boarding-title" text={t('site.boarding.title')} />
+        <p className="slead">{t('site.boarding.intro')}</p>
         <ul className="slist">
-          {['daily', 'feed', 'vet', 'farrier', 'app'].map((k) => (
+          {['feed', 'daily', 'vet', 'farrier', 'app'].map((k) => (
             <li key={k}><SiteIcon name={{ daily: 'heart', feed: 'hay', vet: 'shield', farrier: 'horseshoe', app: 'phone' }[k]} size={22} /><span>{t(`site.boarding.care.${k}`)}</span></li>
           ))}
         </ul>
@@ -387,7 +388,7 @@ function Visit({ onWrite }) {
 
 /** 01 Clases y precios: plans, packages and single classes with their prices, each card with a button that opens
  *  the Clases lightbox on that choice. Mara's numbers (STEP-83E), nothing worked out here. */
-function Prices({ onOpen }) {
+function Prices({ onOpen, onWrite }) {
   const { t, fmtMoney } = useI18n()
   const data = useSiteData()
   const prices = data?.prices || {}
@@ -430,7 +431,7 @@ function Prices({ onOpen }) {
               value={money(prices[`pack_${p.n}`])} onClick={() => open({ tab: 'packs', pack: p.n })} />)}
           </ul>
           <p className="pcol__note">{t('site.prices.packNote')}</p>
-          <button type="button" className="sbtn sbtn--line pcol__cta" onClick={() => open({ tab: 'packs', pack: 20 })}><span className="sbtn__in">{t('site.enroll.want')}</span></button>
+          <button type="button" className="sbtn sbtn--line pcol__cta" onClick={() => open({ tab: 'packs', pack: 20 })}><span className="sbtn__in">{t('site.prices.buy')}</span></button>
         </article>
         <article className="pcol c-slate">
           <h3 className="pcol__title"><SiteIcon name="helmet" size={24} />{t('site.enroll.tabSingle')}</h3>
@@ -442,10 +443,16 @@ function Prices({ onOpen }) {
           <button type="button" className="sbtn sbtn--line pcol__cta" onClick={() => open({ tab: 'single', single: 'trial' })}><span className="sbtn__in">{t('site.prices.trialCta')}</span></button>
         </article>
       </div>
-      <div className="pcontact">
-        <span>{t('site.prices.ask')}</span>
-        <a className="sbtn sbtn--sage sbtn--pill" {...wa(t('site.wa.classes'))}><span className="sbtn__in"><SiteIcon name="whatsapp" size={18} /> WhatsApp</span></a>
-        <a className="sbtn sbtn--sage sbtn--pill" href={CONTACT.phoneHref}><span className="sbtn__in"><SiteIcon name="call" size={18} /> {t('site.prices.call')}</span></a>
+      <div className="pask">
+        <div className="pask__text">
+          <p className="pask__title">{t('site.prices.askTitle')}</p>
+          <p className="pask__lead">{t('site.prices.askLead')}</p>
+        </div>
+        <div className="pask__opts">
+          <a className="pask__opt c-sage" {...wa(t('site.wa.classes'))}><span className="pask__icon"><SiteIcon name="whatsapp" size={22} /></span><span><b>WhatsApp</b><small>{CONTACT.phone}</small></span></a>
+          <a className="pask__opt c-slate" href={CONTACT.phoneHref}><span className="pask__icon"><SiteIcon name="call" size={22} /></span><span><b>{t('site.prices.call')}</b><small>{CONTACT.phone.replace(/^\+52\s*/, '')}</small></span></a>
+          <button type="button" className="pask__opt c-mustard" onClick={onWrite}><span className="pask__icon"><SiteIcon name="mail" size={22} /></span><span><b>{t('site.prices.write')}</b><small>{t('site.prices.writeNote')}</small></span></button>
+        </div>
       </div>
     </Sec>
   )
@@ -467,7 +474,7 @@ export default function OnePage() {
     <>
       {prints && <PageHoofprints />}
       <Hero />
-      <Prices onOpen={setSheet} />
+      <Prices onOpen={setSheet} onWrite={() => setWriting(true)} />
       <Services onOpen={setSheet} />
       <Competitions onOpen={setSheet} />
       <ClubProfiles onClasses={() => setSheet({ key: 'classes', photo: classes, alt: t('site.alt.' + classes.alt), position: classes.position })} />

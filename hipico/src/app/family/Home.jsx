@@ -7,6 +7,8 @@ import {
   boardingStatus, CANCEL_WINDOW_HOURS, clubCancelledBookings, familyDueSoon, movedBookings,
 } from '../../data/store.js'
 import { RiderPicker, useFamilyContext } from '../RiderPicker.jsx'
+import { PackCard } from './PackCard.jsx'
+import { packSummary } from '../../data/store.js'
 import { useBase } from '../Backend.jsx'
 import { Icon } from '../../components/Icon.jsx'
 import { Badge, Empty, SectionTitle, waLink } from '../../components/ui.jsx'
@@ -180,7 +182,7 @@ export default function FamilyHome() {
             <HorseAvatar horse={b.horse} size={56} />
             <div className="grow">
               <p className="card__title">{t('boarding.monthOf', { month: fmtDate(`${b.month}-01`, { month: 'long' }) })}</p>
-              <p className="small muted">{fmtMoney(b.payment?.amount ?? BOARDING_MONTHLY)}</p>
+              {(b.payment?.amount ?? BOARDING_MONTHLY) > 0 && <p className="small muted">{fmtMoney(b.payment?.amount ?? BOARDING_MONTHLY)}</p>}
             </div>
           </div>
           {b.status !== 'paid' && (
@@ -223,12 +225,12 @@ export default function FamilyHome() {
           {cancelledBlock}
           <div className="homerow">{planBlock}{nextBlock}</div>
           <div className="homegrid">
-            {[dueBlock, upcoming.length > 1 && upcomingBlock, receipts.length > 0 && receiptsBlock, boardingBlock].filter(Boolean).map((block, i) => <div key={i}>{block}</div>)}
+            {[packSummary(s, family.id) && <PackCard key="pack" s={s} familyId={family.id} />, dueBlock, upcoming.length > 1 && upcomingBlock, receipts.length > 0 && receiptsBlock, boardingBlock].filter(Boolean).map((block, i) => <div key={i}>{block}</div>)}
           </div>
           {tiles}
         </>
       ) : (
-        <>{head}{planBlock}{tiles}{cancelledBlock}{nextBlock}{dueSoon.length > 0 && dueBlock}{upcomingBlock}{receiptsBlock}{boardingBlock}</>
+        <>{head}{planBlock}<PackCard s={s} familyId={family.id} />{tiles}{cancelledBlock}{nextBlock}{dueSoon.length > 0 && dueBlock}{upcomingBlock}{receiptsBlock}{boardingBlock}</>
       )}
       {paying && <PayDialog paymentId={paying} onClose={() => setPaying(null)} />}
     </div>

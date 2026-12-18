@@ -267,7 +267,7 @@ async function main() {
   const { chromium } = loadPlaywright()
   const server = await ensureServer()
   const browser = await chromium.launch()
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, hasTouch: true }) // like Ivana's touch-screen laptop: the browser reports no hover device, hovers must still show (STEP-83J)
   const out = []
   let total = 0
   // No smooth scrolling and no transitions while auditing: the box is where the element is, and a hover state is read in its final form.

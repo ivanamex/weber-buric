@@ -191,7 +191,8 @@
     "groomed": "Lo cuida {name}",
     "grooms": "Caballerangos",
     "choose": "Seleccionar a {name}",
-    "price": "Precio a consultar"
+    "price": "Precio a consultar",
+    "groomedMare": "La cuida {name}"
   },
   "team": {
     "directory": "Equipo y caballos",
@@ -237,7 +238,9 @@
     "class": "Clase",
     "trial": "Clases muestra",
     "classes": "Clases sueltas y adicionales",
-    "shop": "Tienda"
+    "shop": "Tienda",
+    "pack": "Paquete",
+    "packN": "Paquete de {n} clases"
   },
   "methods": {
     "cash": "Efectivo",
@@ -296,7 +299,8 @@
       "hasClass": "tiene clase confirmada",
       "nextPeriod": "Se descuenta de tu plan de {month}, que empieza el {date}.",
       "nextPeriodCount": "{month}: {used} de {total} clases",
-      "planLine_one": "{name}: 1 clase disponible hasta el {date}"
+      "planLine_one": "{name}: 1 clase disponible hasta el {date}",
+      "withPack": "Confirmar con el paquete · quedan {n}"
     },
     "payments": "Pagos"
   },
@@ -601,7 +605,8 @@
     "bookedNext": "Clase confirmada · {name} · {date}, {time} · te quedan {n} en tu plan de {month}",
     "booked_one": "Clase confirmada · {name} · {date}, {time} · te queda 1",
     "bookedNext_one": "Clase confirmada · {name} · {date}, {time} · te queda 1 en tu plan de {month}",
-    "allCame_one": "Asistencia registrada para 1 jinete"
+    "allCame_one": "Asistencia registrada para 1 jinete",
+    "packBooked": "Clase confirmada para {name} con el paquete · quedan {n}"
   },
   "errors": {
     "notFound": "No se encontró el registro.",
@@ -655,7 +660,8 @@
     "emptyCart": "Tu carrito está vacío.",
     "out_of_stock": "Una talla de tu carrito se acaba de agotar.",
     "freDown": "FreeRide no respondió. La tienda sigue con el catálogo anterior; intenta más tarde.",
-    "wishOnly": "Las piezas de FreeRide van en tu lista de deseos."
+    "wishOnly": "Las piezas de FreeRide van en tu lista de deseos.",
+    "noPack": "No hay clases de paquete disponibles en esa fecha."
   },
   "live": {
     "loading": "Cargando…",
@@ -948,7 +954,8 @@
       "trial": "Muestra",
       "single": "Suelta",
       "extra": "Adicional"
-    }
+    },
+    "pack": "Paquete"
   },
   "prices": {
     "title": "Precios de clases",
@@ -1314,7 +1321,8 @@
       "class": "Clases",
       "rental": "Rentas",
       "events": "Eventos",
-      "shop": "Tienda"
+      "shop": "Tienda",
+      "pack": "Paquetes"
     },
     "expected": "Esperado",
     "expectedHint": "Se genera 5 días antes de vencer",
@@ -1583,13 +1591,14 @@
       "panel": "Pensión",
       "care": {
         "daily": "Cuidado y revisión todos los días",
-        "feed": "Alimentación a la medida de tu caballo",
+        "feed": "Alimentación 7 veces al día, a la medida de tu caballo",
         "vet": "Vacunas, desparasitación y veterinario al día",
         "farrier": "Herrado a tiempo",
         "app": "En la app ves su ración, su salud y el pago de la pensión"
       },
       "cta": "Preguntar por la pensión",
-      "rentCta": "Renta de caballo"
+      "rentCta": "Renta de caballo",
+      "intro": "Cuidamos a tu caballo como al nuestro, con atención especial a su alimentación: comen 7 veces al día. Requiere trabajo y dedicación, pero respeta su forma natural de comer, en porciones pequeñas a lo largo del día, y cuida su digestión y su salud."
     },
     "sales": {
       "title": "Caballos en venta",
@@ -1769,9 +1778,10 @@
       },
       "boarding": {
         "title": "Pensión",
-        "text": "Tu caballo, cuidado todos los días en el club.",
+        "text": "Cuidamos a tu caballo como al nuestro, con atención especial a su alimentación: comen 7 veces al día. Requiere trabajo y dedicación, pero respeta su forma natural de comer, en porciones pequeñas a lo largo del día, y cuida su digestión y su salud.",
         "monthly": "Pensión mensual",
-        "monthlyNote": "Por caballo, cada mes"
+        "monthlyNote": "Por caballo, cada mes",
+        "ask": "Pregúntanos por disponibilidad y precio"
       },
       "early": {
         "title": "Estimulación temprana",
@@ -1972,7 +1982,9 @@
       "introName": "Experiencia de iniciación",
       "introNote": "1 hora",
       "privateName": "Clase privada",
-      "privateNote": "1 hora"
+      "privateNote": "1 hora",
+      "buyPack": "Comprar paquete",
+      "ratherWrite": "Prefiero escribir →"
     },
     "pay": {
       "received": {
@@ -2005,9 +2017,17 @@
       "planCta": "Inscribirme",
       "trialCta": "Agenda tu clase muestra",
       "start": "Ideal para empezar",
-      "ask": "¿Dudas? Te contestamos hoy:",
       "call": "Llamar",
-      "trialNote": "15 a 20 min"
+      "trialNote": "15 a 20 min",
+      "askTitle": "¿Dudas? Te contestamos hoy.",
+      "askLead": "Escríbenos, mándanos un WhatsApp o llámanos.",
+      "write": "Escríbenos",
+      "writeNote": "Te respondemos por correo",
+      "buy": "Comprar"
+    },
+    "follow": {
+      "title": "Síguenos",
+      "instagram": "Ver en Instagram"
     }
   },
   "wa": {
@@ -2556,5 +2576,15 @@
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión",
     "updating": "Actualizando…"
+  },
+  "pack": {
+    "title": "Paquete de clases",
+    "of": "de {total} clases",
+    "shared": "Para toda la familia · vence el {date}",
+    "left": "quedan {left} de {total}",
+    "expires": "vence el {date}",
+    "none": "Sin paquete de clases",
+    "add": "Agregar paquete",
+    "added": "Cargo del paquete de {n} clases creado: al marcarlo pagado, el paquete queda activo."
   }
 }

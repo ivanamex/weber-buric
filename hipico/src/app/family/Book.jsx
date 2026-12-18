@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import {
-  useStore, byId, occurrencesFor, bookClass, bookSingleClass, getPlan, planRemaining, planExpiry, hadTrial, slotsOn, isClosed, closedDateOn,
+  useStore, byId, occurrencesFor, bookClass, bookSingleClass, activePack, getPlan, planRemaining, planExpiry, hadTrial, slotsOn, isClosed, closedDateOn,
   planEnd, planRenewal, planStart, slotMinutes,
 } from '../../data/store.js'
 import { CLASS_PRICES } from '../../data/prices.js'
@@ -100,7 +100,8 @@ export default function FamilyBook() {
     if (!res.ok) return fail(res.code, o)
     setChoice(null)
     if (r) celebrate(r.left + r.width / 2, r.top + r.height / 2)
-    toast(t('toasts.singleBooked', { kind: t(`classKind.${kind}`), name: rider.name, amount: fmtMoney(res.amount ?? CLASS_PRICES[kind]) }))
+    if (kind === 'pack') toast(t('toasts.packBooked', { name: rider.name, n: res.left ?? 0 }))
+    else toast(t('toasts.singleBooked', { kind: t(`classKind.${kind}`), name: rider.name, amount: fmtMoney(res.amount ?? CLASS_PRICES[kind]) }))
   }
 
   const slotItem = (o) => {
@@ -139,6 +140,14 @@ export default function FamilyBook() {
         </div>
         {state === 'open' && choice?.slotId === o.slot.id && (
           <div className="slot__choice">
+            {(() => {
+              const pack = activePack(s, rider.familyId, date)
+              return pack && (
+                <button type="button" className="btn btn--accent btn--block" disabled={busy !== null} onClick={(e) => onSingle(o, 'pack', e)}>
+                  {t('family.book.withPack', { n: pack.classes - pack.used })}
+                </button>
+              )
+            })()}
             {choice.reason === 'noPlan' ? (
               <>
                 <p className="small">{t('family.book.choiceNoPlan', { name: rider.name })}</p>

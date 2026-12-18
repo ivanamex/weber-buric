@@ -23,7 +23,7 @@ const getRiders = () => lastRiders
 
 const empty = {
   mode: 'live', session: null, instructors: [], horses: [], families: [], riders: [], slots: [], plans: [],
-  bookings: [], payments: [], events: [], campRegistrations: [], rentals: [], slotCounts: {}, campCounts: {},
+  bookings: [], payments: [], events: [], campRegistrations: [], rentals: [], slotCounts: {}, campCounts: {}, classPacks: [],
 }
 
 // snake_case → camelCase, one level deep (jsonb `meta` is already camelCase).
@@ -112,7 +112,8 @@ async function load() {
         sb.from('slot_cancellations').select('*').gte('date', from),
         sb.from('plan_changes').select('*').order('created_at', { ascending: false }),
       ])
-    applyPrices(Object.fromEntries(rows(prices).map((p) => [p.key, p.amount])))
+    // A price the club hasn't set (e.g. the pensión) is 0 in the live app: nothing is charged or projected and the price line hides.
+    applyPrices({ boarding_monthly: 0, ...Object.fromEntries(rows(prices).map((p) => [p.key, p.amount])) })
     const riderRows = rows(riders)
     // Owner's panel (management only; before the database update these tables don't exist yet).
     const owner = who.data.is_admin
@@ -124,6 +125,7 @@ async function load() {
     ])
     const ownerRows = (i) => (owner[i] && !owner[i].error ? rows(owner[i]) : [])
     const shop = await loadShop(who.data.is_admin)
+    const packs = await sb.from('class_packs').select('*').order('expires_on') // packages (STEP-83J); before the update the table doesn't exist
     lastRiders = riderRows
     lastClosedWeekdays = settings.data?.closed_weekdays ?? [1]
     lastLoad = Date.now()
@@ -132,6 +134,7 @@ async function load() {
       ...empty,
       status: 'ready',
       loadedAt: lastLoad,
+      classPacks: packs.error ? [] : rows(packs),
       email,
       hasPassword: Boolean(session.user?.user_metadata?.has_password),
       viaLink,
@@ -588,6 +591,7 @@ async function sendWishlist({ items, note, lang }) {
 const setWishlistStatus = (id, status) => call('admin_wishlist_status', { p_list: id, p_status: status })
 const convertWishlist = (id, p) => call('admin_wishlist_convert', { p_list: id, p })
 const bookSingleClass = ({ riderId, slotId, date, kind }) => call('book_single_class', { p_rider: riderId, p_slot: slotId, p_date: date, p_kind: kind })
+const addPack = ({ familyId, classes }) => call('admin_add_pack', { p_family: familyId, p_classes: classes })
 async function saveClassPrices(prices) {
   const rowsToSave = []
   for (const k of ['trial', 'single', 'extra']) {
@@ -732,7 +736,7 @@ export const actions = {
   reviewReceipt,
   receiptUrl,
   saveSettings,
-  bookSingleClass,
+  bookSingleClass, addPack,
   saveClassPrices,
   saveHorseCare,
   addHealth,

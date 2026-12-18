@@ -191,7 +191,8 @@
     "groomed": "Cared for by {name}",
     "grooms": "Grooms",
     "choose": "Select {name}",
-    "price": "Price on request"
+    "price": "Price on request",
+    "groomedMare": "Looked after by {name}"
   },
   "team": {
     "directory": "Team and horses",
@@ -237,7 +238,9 @@
     "class": "Class",
     "trial": "Trial classes",
     "classes": "Single and extra classes",
-    "shop": "Shop"
+    "shop": "Shop",
+    "pack": "Package",
+    "packN": "{n}-class package"
   },
   "methods": {
     "cash": "Cash",
@@ -296,7 +299,8 @@
       "hasClass": "has a confirmed class",
       "nextPeriod": "It counts against your {month} plan, which starts on {date}.",
       "nextPeriodCount": "{month}: {used} of {total} classes",
-      "planLine_one": "{name}: 1 class left until {date}"
+      "planLine_one": "{name}: 1 class left until {date}",
+      "withPack": "Confirm with the package · {n} left"
     },
     "payments": "Payments"
   },
@@ -601,7 +605,8 @@
     "bookedNext": "Class confirmed · {name} · {date}, {time} · {n} left in your {month} plan",
     "booked_one": "Class confirmed · {name} · {date}, {time} · 1 left",
     "bookedNext_one": "Class confirmed · {name} · {date}, {time} · 1 left in your {month} plan",
-    "allCame_one": "Attendance recorded for 1 rider"
+    "allCame_one": "Attendance recorded for 1 rider",
+    "packBooked": "Class confirmed for {name} with the package · {n} left"
   },
   "errors": {
     "notFound": "Record not found.",
@@ -655,7 +660,8 @@
     "emptyCart": "Your cart is empty.",
     "out_of_stock": "A size in your cart just sold out.",
     "freDown": "FreeRide didn't answer. The shop keeps the previous catalog; try again later.",
-    "wishOnly": "FreeRide pieces go in your wish list."
+    "wishOnly": "FreeRide pieces go in your wish list.",
+    "noPack": "No package classes available on that date."
   },
   "live": {
     "loading": "Loading…",
@@ -948,7 +954,8 @@
       "trial": "Trial",
       "single": "Single",
       "extra": "Extra"
-    }
+    },
+    "pack": "Package"
   },
   "prices": {
     "title": "Class prices",
@@ -1314,7 +1321,8 @@
       "class": "Classes",
       "rental": "Rides",
       "events": "Events",
-      "shop": "Shop"
+      "shop": "Shop",
+      "pack": "Packages"
     },
     "expected": "Expected",
     "expectedHint": "Created 5 days before it's due",
@@ -1583,13 +1591,14 @@
       "panel": "Boarding",
       "care": {
         "daily": "Care and checks every day",
-        "feed": "Feeding tailored to your horse",
+        "feed": "Fed 7 times a day, to suit your horse",
         "vet": "Vaccines, deworming and vet kept up to date",
         "farrier": "Farrier on schedule",
         "app": "See your horse in the app: its ration, its health and this month's boarding"
       },
       "cta": "Ask about boarding",
-      "rentCta": "Horse rental"
+      "rentCta": "Horse rental",
+      "intro": "We look after your horse like our own, with special attention to feeding: our horses eat 7 times a day. It takes work and dedication, but it respects how horses naturally eat, little and often through the day, and it looks after their digestion and health."
     },
     "sales": {
       "title": "Horses for sale",
@@ -1769,9 +1778,10 @@
       },
       "boarding": {
         "title": "Boarding",
-        "text": "Your horse, cared for every day at the club.",
+        "text": "We look after your horse like our own, with special attention to feeding: our horses eat 7 times a day. It takes work and dedication, but it respects how horses naturally eat, little and often through the day, and it looks after their digestion and health.",
         "monthly": "Monthly boarding",
-        "monthlyNote": "Per horse, each month"
+        "monthlyNote": "Per horse, each month",
+        "ask": "Ask us about availability and price"
       },
       "early": {
         "title": "Early stimulation",
@@ -1972,7 +1982,9 @@
       "introName": "Intro experience",
       "introNote": "1 hour",
       "privateName": "Private class",
-      "privateNote": "1 hour"
+      "privateNote": "1 hour",
+      "buyPack": "Buy package",
+      "ratherWrite": "I'd rather write →"
     },
     "pay": {
       "received": {
@@ -2005,9 +2017,17 @@
       "planCta": "Sign up",
       "trialCta": "Book a trial class",
       "start": "Ideal to start",
-      "ask": "Questions? We answer today:",
       "call": "Call",
-      "trialNote": "15 to 20 min"
+      "trialNote": "15 to 20 min",
+      "askTitle": "Questions? We answer today.",
+      "askLead": "Write to us, send a WhatsApp or give us a call.",
+      "write": "Write to us",
+      "writeNote": "We reply by email",
+      "buy": "Buy"
+    },
+    "follow": {
+      "title": "Follow us",
+      "instagram": "See on Instagram"
     }
   },
   "wa": {
@@ -2556,5 +2576,15 @@
     "checking": "Checking…",
     "latest": "You have the latest version",
     "updating": "Updating…"
+  },
+  "pack": {
+    "title": "Class package",
+    "of": "of {total} classes left",
+    "shared": "For the whole family · expires {date}",
+    "left": "{left} of {total} left",
+    "expires": "expires {date}",
+    "none": "No class package",
+    "add": "Add package",
+    "added": "{n}-class package charge created: once marked paid, the package is active."
   }
 }
