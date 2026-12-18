@@ -61,8 +61,8 @@ async function ensureServer() {
 }
 
 // Family and management screens, then the website and the download page.
-const FAMILY = ['', 'reservar', 'plan', 'caballo', 'pagos', 'eventos', 'tienda', 'perfil', 'instalar', 'ajustes', 'mas'].map((p) => `/demo/familia${p ? `/${p}` : ''}`)
-const ADMIN = ['', 'hoy', 'horario', 'horario?vista=caballos', 'cobros', 'familias', 'mensajes', 'tienda', 'tienda?vista=listas', 'tienda?vista=productos', 'tienda?vista=freeride', 'nomina', 'rentabilidad', 'reportes', 'ajustes'].map((p) => `/demo/direccion${p ? `/${p}` : ''}`)
+const FAMILY = ['', 'reservar', 'plan', 'caballo', 'pagos', 'eventos', 'equipo', 'tienda', 'perfil', 'instalar', 'ajustes', 'mas'].map((p) => `/demo/familia${p ? `/${p}` : ''}`)
+const ADMIN = ['', 'hoy', 'horario', 'horario?vista=caballos', 'equipo', 'cobros', 'familias', 'mensajes', 'tienda', 'tienda?vista=listas', 'tienda?vista=productos', 'tienda?vista=freeride', 'nomina', 'rentabilidad', 'reportes', 'ajustes'].map((p) => `/demo/direccion${p ? `/${p}` : ''}`)
 const SITE = ['/', '/en', '/tienda', '/en/shop', '/descargar']
 
 const PICK = [
@@ -311,6 +311,12 @@ async function main() {
       await emptyCards(page, `/demo/direccion @${width}`, out)
     }
     await page.setViewportSize({ width: 1440, height: 900 })
+    // Keep the selected scene stable between the baseline and hover measurements.
+    await page.addInitScript(() => {
+      document.addEventListener('play', (event) => {
+        if (event.target.matches('.shero video')) event.target.pause()
+      }, true)
+    })
     for (const route of SITE) {
       await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle' })
       await page.waitForTimeout(600)

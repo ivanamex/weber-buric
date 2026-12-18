@@ -14,6 +14,9 @@ import { SaveBar, Sheet, useDiscardGuard, useFormState } from '../../components/
 import { useToast } from '../../components/Toast.jsx'
 import { addDays, addMonthsFrom, todayKey } from '../../lib/time.js'
 import { useSave } from './useSave.js'
+import { StableFields } from './Stable.jsx'
+import { HorseTags } from '../../components/HorseTags.jsx'
+import { PublicFields } from '../../components/TeamProfile.jsx'
 import { LevelPill } from '../../components/Colors.jsx'
 
 /** Suggested next date after a vaccine (+6 months), deworming (+3 months) or farrier visit (+6 weeks). */
@@ -99,7 +102,7 @@ function BasicsForm({ horse, onDone, onCancel, onDirty }) {
   const sales = moduleOn(s, 'moduleSales')
   const statuses = ['school', 'boarded', ...(sales || horseStatus(horse || {}) === 'for_sale' ? ['for_sale'] : []), 'retired']
   const families = s.families.filter((fam) => !isDeletedFamily(fam))
-  const [f, setF, dirty] = useFormState(horse ? { ...horse, status: horseStatus(horse) } : { name: '', status: 'school', active: true })
+  const [f, setF, dirty] = useFormState(horse ? { ...horse, status: horseStatus(horse) } : { name: '', status: 'school', active: true, public: true, tags: [] })
   useReportDirty(dirty, onDirty)
   const set = (patch) => setF({ ...f, ...patch })
   const save = (e) => {
@@ -114,9 +117,10 @@ function BasicsForm({ horse, onDone, onCancel, onDirty }) {
       <div className="field"><span>{t('horseProfile.category')}</span>
         <Segmented small value={f.status} onChange={(status) => set({ status })} options={statuses.map((st) => ({ value: st, label: t(`horses.status.${st}`) }))} />
       </div>
-      {f.status === 'boarded' && (
+      <StableFields f={f} set={set} />
+      {(f.status === 'boarded' || f.tags?.includes('privado')) && (
         <label className="field"><span>{t('schedule.owner')}</span>
-          <select className="input" value={f.ownerFamilyId || ''} onChange={(e) => set({ ownerFamilyId: e.target.value })} required>
+          <select className="input" value={f.ownerFamilyId || ''} onChange={(e) => set({ ownerFamilyId: e.target.value })} required={f.status === 'boarded'}>
             <option value="">—</option>
             {families.map((fam) => <option key={fam.id} value={fam.id}>{fam.name}</option>)}
           </select>
@@ -154,7 +158,7 @@ function BasicsForm({ horse, onDone, onCancel, onDirty }) {
           </label>
         )}
       </div>
-      {f.status === 'for_sale' && (
+      {(f.status === 'for_sale' || f.tags?.includes('venta')) && (
         <>
           <label className="field"><span>{t('horses.salePrice')}</span>
             <input className="input" type="number" inputMode="numeric" min={0} step={1000} value={f.salePrice ?? ''} onChange={(e) => set({ salePrice: e.target.value })} />
@@ -164,9 +168,10 @@ function BasicsForm({ horse, onDone, onCancel, onDirty }) {
           </label>
         </>
       )}
-      {f.status !== 'retired' && f.status !== 'boarded' && (
+      {f.tags?.includes('escuela') && f.status !== 'retired' && (
         <label className="check"><input type="checkbox" checked={f.active !== false} onChange={(e) => set({ active: e.target.checked })} /> <span>{t('horses.inClasses')}</span></label>
       )}
+      <PublicFields value={f} set={set} />
       <SaveBar busy={busy} dirty={dirty} error={error} onCancel={onCancel} label={horse ? null : t('edit.saveHorse')} />
     </form>
   )
@@ -303,7 +308,7 @@ export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
   const age = horseAge(horse)
   const care = careOf(s, horse.id)
   const history = healthOf(s, horse.id)
-  const owner = status === 'boarded' ? byId(s.families, horse.ownerFamilyId) : null
+  const owner = status === 'boarded' || horse.tags?.includes('privado') ? byId(s.families, horse.ownerFamilyId) : null
   const editable = status !== 'sold'
   const facts = [
     age != null ? t('horses.years', { n: age }) : null,
@@ -315,6 +320,9 @@ export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
   )
   const datos = [
     [t('horseProfile.category'), t(`horses.status.${status}`)],
+    horse.groomId && [t('team.groom'), byId(s.instructors, horse.groomId)?.name],
+    horse.groomNote && [t('stable.note'), horse.groomNote],
+    horse.tags?.includes('renta') && horse.rentTerms && [t('stable.terms'), horse.rentTerms],
     owner && [t('schedule.owner'), owner.name],
     horse.level && status !== 'boarded' && [t('horses.level'), t(`levels.${horse.level}`)],
     horse.birthYear && [t('horseProfile.birthYear'), horse.birthYear],
@@ -322,8 +330,8 @@ export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
     horse.breed && [t('horses.breed'), horse.breed],
     horse.coat && [t('horseProfile.coat'), horse.coat],
     horse.heightCm && [t('horseProfile.height'), `${horse.heightCm}`],
-    status === 'for_sale' && horse.salePrice && [t('horses.salePrice'), fmtMoney(horse.salePrice)],
-    (status === 'school' || status === 'for_sale') && [t('horses.inClasses'), t(horse.active === false ? 'horseProfile.no' : 'horseProfile.yes')],
+    (status === 'for_sale' || horse.tags?.includes('venta')) && horse.salePrice && [t('horses.salePrice'), fmtMoney(horse.salePrice)],
+    (status === 'school' || status === 'for_sale') && [t('horses.inClasses'), t(horse.active === false || !horse.tags?.includes('escuela') ? 'horseProfile.no' : 'horseProfile.yes')],
   ].filter(Boolean)
 
   return (
@@ -338,7 +346,8 @@ export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
           </div>
           {facts.length > 0 && <p className="small muted">{facts.join(' · ')}</p>}
           <p className="row gap-sm wrap mt8">
-            <Badge tone={status === 'for_sale' ? 'accent' : 'neutral'}>{t(`horses.status.${status}`)}</Badge>
+            {status !== 'school' && !(status === 'for_sale' && horse.tags?.includes('venta')) && <Badge tone={status === 'for_sale' ? 'accent' : 'neutral'}>{t(`horses.status.${status}`)}</Badge>}
+            <HorseTags horse={horse} />
             {horse.level && status !== 'boarded' && <LevelPill level={horse.level} />}
             {horse.active === false && status !== 'retired' && status !== 'sold' && <Badge tone="neutral">{t('schedule.off')}</Badge>}
           </p>

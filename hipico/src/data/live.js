@@ -68,6 +68,7 @@ export function refresh() {
   return loading
 }
 
+let appImages = null
 async function load() {
   try {
     const { data: { session } } = await sb.auth.getSession()
@@ -84,6 +85,10 @@ async function load() {
       return publish({ ...empty, status, email })
     }
 
+    if (!appImages) {
+      const result = await sb.from('club_app_photos').select('path,image')
+      if (!result.error) appImages = new Map(result.data.map(({ path, image }) => [path, image]))
+    }
     const today = todayKey()
     const from = addDays(today, -62)
     const to = addDays(today, 62)
@@ -243,6 +248,7 @@ async function verifyCode(email, token) {
   }
 }
 async function logout({ full = false } = {}) {
+  appImages = null
   const { data: { session } } = await sb.auth.getSession()
   if (!full && session && lastRole === 'family') {
     setPaused(session.user.email)
@@ -370,15 +376,30 @@ async function upsertRow(table, id, row) {
 }
 const saveSlot = (slot) => upsertRow('slots', slot.id,
   Object.fromEntries(Object.entries(SLOT_COLS).filter(([k]) => slot[k] !== undefined).map(([k, col]) => [col, ['weekday', 'duration', 'capacity'].includes(k) ? Number(slot[k]) : slot[k]])))
-const saveInstructor = (i) => upsertRow('instructors', i.id, { name: i.name?.trim(), specialty: i.specialty || null, active: i.active !== false })
+const saveInstructor = (i) => upsertRow('instructors', i.id, { name: i.name?.trim(), specialty: i.specialty || null,
+  active: i.active !== false, role: i.role, title_es: i.titleEs || null, title_en: i.titleEn || null,
+  bio_es: i.bioEs || null, bio_en: i.bioEn || null, disciplines: i.disciplines, years: numOrNull(i.years),
+  photo: i.photo, photo_riding: i.photoRiding, photos_bg: i.photosBg, public: i.public,
+})
 const numOrNull = (v) => (v === '' || v == null ? null : Math.round(Number(v)))
+async function updateHorses(ids, { tag, groomId }) {
+  if (tag) return call('tag_horses', { ids, tag })
+  let updates = sb.from('horses').update({ groom_id: groomId, groom_note: null }).in('id', ids)
+  if (groomId) updates = updates.or('groom_id.is.null,groom_id.neq.' + groomId)
+  const { error } = await updates
+  if (error) return { ok: false, code: 'network' }
+  await refresh()
+  return { ok: true }
+}
 const saveHorse = (h) => {
   const status = h.status || (h.type === 'boarded' ? 'boarded' : 'school')
   return upsertRow('horses', h.id, {
     name: h.name?.trim(), status, type: status === 'boarded' ? 'boarded' : 'school',
     active: status === 'retired' ? false : h.active !== false,
-    owner_family_id: status === 'boarded' ? h.ownerFamilyId || null : null,
+    tags: h.tags || [], groom_id: h.groomId || null, groom_note: h.groomNote || null, rent_terms: h.rentTerms || null,
+    owner_family_id: status === 'boarded' || h.tags?.includes('privado') ? h.ownerFamilyId || null : null,
     sale_price: numOrNull(h.salePrice), age: numOrNull(h.age), breed: h.breed?.trim() || null, level: h.level || null,
+    public: h.public, bio_es: h.bioEs || null, bio_en: h.bioEn || null,
     description: h.description?.trim() || null,
     birth_year: numOrNull(h.birthYear), sex: h.sex || null, coat: h.coat?.trim() || null, height_cm: numOrNull(h.heightCm),
   })
@@ -436,7 +457,8 @@ async function removeHorsePhoto(horseId, path) {
   const { data } = await sb.from('horses').select('photos, hidden_photos').eq('id', horseId).maybeSingle()
   return upsertRow('horses', horseId, { photos: (data?.photos || []).filter((p) => p !== path), hidden_photos: (data?.hidden_photos || []).filter((p) => p !== path) })
 }
-const horsePhotoUrl = (path) => sb.storage.from('horse-photos').getPublicUrl(path).data.publicUrl
+const teamPhotoUrl = (path) => sb.storage.from('team-photos').getPublicUrl(path).data.publicUrl
+const horsePhotoUrl = (path) => path.startsWith('/') ? (appImages?.get(path) || path) : sb.storage.from('horse-photos').getPublicUrl(path).data.publicUrl
 const saveEmployee = (e) => {
   if (!e.name?.trim() || !(Number(e.salary) >= 0) || !e.nextPayDate) return Promise.resolve({ ok: false, code: 'missing' })
   return upsertRow('employees', e.id, {
@@ -488,11 +510,13 @@ async function setShopProductActive(id, active) {
   await refresh()
   return { ok: true }
 }
-async function uploadShopPhoto(file) {
+const uploadTeamPhoto = (file) => uploadPublicPhoto(file, 'team-photos')
+const uploadShopPhoto = (file) => uploadPublicPhoto(file, 'shop-photos')
+async function uploadPublicPhoto(file, bucket) {
   if (!PHOTO_EXT[file.type]) return { ok: false, code: 'fileType' }
   if (file.size > 8 * 1024 * 1024) return { ok: false, code: 'fileTooBig' }
   const path = `products/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${PHOTO_EXT[file.type]}`
-  const up = await sb.storage.from('shop-photos').upload(path, file, { contentType: file.type, upsert: false })
+  const up = await sb.storage.from(bucket).upload(path, file, { contentType: file.type, upsert: false })
   if (up.error) { console.error('[hipico] photo upload failed', up.error); return { ok: false, code: 'uploadFailed' } }
   return { ok: true, path }
 }
@@ -687,7 +711,7 @@ export const actions = {
   simulateCardPayment: async () => ({ ok: false, code: 'cardOff' }), // only the demo pretends; the real app goes to Mercado Pago
   saveSlot,
   saveInstructor,
-  saveHorse,
+  updateHorses, saveHorse,
   cancelClassDate,
   reopenClassDate,
   createClasses,
@@ -725,7 +749,7 @@ export const actions = {
   setShopOrderStatus,
   saveShopProduct,
   setShopProductActive,
-  uploadShopPhoto,
+  uploadShopPhoto, uploadTeamPhoto, teamPhotoUrl,
   loadFreCatalog,
   saveFreSettings,
   setFreHidden,

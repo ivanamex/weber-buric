@@ -55,7 +55,7 @@ const cancelledOn = (s, slotId, date) => (s.cancellations || []).find((c) => c.s
 function ClassFields({ f, set, idPrefix, withTime = false }) {
   const { t } = useI18n()
   const s = useStore()
-  const instructors = s.instructors.filter((i) => i.active !== false || i.id === f.instructorId)
+  const instructors = s.instructors.filter((i) => (i.active !== false && !['groom', 'staff'].includes(i.role)) || i.id === f.instructorId)
   return (
     <>
       <div className={withTime ? 'grid3' : 'grid2'}>
@@ -107,7 +107,7 @@ function BulkForm({ preset, onDone }) {
   const [f, setF, dirty] = useFormState(() => ({
     weekdays: preset?.weekday != null && !closed.includes(preset.weekday) ? [preset.weekday] : [],
     times: [preset?.time || '16:00'], duration: preset?.duration || 60, discipline: 'basics', level: 'beginner',
-    instructorId: s.instructors.find((i) => i.active !== false)?.id || '', arena: 'main', capacity: 4,
+    instructorId: s.instructors.find((i) => i.active !== false && !['groom', 'staff'].includes(i.role))?.id || '', arena: 'main', capacity: 4,
     startsOn: preset?.date && preset.date > todayKey() ? preset.date : todayKey(), endsOn: '', noEnd: true,
   }))
   const [newTime, setNewTime] = useState('')

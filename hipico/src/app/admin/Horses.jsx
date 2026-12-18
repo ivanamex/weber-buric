@@ -1,3 +1,5 @@
+import { StableTools } from './Stable.jsx'
+import { HorseTags } from '../../components/HorseTags.jsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
@@ -33,7 +35,7 @@ function SellForm({ horse, onDone }) {
 
 /** Caballos: the list by status; tap a horse for its profile (basics, photos, daily ration, health). */
 /** Caballos on a computer: one table (status filter, search), the profile in a side panel. */
-function HorsesDesk() {
+function HorsesDesk({ matches, select }) {
   const { t, fmtMoney } = useI18n()
   const s = useStore()
   const base = useBase()
@@ -54,23 +56,25 @@ function HorsesDesk() {
   const [open, setOpen] = useState(null)
   const due = healthDueSoon(s, 14)
   const statuses = ['school', 'boarded', ...(moduleOn(s, 'moduleSales') ? ['for_sale'] : []), 'retired', 'sold', 'health']
-  const rows = s.horses
+  const rows = s.horses.filter(matches)
     .filter((h) => status === 'all' ? horseStatus(h) !== 'sold' : status === 'health' ? due.some((x) => x.horse.id === h.id) : horseStatus(h) === status)
     .filter((h) => !q || [h.name, h.breed, byId(s.families, h.ownerFamilyId)?.name].some((v) => v?.toLowerCase().includes(q)))
   const columns = [
     { key: 'name', label: t('schedule.name'), render: (h) => <span className="row gap-sm"><HorsePhoto horse={h} size={32} /><span className="dtable__strong">{h.name}</span></span> },
+    { key: 'groom', label: t('team.groom'), value: (h) => byId(s.instructors, h.groomId)?.name || '' },
+    { key: 'tags', label: t('stable.tags'), value: (h) => h.tags?.map((tag) => t('stable.' + tag)).join(', ') || '', render: (h) => <HorseTags horse={h} /> },
     { key: 'status', label: t('horseProfile.category'), value: (h) => t(`horses.status.${horseStatus(h)}`) },
     { key: 'level', label: t('horses.level'), value: (h) => (h.level ? t(`levels.${h.level}`) : '') },
     { key: 'age', label: t('horses.age'), value: (h) => horseAge(h), render: (h) => (horseAge(h) != null ? t('horses.years', { n: horseAge(h) }) : '—') },
     { key: 'breed', label: t('horses.breed'), value: (h) => h.breed || '' },
-    { key: 'owner', label: t('horses.ownerOrPrice'), value: (h) => (horseStatus(h) === 'boarded' ? byId(s.families, h.ownerFamilyId)?.name || '' : h.salePrice != null && horseStatus(h) === 'for_sale' ? fmtMoney(h.salePrice) : '') },
+    { key: 'owner', label: t('horses.ownerOrPrice'), value: (h) => (horseStatus(h) === 'boarded' || h.tags?.includes('privado') ? byId(s.families, h.ownerFamilyId)?.name || '' : h.salePrice != null && horseStatus(h) === 'for_sale' ? fmtMoney(h.salePrice) : '') },
     { key: 'due', label: t('horses.pending'), value: (h) => due.filter((x) => x.horse.id === h.id).map((x) => t(`horseProfile.kinds.${x.kind}`)).join(', '),
       render: (h) => { const d = due.filter((x) => x.horse.id === h.id); return d.length ? <span className="owed__late small">{d.map((x) => t(`horseProfile.kinds.${x.kind}`)).join(', ')}</span> : '' } },
   ]
   useDeskAction([
     { label: t('desk.export'), icon: 'download', onClick: () => exportCsv('caballos.csv', columns, rows) },
     { label: t('schedule.addHorse'), icon: 'plus', onClick: () => navigate(`${base}/direccion/caballos/nuevo`) },
-  ], [rows.length, status, q])
+  ], [s.horses, status, q, search])
   return (
     <>
       <div className="drows">
@@ -82,7 +86,7 @@ function HorsesDesk() {
           ))}
         </FilterRow>
       </div>
-      <DataTable columns={columns} rows={rows} onRow={(h) => setOpen(h.id)} selected={open} defaultSort={{ key: 'name', dir: 1 }} />
+      <DataTable columns={[{ key: 'select', label: '', sortable: false, render: select }, ...columns]} rows={rows} onRow={(h) => setOpen(h.id)} selected={open} defaultSort={{ key: 'name', dir: 1 }} />
       {open && (
         <Sheet title={byId(s.horses, open)?.name || ''} onClose={() => setOpen(null)}>
           <HorseProfile id={open} embedded />
@@ -95,11 +99,31 @@ function HorsesDesk() {
 
 export default function HorsesView() {
   const desk = useDesktop()
-  if (desk) return <HorsesDesk />
-  return <HorsesList />
+  const { t } = useI18n()
+  const [params, setParams] = useSearchParams()
+  const [ids, setIds] = useState([])
+  const groom = params.get('caballerango')
+  const tag = params.get('etiqueta')
+  const matches = (h) => (!groom || h.groomId === groom) &&
+    (!tag || (tag === 'none' ? !h.tags?.length : h.tags?.includes(tag)))
+  const change = (key, value) => {
+    const next = new URLSearchParams(params)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    setIds([])
+    setParams(next, { replace: true })
+  }
+  const select = (h) => <input type="checkbox" className="horse-select" aria-label={t('stable.choose', { name: h.name })}
+    checked={ids.includes(h.id)} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}
+    onChange={(e) => setIds(e.target.checked ? [...ids, h.id] : ids.filter((id) => id !== h.id))} />
+  const List = desk ? HorsesDesk : HorsesList
+  return <>
+    <StableTools params={params} change={change} ids={ids} clear={() => setIds([])} />
+    <List matches={matches} select={select} />
+  </>
 }
 
-function HorsesList() {
+function HorsesList({ matches, select }) {
   const { pathname, search } = useLocation()
   const { t, fmtMoney } = useI18n()
   const s = useStore()
@@ -107,7 +131,7 @@ function HorsesList() {
   const [selling, setSelling] = useState(null)
   const sales = moduleOn(s, 'moduleSales')
   const statuses = ['school', 'boarded', ...(sales ? ['for_sale'] : []), 'retired']
-  const groups = [...statuses, 'sold'].map((st) => ({ st, list: s.horses.filter((h) => horseStatus(h) === st) }))
+  const groups = [...statuses, 'sold'].map((st) => ({ st, list: s.horses.filter(matches).filter((h) => horseStatus(h) === st) }))
     .filter((g) => g.list.length || ['school', 'boarded'].includes(g.st))
   const due = healthDueSoon(s, 14)
   return (
@@ -123,10 +147,13 @@ function HorsesList() {
                 <li key={h.id} className="list__row list__row--stack">
                   {selling === h.id ? <SellForm horse={h} onDone={() => setSelling(null)} /> : (
                     <div className="row gap">
+                      {select(h)}
                       <Link to={`${base}/direccion/caballos/${h.id}`} state={{ from: { to: `${pathname}${search}`, label: t('schedule.horses') } }} className="horse__link grow">
                         <HorsePhoto horse={h} size={44} />
                         <span className="grow">
                           <span className="list__title">{h.name} {h.active === false && st !== 'retired' && st !== 'sold' && <Badge tone="neutral">{t('schedule.off')}</Badge>}</span>
+                          <HorseTags horse={h} />
+                          {h.groomId && <span className="small muted horse__facts">{byId(s.instructors, h.groomId)?.name}</span>}
                           <span className="small muted horse__facts">
                             {st === 'boarded' ? byId(s.families, h.ownerFamilyId)?.name || t('schedule.noOwner')
                               : st === 'for_sale' ? [h.salePrice != null ? fmtMoney(h.salePrice) : null, age != null ? t('horses.years', { n: age }) : null, h.breed].filter(Boolean).join(' · ')

@@ -1,8 +1,9 @@
+import { Instructor, AssignedHorse } from '../../components/TeamProfile.jsx'
 import { useState } from 'react'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useStore, byId, canCancel, cancelBooking, CANCEL_WINDOW_HOURS } from '../../data/store.js'
 import { Icon } from '../../components/Icon.jsx'
-import { HorseAvatar, RiderDot, riderColor } from '../../components/Colors.jsx'
+import { RiderDot, riderColor } from '../../components/Colors.jsx'
 import { useToast } from '../../components/Toast.jsx'
 
 /** Cancel a confirmed class with a clear message either way. */
@@ -51,8 +52,8 @@ export function UpcomingList({ bookings, showRider = false }) {
             <div className="grow">
               <p className="list__title"><RiderDot color={riderColor(s, b.riderId)} /> {fmtTime(slot.time)} · {t(`disciplines.${slot.discipline}`)}{showRider ? ` · ${byId(s.riders, b.riderId)?.name}` : ''}</p>
               <p className="small muted upcoming__meta">
-                <span><Icon name="user" size={14} /> {instructor?.name}</span>
-                {horse && <span className="upcoming__horse"><HorseAvatar horse={horse} size={28} /> {horse.name}</span>}
+                <Instructor person={instructor} />
+                {horse && <AssignedHorse horse={horse} compact />}
               </p>
             </div>
             {canCancel(b, slot)

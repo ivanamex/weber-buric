@@ -275,10 +275,17 @@ function ShopTile() {
 
 /** Más (phones): everything above on one page. */
 export default function FamilyMore() {
+  const base = useBase()
   const { t } = useI18n()
   return (
     <div className="page">
       <h1 className="page__title">{t('more.title')}</h1>
+      <nav className="ctiles ctiles--one" aria-label={t('team.directory')}>
+        <Link to={base + '/familia/equipo'} className="ctile c-sage">
+          <span className="ctile__icon"><Icon name="users" size={22} /></span>
+          <span className="ctile__title">{t('team.directory')}</span>
+        </Link>
+      </nav>
       <ShopTile />
       <MyHorseSection />
       <EventsSection />

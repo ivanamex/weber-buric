@@ -84,6 +84,14 @@ export function activate(setState, inMemory = false) {
   if ((state.version || 1) < 8 && !memoryOnly) {
     state = persist({ ...state, version: 8, shopProducts: (state.shopProducts || []).map((p) => (p.photos?.length ? p : { ...p, photos: photosOf(p.slug) })) })
   }
+  if (state.version < 9 && !memoryOnly) {
+    const seed = createSeed()
+    const merge = (rows, samples) => [
+      ...samples.map((sample) => ({ ...sample, ...byId(rows, sample.id), name: sample.name })),
+      ...rows.filter((r) => !byId(samples, r.id)),
+    ]
+    state = persist({ ...state, version: 9, horses: merge(state.horses, seed.horses), instructors: merge(state.instructors, seed.instructors) })
+  }
   // Demo states saved before FreeRide's catalog: add the sample piece of it once.
   if (!state.freCatalog && !memoryOnly) {
     state = persist({ ...state, freCatalog: freCatalogSeed(), settings: { freMxnFactor: FRE_DEFAULTS.factor, freDiscount: FRE_DEFAULTS.discount, freHiddenTypes: [], freLastSync: now(), freLastCount: 19, ...state.settings } })
@@ -710,10 +718,23 @@ function saveInstructor(i) {
   return mutate((s) => {
     if (!i.name?.trim()) return fail('missing')
     const existing = i.id && byId(s.instructors, i.id)
-    const row = { name: i.name.trim(), specialty: i.specialty || null, active: i.active !== false }
+    const row = { ...i, name: i.name.trim(), years: i.years === '' ? null : i.years }
+    if (existing?.role === 'groom' && row.role !== 'groom') {
+      for (const h of s.horses) if (h.groomId === i.id) Object.assign(h, { groomId: null, groomNote: '' })
+    }
     if (existing) Object.assign(existing, row)
     else s.instructors.push({ id: nextId(s, 'i'), ...row })
     return { ok: true }
+  })
+}
+
+function updateHorses(ids, { tag, groomId }) {
+  return mutate((s) => {
+    if (groomId && byId(s.instructors, groomId)?.role !== 'groom') return fail('missing')
+    for (const horse of s.horses.filter((h) => ids.includes(h.id))) {
+      if (tag) horse.tags = [...new Set([...(horse.tags || []), tag])]
+      else if (horse.groomId !== groomId) Object.assign(horse, { groomId, groomNote: '' })
+    }
   })
 }
 
@@ -723,9 +744,11 @@ function saveHorse(h) {
     if (!h.name?.trim() || !HORSE_STATUSES.includes(status)) return fail('missing')
     const existing = h.id && byId(s.horses, h.id)
     const row = {
+      tags: h.tags || [], groomId: h.groomId || null, groomNote: h.groomNote, rentTerms: h.rentTerms,
+      public: h.public ?? true, bioEs: h.bioEs, bioEn: h.bioEn,
       name: h.name.trim(), status, type: status === 'boarded' ? 'boarded' : 'school',
       active: status === 'retired' ? false : h.active !== false,
-      ownerFamilyId: status === 'boarded' ? h.ownerFamilyId || null : null,
+      ownerFamilyId: status === 'boarded' || h.tags?.includes('privado') ? h.ownerFamilyId || null : null,
       salePrice: h.salePrice === '' || h.salePrice == null ? null : Number(h.salePrice),
       age: h.age === '' || h.age == null ? null : Number(h.age),
       breed: h.breed?.trim() || null, level: h.level || null, description: h.description?.trim() || null,
@@ -1570,7 +1593,7 @@ function markContactMessage(id, status) {
 }
 
 export const actions = {
-  login, logout, resetDemo, markContactMessage, placeShopOrder, setShopOrderStatus, saveShopProduct, setShopProductActive, uploadShopPhoto, loadFreCatalog, saveFreSettings, setFreHidden, setFreAudience, syncFre, sendWishlist, setWishlistStatus, convertWishlist, refreshData: () => { publish(view()); return { ok: true } }, bookClass, cancelBooking, markAttendance, choosePlan, changePlan,
+  login, logout, resetDemo, markContactMessage, placeShopOrder, setShopOrderStatus, saveShopProduct, setShopProductActive, uploadShopPhoto, uploadTeamPhoto: uploadShopPhoto, teamPhotoUrl: horsePhotoUrl, loadFreCatalog, saveFreSettings, setFreHidden, setFreAudience, syncFre, sendWishlist, setWishlistStatus, convertWishlist, refreshData: () => { publish(view()); return { ok: true } }, bookClass, cancelBooking, markAttendance, choosePlan, changePlan,
   requestBoardingPayment, markPaid, registerCamp, bookRental,
   createFamily, saveFamily, setFamilyActive, deleteFamily,
   selfSignup: () => fail('notFound'),
@@ -1578,6 +1601,6 @@ export const actions = {
   uploadReceipt, reviewReceipt, receiptUrl, saveSettings, bookSingleClass, saveClassPrices, payAtClub, saidPaidAtClub, simulateCardPayment,
   saveHorseCare, addHealth, updateHealth, deleteHealth,
   sellHorse, uploadHorsePhoto, removeHorsePhoto, addOwnHorsePhoto, setHorsePhotoHidden, horsePhotoUrl, saveEmployee, paySalary, saveExpense, deleteExpense, saveCategory, saveModules, savePromoteDemo,
-  saveSlot, saveInstructor, saveHorse, cancelClassDate, reopenClassDate, markClassAttended,
+  saveSlot, saveInstructor, updateHorses, saveHorse, cancelClassDate, reopenClassDate, markClassAttended,
   createClasses, editClass, cancelClassRange, copyWeek, saveClosedWeekdays, saveReminderSettings, addClosedDates, deleteClosedDate,
 }

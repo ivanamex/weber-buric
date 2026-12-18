@@ -60,14 +60,14 @@ export function horseOrder(horses, level) {
   const want = LEVEL_RANK[level] ?? 0
   const rank = (h) => LEVEL_RANK[h.level] ?? 99
   return horses
-    .filter((h) => horseStatus(h) === 'school' && h.active !== false)
+    .filter((h) => h.tags?.includes('escuela') && h.active !== false)
     .sort((a, b) => Math.abs(rank(a) - want) - Math.abs(rank(b) - want) || rank(a) - rank(b) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
 }
-/** The rider's own horse if free, else a free school horse for their level. Never one for sale or retired. */
+/** Only school-tagged horses qualify, including a rider's own horse. */
 export function pickHorse(s, rider, slot, date) {
   const minutes = slotMinutes(slot)
   const own = rider.horseId && byId(s.horses, rider.horseId)
-  if (own && own.active !== false && !['for_sale', 'retired', 'sold'].includes(horseStatus(own)) && !horseBusy(s, own.id, date, slot.time, minutes)) return own.id
+  if (own && own.active !== false && own.tags?.includes('escuela') && !horseBusy(s, own.id, date, slot.time, minutes)) return own.id
   return horseOrder(s.horses, rider.level).find((h) => !horseBusy(s, h.id, date, slot.time, minutes))?.id || null
 }
 

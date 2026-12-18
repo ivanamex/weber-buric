@@ -122,7 +122,46 @@
     "advanced": "Avanzado",
     "competition": "Competencia"
   },
+  "stable": {
+    "escuela": "Escuela",
+    "privado": "Privado",
+    "renta": "En renta",
+    "venta": "En venta",
+    "none": "Sin etiqueta",
+    "tags": "Etiquetas",
+    "note": "Nota del caballerango",
+    "terms": "Condiciones de renta",
+    "assign": "Asignar caballerango",
+    "apply": "Poner etiqueta",
+    "remove": "Quitar",
+    "groomed": "Lo cuida {name}",
+    "grooms": "Caballerangos",
+    "choose": "Seleccionar a {name}",
+    "price": "Precio a consultar"
+  },
+  "team": {
+    "directory": "Equipo y caballos",
+    "loves": "Le encanta trabajar con {name}.",
+    "heading": "Equipo",
+    "role": "Función",
+    "owner": "Dirección",
+    "instructor": "Instructor",
+    "groom": "Caballerango",
+    "staff": "Personal",
+    "disciplines": "Disciplinas",
+    "years": "Años de experiencia",
+    "titleEs": "Cargo en español",
+    "titleEn": "Cargo en inglés",
+    "bioEs": "Biografía en español",
+    "bioEn": "Biografía en inglés",
+    "show": "Mostrar en la página",
+    "web": "En la página",
+    "add": "Agregar integrante",
+    "photo": "Retrato",
+    "photoRiding": "Montando"
+  },
   "disciplines": {
+    "therapy": "Equinoterapia",
     "basics": "Equitación básica",
     "dressage": "Doma clásica",
     "jumping": "Salto",
@@ -1040,14 +1079,14 @@
   },
   "horses": {
     "status": {
-      "school": "Escuela",
+      "school": "General",
       "boarded": "Pensión",
       "for_sale": "En venta",
       "retired": "Retirado",
       "sold": "Vendido"
     },
     "group": {
-      "school": "Caballos de escuela",
+      "school": "General",
       "boarded": "Caballos en pensión",
       "for_sale": "En venta",
       "retired": "Retirados",

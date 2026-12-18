@@ -9,22 +9,44 @@ import { freCatalogSeed, wishlistsSeed } from './freSeed.js'
 
 export const DEMO_FAMILY_ID = 'f1'
 
+function member(id, name, specialty, years, bioEs, bioEn) {
+  const owner = id === 'i4'
+  return {
+    id, name, specialty, years, bioEs, bioEn, sort: owner ? 0 : Number(id.slice(1)), active: true, public: true, disciplines: [specialty],
+    role: owner ? 'owner' : 'instructor', titleEs: owner ? 'Fundadora · Hípico Riviera Maya' : id === 'i2' ? 'Instructor' : 'Instructora',
+    titleEn: owner ? 'Founder · Hípico Riviera Maya' : 'Instructor',
+  }
+}
+const grooms = ['Carlos', 'Pepe', 'David', 'Mario', 'Fran', 'Jorgito', 'Hector', 'Trino'].map((name, i) => ({
+  id: 'g' + i, name, role: 'groom', titleEs: 'Caballerango', titleEn: 'Groom', active: true, public: false, sort: 10 + i,
+}))
 const instructors = [
-  { id: 'i1', name: 'Mariana López', specialty: 'dressage' },
-  { id: 'i2', name: 'Diego Ramírez', specialty: 'jumping' },
-  { id: 'i3', name: 'Sofía Castillo', specialty: 'basics' },
+  member('i4', 'Mara Wills', 'jumping', 20, 'Compite y comparte su pasión por el salto.', 'She competes and shares her love of jumping.'),
+  member('i1', 'Mariana López', 'dressage', 12, 'Trabaja el ritmo al paso y al trote.', 'She teaches rhythm at the walk and trot.'),
+  member('i2', 'Diego Ramírez', 'jumping', 9, 'Guía a cada jinete en sus primeros recorridos.', 'He guides riders through their first courses.'),
+  member('i3', 'Sofía Castillo', 'basics', 7, 'Ayuda a los niños a montar con confianza.', 'She helps children ride with confidence.'),
+  member('i5', 'Ana Torres', 'basics', 6, 'Enseña a mantener el equilibrio en la silla.', 'She teaches balance in the saddle.'),
+  ...grooms,
+  { id: 'maintenance', name: 'Oscar', role: 'staff', titleEs: 'Mantenimiento', titleEn: 'Maintenance', active: true, public: false, sort: 30 },
 ]
 
 const horses = [
-  { id: 'h1', name: 'Canela', type: 'school', birthYear: 2014, sex: 'mare', breed: 'Cuarto de milla', coat: 'Alazán', heightCm: 150, level: 'beginner', photos: ['/img/club/horse-fence.webp'] },
-  { id: 'h2', name: 'Lucero', type: 'school', birthYear: 2012, sex: 'gelding', breed: 'Criollo mexicano', coat: 'Tordo', heightCm: 148, level: 'beginner', photos: ['/img/club/jump-grey.webp'] },
-  { id: 'h3', name: 'Tornado', type: 'school', birthYear: 2015, sex: 'gelding', breed: 'Pura sangre', coat: 'Negro', heightCm: 163, level: 'advanced', photos: ['/img/club/jump-bay.webp'] },
-  { id: 'h4', name: 'Brisa', type: 'school', birthYear: 2013, sex: 'mare', breed: 'Árabe', coat: 'Bayo', heightCm: 152, level: 'intermediate', photos: ['/img/club/rider-buckskin.webp'] },
+  { id: 'h1', name: 'Vainilla', type: 'school', birthYear: 2014, sex: 'mare', breed: 'Cuarto de milla', coat: 'Alazán', heightCm: 150, level: 'beginner', photos: ['/img/club/horse-fence.webp'] },
+  { id: 'h2', name: 'Mad Hatter', type: 'school', birthYear: 2012, sex: 'gelding', breed: 'Criollo mexicano', coat: 'Tordo', heightCm: 148, level: 'beginner', photos: ['/img/club/jump-grey.webp'] },
+  { id: 'h3', name: 'Chocolate', type: 'school', birthYear: 2015, sex: 'gelding', breed: 'Pura sangre', coat: 'Negro', heightCm: 163, level: 'advanced', photos: ['/img/club/jump-bay.webp'] },
+  { id: 'h4', name: 'Lucy', type: 'school', birthYear: 2013, sex: 'mare', breed: 'Árabe', coat: 'Bayo', heightCm: 152, level: 'intermediate', photos: ['/img/club/rider-buckskin.webp'] },
   { id: 'h5', name: 'Cacao', type: 'school', status: 'for_sale', salePrice: 165000, age: 9, birthYear: 2017, sex: 'gelding', breed: 'Cuarto de milla', coat: 'Castaño', heightCm: 155, level: 'intermediate', description: 'Noble y tranquilo, ideal para salto bajo y paseos.', photos: ['/img/club/rider-buckskin.webp'] },
-  { id: 'h6', name: 'Relámpago', type: 'boarded', ownerFamilyId: 'f1', birthYear: 2011, sex: 'gelding', breed: 'Warmblood', coat: 'Castaño oscuro', heightCm: 168, level: 'competition', photos: ['/img/club/horse-blaze-800.webp', '/img/club/girl-horse-closeup-800.webp'], familyPhotos: ['/img/club/girl-horse-nose-800.webp'] },
-  { id: 'h7', name: 'Zafiro', type: 'boarded', ownerFamilyId: 'f2', birthYear: 2016, sex: 'mare', breed: 'Andaluz', coat: 'Tordo', heightCm: 158, photos: ['/img/gallery/horse-rope-jungle.webp'] },
-  { id: 'h8', name: 'Maya', type: 'boarded', ownerFamilyId: 'f3', birthYear: 2018, sex: 'mare', breed: 'Appaloosa', coat: 'Atigrado', heightCm: 150, photos: ['/img/club/paddock-herd.webp'] },
-]
+  { id: 'h6', name: 'Suri', type: 'boarded', ownerFamilyId: 'f1', birthYear: 2011, sex: 'gelding', breed: 'Warmblood', coat: 'Castaño oscuro', heightCm: 168, level: 'competition', photos: ['/img/club/horse-blaze-800.webp', '/img/club/girl-horse-closeup-800.webp'], familyPhotos: ['/img/club/girl-horse-nose-800.webp'] },
+  { id: 'h7', name: 'Rosa Negra', type: 'boarded', ownerFamilyId: 'f2', birthYear: 2016, sex: 'mare', breed: 'Andaluz', coat: 'Tordo', heightCm: 158, photos: ['/img/gallery/horse-rope-jungle.webp'] },
+  { id: 'h8', name: 'Ziva', type: 'boarded', ownerFamilyId: 'f3', birthYear: 2018, sex: 'mare', breed: 'Appaloosa', coat: 'Atigrado', heightCm: 150, photos: ['/img/club/paddock-herd.webp'] },
+  ...['Holy Moly', 'Fabian', 'Ginto', 'Mani', 'Luminous', 'Raitos', 'Chula', 'Elias'].map((name, index) => ({
+    id: 'h' + (index + 9), name, type: 'school',
+  })),
+].map((horse, i) => ({
+  ...horse, public: true, groomId: grooms[[7, 7, 5, 5, 6, 0, 2, 1, 2, 0, 1, 5, 7, 7, 7, 5][i]].id,
+  tags: ['Ginto', 'Fabian'].includes(horse.name) || horse.type === 'boarded' ? ['privado']
+    : horse.status === 'for_sale' ? ['venta'] : ['escuela'],
+}))
 
 /** Daily ration and health history for the sample horses (realistic, all made up). */
 function horseSample(today) {
@@ -107,8 +129,8 @@ const slots = [
   S('s6', 2, '18:00', 'dressage', 'advanced', 'i1', 'main', CAP.advanced),
   S('s7', 3, '16:00', 'basics', 'beginner', 'i3', 'covered', CAP.beginner),
   S('s8', 3, '17:00', 'dressage', 'intermediate', 'i1', 'main', CAP.intermediate),
-  S('s9', 3, '18:00', 'jumping', 'advanced', 'i2', 'jumping', CAP.advanced),
-  S('s10', 4, '16:00', 'basics', 'beginner', 'i3', 'covered', CAP.beginner),
+  S('s9', 3, '18:00', 'jumping', 'advanced', 'i4', 'jumping', CAP.advanced),
+  S('s10', 4, '16:00', 'basics', 'beginner', 'i5', 'covered', CAP.beginner),
   S('s11', 4, '17:00', 'jumping', 'intermediate', 'i2', 'jumping', CAP.intermediate),
   S('s12', 4, '18:00', 'dressage', 'advanced', 'i1', 'main', CAP.advanced),
   S('s13', 5, '16:00', 'basics', 'beginner', 'i3', 'covered', CAP.beginner),
@@ -227,7 +249,7 @@ export function createSeed() {
     if (clash || count >= slot.capacity) return false
     const k = `${date}|${slot.time}`
     occupied[k] ||= new Set()
-    let horseId = rider.horseId
+    let horseId = horses.find((h) => h.id === rider.horseId && h.tags.includes('escuela'))?.id
     // Same order as the app: a school horse at the rider's level first, then the nearest level.
     if (!horseId || occupied[k].has(horseId)) {
       horseId = horseOrder(horses, rider.level).find((h) => !occupied[k].has(h.id) && !onRide(h.id, date, slot.time))?.id
@@ -334,7 +356,7 @@ export function createSeed() {
   payments.push(...shop.payments)
 
   return {
-    version: 8,
+    version: 9,
     seededAt: new Date().toISOString(),
     session: null,
     instructors,

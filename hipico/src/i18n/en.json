@@ -122,7 +122,46 @@
     "advanced": "Advanced",
     "competition": "Competition"
   },
+  "stable": {
+    "escuela": "School",
+    "privado": "Private",
+    "renta": "For rent",
+    "venta": "For sale",
+    "none": "Untagged",
+    "tags": "Tags",
+    "note": "Groom note",
+    "terms": "Rental terms",
+    "assign": "Assign groom",
+    "apply": "Add tag",
+    "remove": "Remove",
+    "groomed": "Cared for by {name}",
+    "grooms": "Grooms",
+    "choose": "Select {name}",
+    "price": "Price on request"
+  },
+  "team": {
+    "directory": "Team and horses",
+    "loves": "Loves working with {name}.",
+    "heading": "Team",
+    "role": "Role",
+    "owner": "Owner",
+    "instructor": "Instructor",
+    "groom": "Groom",
+    "staff": "Staff",
+    "disciplines": "Disciplines",
+    "years": "Years of experience",
+    "titleEs": "Title in Spanish",
+    "titleEn": "Title in English",
+    "bioEs": "Bio in Spanish",
+    "bioEn": "Bio in English",
+    "show": "Show on website",
+    "web": "On website",
+    "add": "Add team member",
+    "photo": "Portrait",
+    "photoRiding": "Riding"
+  },
   "disciplines": {
+    "therapy": "Equine therapy",
     "basics": "Riding basics",
     "dressage": "Dressage",
     "jumping": "Jumping",
@@ -1040,14 +1079,14 @@
   },
   "horses": {
     "status": {
-      "school": "School",
+      "school": "General",
       "boarded": "Boarding",
       "for_sale": "For sale",
       "retired": "Retired",
       "sold": "Sold"
     },
     "group": {
-      "school": "School horses",
+      "school": "General",
       "boarded": "Boarded horses",
       "for_sale": "For sale",
       "retired": "Retired",

@@ -1,3 +1,4 @@
+import { Instructor, AssignedHorse } from '../../components/TeamProfile.jsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
@@ -19,7 +20,7 @@ import { UpcomingList, CancelClassButton } from './Upcoming.jsx'
 import { GreetingMark } from '../../components/GreetingMark.jsx'
 import { getPlan, planRenewal, moduleOn } from '../../data/store.js'
 import { useDesktop } from '../../components/Desk.jsx'
-import { StatusPill, LevelPill, HorseTag, RiderDot, riderColor, HorseAvatar } from '../../components/Colors.jsx'
+import { StatusPill, LevelPill, RiderDot, riderColor, HorseAvatar } from '../../components/Colors.jsx'
 import { PayDialog } from '../../components/PayDialog.jsx'
 
 function greetingKey() {
@@ -249,8 +250,8 @@ function NextClassCard({ booking, s, rider }) {
         <LevelPill level={slot.level} />
       </div>
       <p className="nextclass__when">{fmtDate(booking.date, { weekday: 'short', day: 'numeric', month: 'short' })} · {fmtTime(slot.time)}</p>
-      <p className="small muted">{t(`disciplines.${slot.discipline}`)} · {instructor?.name} · {t(`arenas.${slot.arena}`)}</p>
-      {horse && <HorseTag horse={horse} />}
+      <p className="small muted">{t(`disciplines.${slot.discipline}`)} · <Instructor person={instructor} /> · {t(`arenas.${slot.arena}`)}</p>
+      {horse && <AssignedHorse horse={horse} />}
       <div className="row gap-sm wrap nextclass__actions">
         <Link to={`${base}/familia/reservar?fecha=${booking.date}`} className="btn btn--slate btn--sm">{t('family.home.seeDetail')}</Link>
         {cancellable

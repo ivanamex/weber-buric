@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import pg from 'pg'
+import { appPhotos } from './club-photos.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const dir = path.join(here, '..', 'supabase', 'migrations')
@@ -49,6 +50,14 @@ try {
       const done = await client.query('select 1 from public.app_migrations where name = $1', [name])
       if (done.rowCount) { await client.query('commit'); continue }
       await client.query(fs.readFileSync(path.join(dir, name), 'utf8'))
+      if (name === '20261217_team_horses.sql') {
+        const { default: sharp } = await import('sharp')
+        for (const file of appPhotos) {
+          const image = await sharp(path.join(here, '../public', file)).resize({ width: 1000, withoutEnlargement: true }).webp().toBuffer()
+          await client.query('insert into club_app_photos(path, image) values ($1, $2) on conflict (path) do nothing',
+            ['/' + file, 'data:image/webp;base64,' + image.toString('base64')])
+        }
+      }
       await client.query('insert into public.app_migrations (name) values ($1)', [name])
       await client.query('commit')
       applied++

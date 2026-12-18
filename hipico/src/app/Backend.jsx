@@ -1,3 +1,4 @@
+import { Directory } from '../components/TeamProfile.jsx'
 import { createContext, useContext, useEffect, useLayoutEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { activate, useStore } from '../data/store.js'
@@ -101,6 +102,7 @@ export default function Backend({ mode, base }) {
           <Route path="perfil" element={<FamilySectionPage section="perfil" />} />
           <Route path="instalar" element={<FamilySectionPage section="instalar" />} />
           <Route path="ajustes" element={<FamilySectionPage section="ajustes" />} />
+          <Route path="equipo" element={<Directory />} />
           <Route path="tienda" element={<FamilyShop />} />
         </Route>
         <Route path="direccion" element={<RequireRole role="admin"><AppShell role="admin" /></RequireRole>}>
@@ -110,6 +112,7 @@ export default function Backend({ mode, base }) {
           <Route path="rentabilidad" element={<AdminProfit />} />
           <Route path="ajustes" element={<AdminModules />} />
           <Route path="caballos/:id" element={<HorseProfile />} />
+          <Route path="equipo" element={<AdminSchedule team />} />
           <Route path="horario" element={<AdminSchedule />} />
           <Route path="cobros" element={<AdminPayments />} />
           <Route path="familias" element={<AdminFamilies />} />

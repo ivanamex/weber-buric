@@ -38,7 +38,7 @@ const SIDEBAR = [
   { to: 'direccion/mensajes', icon: 'mail', label: 'messages.title', badge: 'messages' },
   { to: 'direccion/tienda', icon: 'hanger', label: 'shop.nav', badge: 'shop', module: 'moduleShop' },
   { to: 'direccion/horario?vista=caballos', icon: 'horseHead', label: 'schedule.horses', match: (p, q) => p.includes('/caballos/') || (p.endsWith('/horario') && q.get('vista') === 'caballos') },
-  { to: 'direccion/horario?vista=instructores', icon: 'user', label: 'schedule.instructors', match: (p, q) => p.endsWith('/horario') && q.get('vista') === 'instructores' },
+  { to: 'direccion/equipo', icon: 'users', label: 'team.heading' },
   { to: 'direccion/nomina', icon: 'users', label: 'payroll.title', module: 'modulePayroll' },
   { to: 'direccion/rentabilidad', icon: 'trophy', label: 'profit.title', module: 'moduleProfit' },
   { to: 'direccion/reportes', icon: 'book', label: 'tabs.reports' },
@@ -48,7 +48,7 @@ const SIDEBAR = [
 function deskTitle(pathname, search) {
   const q = new URLSearchParams(search)
   if (pathname.includes('/caballos/') || q.get('vista') === 'caballos') return 'schedule.horses'
-  if (q.get('vista') === 'instructores') return 'schedule.instructors'
+  if (pathname.endsWith('/equipo') || q.get('vista') === 'instructores') return 'team.heading'
   const last = pathname.replace(/\/$/, '').split('/').pop()
   return { direccion: 'tabs.summary', hoy: 'tabs.today', horario: 'tabs.schedule', cobros: 'tabs.payments', familias: 'tabs.families',
     nomina: 'payroll.title', rentabilidad: 'profit.title', ajustes: 'modules.title', reportes: 'tabs.reports', mensajes: 'messages.title', tienda: 'shop.nav' }[last] || 'tabs.summary'
@@ -193,12 +193,13 @@ const FAMILY_SIDEBAR = [
   { to: 'familia/caballo', icon: 'saddle', label: 'myHorse.title', ownsHorse: true },
   { to: 'familia/pagos', icon: 'receipt', label: 'family.payments' },
   { to: 'familia/eventos', icon: 'balloons', label: 'more.events' },
+  { to: 'familia/equipo', icon: 'users', label: 'team.directory' },
   { to: 'familia/tienda', icon: 'hanger', label: 'shop.nav', module: 'moduleShop' },
   { to: 'familia/perfil', icon: 'family', label: 'more.profile.title' },
   { to: 'familia/instalar', icon: 'install', label: 'install.pageTitle', notInstalled: true },
   { to: 'familia/ajustes', icon: 'plan', label: 'more.settings' },
 ]
-const FAMILY_TITLES = { reservar: 'tabs.book', plan: 'tabs.plan', caballo: 'myHorse.title', pagos: 'family.payments', eventos: 'more.events', tienda: 'shop.nav', perfil: 'more.profile.title', instalar: 'install.pageTitle', ajustes: 'more.settings', mas: 'tabs.more' }
+const FAMILY_TITLES = { equipo: 'team.directory', reservar: 'tabs.book', plan: 'tabs.plan', caballo: 'myHorse.title', pagos: 'family.payments', eventos: 'more.events', tienda: 'shop.nav', perfil: 'more.profile.title', instalar: 'install.pageTitle', ajustes: 'more.settings', mas: 'tabs.more' }
 
 function FamilyDeskShell({ onLogout, demoBar, family, outletContext }) {
   const { t } = useI18n()

@@ -85,6 +85,7 @@ export const receiptUrl = act('receiptUrl') // short-lived link to view a receip
 export const saveSettings = act('saveSettings') // management: bank details for transfers
 export const saveSlot = act('saveSlot') // management: create / edit a weekly class, turn it on or off
 export const saveInstructor = act('saveInstructor')
+export const updateHorses = act('updateHorses')
 export const saveHorse = act('saveHorse') // school horses, and boarded horses with their owner family
 export const cancelClassDate = act('cancelClassDate') // one date off: bookings return to the plan
 export const createClasses = act('createClasses')
@@ -103,6 +104,8 @@ export const placeShopOrder = act('placeShopOrder') // family: an order from the
 export const setShopOrderStatus = act('setShopOrderStatus') // management: pedido a FreeRide → listo → entregado, or cancelar
 export const saveShopProduct = act('saveShopProduct') // management: product, sizes, prices, photos
 export const setShopProductActive = act('setShopProductActive')
+export const uploadTeamPhoto = act('uploadTeamPhoto')
+export const teamPhotoUrl = (path) => path.startsWith('/') ? path : backend().teamPhotoUrl(path)
 export const uploadShopPhoto = act('uploadShopPhoto') // management: one photo (already resized) → its path
 export const loadFreCatalog = act('loadFreCatalog') // management: every row of FreeRide's catalog copy (hidden ones too)
 export const saveFreSettings = act('saveFreSettings') // management: { factor, discount, hiddenTypes }

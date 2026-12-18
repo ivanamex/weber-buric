@@ -1,3 +1,4 @@
+import { Instructor, AssignedHorse } from '../../components/TeamProfile.jsx'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
@@ -14,7 +15,7 @@ import { useToast } from '../../components/Toast.jsx'
 import { celebrate } from '../../components/celebrate.js'
 import { todayKey, addDays, monthKeyOf, daysBetween } from '../../lib/time.js'
 import { HourGrid, MonthGrid, ViewToggle, useCalView } from '../../components/Calendar.jsx'
-import { HorseTag, LevelPill, RiderDot, riderColor } from '../../components/Colors.jsx'
+import { LevelPill, RiderDot, riderColor } from '../../components/Colors.jsx'
 import { Sheet } from '../../components/EditKit.jsx'
 
 const DAYS = 7
@@ -118,7 +119,7 @@ export default function FamilyBook() {
         </div>
         <div className="slot__body">
           <p className="slot__title">{t(`disciplines.${o.slot.discipline}`)} <LevelPill level={o.slot.level} /></p>
-          <p className="slot__meta">{o.instructor.name} · {t(`arenas.${o.slot.arena}`)}</p>
+          <p className="slot__meta"><Instructor person={o.instructor} /> · {t(`arenas.${o.slot.arena}`)}</p>
           {o.cancellation ? (
             <p className="slot__spots is-full">{o.cancellation.reason || t('schedule.cancelledShort')}</p>
           ) : (
@@ -126,7 +127,7 @@ export default function FamilyBook() {
               {full ? t('family.book.full') : t('family.book.spotsLeft', { n: o.spotsLeft, cap: o.slot.capacity })}
             </p>
           )}
-          {o.mine && <p className="slot__horse"><HorseTag horse={byId(s.horses, o.mine.horseId)} /></p>}
+          {o.mine && <p className="slot__horse"><AssignedHorse horse={byId(s.horses, o.mine.horseId)} /></p>}
         </div>
         <div className="slot__action">
           {state === 'open' && <button type="button" className="btn btn--primary btn--sm" onClick={(e) => onBook(o, e)} disabled={busy !== null}>{busy === o.slot.id ? '…' : t(needsChoice ? 'family.book.options' : 'family.book.book')}</button>}
