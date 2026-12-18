@@ -4,7 +4,7 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83J**: Ivana's feedback round (items added as she sends them): contact card under the prices, …
+1. **STEP-83J**: Ivana's feedback round (items added as she sends them): contact card under the prices, hovers without media-query gating + stronger button hovers, …
 2. **STEP-83I**: Facebook link, Instagram handle fixed (@hipicorivieramayaq.roo), "Síguenos" strip with the latest posts/reels above the footer (source: Behold or Instagram API, Ivana decides)
 3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
 4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
