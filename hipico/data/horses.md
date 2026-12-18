@@ -37,6 +37,7 @@ The board lists every horse in the stables, school and boarded (pensión) alike.
 | Cristiano | cristiano | cristiano-1, cristiano-2 | Chestnut (alazán) with a wide blaze; 1: close-up over the door, 2: profile with the door label "CRISTIANO". Por confirmar (Pepe's). |
 | Cassandra | cassandra | cassandra-1, cassandra-2 | Bay (castaño), black mane, head over the door; door label "CASSANDRA". 2: a man stroking her (who he is: to confirm). Por confirmar (David's). |
 | Nylah | nylah | nylah-1, nylah-2 | Dark bay / brown, head over the door; metal door plate "Nylah". 1: front, 2: profile with the plate. Por confirmar (David's). |
+| Holy Moly | holy-moly | holy-moly-1 | Roan / grey-bay (ruano), dark mane, sawdust on the head, head over the door. Named by Ivana (17 Dec; was unnamed G). Club horse (David's; board "Holly" = Holy Moly). |
 | Fabian | fabian | fabian-1, fabian-2 | Dark bay (castaño oscuro) with a star, head over the door; hand-painted door sign "FABIAN". 1: profile with the sign (main), 2: front. Club horse (Carlos's). |
 | Capish | capish | capish-1, capish-2, capish-3 | Chestnut (alazán) with a wide blaze and a pink nose, very curious; door label "Capish". 1: nose to the camera with the label, 2–3: head over the door. Por confirmar (Pepe's). |
 | Duquesa | duquesa | duquesa-1, duquesa-2 | Bay (castaño) with a star and a thin strip, head over the wall; matched by the door label "DUQUESA" photographed right after. Por confirmar (Pepe's). |
@@ -56,7 +57,6 @@ Ivana names them when she sees them (`data/sources/sin-nombre.jpg` has them side
 | D | d-1 | Chestnut with a wide irregular blaze, close to the camera in the stall |
 | E | e-1, e-2 | Black-and-white pinto (tobiano), white mane, blaze, halter, in the stall |
 | F | f-1 | Bay (castaño) with a small star, black legs, in the stall |
-| G | g-1 | Roan / grey-bay (ruano), dark mane, sawdust on its head, head over the door |
 | H | h-1 | Buckskin / dun (bayo) with a pink snip, funny nose close-up over a grey door |
 | I | i-1 | Dun with a pink snip under a fan, head through a window in a beige wall (maybe the same horse as H) |
 | J | j-1 | Bay (castaño), head over the door |
