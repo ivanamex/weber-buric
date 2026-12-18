@@ -15,8 +15,9 @@ Reference: Eco Tours `src/components/TourCard.astro` + `.tcard` in `src/styles/g
 2. **El club:** a 7-5 split: text about the club (from Mara's words in `data/club.md` when she sends them; until then the facts we already have: Paamul on the Riviera Maya, classes from 2 years old to advanced riders, show jumping, boarding, families) + a photo pair.
 3. **Las cifras:** the four counters from `FIGURES`; a counter without a number is hidden (not "—").
 4. **El equipo:** `h2` "Quién te enseña", one line, then the cards: owner first, then head instructor, instructors, the rest by `sort`. 3 across on a computer, 2 on a tablet, 1 on a phone with the next card peeking. Reads `public_site()` (STEP-83); demo shows the demo's five.
-5. **Nuestros caballos:** 4 horse cards (STEP-87) + "Conoce a los caballos →".
-6. **Visítanos band** and the shared bottom of inner pages (STEP-85).
+5. **Nuestros caballerangos:** `h2` "Quién cuida a los caballos", the grooms with a photo as the same cards (smaller, 4 across), each saying how many horses they look after and showing 3 of them as round photos; a groom without a photo is not shown.
+6. **Nuestros caballos:** 4 horse cards (STEP-87) + "Conoce a los caballos →".
+7. **Visítanos band** and the shared bottom of inner pages (STEP-85).
 
 ## SEO
 - Title "Nosotros · Club ecuestre en Paamul, Riviera Maya · Hípico Riviera Maya"; description with Paamul, Playa del Carmen, instructors, clases de equitación.
