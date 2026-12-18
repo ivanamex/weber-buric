@@ -18,7 +18,7 @@ export function coatArt(coat) {
   return ['/img/horses/illustrations/' + key + '.webp', '/img/horses/illustrations/' + key + '-2.webp']
 }
 // "Conócela" / "Conócelo": the men on the team (grooms are all men today).
-const MALE = new Set(['Ro'])
+const MALE = new Set(['Ro', 'Nico'])
 const TAGS = ['escuela', 'privado', 'renta', 'venta']
 
 function ProfileCard({ item, open }) {
@@ -106,8 +106,8 @@ export function ClubProfiles({ onClasses }) {
   const { t, lang } = useI18n()
   const data = useSiteData()
   const [item, open] = useState(null)
-  const staff = (data?.staff || []).filter((p) => ['owner','instructor'].includes(p.role) || (p.role === 'groom' && p.photo))
-    .sort((a,b) => Number(a.role === 'groom') - Number(b.role === 'groom'))
+  const staff = (data?.staff || []).filter((p) => ['owner','instructor'].includes(p.role) || (['groom','staff'].includes(p.role) && p.photo))
+    .sort((a,b) => ({ groom: 2, staff: 1 }[a.role] || 0) - ({ groom: 2, staff: 1 }[b.role] || 0))
     .map((p) => ({ ...p, photos: [p.photo, p.photoRiding].filter(Boolean), title: lang === 'es' ? p.titleEs : p.titleEn,
       line: lang === 'es' ? p.taglineEs : p.taglineEn, bio: lang === 'es' ? p.bioEs : p.bioEn }))
   const horses = (data?.horses || []).map((h) => ({ ...h, title: [h.coat, h.level && t('levels.' + h.level)].filter(Boolean).join(' · '),

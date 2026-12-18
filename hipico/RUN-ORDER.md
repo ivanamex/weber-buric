@@ -31,6 +31,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-83D Nico in Equipo · Café del club, photo, after the instructors.
 STEP-83C Website round 2 · Equipo and Caballos in the nav, horse grid with search, A–Z and tag chips, coat drawings when there is no photo, "Lo cuida…" on the sheet, Ro = Instructor de salto.
 STEP-83B Equipo y caballos · searchable pickers, management profiles with groom assignments and payroll, family rentals by availability, and public team and horse cards on the home page.
 
