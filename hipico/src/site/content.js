@@ -63,7 +63,7 @@ export const SERVICE_PHOTOS = {
   competitions: { src: '/img/gallery/jump-sunset.webp', w: 2000, h: 1091, alt: 'jumpSunset', position: '37% 40%' },
   boarding: { src: '/img/club/horse-fence.webp', w: 504, h: 678, alt: 'fence', position: '50% 30%' },
   early: { src: '/img/gallery/grooming-hands.webp', w: 2000, h: 1091, alt: 'grooming', position: '60% 50%' },
-  rent: { src: '/img/club/jump-bay.webp', w: 1010, h: 671, alt: 'jumpBay', position: '50% 40%' },
+  rent: { src: '/img/club/horse-grazing.webp', w: 808, h: 1080, alt: 'grazing', position: '50% 55%' },
 }
 
 export const SHARE_IMAGE = '/img/club/og-horse-blaze.jpg'
@@ -74,6 +74,7 @@ export const PHOTOS = {
   families: { src: '/img/club/families-celebrating.webp', w: 1008, h: 675 },
   jumpGrey: { src: '/img/club/jump-grey.webp', w: 452, h: 675 },
   rosette: { src: '/img/club/rosette-campeon.webp', w: 1017, h: 672 },
+  mareFoal: { src: '/img/club/mare-foal.webp', w: 824, h: 1080 },
   rider: { src: '/img/club/rider-buckskin.webp', w: 451, h: 673 },
   paddock: { src: '/img/club/paddock-herd.webp', w: 1002, h: 668 },
   fence: { src: '/img/club/horse-fence.webp', w: 504, h: 678 },

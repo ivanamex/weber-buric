@@ -236,6 +236,7 @@ export function Hoofprints({ band }) {
     let last = null
     let left = false
     const move = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return
       const b = host.getBoundingClientRect()
       const x = e.clientX - b.left
       const y = e.clientY - b.top
@@ -250,8 +251,7 @@ export function Hoofprints({ band }) {
       last = { x, y }
     }
     const leave = () => { last = null }
-    const fine = window.matchMedia?.('(any-hover: hover) and (any-pointer: fine)').matches
-    if (fine) { host.addEventListener('pointermove', move); host.addEventListener('pointerleave', leave) }
+    host.addEventListener('pointermove', move); host.addEventListener('pointerleave', leave) // any mouse, also on touch laptops
     const ro = new ResizeObserver(() => { size(); wake() })
     ro.observe(host)
     return () => {
@@ -329,10 +329,16 @@ export function PageHoofprints() {
       wake()
     }
     const out = () => { last = null }
-    if (fine) {
-      window.addEventListener('pointermove', move, { passive: true })
-      document.addEventListener('pointerleave', out)
-    } else {
+    // A real mouse or touchpad: prints follow it. Some touch laptops report no hover device, so the first mouse move
+    // switches modes too (the still trails go away), not only the media query (STEP-83K).
+    const onPointer = (e) => {
+      if (e.pointerType !== 'mouse') return
+      if (prints.some((p) => p.still)) { for (let i = prints.length - 1; i >= 0; i--) if (prints[i].still) prints.splice(i, 1); wake() }
+      move(e)
+    }
+    window.addEventListener('pointermove', onPointer, { passive: true })
+    document.addEventListener('pointerleave', out)
+    if (!fine && !document.documentElement.classList.contains('has-mouse')) {
       // a few still trails down the margins of the page
       const H = document.documentElement.scrollHeight
       for (let k = 0; k < 8; k++) {
@@ -345,7 +351,7 @@ export function PageHoofprints() {
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize)
-      window.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', out)
+      window.removeEventListener('pointermove', onPointer); document.removeEventListener('pointerleave', out)
       canvas.remove()
     }
   }, [])

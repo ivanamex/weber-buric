@@ -467,8 +467,8 @@ function Prices({ onOpen, onWrite }) {
           <p className="pask__lead">{t('site.prices.askLead')}</p>
         </div>
         <div className="pask__opts">
-          <a className="pask__opt c-sage" {...wa(t('site.wa.classes'))}><span className="pask__icon"><SiteIcon name="whatsapp" size={22} /></span><span><b>WhatsApp</b><small>{CONTACT.phone}</small></span></a>
-          <a className="pask__opt c-slate" href={CONTACT.phoneHref}><span className="pask__icon"><SiteIcon name="call" size={22} /></span><span><b>{t('site.prices.call')}</b><small>{CONTACT.phone.replace(/^\+52\s*/, '')}</small></span></a>
+          <a className="pask__opt c-sage" {...wa(t('site.wa.classes'))}><span className="pask__icon"><SiteIcon name="whatsapp" size={22} /></span><span><b>WhatsApp</b><small className="pask__num">{CONTACT.phone}</small></span></a>
+          <a className="pask__opt c-slate" href={CONTACT.phoneHref}><span className="pask__icon"><SiteIcon name="call" size={22} /></span><span><b>{t('site.prices.call')}</b><small className="pask__num">{CONTACT.phone.replace(/^\+52\s*/, '')}</small></span></a>
           <button type="button" className="pask__opt c-mustard" onClick={onWrite}><span className="pask__icon"><SiteIcon name="mail" size={22} /></span><span><b>{t('site.prices.write')}</b><small>{t('site.prices.writeNote')}</small></span></button>
         </div>
       </div>

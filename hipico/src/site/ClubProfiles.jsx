@@ -119,6 +119,7 @@ export function ClubProfiles({ onClasses }) {
     </section>}
     {!!horses.length && <section className="club-profiles" id={sectionId('horses', lang)} aria-labelledby="horses-title">
       <h2 className="kinetic is-in" id="horses-title">{t('profiles.horses')}</h2>
+      <p className="slead club-profiles__lead">{t('profiles.horsesLead', { n: horses.length })}</p>
       <Herd horses={horses} open={open} />
     </section>}
     {item && <Details item={item} staff={staff} close={() => open(null)} classes={() => { open(null); onClasses() }} />}

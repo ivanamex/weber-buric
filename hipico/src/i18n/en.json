@@ -51,7 +51,8 @@
     "seeAll": "See all horses ({n})",
     "byLetter": "By letter",
     "allLetters": "All",
-    "drawn": "Drawing on the website"
+    "drawn": "Drawing on the website",
+    "horsesLead": "There are {n} of them, each with a name, a character and a groom of their own. We care for them every day: they eat 7 times a day, the vet checks on them and they work at their own pace. Meet them before you ride."
   },
   "common": {
     "language": "Language",
@@ -1501,7 +1502,9 @@
       "jumpClip": "A horse jumps a fence in the arena",
       "kids": "A girl rides a pony in the arena",
       "kidPony": "A girl rides a pony under a flame tree",
-      "horseJungle": "A chestnut horse looks over the rope fence, in the jungle"
+      "horseJungle": "A chestnut horse looks over the rope fence, in the jungle",
+      "grazing": "A horse grazing at the club",
+      "mareFoal": "A mare and her foal eating hay"
     },
     "hero": {
       "label": "Welcome",
@@ -1996,7 +1999,7 @@
       "introNote": "1 hour",
       "privateName": "Private class",
       "privateNote": "1 hour",
-      "buyPack": "Buy package",
+      "buyPack": "Sign up",
       "ratherWrite": "I'd rather write →"
     },
     "pay": {
@@ -2036,7 +2039,7 @@
       "askLead": "Write to us, send a WhatsApp or give us a call.",
       "write": "Write to us",
       "writeNote": "We reply by email",
-      "buy": "Buy"
+      "buy": "Sign up"
     },
     "follow": {
       "title": "Follow us",

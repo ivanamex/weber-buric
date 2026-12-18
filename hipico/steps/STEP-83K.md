@@ -29,7 +29,7 @@ She flagged the spacing around this button. Make the three price cards' bottoms 
 - Check: Playwright with `hasTouch: true`, move the mouse, and prints appear.
 
 ## 5. New photo for Renta de caballo (Ivana, from the club's old site)
-Three photos cropped into `public/img/club/`: `horse-grazing.webp` (808×1080, bay grazing under a big sky), `mare-foal.webp` (824×1080, mare and foal at the hay) and `horse-kiss.webp` (450×603, a girl kissing a buckskin).
+Three photos cropped into `public/img/club/`: `horse-grazing.webp` (808×1080, bay grazing under a big sky), `mare-foal.webp` (824×1080, mare and foal at the hay) and `horse-kiss.webp` (450×603, a girl kissing a buckskin; kept in `data/app-only-photos/`, not public).
 - **Renta de caballo window:** `SERVICE_PHOTOS.rent` = `horse-grazing.webp` instead of the jump photo; focal point ~`50% 55%` so the head stays in frame at every size.
 - **`mare-foal.webp`:** add to the Familias film strip and keep it for the Pensión page (STEP-88).
 - **`horse-kiss.webp`:** app only, like the other photos with a child (unless Ivana says the girl's family agreed). It's also low resolution.

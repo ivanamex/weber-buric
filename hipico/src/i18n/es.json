@@ -51,7 +51,8 @@
     "seeAll": "Ver todos los caballos ({n})",
     "byLetter": "Por letra",
     "allLetters": "Todos",
-    "drawn": "Dibujo en la web"
+    "drawn": "Dibujo en la web",
+    "horsesLead": "Son {n} y cada uno tiene su nombre, su carácter y su caballerango. Los cuidamos todos los días con dedicación: comen 7 veces al día, los revisa el veterinario y trabajan a su ritmo. Conócelos antes de montarlos."
   },
   "common": {
     "language": "Idioma",
@@ -1501,7 +1502,9 @@
       "jumpClip": "Un caballo salta un obstáculo en la pista",
       "kids": "Una niña monta un poni en la pista",
       "kidPony": "Una niña monta un poni bajo un flamboyán",
-      "horseJungle": "Un caballo alazán se asoma por la cerca de cuerda, entre la selva"
+      "horseJungle": "Un caballo alazán se asoma por la cerca de cuerda, entre la selva",
+      "grazing": "Un caballo pastando en el club",
+      "mareFoal": "Una yegua y su potro comiendo heno"
     },
     "hero": {
       "label": "Bienvenida",
@@ -1996,7 +1999,7 @@
       "introNote": "1 hora",
       "privateName": "Clase privada",
       "privateNote": "1 hora",
-      "buyPack": "Comprar paquete",
+      "buyPack": "Apúntate",
       "ratherWrite": "Prefiero escribir →"
     },
     "pay": {
@@ -2036,7 +2039,7 @@
       "askLead": "Escríbenos, mándanos un WhatsApp o llámanos.",
       "write": "Escríbenos",
       "writeNote": "Te respondemos por correo",
-      "buy": "Comprar"
+      "buy": "Apúntate"
     },
     "follow": {
       "title": "Síguenos",

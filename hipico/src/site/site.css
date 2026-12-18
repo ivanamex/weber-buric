@@ -1134,3 +1134,12 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
   .inner-related { flex-direction: column; gap: 18px; }
   .inner-hero.shophero::after { background: linear-gradient(0deg, #28291fed, #28291f80 75%, transparent); }
 }
+
+/* STEP-83K: the contact card's options wrap instead of spilling; price-card buttons line up */
+.pask__opt small { white-space: normal; }
+.pask__opt .pask__num { white-space: nowrap; }
+.pask__opt > span:last-child { min-width: 0; }
+@media (min-width: 700px) { .pask__opts { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+.pcol__note { margin-bottom: 2px; }
+.pcol__cta { min-height: 44px; padding-inline: 28px; }
+.club-profiles__lead { max-width: 760px; margin: -8px 0 24px; }
