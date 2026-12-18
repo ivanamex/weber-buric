@@ -33,3 +33,9 @@ Three photos cropped into `public/img/club/`: `horse-grazing.webp` (808×1080, b
 - **Renta de caballo window:** `SERVICE_PHOTOS.rent` = `horse-grazing.webp` instead of the jump photo; focal point ~`50% 55%` so the head stays in frame at every size.
 - **`mare-foal.webp`:** add to the Familias film strip and keep it for the Pensión page (STEP-88).
 - **`horse-kiss.webp`:** app only, like the other photos with a child (unless Ivana says the girl's family agreed). It's also low resolution.
+
+## 6. Intro under "Conoce a los caballos" (Ivana)
+One short lead next to or under the title, like the other sections' `slead`. The number comes from the live data (the horses shown), never hard-coded.
+- ES: "Son {n} y cada uno tiene su nombre, su carácter y su caballerango. Los cuidamos todos los días con dedicación: comen 7 veces al día, los revisa el veterinario y trabajan a su ritmo. Conócelos antes de montarlos."
+- EN: "There are {n} of them, each with a name, a character and a groom of their own. We care for them every day: they eat 7 times a day, the vet checks on them and they work at their own pace. Meet them before you ride."
+- STEP-87's Caballos page uses the same lead.
