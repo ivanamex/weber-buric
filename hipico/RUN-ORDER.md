@@ -4,10 +4,12 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
-2. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-3. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-4. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-83N**: no invented prices left in the app (4 out, hourly rental out)
+2. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
+3. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+4. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+5. **STEP-89**: Aprende, a blog/knowledge base, first 6 researched posts (health ones reviewed by Mara/vet)
+6. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
