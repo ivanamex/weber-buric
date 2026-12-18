@@ -1,0 +1,9 @@
+# STEP-83K: Styling fixes (Ivana, 18 Dec, afternoon)
+
+Collected while Codex builds STEP-85. Build it after STEP-85 is pushed, so the two don't clash. Items are added as Ivana sends them.
+
+## 1. "¿Dudas?" card: text spills out of the option
+"Te respondemos por correo" runs past the Escríbenos option's edge (screenshot at ~1180–1440 px). The cause is `.pask__opt small { white-space: nowrap }` in three equal columns.
+- Let the line wrap (`white-space: normal`), and keep the phone numbers on one line (`.pask__num { white-space: nowrap }` on the number only).
+- Give the options a minimum width so the row goes to 1 + 2 or stacks before it squeezes: `grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))`.
+- Check at 1180, 1280, 1440 and 390 px: no text past an edge. `check:hover`'s 12 px edge rule must pass.
