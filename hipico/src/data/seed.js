@@ -12,6 +12,8 @@ export const DEMO_FAMILY_ID = 'f1'
 function member(id, name, specialty, years, bioEs, bioEn) {
   const owner = id === 'i4'
   return {
+    ...(['i1', 'i2'].includes(id) && { employeeId: 'e' + id.slice(1) }),
+    ...(owner && { photo: '/img/team/club/mara-wills.webp', photoRiding: '/img/team/club/mara-wills-podium.webp' }),
     id, name, specialty, years, bioEs, bioEn, sort: owner ? 0 : Number(id.slice(1)), active: true, public: true, disciplines: [specialty],
     role: owner ? 'owner' : 'instructor', titleEs: owner ? 'Fundadora · Hípico Riviera Maya' : id === 'i2' ? 'Instructor' : 'Instructora',
     titleEn: owner ? 'Founder · Hípico Riviera Maya' : 'Instructor',
@@ -43,10 +45,17 @@ const horses = [
     id: 'h' + (index + 9), name, type: 'school',
   })),
 ].map((horse, i) => ({
-  ...horse, public: true, groomId: grooms[[7, 7, 5, 5, 6, 0, 2, 1, 2, 0, 1, 5, 7, 7, 7, 5][i]].id,
+  ...horse, noRent: horse.name === 'Rosa Negra', public: true, groomId: grooms[[7, 7, 5, 5, 6, 0, 2, 1, 2, 0, 1, 5, 7, 7, 7, 5][i]].id,
   tags: ['Ginto', 'Fabian'].includes(horse.name) || horse.type === 'boarded' ? ['privado']
     : horse.status === 'for_sale' ? ['venta'] : ['escuela'],
 }))
+
+for (const [name, slug, count, groomId] of [
+  ['Capish', 'capish', 3, 'g1'], ['Tucán', 'tucan', 2, 'g6'], ['H', 'hache', 1, 'g2'], ['Nylah', 'nylah', 2, 'g2'],
+]) {
+  horses.push({ id: slug, name, type: 'school', public: true, tags: [], groomId, noRent: ['H', 'Nylah'].includes(name),
+    photos: Array.from({ length: count }, (_, i) => '/img/horses/club/' + slug + '-' + (i + 1) + '.webp') })
+}
 
 /** Daily ration and health history for the sample horses (realistic, all made up). */
 function horseSample(today) {
@@ -356,7 +365,7 @@ export function createSeed() {
   payments.push(...shop.payments)
 
   return {
-    version: 9,
+    version: 10,
     seededAt: new Date().toISOString(),
     session: null,
     instructors,

@@ -37,7 +37,7 @@ const SIDEBAR = [
   { to: 'direccion/familias', icon: 'family', label: 'tabs.families' },
   { to: 'direccion/mensajes', icon: 'mail', label: 'messages.title', badge: 'messages' },
   { to: 'direccion/tienda', icon: 'hanger', label: 'shop.nav', badge: 'shop', module: 'moduleShop' },
-  { to: 'direccion/horario?vista=caballos', icon: 'horseHead', label: 'schedule.horses', match: (p, q) => p.includes('/caballos/') || (p.endsWith('/horario') && q.get('vista') === 'caballos') },
+  { to: 'direccion/caballos', icon: 'horseHead', label: 'schedule.horses', match: (p, q) => p.endsWith('/caballos') || p.includes('/caballos/') || (p.endsWith('/horario') && q.get('vista') === 'caballos') },
   { to: 'direccion/equipo', icon: 'users', label: 'team.heading' },
   { to: 'direccion/nomina', icon: 'users', label: 'payroll.title', module: 'modulePayroll' },
   { to: 'direccion/rentabilidad', icon: 'trophy', label: 'profit.title', module: 'moduleProfit' },
@@ -47,8 +47,8 @@ const SIDEBAR = [
 /** The top bar's title for the page on screen. */
 function deskTitle(pathname, search) {
   const q = new URLSearchParams(search)
-  if (pathname.includes('/caballos/') || q.get('vista') === 'caballos') return 'schedule.horses'
-  if (pathname.endsWith('/equipo') || q.get('vista') === 'instructores') return 'team.heading'
+  if (pathname.endsWith('/caballos') || pathname.includes('/caballos/') || q.get('vista') === 'caballos') return 'schedule.horses'
+  if (pathname.includes('/equipo/') || pathname.endsWith('/equipo') || q.get('vista') === 'instructores') return 'team.heading'
   const last = pathname.replace(/\/$/, '').split('/').pop()
   return { direccion: 'tabs.summary', hoy: 'tabs.today', horario: 'tabs.schedule', cobros: 'tabs.payments', familias: 'tabs.families',
     nomina: 'payroll.title', rentabilidad: 'profit.title', ajustes: 'modules.title', reportes: 'tabs.reports', mensajes: 'messages.title', tienda: 'shop.nav' }[last] || 'tabs.summary'
@@ -125,7 +125,7 @@ function DeskShell({ onLogout, toReview, demoBar }) {
   const actions = [].concat(action || []) // a page may offer one main action or a few (the last one is the main one)
   const horseId = pathname.match(/\/caballos\/([^/]+)$/)?.[1]
   const adminCrumbs = [{ label: t('desk.crumbAdmin'), to: `${base}/direccion` }]
-  if (deskTitle(pathname, search) !== 'tabs.summary') adminCrumbs.push({ label: t(deskTitle(pathname, search)), to: horseId ? `${base}/direccion/horario?vista=caballos` : null })
+  if (deskTitle(pathname, search) !== 'tabs.summary') adminCrumbs.push({ label: t(deskTitle(pathname, search)), to: horseId ? `${base}/direccion/caballos` : null })
   if (horseId) adminCrumbs.push({ label: horseId === 'nuevo' ? t('schedule.addHorse') : byId(s.horses, horseId)?.name || '' })
   return (
     <DeskContext.Provider value={ctx}>

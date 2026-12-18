@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { HorsePicker, PersonPicker } from '../../components/Picker.jsx'
+import { HorseAvatar } from '../../components/Colors.jsx'
+import { useSearchParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { DateInput } from '../../components/DateInput.jsx'
 import {
   useStore, byId, familyRiders, getPlan, registerCamp, bookRental, campTaken, setPassword,
-  horseStatus, moduleOn,
+  moduleOn, canRent, availableRentals, horsePhotoUrl,
 } from '../../data/store.js'
 import { FROM_PRICES, RENTAL_PER_HOUR, RENTAL_HOURS } from '../../data/prices.js'
 import { Icon } from '../../components/Icon.jsx'
@@ -44,7 +47,7 @@ export function MyHorseSection({ split = false }) {
 
 /** Eventos: camp, quotes (birthdays, coaching, early stimulation) and horse rental. */
 export function EventsSection() {
-  const { t, fmtDate, fmtMoney, fmtTime } = useI18n()
+  const { t, lang, fmtDate, fmtMoney, fmtTime } = useI18n()
   const s = useStore()
   const toast = useToast()
   const familyId = s.session.familyId
@@ -55,9 +58,24 @@ export function EventsSection() {
   const [campRider, setCampRider] = useState(riders[0]?.id)
   const [paying, setPaying] = useState(null)
   const firstRentalDate = addDays(todayKey(), 1)
-  // Only school horses that ride (never one for sale or retired), as book_rental() checks.
-  const schoolHorses = s.horses.filter((h) => horseStatus(h) === 'school' && h.active !== false)
-  const [rental, setRental] = useState({ date: firstRentalDate, time: '08:00', hours: 1, horseId: schoolHorses[0]?.id })
+  const [params] = useSearchParams()
+  const initialHorse = params.get('caballo')
+  const rentable = s.horses.filter((h) => canRent(h, s.settings))
+  const [rental, setRental] = useState({ date: firstRentalDate, time: '08:00', hours: 1, horseId: initialHorse })
+  const { date, time, hours } = rental
+  const [free, setFree] = useState()
+  useEffect(() => {
+    if (initialHorse) requestAnimationFrame(() => document.getElementById('renta')?.scrollIntoView())
+  }, [initialHorse])
+  useEffect(() => {
+    let active = true
+    setFree(undefined)
+    if (date) availableRentals({ date, time, hours }).then((ids) => { if (active) setFree(ids) })
+    return () => { active = false }
+  }, [date, time, hours, s.rentals, s.bookings, s.horses, s.settings])
+  const choices = rentable.filter((h) => free?.includes(h.id))
+  const horse = byId(choices, rental.horseId)
+  const groom = byId(s.instructors, horse?.groomId)
   const myRentals = s.rentals
     .filter((r) => r.familyId === familyId && hoursUntil(r.date, r.time) > 0)
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
@@ -68,7 +86,9 @@ export function EventsSection() {
   }
   const onRental = async (e) => {
     e.preventDefault()
+    if (!horse) return
     const res = await bookRental({ familyId, ...rental })
+    if (res.ok) setRental({ ...rental, horseId: null })
     toast(res.ok
       ? t('toasts.rentalBooked', { horse: byId(s.horses, rental.horseId).name, date: fmtDate(rental.date, { day: 'numeric', month: 'short' }), time: fmtTime(rental.time) })
       : t(`errors.${res.code}`), res.ok ? 'success' : 'error')
@@ -95,9 +115,7 @@ export function EventsSection() {
           </div>
           <p className="small muted mt8">{t('more.camp.spots', { n: Math.max(camp.capacity - campTaken(s, camp.id), 0) })}</p>
           <div className="camp__form">
-            <select className="input" value={campRider} onChange={(e) => setCampRider(e.target.value)} aria-label={t('family.rider')}>
-              {riders.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
-            </select>
+            <PersonPicker items={riders} value={campRider} onPick={(r) => setCampRider(r.id)} placeholder={t('family.rider')} />
             <button type="button" className="btn btn--primary" onClick={onCamp}>{t('more.camp.register')}</button>
           </div>
           {riders.filter((r) => campRegs.some((c) => c.riderId === r.id)).map((r) => {
@@ -133,7 +151,20 @@ export function EventsSection() {
       </div>
 
       <SectionTitle icon="horseHead">{t('more.rental.title')}</SectionTitle>
-      <form className="card rental" onSubmit={onRental}>
+      <form id="renta" className="card rental" onSubmit={onRental}>
+        {!rentable.length ? <>
+          <p>{t('profiles.noHorses')}</p>
+          <a className="btn btn--primary" href={waLink(t('more.rental.title'))}>{t('profiles.write')} · {t('profiles.wa')}</a>
+        </> : <>
+        <HorsePicker items={choices} people={s.instructors} resolve={horsePhotoUrl} value={horse?.id} onPick={(h) => setRental({ ...rental, horseId: h.id })} />
+        {horse ? <div className="row gap">
+          <HorseAvatar horse={horse} size={88} />
+          <div className="grow"><strong>{horse.name}</strong><p>{horse.coat}</p>
+            <p>{lang === 'es' ? horse.bioEs : horse.bioEn}</p>
+            <p>{horse.rentTerms}</p>
+            {groom && <p className="small muted">{t('stable.groomed', { name: groom.name })}</p>}
+          </div>
+        </div> : free === null ? <p role="alert">{t('profiles.failed')}</p> : free && (!choices.length || rental.horseId) && <p role="status">{t('profiles.busy')}</p>}
         <p className="small muted">{t('more.rental.text', { price: fmtMoney(RENTAL_PER_HOUR) })}</p>
         <div className="grid2">
           <label className="field">
@@ -152,20 +183,11 @@ export function EventsSection() {
           <Segmented small value={rental.hours} onChange={(h) => setRental({ ...rental, hours: h })}
             options={RENTAL_HOURS.map((h) => ({ value: h, label: t('more.rental.hours', { n: h }) }))} />
         </div>
-        <div className="field">
-          <span>{t('more.rental.horse')}</span>
-          <div className="chips">
-            {schoolHorses.map((h) => (
-              <button key={h.id} type="button" className={`chip ${rental.horseId === h.id ? 'is-active' : ''}`} onClick={() => setRental({ ...rental, horseId: h.id })}>
-                <Icon name="shoe" size={14} /> {h.name}
-              </button>
-            ))}
-          </div>
-        </div>
         <div className="row between mt12">
           <span>{t('more.rental.total')} <strong>{fmtMoney(RENTAL_PER_HOUR * rental.hours)}</strong></span>
-          <button type="submit" className="btn btn--primary">{t('more.rental.submit')}</button>
+          <button type="submit" disabled={!horse} className="btn btn--primary">{t('profiles.reserve')}</button>
         </div>
+        </>}
         {myRentals.length > 0 && (
           <ul className="list mt12">
             {myRentals.map((r) => (

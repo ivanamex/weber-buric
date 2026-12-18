@@ -12,7 +12,7 @@ import { DataTable, exportCsv, useDesktop, useDeskAction, useDeskSearch } from '
 import { Sheet } from '../../components/EditKit.jsx'
 import { SaveBar, useFormState } from '../../components/EditKit.jsx'
 
-function EmployeeForm({ employee, onDone }) {
+export function EmployeeForm({ employee, onDone, onCancel = onDone }) {
   const { t } = useI18n()
   const [run, busy, error] = useSave()
   const [f, setF, dirty] = useFormState(employee
@@ -44,7 +44,7 @@ function EmployeeForm({ employee, onDone }) {
         </label>
       </div>
       <label className="check"><input type="checkbox" checked={f.active !== false} onChange={(e) => setF({ ...f, active: e.target.checked })} /> <span>{t('payroll.active')}</span></label>
-      <SaveBar busy={busy} dirty={dirty} error={error} onCancel={onDone} />
+      <SaveBar busy={busy} dirty={dirty} error={error} onCancel={onCancel} />
     </form>
   )
 }
@@ -105,7 +105,7 @@ function PayrollDesk() {
   const { t, fmtMoney, fmtDate } = useI18n()
   const s = useStore()
   const q = useDeskSearch(t('payroll.search'))
-  const [open, setOpen] = useState(null) // id | 'new'
+  const [open, setOpen] = useState(() => new URLSearchParams(location.search).get('id')) // id | 'new'
   const today = todayKey()
   const upcoming = upcomingSalaries(s, 15)
   const rows = (s.employees || []).filter((e) => !q || [e.name, t(`payroll.roles.${e.role}`)].some((v) => v.toLowerCase().includes(q)))
@@ -144,7 +144,7 @@ export default function AdminPayroll() {
   const base = useBase()
   const [editing, setEditing] = useState(null) // id | 'new'
   const [paying, setPaying] = useState(null)
-  const [history, setHistory] = useState(null)
+  const [history, setHistory] = useState(() => new URLSearchParams(location.search).get('id'))
   if (!moduleOn(s, 'modulePayroll')) return <Navigate to={`${base}/direccion/ajustes`} replace />
   if (desk) return <PayrollDesk />
   const employees = [...(s.employees || [])].sort((a, b) => (b.active !== false) - (a.active !== false) || a.name.localeCompare(b.name))
@@ -168,7 +168,7 @@ export default function AdminPayroll() {
           const due = e.active !== false && e.nextPayDate <= today
           const pays = (s.salaryPayments || []).filter((p) => p.employeeId === e.id).sort((a, b) => b.paidOn.localeCompare(a.paidOn))
           return (
-            <li key={e.id} className="list__row list__row--stack">
+            <li id={'employee-' + e.id} key={e.id} className="list__row list__row--stack">
               {editing === e.id ? <EmployeeForm employee={e} onDone={() => setEditing(null)} /> : (
                 <>
                   <div className="row gap">

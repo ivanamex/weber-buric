@@ -1,6 +1,7 @@
 // What the website shows from the club's own data: plan prices, upcoming events and horses for sale.
 // The live site asks the database's public_site() (nothing personal); without a database it uses the demo data.
 import { useEffect, useState } from 'react'
+import { canRent } from '../data/queries.js'
 import { todayKey } from '../lib/time.js'
 
 const URL = __SUPABASE_URL__
@@ -18,8 +19,10 @@ async function fromDatabase() {
   })
   if (!res.ok) throw new Error(String(res.status))
   const d = await res.json()
-  const photo = (p) => (p ? `${URL}/storage/v1/object/public/horse-photos/${p.split('/').map(encodeURIComponent).join('/')}` : null)
+  const photo = (p, bucket = 'horse-photos') => p?.startsWith('/') ? p : (p ? `${URL}/storage/v1/object/public/${bucket}/${p.split('/').map(encodeURIComponent).join('/')}` : null)
   return {
+    staff: (d.staff || []).map((p) => ({ ...p, photo: photo(p.photo, 'team-photos'), photoRiding: photo(p.photoRiding, 'team-photos') })),
+    horses: (d.horses || []).map((h) => ({ ...h, photos: (h.photos || []).map((path) => photo(path)) })),
     prices: d.prices || {},
     events: d.events || [],
     sales: d.sales ? d.sales.map((h) => ({ ...h, photo: photo(h.photo) })) : null,
@@ -32,6 +35,11 @@ async function fromDemo() {
   const s = createSeed()
   const today = todayKey()
   return {
+    staff: s.instructors.filter((i) => i.public && i.active),
+    horses: s.horses.filter((h) => h.public && h.type !== 'boarded').map((h) => ({
+      ...h, rentable: canRent(h, s.settings), groom: s.instructors.find((i) => i.id === h.groomId)?.name,
+      photos: (h.photos || []).filter((p, i) => !h.hiddenPhotos?.includes(p) && h.photosPublic?.[i] !== false),
+    })),
     prices: {
       ...Object.fromEntries(PLANS.map((p) => [`plan_${p.classes}`, p.price])),
       class_trial: CLASS_PRICES.trial, class_single: CLASS_PRICES.single, boarding_monthly: BOARDING_MONTHLY,

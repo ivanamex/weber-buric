@@ -4,12 +4,11 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-83B**: Equipo y caballos easy to use: type-to-search pickers (no long lists), full horse and person profiles in Dirección (ración, caballerango, pago), rent a horse in one screen, Conoce al equipo + Conoce a los caballos on the home page with "Me interesa"
-2. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
-3. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
-4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-5. **STEP-87**: Caballos page + one page per horse, two photos each, placeholders from the club's photos
-6. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-84**: SEO base: every public page prerendered as real HTML, own title/description/hreflang/JSON-LD, sitemap, noindex until the domain moves
+2. **STEP-85**: the website in pages: routes ES/EN, nav with "Más", inner-page layout, home links to the pages
+3. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+4. **STEP-87**: Caballos page + one page per horse, two photos each, placeholders from the club's photos
+5. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -31,6 +30,8 @@ The exact testimonial text from the old site (the Wix page isn't reachable from 
 Prices · schedule · instructors · horses · plan rules · her email for management · bank details (bank, holder, 18-digit CLABE → Cobros → Datos para transferencia) · Mercado Pago account (verified, club or owner) + access for credentials, and what is charged by card · who manages the domain (Wix / Martín Vilavedra) · the logo as an original file · barter terms in writing · payroll: does she want it, quincenal or mensual, does she track working days
 
 ## Done
+
+STEP-83B Equipo y caballos · searchable pickers, management profiles with groom assignments and payroll, family rentals by availability, and public team and horse cards on the home page.
 
 STEP-83 Equipo y caballos · 64 horses, eight caballerangos, staff profiles, tags and bulk assignments in Dirección, family profiles, Escuela-only class assignments and app-only photo protection.
 

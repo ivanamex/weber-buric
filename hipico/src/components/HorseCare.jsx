@@ -18,10 +18,12 @@ export function HorsePhoto({ horse, size = 56 }) {
 /** "Ración diaria": what each ration has, how many a day, and the day's total — big and clear for the groom. */
 export function DailyRation({ care }) {
   const { t, lang } = useI18n()
-  if (!care || (!care.feed?.length && !care.supplements && !care.notes)) return <p className="small muted">{t('horseProfile.noRation')}</p>
+  if (!care || (!care.feedTimes && !care.feed?.length && !care.supplements && !care.notes)) return <p className="small muted">{t('horseProfile.noRation')}</p>
   const per = care.rationsPerDay || 1
   return (
     <div className="ration">
+      <strong>{care.feed?.map((line) => [line.kg, line.type].join(' ')).join(' · ')}</strong>
+      {care.feedTimes && <p>{care.feedTimes}</p>}
       {care.feed?.length > 0 && (
         <table className="ration__table">
           <thead><tr><th>{t('horseProfile.feed')}</th><th>{t('horseProfile.perRation')}</th><th>{t('horseProfile.perDay')}</th></tr></thead>

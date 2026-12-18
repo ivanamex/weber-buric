@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { PersonPicker } from '../../components/Picker.jsx'
+import { teamPhotoUrl } from '../../data/store.js'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { DateInput } from '../../components/DateInput.jsx'
@@ -82,11 +84,9 @@ function ClassFields({ f, set, idPrefix, withTime = false }) {
             {LEVELS.map((l) => <option key={l} value={l}>{t(`levels.${l}`)}</option>)}
           </select>
         </label>
-        <label className="field" htmlFor={`${idPrefix}-inst`}><span>{t('schedule.instructor')}</span>
-          <select id={`${idPrefix}-inst`} className="input" value={f.instructorId || ''} onChange={(e) => set({ instructorId: e.target.value })} required>
-            {instructors.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
-          </select>
-        </label>
+        <div className="field"><span>{t('schedule.instructor')}</span>
+          <PersonPicker items={instructors} resolve={teamPhotoUrl} value={f.instructorId} onPick={(i) => set({ instructorId: i.id })} />
+        </div>
         <label className="field" htmlFor={`${idPrefix}-arena`}><span>{t('schedule.arena')}</span>
           <select id={`${idPrefix}-arena`} className="input" value={f.arena} onChange={(e) => set({ arena: e.target.value })}>
             {ARENAS.map((a) => <option key={a} value={a}>{t(`arenas.${a}`)}</option>)}

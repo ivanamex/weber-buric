@@ -1,3 +1,7 @@
+import { Link } from 'react-router-dom'
+import { useBase } from '../app/Backend.jsx'
+import { HorsePicker, PersonPicker } from './Picker.jsx'
+import { canRent } from '../data/store.js'
 import { HorseTags } from './HorseTags.jsx'
 import { HorseAvatar, HorseTag } from './Colors.jsx'
 import { lockScroll } from '../lib/scrollLock.js'
@@ -19,6 +23,8 @@ function ProfileSheet({ person, horse, close }) {
   const { t, lang, fmtMoney } = useI18n()
   const s = useStore()
   useEffect(() => lockScroll(), [])
+  const base = useBase()
+  const rentable = canRent(horse, s.settings)
   const item = person || horse
   const age = horse && horseAge(horse)
   const title = person ? (lang === 'en' ? person.titleEn : person.titleEs)
@@ -36,12 +42,13 @@ function ProfileSheet({ person, horse, close }) {
       </div> : person ? <Portrait /> : <HorseAvatar horse={horse} size={64} />}
       {horse && <HorseTags horse={horse} />}
       {horse?.groomId && <p>{t('stable.groomed', { name: byId(s.instructors, horse.groomId)?.name })}</p>}
-      {horse?.tags?.includes('renta') && horse.rentTerms && <p>{horse.rentTerms}</p>}
+      {rentable && horse.rentTerms && <p>{horse.rentTerms}</p>}
       {horse?.tags?.includes('venta') && <p>{horse.salePrice ? fmtMoney(horse.salePrice) : t('stable.price')}</p>}
       {title && <strong>{title}</strong>}
       {!!person?.disciplines?.length && <p>{disciplineLabels(person, t)}</p>}
       {person?.years != null && <p>{t('team.years')} · {person.years}</p>}
       {bio && <p>{bio}</p>}
+      {rentable && s.session.role === 'family' && <Link className="btn btn--primary" onClick={close} to={base + '/familia/eventos?caballo=' + horse.id + '#renta'}>{t('profiles.rentThis')}</Link>}
       {favorite && <p>{t('team.loves', { name: favorite.name })}</p>}
     </div>
   </Sheet>, document.body)
@@ -71,9 +78,15 @@ export function AssignedHorse({ horse, own, compact }) {
 export function Directory() {
   const { t, lang } = useI18n()
   const { instructors, horses } = useStore()
+  const [selected, select] = useState(null)
   const staff = instructors.filter((i) => i.active !== false).sort((a, b) => a.sort - b.sort)
   return <div className="page">
     <h1 className="page__title">{t('team.directory')}</h1>
+    <div className="grid2">
+      <HorsePicker items={horses} people={staff} resolve={horsePhotoUrl} onPick={(horse) => select({ horse })} />
+      <PersonPicker items={staff} resolve={teamPhotoUrl} onPick={(person) => select({ person })} />
+    </div>
+    {selected && <ProfileSheet {...selected} close={() => select(null)} />}
     {[false, true].map((grooms) => {
       const group = staff.filter((person) => (person.role === 'groom') === grooms)
       return group.length ? <section key={String(grooms)} className="inline-form">

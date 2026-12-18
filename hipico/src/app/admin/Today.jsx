@@ -1,3 +1,5 @@
+import { HorsePicker } from '../../components/Picker.jsx'
+import { assignClassHorse, horseBusy, horsePhotoUrl } from '../../data/store.js'
 import { Instructor, AssignedHorse } from '../../components/TeamProfile.jsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -15,6 +17,7 @@ export default function AdminToday() {
   const { t, fmtDate, fmtTime } = useI18n()
   const s = useStore()
   const toast = useToast()
+  const [changing, change] = useState(null)
   const today = todayKey()
   const [date, setDate] = useState(today)
   const base = useBase()
@@ -92,6 +95,15 @@ export default function AdminToday() {
                       <div className="attendee__info">
                         <p className="list__title"><RiderDot color={riderColor(s, rider.id)} /> {rider.name} <span className="muted small">· {family.name.replace(/^Familia |^Family /, '')}</span></p>
                         <p className="small"><AssignedHorse horse={horse} own={horse?.type === 'boarded'} /></p>
+                        {b.status === 'booked' && (changing === b.id
+                          ? <HorsePicker items={s.horses} people={s.instructors} resolve={horsePhotoUrl}
+                              filter={(h) => h.active !== false && h.tags?.includes('escuela') && !horseBusy(s, h.id, date, o.slot.time, o.slot.duration || 60)}
+                              onPick={async (h) => {
+                                const result = await assignClassHorse(b.id, h.id)
+                                if (result.ok) change(null)
+                                else toast(t('errors.' + result.code), 'error')
+                              }} />
+                          : <button className="link" onClick={() => change(b.id)}>{t('profiles.changeHorse')}</button>)}
                         {horse?.groomId && <p className="small muted">{t('stable.groomed', { name: byId(s.instructors, horse.groomId)?.name })}</p>}
                         <p className="small row gap-sm wrap">
                           <Badge tone={(b.kind || 'plan') === 'plan' ? 'neutral' : 'accent'}>{t(`classKind.tag.${b.kind || 'plan'}`)}</Badge>

@@ -1,22 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { DateInput } from '../../components/DateInput.jsx'
 import {
-  useStore, byId, isDeletedFamily, saveHorse, uploadHorsePhoto, removeHorsePhoto, horsePhotoUrl, setHorsePhotoHidden, isFamilyPhoto, saveHorseCare, addHealth, updateHealth, deleteHealth,
+  teamPhotoUrl, canRent, useStore, byId, isDeletedFamily, saveHorse, uploadHorsePhoto, removeHorsePhoto, horsePhotoUrl, setHorsePhotoHidden, isFamilyPhoto, saveHorseCare, addHealth, updateHealth, deleteHealth,
   horseStatus, moduleOn, horseAge, careOf, healthOf, lastByKind, HORSE_LEVELS, HORSE_SEXES,
 } from '../../data/store.js'
 import { useBase } from '../Backend.jsx'
 import { Icon } from '../../components/Icon.jsx'
 import { Badge, SectionTitle, Segmented } from '../../components/ui.jsx'
-import { DailyRation, HorsePhoto, MyHorseCard, NextDates } from '../../components/HorseCare.jsx'
+import { DailyRation, MyHorseCard, NextDates } from '../../components/HorseCare.jsx'
 import { SaveBar, Sheet, useDiscardGuard, useFormState } from '../../components/EditKit.jsx'
 import { useToast } from '../../components/Toast.jsx'
 import { addDays, addMonthsFrom, todayKey } from '../../lib/time.js'
 import { useSave } from './useSave.js'
-import { StableFields } from './Stable.jsx'
+import { PersonPicker } from '../../components/Picker.jsx'
+import { GroomSelect, StableFields } from './Stable.jsx'
 import { HorseTags } from '../../components/HorseTags.jsx'
-import { PublicFields } from '../../components/TeamProfile.jsx'
+import { ProfileSwitch, Portrait, PublicFields } from '../../components/TeamProfile.jsx'
 import { LevelPill } from '../../components/Colors.jsx'
 
 /** Suggested next date after a vaccine (+6 months), deworming (+3 months) or farrier visit (+6 weeks). */
@@ -39,7 +40,7 @@ function PhotosView({ horse }) {
   const photos = horse.photos || []
   if (!photos.length) return <p className="small muted">{t('horseProfile.noPhotos')}</p>
   return (
-    <div className="photos">
+    <div className="photos profile-gallery">
       {photos.map((p) => (
         <div key={p} className={`photos__item ${(horse.hiddenPhotos || []).includes(p) ? 'is-hidden' : ''}`}>
           <img src={horsePhotoUrl(p)} alt={horse.name} loading="lazy" />
@@ -101,7 +102,7 @@ function BasicsForm({ horse, onDone, onCancel, onDirty }) {
   const [run, busy, error] = useSave()
   const sales = moduleOn(s, 'moduleSales')
   const statuses = ['school', 'boarded', ...(sales || horseStatus(horse || {}) === 'for_sale' ? ['for_sale'] : []), 'retired']
-  const families = s.families.filter((fam) => !isDeletedFamily(fam))
+
   const [f, setF, dirty] = useFormState(horse ? { ...horse, status: horseStatus(horse) } : { name: '', status: 'school', active: true, public: true, tags: [] })
   useReportDirty(dirty, onDirty)
   const set = (patch) => setF({ ...f, ...patch })
@@ -119,12 +120,7 @@ function BasicsForm({ horse, onDone, onCancel, onDirty }) {
       </div>
       <StableFields f={f} set={set} />
       {(f.status === 'boarded' || f.tags?.includes('privado')) && (
-        <label className="field"><span>{t('schedule.owner')}</span>
-          <select className="input" value={f.ownerFamilyId || ''} onChange={(e) => set({ ownerFamilyId: e.target.value })} required={f.status === 'boarded'}>
-            <option value="">—</option>
-            {families.map((fam) => <option key={fam.id} value={fam.id}>{fam.name}</option>)}
-          </select>
-        </label>
+        <OwnerPicker value={f.ownerFamilyId} onPick={(ownerFamilyId) => set({ ownerFamilyId })} />
       )}
       <div className="grid2">
         <label className="field"><span>{t('horseProfile.birthYear')}</span>
@@ -171,8 +167,8 @@ function BasicsForm({ horse, onDone, onCancel, onDirty }) {
       {f.tags?.includes('escuela') && f.status !== 'retired' && (
         <label className="check"><input type="checkbox" checked={f.active !== false} onChange={(e) => set({ active: e.target.checked })} /> <span>{t('horses.inClasses')}</span></label>
       )}
-      <PublicFields value={f} set={set} />
-      <SaveBar busy={busy} dirty={dirty} error={error} onCancel={onCancel} label={horse ? null : t('edit.saveHorse')} />
+      {!horse && <PublicFields value={f} set={set} />}
+      <SaveBar busy={busy} dirty={dirty} error={error} disabled={f.status === 'boarded' && !f.ownerFamilyId} onCancel={onCancel} label={horse ? null : t('edit.saveHorse')} />
     </form>
   )
 }
@@ -182,7 +178,7 @@ function CareForm({ horse, care, onDone, onDirty }) {
   const [run, busy, error] = useSave()
   const [f, setF, dirty] = useFormState({
     feed: care?.feed?.length ? care.feed.map((x) => ({ ...x })) : [{ type: 'Alfalfa', kg: '' }],
-    rationsPerDay: care?.rationsPerDay ?? 3, supplements: care?.supplements || '', notes: care?.notes || '',
+    feedTimes: care?.feedTimes || '', rationsPerDay: care?.rationsPerDay ?? 3, supplements: care?.supplements || '', notes: care?.notes || '',
   })
   useReportDirty(dirty, onDirty)
   const setLine = (i, patch) => setF({ ...f, feed: f.feed.map((x, j) => (j === i ? { ...x, ...patch } : x)) })
@@ -199,6 +195,9 @@ function CareForm({ horse, care, onDone, onDirty }) {
         <datalist id="feed-types">{['Alfalfa', 'Avena', 'Concentrado', 'Heno', 'Pasto', 'Salvado'].map((x) => <option key={x} value={x} />)}</datalist>
         <button type="button" className="link" onClick={() => setF({ ...f, feed: [...f.feed, { type: '', kg: '' }] })}>+ {t('horseProfile.addFeed')}</button>
       </div>
+      <label className="field"><span>{t('profiles.times')}</span>
+        <input className="input" value={f.feedTimes} onChange={(e) => setF({ ...f, feedTimes: e.target.value })} />
+      </label>
       <label className="field"><span>{t('horseProfile.rationsLabel')}</span>
         <input className="input" type="number" inputMode="numeric" min={1} max={8} value={f.rationsPerDay} onChange={(e) => setF({ ...f, rationsPerDay: e.target.value })} />
       </label>
@@ -264,25 +263,68 @@ function HealthSheet({ horse, kind, entry, onClose }) {
 
 /** Management → Caballos → a horse: the finished profile, with one section at a time open for editing. */
 /** `id` + `embedded`: the same profile inside the desktop side panel (no back link). */
+function OwnerPicker({ value, onPick }) {
+  const { t } = useI18n()
+  const { families } = useStore()
+  return <div className="field"><span>{t('schedule.owner')}</span>
+    <PersonPicker items={families} value={value} filter={(fam) => !isDeletedFamily(fam)} clearable onPick={(item) => onPick(item?.id || '')} />
+  </div>
+}
+
+function DetailForm({ horse, section, onDone, onDirty }) {
+  const { t } = useI18n()
+  const { instructors } = useStore()
+  const [f, setF, dirty] = useFormState(horse)
+  const set = (patch) => setF({ ...f, ...patch })
+  const [run, busy, error] = useSave()
+  useReportDirty(dirty, onDirty)
+  return <form className="inline-form" onSubmit={(e) => {
+    e.preventDefault()
+    run(() => saveHorse(f), t('edit.horseSaved'), onDone, { inline: true })
+  }}>
+    {section === 'groom' && <>
+      <GroomSelect value={f.groomId} onChange={(groomId) => set({ groomId, groomNote: '' })} />
+      <label className="field"><span>{t('stable.note')}</span>
+        <input className="input" value={f.groomNote || ''} onChange={(e) => set({ groomNote: e.target.value })} />
+      </label>
+    </>}
+    {section === 'owner' && <OwnerPicker value={f.ownerFamilyId} onPick={(ownerFamilyId) => set({ ownerFamilyId })} />}
+    {section === 'rent' && <>
+      <ProfileSwitch label={t('profiles.noRent')} checked={!!f.noRent} onChange={(noRent) => set({ noRent })} />
+      <label className="field"><span>{t('stable.terms')}</span>
+        <textarea className="input" value={f.rentTerms || ''} onChange={(e) => set({ rentTerms: e.target.value })} />
+      </label>
+    </>}
+    {section === 'bio' && <>
+      <PublicFields value={f} set={set} />
+      <div className="field"><span>{t('profiles.favorite')}</span>
+        <PersonPicker items={instructors} resolve={teamPhotoUrl} filter={(i) => ['owner','instructor'].includes(i.role)}
+          value={f.favoriteInstructor} clearable onPick={(i) => set({ favoriteInstructor: i?.id || null })} />
+      </div>
+    </>}
+    <SaveBar busy={busy} dirty={dirty} disabled={section === 'owner' && f.status === 'boarded' && !f.ownerFamilyId} error={error} onCancel={onDone} />
+  </form>
+}
+
 export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
-  const { t, fmtDate, fmtMoney } = useI18n()
+  const { t, lang, fmtDate, fmtMoney } = useI18n()
   const s = useStore()
   const base = useBase()
   const navigate = useNavigate()
   const params = useParams()
   const location = useLocation()
   const id = forcedId || params.id
-  const [edit, setEdit] = useState(null) // 'basics' | 'photos' | 'care'
+  const [edit, setEdit] = useState(null)
   const [dirty, setDirty] = useState(false)
   const [sheet, setSheet] = useState(null) // { kind, entry? } | 'owner'
   const [allHealth, setAllHealth] = useState(false)
   const [guard, dialog] = useDiscardGuard(dirty)
   const horse = id === 'nuevo' ? null : byId(s.horses, id)
   // "← Caballos" (or "← Resumen"…): back to the list it came from, same scroll and filters; the horses list otherwise.
-  const listUrl = `${base}/direccion/horario?vista=caballos`
+  const listUrl = `${base}/direccion/caballos`
   const from = location.state?.from
   const back = (
-    <a href={from?.to || listUrl} className="backlink" onClick={(e) => { e.preventDefault(); guard(() => (from ? navigate(-1) : navigate(listUrl))) }}>
+    <a href={from?.to || listUrl} className="link backlink" onClick={(e) => { e.preventDefault(); guard(() => (from ? navigate(-1) : navigate(listUrl))) }}>
       <Icon name="chevronLeft" size={18} /> {from?.label || t('schedule.horses')}
     </a>
   )
@@ -320,10 +362,6 @@ export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
   )
   const datos = [
     [t('horseProfile.category'), t(`horses.status.${status}`)],
-    horse.groomId && [t('team.groom'), byId(s.instructors, horse.groomId)?.name],
-    horse.groomNote && [t('stable.note'), horse.groomNote],
-    horse.tags?.includes('renta') && horse.rentTerms && [t('stable.terms'), horse.rentTerms],
-    owner && [t('schedule.owner'), owner.name],
     horse.level && status !== 'boarded' && [t('horses.level'), t(`levels.${horse.level}`)],
     horse.birthYear && [t('horseProfile.birthYear'), horse.birthYear],
     horse.sex && [t('horseProfile.sex'), t(`horseProfile.sexes.${horse.sex}`)],
@@ -334,11 +372,21 @@ export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
     (status === 'school' || status === 'for_sale') && [t('horses.inClasses'), t(horse.active === false || !horse.tags?.includes('escuela') ? 'horseProfile.no' : 'horseProfile.yes')],
   ].filter(Boolean)
 
+  const groom = byId(s.instructors, horse.groomId)
+  const favorite = byId(s.instructors, horse.favoriteInstructor)
+  const block = (key, label, contents) => <>
+    <SectionTitle action={editable && edit !== key && <button className="link" onClick={() => open(key)}>{t(key === 'groom' ? 'profiles.change' : 'more.profile.edit')}</button>}>{t(label)}</SectionTitle>
+    <div className="card">{edit === key ? <DetailForm key={key} section={key} horse={horse} onDirty={setDirty} onDone={close} /> : contents}</div>
+  </>
   return (
     <div className={`page ${embedded ? 'page--embedded' : ''}`}>
       {!embedded && back}
+      <SectionTitle icon="camera" action={editLink('photos')}>{t('horses.photos')}</SectionTitle>
+      <div className={`card ${edit === 'photos' ? 'is-editing' : ''}`}>
+        {edit === 'photos' ? <PhotosEdit horse={horse} onDone={close} /> : <PhotosView horse={horse} />}
+      </div>
+
       <div className="horsehero">
-        <HorsePhoto horse={horse} size={112} />
         <div className="grow">
           <div className="row between gap-sm">
             <h1 className="page__title">{horse.name}</h1>
@@ -369,10 +417,10 @@ export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
         )}
       </div>
 
-      <SectionTitle icon="camera" action={editLink('photos')}>{t('horses.photos')}</SectionTitle>
-      <div className={`card ${edit === 'photos' ? 'is-editing' : ''}`}>
-        {edit === 'photos' ? <PhotosEdit horse={horse} onDone={close} /> : <PhotosView horse={horse} />}
-      </div>
+      {block('groom', 'team.groom', <>
+        {groom ? <Link className="staff-link" to={base + '/direccion/equipo/' + groom.id}><Portrait path={groom.photo} />{groom.name}</Link> : '—'}
+        {horse.groomNote && <p>{horse.groomNote}</p>}
+      </>)}
 
       <SectionTitle icon="sprout" action={editLink('care')}>{t('horseProfile.ration')}</SectionTitle>
       <div className={`card card--ration ${edit === 'care' ? 'is-editing' : ''}`}>
@@ -402,6 +450,15 @@ export default function HorseProfile({ id: forcedId, embedded = false } = {}) {
       </div>
 
       {sheet?.kind && <HealthSheet key={sheet.entry?.id || sheet.kind} horse={horse} kind={sheet.kind} entry={sheet.entry} onClose={() => setSheet(null)} />}
+      {(status === 'boarded' || horse.tags?.includes('privado')) && block('owner', 'schedule.owner', owner?.name || '—')}
+      {block('rent', 'stable.renta', <>
+        <strong>{t(canRent(horse, s.settings) ? 'profiles.rentable' : 'profiles.noRent')}</strong>
+        <p>{horse.rentTerms}</p>
+      </>)}
+      {block('bio', 'profiles.bio', <>
+        <p>{(lang === 'es' ? horse.bioEs : horse.bioEn) || '—'}</p>
+        {favorite && <p>{t('team.loves', { name: favorite.name })}</p>}
+      </>)}
       {sheet === 'owner' && (
         <Sheet title={t('horseProfile.ownerViewTitle', { name: owner?.name || '' })} onClose={() => setSheet(null)}>
           <div className="myhorse"><p className="card__label">{t('myHorse.title')}</p><MyHorseCard horse={horse} /></div>

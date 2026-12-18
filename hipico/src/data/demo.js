@@ -5,7 +5,7 @@ import { monthKeyOf, currentMonthKey, nextMonthKey, hoursUntil, todayKey, period
 import { shopProductsSeed, shopOrdersSeed, photosOf, bgOf } from './shopSeed.js'
 import { stockNum, unitPrice, listPrice, ORDER_MAX, frePrice, FRE_DEFAULTS, sizeKey, photoBg, matchesWords } from './shop.js'
 import { freCatalogSeed, wishlistsSeed } from './freSeed.js'
-import { byId, isActiveBooking, getPlan, planRemaining, canCancel, boardingStatus, LEVELS, planStart, planEnd, planRenewal, HORSE_STATUSES, nextPayAfter, HEALTH_KINDS, slotRuns, isClosed, isOneOff, pickHorse, horseBusy, riderBusy, slotMinutes, closedWeekdays, horseStatus } from './queries.js'
+import { canRent, byId, isActiveBooking, getPlan, planRemaining, canCancel, boardingStatus, LEVELS, planStart, planEnd, planRenewal, HORSE_STATUSES, nextPayAfter, HEALTH_KINDS, slotRuns, isClosed, isOneOff, pickHorse, horseBusy, riderBusy, slotMinutes, closedWeekdays, horseStatus } from './queries.js'
 
 // The demo keeps its data under its own names, apart from the real app. The chosen role is never saved:
 // every visit to /demo starts on the role picker.
@@ -84,13 +84,13 @@ export function activate(setState, inMemory = false) {
   if ((state.version || 1) < 8 && !memoryOnly) {
     state = persist({ ...state, version: 8, shopProducts: (state.shopProducts || []).map((p) => (p.photos?.length ? p : { ...p, photos: photosOf(p.slug) })) })
   }
-  if (state.version < 9 && !memoryOnly) {
+  if (state.version < 10 && !memoryOnly) {
     const seed = createSeed()
     const merge = (rows, samples) => [
       ...samples.map((sample) => ({ ...sample, ...byId(rows, sample.id), name: sample.name })),
       ...rows.filter((r) => !byId(samples, r.id)),
     ]
-    state = persist({ ...state, version: 9, horses: merge(state.horses, seed.horses), instructors: merge(state.instructors, seed.instructors) })
+    state = persist({ ...state, version: 10, horses: merge(state.horses, seed.horses), instructors: merge(state.instructors, seed.instructors) })
   }
   // Demo states saved before FreeRide's catalog: add the sample piece of it once.
   if (!state.freCatalog && !memoryOnly) {
@@ -437,11 +437,24 @@ function registerCamp({ eventId, riderId }) {
 }
 
 /** Horse rental (trail ride). Horse must be free at that date/time; pay at the club. */
+async function availableRentals({ date, time, hours }) {
+  return state.horses.filter((h) => canRent(h, state.settings) && !horseBusy(state, h.id, date, time, hours * 60)).map((h) => h.id)
+}
+function assignClassHorse(booking, horseId) {
+  return mutate((s) => {
+    const b = byId(s.bookings, booking)
+    const h = byId(s.horses, horseId)
+    if (s.session?.role !== 'admin' || b?.status !== 'booked' || !h?.tags?.includes('escuela') || h.active === false) return fail('noHorse')
+    const sl = byId(s.slots, b.slotId)
+    if (b.horseId !== horseId && horseBusy(s, horseId, b.date, sl.time, sl.duration || 60)) return fail('horseBusy')
+    b.horseId = horseId
+  })
+}
 function bookRental({ familyId, date, time, hours, horseId }) {
   return mutate((s) => {
     if (!date || !time || !horseId) return fail('missing')
     const horse = byId(s.horses, horseId)
-    if (!horse || horseStatus(horse) !== 'school' || horse.active === false) return fail('notFound')
+    if (!canRent(horse, s.settings) || ![1, 2, 3, 4].includes(hours)) return fail('notFound')
     if (hoursUntil(date, time) <= 0) return fail('past')
     if (horseBusy(s, horseId, date, time, hours * 60)) return fail('horseBusy')
     const rental = { id: nextId(s, 'rt'), familyId, date, time, hours, horseId, createdAt: now() }
@@ -744,7 +757,7 @@ function saveHorse(h) {
     if (!h.name?.trim() || !HORSE_STATUSES.includes(status)) return fail('missing')
     const existing = h.id && byId(s.horses, h.id)
     const row = {
-      tags: h.tags || [], groomId: h.groomId || null, groomNote: h.groomNote, rentTerms: h.rentTerms,
+      noRent: !!h.noRent, favoriteInstructor: h.favoriteInstructor || null, tags: h.tags || [], groomId: h.groomId || null, groomNote: h.groomNote, rentTerms: h.rentTerms,
       public: h.public ?? true, bioEs: h.bioEs, bioEn: h.bioEn,
       name: h.name.trim(), status, type: status === 'boarded' ? 'boarded' : 'school',
       active: status === 'retired' ? false : h.active !== false,
@@ -765,12 +778,12 @@ function saveHorse(h) {
 }
 
 /* ───────── Horse profile: daily ration and health ───────── */
-function saveHorseCare({ horseId, feed = [], rationsPerDay, supplements, notes }) {
+function saveHorseCare({ horseId, feed = [], feedTimes, rationsPerDay, supplements, notes }) {
   return mutate((s) => {
     if (!byId(s.horses, horseId)) return fail('notFound')
     const lines = feed.filter((f) => f.type?.trim()).map((f) => ({ type: f.type.trim(), kg: Number(f.kg) || 0 }))
     s.horseCare ||= []
-    const row = { horseId, feed: lines, rationsPerDay: Number(rationsPerDay) || null, supplements: supplements?.trim() || null, notes: notes?.trim() || null }
+    const row = { horseId, feedTimes, feed: lines, rationsPerDay: Number(rationsPerDay) || null, supplements: supplements?.trim() || null, notes: notes?.trim() || null }
     const existing = s.horseCare.find((c) => c.horseId === horseId)
     if (existing) Object.assign(existing, row)
     else s.horseCare.push(row)
@@ -857,6 +870,7 @@ function saveEmployee(e) {
     const row = { name: e.name.trim(), role: e.role || 'other', salary: Math.round(Number(e.salary)), frequency: e.frequency, nextPayDate: e.nextPayDate, workingDays: e.workingDays?.trim() || null, active: e.active !== false }
     if (existing) Object.assign(existing, row)
     else s.employees.push({ id: nextId(s, 'e'), ...row })
+    return { ok: true, id: existing?.id || s.employees.at(-1).id }
   })
 }
 function paySalary({ employeeId, amount, method, date }) {
@@ -895,7 +909,7 @@ function saveCategory(c) {
 }
 function saveModules(mods) {
   return mutate((s) => {
-    s.settings = { ...s.settings, modulePayroll: Boolean(mods.modulePayroll), moduleProfit: Boolean(mods.moduleProfit), moduleSales: Boolean(mods.moduleSales), moduleShop: mods.moduleShop !== false }
+    s.settings = { ...s.settings, rentAll: mods.rentAll !== false, modulePayroll: Boolean(mods.modulePayroll), moduleProfit: Boolean(mods.moduleProfit), moduleSales: Boolean(mods.moduleSales), moduleShop: mods.moduleShop !== false }
   })
 }
 
@@ -1594,7 +1608,7 @@ function markContactMessage(id, status) {
 
 export const actions = {
   login, logout, resetDemo, markContactMessage, placeShopOrder, setShopOrderStatus, saveShopProduct, setShopProductActive, uploadShopPhoto, uploadTeamPhoto: uploadShopPhoto, teamPhotoUrl: horsePhotoUrl, loadFreCatalog, saveFreSettings, setFreHidden, setFreAudience, syncFre, sendWishlist, setWishlistStatus, convertWishlist, refreshData: () => { publish(view()); return { ok: true } }, bookClass, cancelBooking, markAttendance, choosePlan, changePlan,
-  requestBoardingPayment, markPaid, registerCamp, bookRental,
+  requestBoardingPayment, markPaid, registerCamp, bookRental, availableRentals, assignClassHorse,
   createFamily, saveFamily, setFamilyActive, deleteFamily,
   selfSignup: () => fail('notFound'),
   setPassword, resume: liveOnly, signInPassword: liveOnly,

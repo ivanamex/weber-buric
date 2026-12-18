@@ -1,3 +1,4 @@
+import { ClubProfiles } from './ClubProfiles.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { SiteIcon } from '../components/site/Icons.jsx'
@@ -380,6 +381,8 @@ function Visit({ onWrite }) {
 }
 
 export default function OnePage() {
+  const { t } = useI18n()
+  const classes = SERVICE_PHOTOS.classes
   const [sheet, setSheet] = useState(null)
   const [writing, setWriting] = useState(false)
   return (
@@ -388,6 +391,7 @@ export default function OnePage() {
       <Hero />
       <Services onOpen={setSheet} />
       <Competitions onOpen={setSheet} />
+      <ClubProfiles onClasses={() => setSheet({ key: 'classes', photo: classes, alt: t('site.alt.' + classes.alt), position: classes.position })} />
       <Therapy />
       <Boarding />
       <Families />

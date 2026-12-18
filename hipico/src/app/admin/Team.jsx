@@ -1,4 +1,6 @@
-import { GroomHorses } from './Stable.jsx'
+import { useNavigate } from 'react-router-dom'
+import { useBase } from '../Backend.jsx'
+import { PersonPicker } from '../../components/Picker.jsx'
 import { useState } from 'react'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { useStore, saveInstructor, uploadTeamPhoto, teamPhotoUrl } from '../../data/store.js'
@@ -12,7 +14,7 @@ const roles = ['owner', 'instructor', 'groom', 'staff']
 const disciplines = ['jumping', 'dressage', 'basics', 'ponies', 'therapy']
 const empty = { name: '', role: 'instructor', active: true, public: false, disciplines: [] }
 
-function Editor({ person, close }) {
+export function Editor({ person, close, section }) {
   const { t } = useI18n()
   const [f, setF, dirty] = useFormState(person)
   const [guard, dialog] = useDiscardGuard(dirty)
@@ -37,7 +39,7 @@ function Editor({ person, close }) {
       e.preventDefault()
       run(() => saveInstructor(f), t('schedule.saved'), close, { inline: true })
     }}>
-      {person.role === 'groom' && f.role === 'groom' && <GroomHorses person={person} />}
+      {section !== 'photos' && <>
       <h3>{t('horseProfile.basics')}</h3>
       <label className="field"><span>{t('schedule.name')}</span>
         <input className="input" required pattern=".*\S.*" value={f.name} onChange={(e) => set({ name: e.target.value })} />
@@ -64,6 +66,8 @@ function Editor({ person, close }) {
       </label>
       <ProfileSwitch label={t('schedule.activeLabel')} checked={f.active !== false} onChange={(active) => set({ active })} />
       <PublicFields value={f} set={set} />
+      </>}
+      {section !== 'details' && <>
       <h3>{t('horses.photos')}</h3>
       <div className="staff-pair">
         {['photo', 'photoRiding'].map((key, index) => <label key={key} className="staff-drop"
@@ -74,6 +78,7 @@ function Editor({ person, close }) {
             onChange={(e) => { photo(key, index, e.target.files[0]); e.target.value = '' }} />
         </label>)}
       </div>
+      </>}
       <SaveBar busy={busy} dirty={dirty} onCancel={close} error={error} />
     </form>
     {dialog}
@@ -86,7 +91,11 @@ export default function Team() {
   const desktop = useDesktop()
   const [editing, edit] = useState(null)
   const q = useDeskSearch(t('schedule.name'))
-  const rows = instructors.filter((i) => !q || i.name.toLowerCase().includes(q)).sort((a, b) => (a.sort ?? 100) - (b.sort ?? 100))
+  const base = useBase()
+  const navigate = useNavigate()
+  const [filter, setFilter] = useState('all')
+  const open = (person) => navigate(base + '/direccion/equipo/' + person.id)
+  const rows = instructors.filter((i) => filter === 'all' || (filter === 'teachers' ? ['owner','instructor'].includes(i.role) : i.role === filter)).filter((i) => !q || i.name.toLowerCase().includes(q)).sort((a, b) => (a.sort ?? 100) - (b.sort ?? 100))
   const add = () => edit(empty)
   useDeskAction({ label: t('team.add'), icon: 'plus', onClick: add }, [t])
   const yes = (value) => t(value ? 'horseProfile.yes' : 'horseProfile.no')
@@ -98,10 +107,16 @@ export default function Team() {
     { key: 'public', label: t('team.web'), value: (i) => yes(i.public) },
   ]
   return <>
-    {desktop ? <DataTable rows={rows} columns={columns} onRow={edit} selected={editing?.id} /> : <>
+    <PersonPicker items={instructors} resolve={teamPhotoUrl} placeholder={t('profiles.findTeam')} onPick={open} />
+    <div className="row gap-sm wrap">
+      {['all','teachers','groom','staff'].map((key) => <button key={key} className={'chip' + (filter === key ? ' is-active' : '')} aria-pressed={filter === key} onClick={() => setFilter(key)}>
+        {t(({ all: 'desk.all', teachers: 'profiles.teachers', groom: 'stable.grooms', staff: 'team.staff' })[key])}
+      </button>)}
+    </div>
+    {desktop ? <DataTable rows={rows} columns={columns} onRow={open} selected={editing?.id} /> : <>
       <button className="btn btn--primary" onClick={add}>{t('team.add')}</button>
       <div className="card">
-        {rows.map((i) => <button key={i.id} className="staff-row list__row" onClick={() => edit(i)}>
+        {rows.map((i) => <button key={i.id} className="staff-row list__row" onClick={() => open(i)}>
           <Portrait path={i.photo} />
           <span><strong>{i.name}</strong><br />{[columns[1].value(i), columns[2].value(i)].filter(Boolean).join(' · ')}
             <br /><small>{columns.slice(3).map((c) => c.label + ' ' + c.value(i)).join(' · ')}</small>

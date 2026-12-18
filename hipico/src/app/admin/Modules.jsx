@@ -172,7 +172,7 @@ export default function AdminModules() {
   const s = useStore()
   const [run, busy] = useSave()
   const promote = s.settings?.promoteDemo !== false
-  const current = Object.fromEntries(MODULES.map((m) => [m.key, Boolean(s.settings?.[m.key])]))
+  const current = { ...Object.fromEntries(MODULES.map((m) => [m.key, Boolean(s.settings?.[m.key])])), rentAll: s.settings?.rentAll !== false }
   const toggle = (key) => {
     const next = { ...current, [key]: !current[key] }
     run(() => saveModules(next), t(next[key] ? 'modules.turnedOn' : 'modules.turnedOff', { name: t(`modules.${MODULES.find((m) => m.key === key).name}.title`) }))
@@ -182,6 +182,12 @@ export default function AdminModules() {
       <h1 className="page__title">{t('modules.title')}</h1>
       <p className="small muted">{t('modules.intro')}</p>
       <ul className="list card">
+        <li className="list__row">
+          <span className="tile-icon"><Icon name="horseHead" size={20} /></span>
+          <strong className="grow">{t('profiles.rentAll')}</strong>
+          <label className="switch"><input type="checkbox" role="switch" checked={current.rentAll} disabled={busy}
+            aria-label={t('profiles.rentAll')} onChange={() => run(() => saveModules({ ...current, rentAll: !current.rentAll }), t('edit.saved'))} /><span /></label>
+        </li>
         {MODULES.map((m) => (
           <li key={m.key} className="list__row">
             <span className="tile-icon"><Icon name={m.icon} size={20} /></span>

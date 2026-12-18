@@ -38,6 +38,11 @@ const toMin = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5))
 export const overlaps = (t1, m1, t2, m2) => toMin(t1) < toMin(t2) + m2 && toMin(t2) < toMin(t1) + m1
 export const slotMinutes = (slot) => Number(slot?.duration) || 60
 /** Is the horse in a class or out on a ride at that time? */
+export function canRent(h, settings) {
+  return !!h && h.active !== false && !['retired', 'sold'].includes(h.status) && !h.noRent &&
+    (h.tags?.includes('renta') || (!h.tags?.includes('privado') && settings?.rentAll !== false))
+}
+
 export function horseBusy(s, horseId, date, time, minutes) {
   const inClass = s.bookings.some((b) => {
     if (b.horseId !== horseId || b.date !== date || !isActiveBooking(b)) return false

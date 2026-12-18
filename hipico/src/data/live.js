@@ -95,7 +95,7 @@ async function load() {
     const [prices, instructors, horses, families, riders, slots, plans, bookings, payments, events, campRegistrations, rentals, counts, camp, settings, cancellations, planChanges] =
       await Promise.all([
         sb.from('prices').select('key, amount'),
-        sb.from('instructors').select('*'),
+        who.data.is_admin ? sb.from('instructors').select('*') : sb.rpc('family_team'),
         sb.from('horses').select('*').order('name'),
         sb.from('families').select('*').order('name'),
         sb.from('riders').select('*').order('name'),
@@ -377,6 +377,7 @@ async function upsertRow(table, id, row) {
 const saveSlot = (slot) => upsertRow('slots', slot.id,
   Object.fromEntries(Object.entries(SLOT_COLS).filter(([k]) => slot[k] !== undefined).map(([k, col]) => [col, ['weekday', 'duration', 'capacity'].includes(k) ? Number(slot[k]) : slot[k]])))
 const saveInstructor = (i) => upsertRow('instructors', i.id, { name: i.name?.trim(), specialty: i.specialty || null,
+  employee_id: i.employeeId || null, phone: i.phone || null, email: i.email || null, notes: i.notes || null,
   active: i.active !== false, role: i.role, title_es: i.titleEs || null, title_en: i.titleEn || null,
   bio_es: i.bioEs || null, bio_en: i.bioEn || null, disciplines: i.disciplines, years: numOrNull(i.years),
   photo: i.photo, photo_riding: i.photoRiding, photos_bg: i.photosBg, public: i.public,
@@ -396,7 +397,7 @@ const saveHorse = (h) => {
   return upsertRow('horses', h.id, {
     name: h.name?.trim(), status, type: status === 'boarded' ? 'boarded' : 'school',
     active: status === 'retired' ? false : h.active !== false,
-    tags: h.tags || [], groom_id: h.groomId || null, groom_note: h.groomNote || null, rent_terms: h.rentTerms || null,
+    no_rent: !!h.noRent, favorite_instructor: h.favoriteInstructor || null, tags: h.tags || [], groom_id: h.groomId || null, groom_note: h.groomNote || null, rent_terms: h.rentTerms || null,
     owner_family_id: status === 'boarded' || h.tags?.includes('privado') ? h.ownerFamilyId || null : null,
     sale_price: numOrNull(h.salePrice), age: numOrNull(h.age), breed: h.breed?.trim() || null, level: h.level || null,
     public: h.public, bio_es: h.bioEs || null, bio_en: h.bioEn || null,
@@ -404,10 +405,10 @@ const saveHorse = (h) => {
     birth_year: numOrNull(h.birthYear), sex: h.sex || null, coat: h.coat?.trim() || null, height_cm: numOrNull(h.heightCm),
   })
 }
-async function saveHorseCare({ horseId, feed = [], rationsPerDay, supplements, notes }) {
+async function saveHorseCare({ horseId, feed = [], feedTimes, rationsPerDay, supplements, notes }) {
   const row = {
     feed: feed.filter((f) => f.type?.trim()).map((f) => ({ type: f.type.trim(), kg: Number(f.kg) || 0 })),
-    rations_per_day: numOrNull(rationsPerDay), supplements: supplements?.trim() || null, notes: notes?.trim() || null,
+    feed_times: feedTimes || null, rations_per_day: numOrNull(rationsPerDay), supplements: supplements?.trim() || null, notes: notes?.trim() || null,
   }
   const exists = (await sb.from('horse_care').select('horse_id').eq('horse_id', horseId).maybeSingle()).data
   const res = exists ? await sb.from('horse_care').update(row).eq('horse_id', horseId) : await sb.from('horse_care').insert({ horse_id: horseId, ...row })
@@ -479,7 +480,7 @@ async function deleteExpense(id) {
 }
 const saveCategory = (c) => (c.name?.trim() ? upsertRow('expense_categories', c.id, { name: c.name.trim(), active: c.active !== false }) : Promise.resolve({ ok: false, code: 'missing' }))
 async function saveModules(m) {
-  const res = await sb.from('club_settings').update({ module_payroll: Boolean(m.modulePayroll), module_profit: Boolean(m.moduleProfit), module_sales: Boolean(m.moduleSales), module_shop: m.moduleShop !== false }).eq('id', 1)
+  const res = await sb.from('club_settings').update({ rent_all: m.rentAll !== false, module_payroll: Boolean(m.modulePayroll), module_profit: Boolean(m.moduleProfit), module_sales: Boolean(m.moduleSales), module_shop: m.moduleShop !== false }).eq('id', 1)
   if (res.error) { console.error('[hipico] settings save failed', res.error); return { ok: false, code: 'network' } }
   await refresh()
   return { ok: true }
@@ -699,6 +700,11 @@ export const actions = {
   requestBoardingPayment: (familyId) => call('request_boarding_payment', { p_family: familyId ?? null }),
   markPaid: (id, method) => call('mark_paid', { p_payment: id, p_method: method }),
   registerCamp: ({ eventId, riderId }) => call('register_camp', { p_event: eventId, p_rider: riderId }),
+  assignClassHorse: (booking, horse) => call('assign_class_horse', { p_booking: booking, p_horse: horse }),
+  availableRentals: async ({ date, time, hours }) => {
+    const { data, error } = await sb.rpc('available_rentals', { p_date: date, p_time: time, p_hours: hours })
+    return error ? null : data
+  },
   bookRental: ({ date, time, hours, horseId }) => call('book_rental', { p_date: date, p_time: time, p_hours: hours, p_horse: horseId }),
   createFamily,
   saveFamily,

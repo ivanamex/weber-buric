@@ -1,3 +1,5 @@
+import { HorsePicker } from '../../components/Picker.jsx'
+import { horsePhotoUrl } from '../../data/store.js'
 import { StableTools } from './Stable.jsx'
 import { HorseTags } from '../../components/HorseTags.jsx'
 import { useState } from 'react'
@@ -11,8 +13,6 @@ import { HorsePhoto } from '../../components/HorseCare.jsx'
 import { useSave } from './useSave.js'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { DataTable, exportCsv, useDesktop, useDeskAction, useDeskSearch, FilterRow } from '../../components/Desk.jsx'
-import { Sheet } from '../../components/EditKit.jsx'
-import HorseProfile from './HorseProfile.jsx'
 import { SaveBar, useFormState } from '../../components/EditKit.jsx'
 
 function SellForm({ horse, onDone }) {
@@ -33,8 +33,13 @@ function SellForm({ horse, onDone }) {
   )
 }
 
+function SampleLabel({ horse }) {
+  const { t } = useI18n()
+  const count = horse.photos?.filter((p, i) => horse.photosPublic?.[i] !== false && !horse.hiddenPhotos?.includes(p)).length || 0
+  return horse.public && count < 2 ? <small className="muted">{t('profiles.sample')}</small> : null
+}
+
 /** Caballos: the list by status; tap a horse for its profile (basics, photos, daily ration, health). */
-/** Caballos on a computer: one table (status filter, search), the profile in a side panel. */
 function HorsesDesk({ matches, select }) {
   const { t, fmtMoney } = useI18n()
   const s = useStore()
@@ -53,14 +58,14 @@ function HorsesDesk({ matches, select }) {
     if (st === 'health') next.set('salud', 'pendientes'); else if (st !== 'all') next.set('estado', st)
     setParams(next, { replace: true })
   }
-  const [open, setOpen] = useState(null)
+
   const due = healthDueSoon(s, 14)
   const statuses = ['school', 'boarded', ...(moduleOn(s, 'moduleSales') ? ['for_sale'] : []), 'retired', 'sold', 'health']
   const rows = s.horses.filter(matches)
     .filter((h) => status === 'all' ? horseStatus(h) !== 'sold' : status === 'health' ? due.some((x) => x.horse.id === h.id) : horseStatus(h) === status)
     .filter((h) => !q || [h.name, h.breed, byId(s.families, h.ownerFamilyId)?.name].some((v) => v?.toLowerCase().includes(q)))
   const columns = [
-    { key: 'name', label: t('schedule.name'), render: (h) => <span className="row gap-sm"><HorsePhoto horse={h} size={32} /><span className="dtable__strong">{h.name}</span></span> },
+    { key: 'name', label: t('schedule.name'), render: (h) => <span className="row gap-sm"><HorsePhoto horse={h} size={32} /><span className="dtable__strong">{h.name}</span><SampleLabel horse={h} /></span> },
     { key: 'groom', label: t('team.groom'), value: (h) => byId(s.instructors, h.groomId)?.name || '' },
     { key: 'tags', label: t('stable.tags'), value: (h) => h.tags?.map((tag) => t('stable.' + tag)).join(', ') || '', render: (h) => <HorseTags horse={h} /> },
     { key: 'status', label: t('horseProfile.category'), value: (h) => t(`horses.status.${horseStatus(h)}`) },
@@ -86,13 +91,7 @@ function HorsesDesk({ matches, select }) {
           ))}
         </FilterRow>
       </div>
-      <DataTable columns={[{ key: 'select', label: '', sortable: false, render: select }, ...columns]} rows={rows} onRow={(h) => setOpen(h.id)} selected={open} defaultSort={{ key: 'name', dir: 1 }} />
-      {open && (
-        <Sheet title={byId(s.horses, open)?.name || ''} onClose={() => setOpen(null)}>
-          <HorseProfile id={open} embedded />
-          <Link to={`${base}/direccion/caballos/${open}`} state={{ from: { to: `${pathname}${search}`, label: t('schedule.horses') } }} className="link">{t('horses.openFull')}</Link>
-        </Sheet>
-      )}
+      <DataTable columns={[{ key: 'select', label: '', sortable: false, render: select }, ...columns]} rows={rows} onRow={(h) => navigate(base + '/direccion/caballos/' + h.id, { state: { from: { to: pathname + search, label: t('schedule.horses') } } })} defaultSort={{ key: 'name', dir: 1 }} />
     </>
   )
 }
@@ -116,8 +115,13 @@ export default function HorsesView() {
   const select = (h) => <input type="checkbox" className="horse-select" aria-label={t('stable.choose', { name: h.name })}
     checked={ids.includes(h.id)} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}
     onChange={(e) => setIds(e.target.checked ? [...ids, h.id] : ids.filter((id) => id !== h.id))} />
+  const s = useStore()
+  const base = useBase()
+  const navigate = useNavigate()
   const List = desk ? HorsesDesk : HorsesList
   return <>
+    <HorsePicker items={s.horses} people={s.instructors} resolve={horsePhotoUrl} placeholder={t('profiles.searchAll', { n: s.horses.length })}
+      onPick={(h) => navigate(base + '/direccion/caballos/' + h.id, { state: { from: { label: t('schedule.horses') } } })} />
     <StableTools params={params} change={change} ids={ids} clear={() => setIds([])} />
     <List matches={matches} select={select} />
   </>
@@ -153,6 +157,7 @@ function HorsesList({ matches, select }) {
                         <span className="grow">
                           <span className="list__title">{h.name} {h.active === false && st !== 'retired' && st !== 'sold' && <Badge tone="neutral">{t('schedule.off')}</Badge>}</span>
                           <HorseTags horse={h} />
+                          <SampleLabel horse={h} />
                           {h.groomId && <span className="small muted horse__facts">{byId(s.instructors, h.groomId)?.name}</span>}
                           <span className="small muted horse__facts">
                             {st === 'boarded' ? byId(s.families, h.ownerFamilyId)?.name || t('schedule.noOwner')

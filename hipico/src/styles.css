@@ -1992,3 +1992,28 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .horse-label { display: inline-flex; border-radius: 99px; padding: 4px 10px; font-size: 13px; font-weight: 700; background: var(--ct); color: var(--ci); white-space: nowrap; }
 .horse-select { width: 20px; height: 20px; flex: none; cursor: pointer; accent-color: var(--green); }
 .horse-select:hover { outline: 3px solid var(--hover-line); outline-offset: 2px; }
+
+.picker { position: relative; width: 100%; min-width: 0; }
+.picker > svg, .picker > button { position: absolute; top: 50%; transform: translateY(-50%); }
+.picker > svg { left: 14px; pointer-events: none; }
+.picker > button { right: 5px; }
+.picker > .input { padding-inline: 42px; }
+.picker-popup, .picker-mobile { position: fixed; z-index: 10020; display: flex; color: var(--ink); }
+.picker-popup, .picker-mobile > div { background: #fffbf5; border-radius: 18px; box-shadow: var(--card-shadow-up); border: 1px solid var(--border); overflow: hidden; }
+.picker-mobile { inset-inline: 0; background: #33352a80; align-items: end; }
+.picker-mobile > div { width: 100%; max-height: 90%; display: grid; grid-template-rows: auto minmax(0,1fr); padding: 16px 12px max(16px,env(safe-area-inset-bottom)); }
+.picker-list { width: 100%; max-height: 448px; overflow: auto; overscroll-behavior: contain; }
+.picker-list > p { padding: 18px; }
+.picker-list button { width: 100%; min-height: 56px; padding: 6px 12px; display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: transparent; cursor: pointer; color: inherit; font: inherit; }
+.picker-list button > .row { max-width: 46%; justify-content: end; }
+.picker-list small { display: block; }
+.picker-list button[aria-selected=true] { background: var(--field-bg); }
+.picker-list button:hover { background: var(--hover-soft); box-shadow: inset 0 0 0 1px var(--hover-line); }
+.photos.profile-gallery { grid-template-columns: repeat(6, minmax(0,1fr)); }
+.profile-gallery .photos__item:nth-child(-n+2) { grid-column: span 3; aspect-ratio: 4/5; max-height: 430px; width: 100%; }
+.desk__content .page > .row.staff-title > .page__title { display: block; }
+#renta, [id^="employee-"] { scroll-margin-top: 140px; }
+@media (hover: hover) {
+  .photos__add:hover { background: var(--hover-soft); border-color: var(--hover-line); color: var(--ink); }
+  .photos__remove:hover { background: var(--ink); box-shadow: 0 0 0 2px var(--mustard); }
+}

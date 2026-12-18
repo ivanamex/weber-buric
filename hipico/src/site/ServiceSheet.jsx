@@ -42,7 +42,7 @@ export function SiteDialog({ photo, alt, position, labelledBy, onClose, children
       <button type="button" className="ssheet2__scrim" aria-hidden="true" tabIndex={-1} onClick={onClose} />
       <div className="ssheet2__panel" ref={panel}>
         <button ref={closeBtn} type="button" className="ssheet2__close" aria-label={t('site.sheet.close')} onClick={onClose}><SiteIcon name="x" size={22} /></button>
-        <figure className="ssheet2__photo"><img src={photo.src} width={photo.w} height={photo.h} alt={alt} style={position ? { objectPosition: position } : undefined} /></figure>
+        <figure className="ssheet2__photo">{photo.src ? <img src={photo.src} width={photo.w} height={photo.h} alt={alt} style={position ? { objectPosition: position } : undefined} /> : <SiteIcon name="helmet" size={80} />}</figure>
         {children}
       </div>
     </div>,

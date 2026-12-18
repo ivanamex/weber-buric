@@ -1,30 +1,35 @@
+import { Link } from 'react-router-dom'
+import { useBase } from '../Backend.jsx'
+import { HorsePicker, PersonPicker } from '../../components/Picker.jsx'
+import { Icon } from '../../components/Icon.jsx'
+import { ProfileSwitch } from '../../components/TeamProfile.jsx'
 import { useState } from 'react'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
-import { useStore, updateHorses, byId } from '../../data/store.js'
+import { useStore, updateHorses, teamPhotoUrl, horsePhotoUrl } from '../../data/store.js'
 import { tags } from '../../components/HorseTags.jsx'
 import { HorseAvatar } from '../../components/Colors.jsx'
 import { FilterRow } from '../../components/Desk.jsx'
 import { useSave } from './useSave.js'
 
-function GroomSelect({ value, onChange, first }) {
+export function GroomSelect({ value, onChange, first }) {
   const { instructors } = useStore()
   const { t } = useI18n()
-  return <label className="field"><span>{t('team.groom')}</span>
-    <select className="input" aria-label={t('team.groom')} value={value || ''} onChange={(e) => onChange(e.target.value)}>
-      <option value="">{first || '—'}</option>
-      {instructors.filter((i) => i.role === 'groom').map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
-    </select>
-  </label>
+  return <div className="field"><span>{t('team.groom')}</span>
+    <PersonPicker items={instructors} resolve={teamPhotoUrl} filter={(i) => i.role === 'groom'} value={value}
+      clearable placeholder={first || t('profiles.findPerson')} onPick={(i) => onChange(i?.id || '')} />
+  </div>
 }
 
 export function StableFields({ f, set }) {
   const { t } = useI18n()
   const selected = f.tags || []
   return <>
+    {!f.id && <>
     <GroomSelect value={f.groomId} onChange={(groomId) => set({ groomId, groomNote: '' })} />
     <label className="field"><span>{t('stable.note')}</span>
       <input className="input" value={f.groomNote || ''} onChange={(e) => set({ groomNote: e.target.value })} />
     </label>
+    </>}
     <div className="field"><span>{t('stable.tags')}</span>
       <div className="row wrap gap-sm">
         {tags.map((tag) => {
@@ -34,31 +39,33 @@ export function StableFields({ f, set }) {
         })}
       </div>
     </div>
-    {selected.includes('renta') && <label className="field"><span>{t('stable.terms')}</span>
+    {!f.id && <>
+    <ProfileSwitch label={t('profiles.noRent')} checked={!!f.noRent} onChange={(noRent) => set({ noRent })} />
+    <label className="field"><span>{t('stable.terms')}</span>
       <textarea className="input" rows={2} value={f.rentTerms || ''} onChange={(e) => set({ rentTerms: e.target.value })} />
-    </label>}
+    </label>
+    </>}
   </>
 }
 
 export function GroomHorses({ person }) {
   const { t } = useI18n()
   const { horses, instructors } = useStore()
-  const [id, choose] = useState('')
+  const base = useBase()
   const [run, busy] = useSave()
-  const move = (horseId, groomId) => run(() => updateHorses([horseId], { groomId }), t('schedule.saved'), () => choose(''))
+  const move = (horseId, groomId) => !busy && run(() => updateHorses([horseId], { groomId }), t('schedule.saved'))
   return <>
-    <h3>{t('schedule.horses')}</h3>
-    {horses.filter((h) => h.groomId === person.id).map((h) =>
-      <div key={h.id} className="row gap-sm">
-        <HorseAvatar horse={h} /><span className="grow">{h.name}</span>
-        <button type="button" className="link" disabled={busy} onClick={() => move(h.id, null)}>{t('stable.remove')}</button>
-      </div>)}
-    <select className="input" aria-label={t('schedule.addHorse')} value={id} onChange={(e) => choose(e.target.value)}>
-      <option value="">—</option>
-      {horses.filter((h) => h.groomId !== person.id).map((h) =>
-        <option key={h.id} value={h.id}>{[h.name, byId(instructors, h.groomId)?.name].filter(Boolean).join(' · ')}</option>)}
-    </select>
-    <button className="btn btn--outline" type="button" disabled={!id || busy} onClick={() => move(id, person.id)}>{t('schedule.addHorse')}</button>
+    <div className="staff-grid">
+      {horses.filter((h) => h.groomId === person.id).map((h) =>
+        <div className="row gap-sm" key={h.id}>
+          <Link className="link grow" to={base + '/direccion/caballos/' + h.id} state={{ from: { label: person.name } }}>
+            <HorseAvatar horse={h} /> {h.name}
+          </Link>
+          <button type="button" className="iconbtn" aria-label={t('stable.remove') + ' ' + h.name} disabled={busy} onClick={() => move(h.id, null)}><Icon name="x" size={16} /></button>
+        </div>)}
+    </div>
+    <HorsePicker items={horses} people={instructors} resolve={horsePhotoUrl} filter={(h) => h.groomId !== person.id}
+      placeholder={t('schedule.addHorse')} onPick={(h) => move(h.id, person.id)} />
   </>
 }
 

@@ -15,6 +15,7 @@ import AdminToday from './admin/Today.jsx'
 import AdminPayments from './admin/Payments.jsx'
 import AdminFamilies from './admin/Families.jsx'
 import AdminReports from './admin/Reports.jsx'
+import PersonProfile from './admin/PersonProfile.jsx'
 import AdminSchedule from './admin/Schedule.jsx'
 import AdminSummary from './admin/Summary.jsx'
 import AdminPayroll from './admin/Payroll.jsx'
@@ -112,6 +113,8 @@ export default function Backend({ mode, base }) {
           <Route path="rentabilidad" element={<AdminProfit />} />
           <Route path="ajustes" element={<AdminModules />} />
           <Route path="caballos/:id" element={<HorseProfile />} />
+          <Route path="equipo/:id" element={<PersonProfile />} />
+          <Route path="caballos" element={<AdminSchedule horses />} />
           <Route path="equipo" element={<AdminSchedule team />} />
           <Route path="horario" element={<AdminSchedule />} />
           <Route path="cobros" element={<AdminPayments />} />
