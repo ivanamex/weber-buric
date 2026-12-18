@@ -11,7 +11,7 @@ Ivana (17 Dec, night), after STEP-83B. Website only, plus the data fixes it need
 - Tag filter chips stay (Escuela · Privados · En renta · En venta) next to the letters, only those with horses.
 
 ## 3. No random photos on a named horse
-- Remove the `samples` placeholders in `site/ClubProfiles.jsx` (club photos used as horse photos). Follow `data/horses.md` → "Placeholders (replaced…)": a horse without a public photo shows the **illustration of its coat** (`img/horses/illustrations/<coat>.webp`, `generic` as the fallback, then the pictogram tile). One real photo → that photo alone.
+- Remove the `samples` placeholders in `site/ClubProfiles.jsx` (club photos used as horse photos). Follow `data/horses.md` → "Placeholders (replaced…)": a horse without a public photo shows the **illustration of its coat** (`img/horses/illustrations/<coat>.webp`, `generic` as the fallback, then the pictogram tile), and on hover cross-fades to its pair `<coat>-2.webp` (the same two-photo hover; with no `-2` file it only zooms). One real photo → that photo alone.
 - Migration: set `horses.coat` for the horses described in `data/horses.md` (alazán, castaño, tordo, negro, pinto, bayo) where empty.
 - Illustration cards look intentional: same card, the illustration on a parchment background, a small "Foto pronto" label in the corner (bark, 11 px caps).
 
