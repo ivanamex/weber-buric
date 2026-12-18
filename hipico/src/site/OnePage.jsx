@@ -443,8 +443,8 @@ function Prices({ onOpen }) {
       </div>
       <div className="pcontact">
         <span>{t('site.prices.ask')}</span>
-        <a className="sbtn sbtn--pill" {...wa(t('site.wa.classes'))}><SiteIcon name="whatsapp" size={18} /><span>WhatsApp</span></a>
-        <a className="sbtn sbtn--pill" href={CONTACT.phoneHref}><SiteIcon name="call" size={18} /><span>{t('site.prices.call')}</span></a>
+        <a className="sbtn sbtn--sage sbtn--pill" {...wa(t('site.wa.classes'))}><span className="sbtn__in"><SiteIcon name="whatsapp" size={18} /> WhatsApp</span></a>
+        <a className="sbtn sbtn--sage sbtn--pill" href={CONTACT.phoneHref}><span className="sbtn__in"><SiteIcon name="call" size={18} /> {t('site.prices.call')}</span></a>
       </div>
     </Sec>
   )
