@@ -19,3 +19,8 @@ On her touch-screen laptop, the four photo cards (Clases · Competencias · Pens
 - **Boxes (`.sbox`):** keep the color tint, and make sure it also applies with reduced motion. Today reduced motion removes the lift; the color change must stay.
 - Same treatment for the Clases y precios rows (`.prow`) and cards (`.pcol` buttons).
 - Check with Playwright in three setups: hover with a mouse; `reducedMotion: 'reduce'`; and `hasTouch` together with a mouse. `check:hover` must stay clean.
+
+## Caballos on the website: no tag filter (Ivana, 18 Dec)
+- Remove the tag chips (Escuela · Privado · En renta · En venta) next to the horse search in `Herd` (`site/ClubProfiles.jsx`). What stays: the search and the A–Z bar.
+- The horse's own tags still show on its card and in its sheet, so visitors see there whether it is Escuela, Privado, En renta or En venta.
+- Dirección keeps its tag filters: they are for management.
