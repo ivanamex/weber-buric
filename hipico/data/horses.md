@@ -26,7 +26,7 @@ The board lists every horse in the stables, school and boarded (pensión) alike.
 Every horse in the stables is presented on the website and in the app, not only school horses. Each horse carries a **tag** in its own color:
 - **Escuela** (sage): rides in classes.
 - **Privado** (slate): has its own owner; never picked for a class. Known so far: **Ginto, Fabian, Ibalak, Rio** (Ivana; she said "Igbalam/Egbalam" = Ibalak on the board). Ivana also named "Equinox": no horse by that name on the board, to confirm which one.
-- **En renta** (mustard): available to rent (Mara sets the terms). For now (Ivana, 17 Dec) every horse can be rented by default; Mara confirms later, Private horses (Privado) are not rentable for now (Ivana, 17 Dec).
+- **En renta** (mustard): available to rent (Mara sets the terms). For now (Ivana, 17 Dec) every horse can be rented by default; Mara confirms later, Private horses (Privado) are not rentable for now (Ivana, 17 Dec). Also **not rentable: H, Rosa Negra, Nylah** (Ivana, 17 Dec).
 - **En venta** (terracotta): for sale, with price or "Precio a consultar".
 A horse may have more than one (Privado + En renta). Until Mara sets it, a horse has no tag and is shown without one; it is still never picked for a class unless it is Escuela. The earlier list of 16 is not "school horses": Ginto and Fabian are private.
 Owners of private horses: Mara confirms they're fine with their horse on the website; she can hide any horse with one switch.

@@ -20,7 +20,7 @@ Ivana (17 Dec, after STEP-83): the data is in, but using it is confusing. Nobody
 
 ## 3. Families (the app)
 **Rentar un caballo** (Eventos → Renta, and "Rentar este caballo" on a horse's sheet):
-- **Which horses (Ivana, 17 Dec):** for now every horse can be rented; Mara confirms later. One setting in Ajustes, **"Todos los caballos se pueden rentar"** (on by default), plus a per-horse "No se renta" switch in the horse profile. **Horses tagged `privado` are never offered for rent** (unless Mara also tags them `renta` herself). With the setting off, only horses tagged `renta` are offered. Escuela horses busy in a class at that time are not offered for that time.
+- **Which horses (Ivana, 17 Dec):** for now every horse can be rented; Mara confirms later. One setting in Ajustes, **"Todos los caballos se pueden rentar"** (on by default), plus a per-horse "No se renta" switch in the horse profile. **Horses tagged `privado` are never offered for rent** (unless Mara also tags them `renta` herself). Live data: switch "No se renta" on for **H, Rosa Negra and Nylah** (`data/horses.md`). With the setting off, only horses tagged `renta` are offered. Escuela horses busy in a class at that time are not offered for that time.
 - One screen: `HorsePicker` with the rentable horses → the chosen horse's card right under it (photo, name, coat, character line, rent terms, caballerango) → date, start time, hours → price → **Reservar**. Changing the horse in the picker swaps the card in place. No list of horses to scroll.
 - If no horse is rentable: "Por ahora no hay caballos en renta. Escríbele a Mara" + WhatsApp.
 
