@@ -7,7 +7,7 @@ Ivana (17 Dec): Mara said yes, the project goes forward. First: profiles for the
 - `horses`: add `public bool` (on the website, default true), `bio_es/en` (one or two lines: character, who it suits), `favorite_instructor` (optional, uuid), **`groom_id`** (uuid → `instructors` with `role = 'groom'`: the caballerango who looks after it), `groom_note` (free text, e.g. "Lo cubre: Carlos"), **`tags text[]`** (`escuela`, `privado`, `renta`, `venta`; empty = not set yet). Only a horse tagged `escuela` is ever picked for a class (`pick_horse` / `pickHorse`), whatever its `status`; `privado` sets the owner family when known. `public` defaults to true for every horse (all horses are presented), and Mara can switch any one off.
 - **Live data** (all from `data/horses.md` and `data/team.md`, only where a row with that name doesn't exist yet):
   - the 8 **caballerangos** (Carlos, Pepe, David, Mario, Fran, Jorgito, Hector, Trino) as `role = 'groom'`, title "Caballerango", and **Oscar** as `role = 'staff'` ("Mantenimiento"); no photos yet, `public` false until a photo arrives;
-  - all **64 horses** from the whiteboard table, each with its `groom_id` (Mario's eight stay with Mario; their cover goes in `groom_note`); tags from `data/horses.md` → "All horses on the website" (Ginto, Fabian, Ibalak `privado`); the others with no tag until Mara sets them;
+  - all **64 horses** from the whiteboard table, each with its `groom_id` (Mario's eight stay with Mario; their cover goes in `groom_note`); tags from `data/horses.md` → "All horses on the website" (Ginto, Fabian, Ibalak, Rio `privado`); the others with no tag until Mara sets them;
   - the photos listed in `data/horses.md` (first = main; `sin-nombre/` files are not used);
   - the three people in `data/team.md` (Mara Wills `owner` "Fundadora · Hípico Riviera Maya"; Ro "Instructor principal"; Emi "Instructora") with their lines and photos as listed there. Nothing invented in live: every other field stays empty until Mara fills it in the panel, and an empty field is simply not shown anywhere.
 - `public_site()` returns the public staff (name, title, disciplines, years, both photos) and the public horses (name, main photo, level, coat, age, bio) so the website reads them without signing in. Add it to the usual re-grant list.
@@ -30,6 +30,6 @@ Not in this step: the public pages come in STEP-86 (Nosotros, with the team) and
 
 ## Check
 - Demo: the 5 people and the 16 horses appear in the demo's panel and in the families' class cards.
-- Live: 64 horses, each with its caballerango and its tags (Ginto, Fabian, Ibalak Privado); Mara, Ro, Emi and the 9 grooms/staff in Equipo; photos from `data/`. Reassign a horse from both sides (horse profile, caballerango's sheet) and in bulk. Only Escuela horses are ever assigned to a class.
+- Live: 64 horses, each with its caballerango and its tags (Ginto, Fabian, Ibalak, Rio Privado); Mara, Ro, Emi and the 9 grooms/staff in Equipo; photos from `data/`. Reassign a horse from both sides (horse profile, caballerango's sheet) and in bulk. Only Escuela horses are ever assigned to a class.
 - Panel: upload a portrait and a riding photo for a person and switch "Mostrar en la página"; `public_site()` returns them.
 - `npm run build` and `npm run check:hover` pass.
