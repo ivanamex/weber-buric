@@ -1,17 +1,15 @@
-import { HorsePicker, PersonPicker } from '../../components/Picker.jsx'
-import { HorseAvatar } from '../../components/Colors.jsx'
+import { PersonPicker } from '../../components/Picker.jsx'
 import { useSearchParams } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
-import { DateInput } from '../../components/DateInput.jsx'
 import {
-  useStore, byId, familyRiders, getPlan, registerCamp, bookRental, campTaken, setPassword,
-  moduleOn, canRent, availableRentals, horsePhotoUrl,
+  useStore, byId, familyRiders, getPlan, registerCamp, campTaken, setPassword,
+  moduleOn,
 } from '../../data/store.js'
-import { FROM_PRICES, RENTAL_PER_HOUR, RENTAL_HOURS } from '../../data/prices.js'
+import { FROM_PRICES, SITE_PRICES } from '../../data/prices.js'
 import { Icon } from '../../components/Icon.jsx'
 import { PayDialog } from '../../components/PayDialog.jsx'
-import { Badge, SectionTitle, Segmented, waLink } from '../../components/ui.jsx'
+import { Badge, SectionTitle, waLink } from '../../components/ui.jsx'
 import { LangToggle } from '../../components/LangToggle.jsx'
 import { useToast } from '../../components/Toast.jsx'
 import { ResetDemoRow } from '../../components/ResetDemoRow.jsx'
@@ -20,7 +18,6 @@ import { MyHorseCard } from '../../components/HorseCare.jsx'
 import { InstallButtons } from '../../components/Install.jsx'
 import { Link, Navigate } from 'react-router-dom'
 import { useBase } from '../Backend.jsx'
-import { todayKey, addDays, hoursUntil } from '../../lib/time.js'
 import { StatusPill, LevelPill } from '../../components/Colors.jsx'
 import { BackToSite } from '../../components/BackToSite.jsx'
 
@@ -45,9 +42,9 @@ export function MyHorseSection({ split = false }) {
   ))
 }
 
-/** Eventos: camp, quotes (birthdays, coaching, early stimulation) and horse rental. */
+/** Eventos: camp, quotes (birthdays, coaching, early stimulation) and monthly horse rental. */
 export function EventsSection() {
-  const { t, lang, fmtDate, fmtMoney, fmtTime } = useI18n()
+  const { t, fmtDate, fmtMoney } = useI18n()
   const s = useStore()
   const toast = useToast()
   const familyId = s.session.familyId
@@ -57,41 +54,15 @@ export function EventsSection() {
   const campRegs = s.campRegistrations.filter((r) => r.eventId === camp?.id)
   const [campRider, setCampRider] = useState(riders[0]?.id)
   const [paying, setPaying] = useState(null)
-  const firstRentalDate = addDays(todayKey(), 1)
   const [params] = useSearchParams()
-  const initialHorse = params.get('caballo')
-  const rentable = s.horses.filter((h) => canRent(h, s.settings))
-  const [rental, setRental] = useState({ date: firstRentalDate, time: '08:00', hours: 1, horseId: initialHorse })
-  const { date, time, hours } = rental
-  const [free, setFree] = useState()
+  const initialHorse = byId(s.horses, params.get('caballo'))
   useEffect(() => {
     if (initialHorse) requestAnimationFrame(() => document.getElementById('renta')?.scrollIntoView())
   }, [initialHorse])
-  useEffect(() => {
-    let active = true
-    setFree(undefined)
-    if (date) availableRentals({ date, time, hours }).then((ids) => { if (active) setFree(ids) })
-    return () => { active = false }
-  }, [date, time, hours, s.rentals, s.bookings, s.horses, s.settings])
-  const choices = rentable.filter((h) => free?.includes(h.id))
-  const horse = byId(choices, rental.horseId)
-  const groom = byId(s.instructors, horse?.groomId)
-  const myRentals = s.rentals
-    .filter((r) => r.familyId === familyId && hoursUntil(r.date, r.time) > 0)
-    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
   const onCamp = async () => {
     const res = await registerCamp({ eventId: camp.id, riderId: campRider })
     const name = byId(s.riders, campRider)?.name
     toast(res.ok ? t('toasts.campRegistered', { name, amount: fmtMoney(camp.deposit) }) : t(`errors.${res.code}`), res.ok ? 'success' : 'error')
-  }
-  const onRental = async (e) => {
-    e.preventDefault()
-    if (!horse) return
-    const res = await bookRental({ familyId, ...rental })
-    if (res.ok) setRental({ ...rental, horseId: null })
-    toast(res.ok
-      ? t('toasts.rentalBooked', { horse: byId(s.horses, rental.horseId).name, date: fmtDate(rental.date, { day: 'numeric', month: 'short' }), time: fmtTime(rental.time) })
-      : t(`errors.${res.code}`), res.ok ? 'success' : 'error')
   }
   return (
     <>
@@ -140,7 +111,7 @@ export function EventsSection() {
             <span className="tile-icon"><Icon name={q.icon} /></span>
             <div className="grow">
               <p className="card__title">{t(`more.quotes.${q.key}.title`)}</p>
-              <p className="small muted">{t(`more.quotes.${q.key}.text`)} · {t('common.from')} {fmtMoney(FROM_PRICES[q.key])}</p>
+              <p className="small muted">{t(`more.quotes.${q.key}.text`)}{FROM_PRICES[q.key] > 0 && <> · {t('common.from')} {fmtMoney(FROM_PRICES[q.key])}</>}</p>
             </div>
             <a className="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer"
               href={waLink(t('more.quotes.waText', { service: t(`more.quotes.${q.key}.title`), family: family.name }))}>
@@ -150,56 +121,23 @@ export function EventsSection() {
         ))}
       </div>
 
+      {/* STEP-83N: Mara rents horses by the month (exclusive horse), never by the hour */}
       <SectionTitle icon="horseHead">{t('more.rental.title')}</SectionTitle>
-      <form id="renta" className="card rental" onSubmit={onRental}>
-        {!rentable.length ? <>
-          <p>{t('profiles.noHorses')}</p>
-          <a className="btn btn--primary" href={waLink(t('more.rental.title'))}>{t('profiles.write')} · {t('profiles.wa')}</a>
-        </> : <>
-        <HorsePicker items={choices} people={s.instructors} resolve={horsePhotoUrl} value={horse?.id} onPick={(h) => setRental({ ...rental, horseId: h.id })} />
-        {horse ? <div className="row gap">
-          <HorseAvatar horse={horse} size={88} />
-          <div className="grow"><strong>{horse.name}</strong><p>{horse.coat}</p>
-            <p>{lang === 'es' ? horse.bioEs : horse.bioEn}</p>
-            <p>{horse.rentTerms}</p>
-            {groom && <p className="small muted">{t(horse.sex === 'mare' ? 'stable.groomedMare' : 'stable.groomed', { name: groom.name })}</p>}
-          </div>
-        </div> : free === null ? <p role="alert">{t('profiles.failed')}</p> : free && (!choices.length || rental.horseId) && <p role="status">{t('profiles.busy')}</p>}
-        <p className="small muted">{t('more.rental.text', { price: fmtMoney(RENTAL_PER_HOUR) })}</p>
-        <div className="grid2">
-          <label className="field">
-            <span>{t('more.rental.date')}</span>
-            <DateInput min={firstRentalDate} value={rental.date} onChange={(e) => setRental({ ...rental, date: e.target.value })} required />
-          </label>
-          <label className="field">
-            <span>{t('more.rental.time')}</span>
-            <select className="input" value={rental.time} onChange={(e) => setRental({ ...rental, time: e.target.value })}>
-              {RENTAL_TIMES.map((tm) => <option key={tm} value={tm}>{fmtTime(tm)}</option>)}
-            </select>
-          </label>
-        </div>
-        <div className="field">
-          <span>{t('more.rental.duration')}</span>
-          <Segmented small value={rental.hours} onChange={(h) => setRental({ ...rental, hours: h })}
-            options={RENTAL_HOURS.map((h) => ({ value: h, label: t('more.rental.hours', { n: h }) }))} />
-        </div>
-        <div className="row between mt12">
-          <span>{t('more.rental.total')} <strong>{fmtMoney(RENTAL_PER_HOUR * rental.hours)}</strong></span>
-          <button type="submit" disabled={!horse} className="btn btn--primary">{t('profiles.reserve')}</button>
-        </div>
-        </>}
-        {myRentals.length > 0 && (
-          <ul className="list mt12">
-            {myRentals.map((r) => (
-              <li key={r.id} className="list__row small">
-                <Icon name="horseHead" size={16} />
-                <span className="grow">{fmtDate(r.date, { weekday: 'short', day: 'numeric', month: 'short' })} · {fmtTime(r.time)} · {byId(s.horses, r.horseId)?.name}</span>
-                <span>{t('more.rental.hours', { n: r.hours })}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </form>
+      <div id="renta" className="card rental">
+        <p>{t('more.rental.monthly')}</p>
+        <ul className="list mt8">
+          {['rent_partial', 'rent_half'].map((k) => (
+            <li key={k} className="list__row">
+              <span className="grow"><strong>{t(`more.rental.${k}.title`)}</strong><br /><span className="small muted">{t(`more.rental.${k}.text`)}</span></span>
+              {SITE_PRICES[k] > 0 && <span><strong>{fmtMoney(SITE_PRICES[k])}</strong> <span className="small muted">/ {t('common.month')}</span></span>}
+            </li>
+          ))}
+        </ul>
+        <a className="btn btn--whatsapp mt12" target="_blank" rel="noopener noreferrer"
+          href={waLink(t('more.rental.waText', { family: family.name, horse: initialHorse ? ` (${initialHorse.name})` : '' }))}>
+          <Icon name="whatsapp" size={18} /> {t('more.rental.ask')}
+        </a>
+      </div>
 
     </>
   )

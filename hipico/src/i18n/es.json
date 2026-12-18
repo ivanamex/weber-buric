@@ -405,15 +405,19 @@
       }
     },
     "rental": {
-      "title": "Renta de caballos",
-      "text": "Paseos y cabalgatas · {price} por hora. Pago en el club.",
-      "date": "Fecha",
-      "time": "Hora",
-      "duration": "Duración",
-      "hours": "{n} h",
+      "title": "Renta de caballo",
       "horse": "Caballo",
-      "total": "Total",
-      "submit": "Reservar paseo"
+      "monthly": "Un caballo exclusivo para tus clases y competencias, sin comprarlo. Incluye su manutención (pensión, alimentación, viruta).",
+      "rent_partial": {
+        "title": "Renta parcial",
+        "text": "4 clases por semana con tu caballo"
+      },
+      "rent_half": {
+        "title": "Media renta",
+        "text": "Clases diarias con tu caballo · mínimo 6 meses"
+      },
+      "ask": "Preguntar por la renta",
+      "waText": "Hola, quiero información sobre la renta de caballo{horse} ({family})."
     },
     "profile": {
       "title": "Perfil",

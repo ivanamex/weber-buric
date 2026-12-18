@@ -1,6 +1,6 @@
 // Demo mode: sample data kept in this browser (localStorage). Same rules as the live database.
 import { createSeed, DEMO_FAMILY_ID } from './seed.js'
-import { planPrice, BOARDING_MONTHLY, CAMP, RENTAL_PER_HOUR, CLASS_PRICES, CLASS_KINDS, SITE_PRICES, applyPrices, resetPrices } from './prices.js'
+import { planPrice, BOARDING_MONTHLY, CAMP, CLASS_PRICES, CLASS_KINDS, SITE_PRICES, applyPrices, resetPrices } from './prices.js'
 import { monthKeyOf, currentMonthKey, nextMonthKey, hoursUntil, todayKey, periodOf, addDays, daysBetween, weekdayOf } from '../lib/time.js'
 import { shopProductsSeed, shopOrdersSeed, photosOf, bgOf } from './shopSeed.js'
 import { stockNum, unitPrice, listPrice, ORDER_MAX, frePrice, FRE_DEFAULTS, sizeKey, photoBg, matchesWords } from './shop.js'
@@ -114,6 +114,11 @@ export function activate(setState, inMemory = false) {
     const seed = createSeed()
     const ids = new Set(seed.instructors.map((i) => i.id))
     state = persist({ ...state, version: 13, instructors: [...seed.instructors, ...state.instructors.filter((i) => !ids.has(i.id))] })
+  }
+  // Demo states saved with invented prices (STEP-83N): drop the example pensión, hourly-ride and party payments and the ride.
+  if (state.version < 14 && !memoryOnly) {
+    const out = (p) => (p.service === 'boarding' && !BOARDING_MONTHLY) || p.service === 'rental' || (p.service === 'events' && p.meta?.kind === 'birthday')
+    state = persist({ ...state, version: 14, payments: state.payments.filter((p) => !out(p)), rentals: [] })
   }
   // Demo states saved before FreeRide's catalog: add the sample piece of it once.
   if (!state.freCatalog && !memoryOnly) {
@@ -515,7 +520,7 @@ function bookRental({ familyId, date, time, hours, horseId }) {
     const rental = { id: nextId(s, 'rt'), familyId, date, time, hours, horseId, createdAt: now() }
     s.rentals.push(rental)
     s.payments.push({
-      id: nextId(s, 'pay'), familyId, service: 'rental', amount: RENTAL_PER_HOUR * hours, status: 'pending',
+      id: nextId(s, 'pay'), familyId, service: 'rental', amount: 0, // STEP-83N: no hourly rental any more status: 'pending',
       method: null, createdAt: now(), paidAt: null, meta: { rentalId: rental.id },
     })
     return { ok: true, rental }

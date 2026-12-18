@@ -1,5 +1,5 @@
-// Prices in MXN. Classes and plans are the club's real prices (15 Oct); the pensión, rides, camps and parties are still
-// example prices. Live mode replaces them at sign-in with the `prices` table (management edits the class prices in
+// Prices in MXN, Mara's 2027 list. Anything she hasn't priced (pensión, parties, coaching, early stimulation) is 0 = hidden,
+// never an invented number (STEP-83N). The camp price below is demo data only (the demo camp event). Live mode replaces them at sign-in with the `prices` table (management edits the class prices in
 // Cobros → Precios de clases, the rest in Supabase → Table Editor). Keep the keys below in sync with that table.
 export const CURRENCY = 'MXN'
 
@@ -10,10 +10,8 @@ export const PLANS = [
 ]
 export const planPrice = (classes) => PLANS.find((p) => p.classes === classes)?.price ?? 0
 
-export let BOARDING_MONTHLY = 9500 // pensión completa por caballo / mes
+export let BOARDING_MONTHLY = 0 // pensión completa por caballo / mes: 0 until Mara gives it
 
-export let RENTAL_PER_HOUR = 850
-export const RENTAL_HOURS = [1, 2]
 
 export const CAMP = { price: 12500, deposit: 3000 }
 
@@ -24,18 +22,18 @@ export const CLASS_KINDS = ['trial', 'single', 'extra']
 // Mara's 2027 list (data/prices-2027.md): shown on the website; packages and rentals are not sold in the app yet.
 export const SITE_PRICES = { enrollment_yearly: 2500, class_intro: 1250, class_private: 1600, pack_5: 4500, pack_10: 8500, pack_15: 12000, pack_20: 15000, rent_partial: 10500, rent_half: 13500 }
 
-// "Desde" prices for quote-based services
+// "Desde" prices for quote-based services: 0 shows no price
 export const FROM_PRICES = {
-  birthday: 8500,
-  coaching: 1200,
-  earlyStim: 450,
+  birthday: 0,
+  coaching: 0,
+  earlyStim: 0,
 }
 
 /** Apply prices from the database: { plan_4: 2200, boarding_monthly: 9500, … }. */
 export function applyPrices(map) {
   for (const p of PLANS) if (map[`plan_${p.classes}`] != null) p.price = map[`plan_${p.classes}`]
   if (map.boarding_monthly != null) BOARDING_MONTHLY = map.boarding_monthly
-  if (map.rental_per_hour != null) RENTAL_PER_HOUR = map.rental_per_hour
+  for (const k of Object.keys(SITE_PRICES)) if (map[k] != null) SITE_PRICES[k] = map[k]
   for (const k of Object.keys(FROM_PRICES)) if (map[`from_${k}`] != null) FROM_PRICES[k] = map[`from_${k}`]
   for (const k of CLASS_KINDS) if (map[`class_${k}`] != null) CLASS_PRICES[k] = map[`class_${k}`]
 }
@@ -43,7 +41,7 @@ export function applyPrices(map) {
 const DEFAULTS = {
   ...Object.fromEntries(PLANS.map((p) => [`plan_${p.classes}`, p.price])),
   boarding_monthly: BOARDING_MONTHLY,
-  rental_per_hour: RENTAL_PER_HOUR,
+  ...SITE_PRICES,
   ...Object.fromEntries(Object.entries(FROM_PRICES).map(([k, v]) => [`from_${k}`, v])),
   ...Object.fromEntries(Object.entries(CLASS_PRICES).map(([k, v]) => [`class_${k}`, v])),
 }

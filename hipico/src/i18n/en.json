@@ -406,14 +406,18 @@
     },
     "rental": {
       "title": "Horse rental",
-      "text": "Rides and trail outings · {price} per hour. Pay at the club.",
-      "date": "Date",
-      "time": "Time",
-      "duration": "Duration",
-      "hours": "{n} h",
       "horse": "Horse",
-      "total": "Total",
-      "submit": "Book ride"
+      "monthly": "A horse just for your lessons and shows, without buying one. Its keep is included (boarding, feed, shavings).",
+      "rent_partial": {
+        "title": "Partial lease",
+        "text": "4 lessons a week on your horse"
+      },
+      "rent_half": {
+        "title": "Half lease",
+        "text": "Daily lessons on your horse · 6 months minimum"
+      },
+      "ask": "Ask about leasing",
+      "waText": "Hi, I would like to know about leasing a horse{horse} ({family})."
     },
     "profile": {
       "title": "Profile",

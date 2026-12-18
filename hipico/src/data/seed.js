@@ -1,5 +1,5 @@
 // Realistic demo data, generated relative to "today" so the demo always looks alive.
-import { planPrice, BOARDING_MONTHLY, CAMP, RENTAL_PER_HOUR } from './prices.js'
+import { planPrice, BOARDING_MONTHLY, CAMP } from './prices.js'
 import {
   todayKey, addDays, weekdayOf, monthKeyOf, monthEnd, nextMonthKey, hoursUntil, toInstant,
 } from '../lib/time.js'
@@ -252,7 +252,7 @@ export function createSeed() {
   const planFor = (riderId, m) => plans.find((p) => p.riderId === riderId && p.month === m)
 
   // A paid rental this month, for the income report (its horse is busy for those hours).
-  const rentals = [{ id: id('rt'), familyId: 'f5', date: addDays(today, -6), time: '09:00', hours: 2, horseId: 'h2', createdAt: stamp(addDays(today, -8)) }]
+  const rentals = [] // STEP-83N: no hourly rides
   const onRide = (horseId, date, time) => rentals.some((x) => x.horseId === horseId && x.date === date && time >= x.time &&
     Number(time.slice(0, 2)) < Number(x.time.slice(0, 2)) + x.hours)
 
@@ -325,7 +325,7 @@ export function createSeed() {
   }
 
   // Boarding (pensión): Martínez & Ortega paid this month; Hernández pending.
-  const boardingPay = (familyId, horseId, status, m = month) => payments.push({
+  const boardingPay = (familyId, horseId, status, m = month) => BOARDING_MONTHLY > 0 && payments.push({
     id: id('pay'), familyId, service: 'boarding', amount: BOARDING_MONTHLY, status,
     method: status === 'paid' ? 'transfer' : null, createdAt: stamp(`${m}-01`),
     paidAt: status === 'paid' ? stamp(notAfterToday(addDays(`${m}-01`, 2))) : null, meta: { horseId, month: m },
@@ -333,7 +333,7 @@ export function createSeed() {
   for (const m of pastMonths) for (const [f, h] of [['f1', 'h6'], ['f2', 'h7'], ['f3', 'h8']]) boardingPay(f, h, 'paid', m)
   boardingPay('f1', 'h6', 'pending')
   // Hernández said they'd pay October's pensión at the office: it still gets its reminders until it's paid.
-  payments[payments.length - 1].meta.payAtClub = addDays(today, -6)
+  if (BOARDING_MONTHLY > 0) payments[payments.length - 1].meta.payAtClub = addDays(today, -6)
   boardingPay('f2', 'h7', 'paid')
   boardingPay('f3', 'h8', 'paid')
 
@@ -356,25 +356,12 @@ export function createSeed() {
     campRegistrations.push({ id: id('cr'), eventId: 'e1', riderId, paymentId: pay.id, createdAt: pay.createdAt })
   }
 
-  payments.push({
-    id: id('pay'), familyId: 'f5', service: 'rental', amount: RENTAL_PER_HOUR * 2, status: 'paid', method: 'cash',
-    createdAt: stamp(addDays(today, -8)), paidAt: stamp(addDays(today, -6)), meta: { rentalId: rentals[0].id },
-  })
-  payments.push({
-    id: id('pay'), familyId: 'f4', service: 'events', amount: 8500, status: 'paid', method: 'transfer',
-    createdAt: stamp(monthStart), paidAt: stamp(notAfterToday(addDays(monthStart, 3))), meta: { kind: 'birthday' },
-  })
-  // Last month's party, so the month before shows more than plans and pensiones.
-  payments.push({
-    id: id('pay'), familyId: 'f2', service: 'events', amount: 8500, status: 'paid', method: 'cash',
-    createdAt: stamp(`${pastMonths[1]}-10`), paidAt: stamp(`${pastMonths[1]}-12`), meta: { kind: 'birthday' },
-  })
 
   const shop = shopOrdersSeed(families, (d) => stamp(addDays(today, d)))
   payments.push(...shop.payments)
 
   return {
-    version: 13,
+    version: 14,
     seededAt: new Date().toISOString(),
     session: null,
     instructors,
