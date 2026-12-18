@@ -41,3 +41,16 @@ Replace it with one warm-white contact card under the three price cards: full wi
   - The first list item becomes "Alimentación 7 veces al día, a la medida de tu caballo". Drop the separate "Alimentación a la medida…" line.
   - No medical promises (no "evita cólicos"); Mara can add specifics later.
 - The same intro goes on the website's Pensión section.
+
+## 4. Suri and Lucy in the singular (Ivana, 18 Dec)
+Each card is one horse, so the text is singular. Migration: update `bio_es` / `bio_en` where it is still the plural line.
+- **Suri:**
+  - ES: "Una de las mejores maestras del club: con ella aprendimos a montar. Paciente, noble y siempre tranquila; la quieren niños y adultos."
+  - EN: "One of the club's best teachers: we learned to ride with her. Patient, noble and always calm; kids and adults love her."
+- **Lucy:**
+  - ES: "Maestra paciente y noble: con ella muchos niños y adultos dieron sus primeros pasos a caballo. Tranquila y cariñosa, la quieren todos."
+  - EN: "A patient, noble teacher: many kids and adults took their first steps in the saddle with her. Calm and gentle, everyone loves her."
+- **"Lo cuida" / "La cuida":** a mare's sheet reads "La cuida {nombre}".
+  - Use `horses.sex` when it's set (mare → La).
+  - For Suri and Lucy, set `sex = 'mare'` in the same migration.
+  - Unknown sex keeps "Lo cuida".
