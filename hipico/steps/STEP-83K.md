@@ -20,3 +20,10 @@ She flagged the spacing around this button. Make the three price cards' bottoms 
 - the Paquetes card's button on the home page (`site.prices.buy`);
 - the footer button in the Clases window's Paquetes tab ("Comprar paquete" → "Apúntate");
 - any toast or email text that says "compra" for a package → "inscripción al paquete".
+
+## 4. Hoofprints don't follow the mouse on Ivana's laptop
+`site/Hoofprints.jsx` decides "computer or phone" once, with `matchMedia('(any-hover: hover) and (any-pointer: fine)')` (lines ~253 and ~294). Her touch-screen laptop answers false, so she gets the phone version: a few still trails, no prints under the mouse. It's the same cause as the hovers in STEP-83J.
+- Switch to the mouse mode on the first `pointermove` with `pointerType === 'mouse'` (or when `html.has-mouse` is already set).
+- Keep the phone trails until then.
+- Reduced motion stays off as today.
+- Check: Playwright with `hasTouch: true`, move the mouse, and prints appear.
