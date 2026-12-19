@@ -55,7 +55,7 @@ export default async function handler(req, res) {
     const { rows } = await client.query('select web_enroll($1::jsonb) as r', [JSON.stringify({ ...fields, ip: clientIp(req) })])
     const r = rows[0]?.r || { ok: false, code: 'network' }
     if (!r.ok || r.bot) return res.status(200).json(r)
-    // STEP-96: where the family came from (first touch of the visit), kept the first time only.
+    // Where the family came from (first touch of the visit), kept the first time only.
     const source = parseAttribution(body.source)
     if (r.family_id && Object.keys(source).length) {
       await client.query('update families set source = $1::jsonb where id = $2 and source is null', [JSON.stringify(source), r.family_id]).catch((err) => console.error('[enroll] source', err.message))
