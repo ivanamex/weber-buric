@@ -2103,7 +2103,12 @@
       "cookies": "Cookies"
     },
     "privacyLine": "What data we keep, what for, and how to ask us to see or delete it.",
-    "waFloat": "Questions? Message us"
+    "waFloat": "Questions? Message us",
+    "photoGallery": {
+      "label": "Photos of {name}",
+      "prev": "Previous photo",
+      "next": "Next photo"
+    }
   },
   "wa": {
     "of": " for {name}",

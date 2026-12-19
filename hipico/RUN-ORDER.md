@@ -36,6 +36,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-106 Profile cards (horses, team): one swipe gallery with small arrows, counter and dots instead of two stacked photos. WhatsApp floater made smaller (48 px).
 STEP-105 WhatsApp floater on computers (900 px+): round green button bottom-right, label "¿Dudas? Escríbenos" on hover, appears after the first screen, hides near the footer; phones keep their bottom bar.
 STEP-104 Footer area: Síguenos card (96 px from the map) with 15-photo carousel, arrows, Instagram + Facebook buttons; slogan and course tighter; footer columns Contacto · El club · Actividades · Blog · Escríbenos (centred contact row removed).
 STEP-98C Signed PDFs on the club's letterhead: logo, contact details, a box with rider's full name / signer / date / version, footer with document, rider and date, "Página x de y"; new field "Nombre completo del jinete" when signing.

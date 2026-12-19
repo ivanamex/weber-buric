@@ -16,7 +16,32 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([t
  * The website's lightbox: photo on the left, content on the right (stacked and scrolling inside on phones).
  * Esc and the close button close it; Tab stays inside while it's open.
  */
-export function SiteDialog({ photo, alt, position, labelledBy, onClose, children, variant }) {
+/** STEP-106: the profile's photos as one swipe gallery: one photo per view, small arrows, counter and dots. */
+function PhotoGallery({ photos, alt }) {
+  const { t } = useI18n()
+  const track = useRef(null)
+  const [at, setAt] = useState(0)
+  const go = (i) => {
+    const el = track.current; if (!el) return
+    const n = Math.max(0, Math.min(photos.length - 1, i))
+    el.scrollTo({ left: n * el.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+  const onScroll = () => { const el = track.current; if (el) setAt(Math.round(el.scrollLeft / el.clientWidth)) }
+  const onKey = (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1) } }
+  return (
+    <figure className="ssheet2__photo pfgal" aria-roledescription="carousel" aria-label={alt}>
+      <div className="pfgal__track" ref={track} onScroll={onScroll} onKeyDown={onKey} tabIndex={0} aria-label={t('site.photoGallery.label', { name: alt })}>
+        {photos.map((src, i) => <img key={src} src={src} width={800} height={1000} alt={`${alt} · ${i + 1}/${photos.length}`} loading={i ? 'lazy' : undefined} />)}
+      </div>
+      <button type="button" className="pfgal__arrow pfgal__arrow--prev" onClick={() => go(at - 1)} disabled={at === 0} aria-label={t('site.photoGallery.prev')}><SiteIcon name="arrowLeft" size={18} /></button>
+      <button type="button" className="pfgal__arrow pfgal__arrow--next" onClick={() => go(at + 1)} disabled={at === photos.length - 1} aria-label={t('site.photoGallery.next')}><SiteIcon name="arrowRight" size={18} /></button>
+      <span className="pfgal__count" aria-live="polite">{at + 1} / {photos.length}</span>
+      <span className="pfgal__dots" aria-hidden="true">{photos.map((src, i) => <i key={src} className={i === at ? 'is-on' : ''} />)}</span>
+    </figure>
+  )
+}
+
+export function SiteDialog({ photo, gallery, alt, position, labelledBy, onClose, children, variant }) {
   const { t } = useI18n()
   const panel = useRef(null)
   const closeBtn = useRef(null)
@@ -42,7 +67,7 @@ export function SiteDialog({ photo, alt, position, labelledBy, onClose, children
       <button type="button" className="ssheet2__scrim" aria-hidden="true" tabIndex={-1} onClick={onClose} />
       <div className="ssheet2__panel" ref={panel}>
         <button ref={closeBtn} type="button" className="ssheet2__close" aria-label={t('site.sheet.close')} onClick={onClose}><SiteIcon name="x" size={22} /></button>
-        <figure className="ssheet2__photo">{photo.src ? <img src={photo.src} width={photo.w} height={photo.h} alt={alt} style={position ? { objectPosition: position } : undefined} /> : <SiteIcon name="helmet" size={80} />}</figure>
+        {gallery?.length > 1 ? <PhotoGallery photos={gallery} alt={alt} /> : <figure className="ssheet2__photo">{photo.src ? <img src={photo.src} width={photo.w} height={photo.h} alt={alt} style={position ? { objectPosition: position } : undefined} /> : <SiteIcon name="helmet" size={80} />}</figure>}
         {children}
       </div>
     </div>,

@@ -2103,7 +2103,12 @@
       "cookies": "Cookies"
     },
     "privacyLine": "Qué datos guardamos, para qué y cómo pedirnos verlos o borrarlos.",
-    "waFloat": "¿Dudas? Escríbenos"
+    "waFloat": "¿Dudas? Escríbenos",
+    "photoGallery": {
+      "label": "Fotos de {name}",
+      "prev": "Foto anterior",
+      "next": "Foto siguiente"
+    }
   },
   "wa": {
     "of": " de {name}",

@@ -6,3 +6,4 @@ Ivana (19 Dec): add a WhatsApp floater. Sane with a change: phones already have 
 2. On hover/focus it opens a label "¿Dudas? Escríbenos" (4 languages); the message is the site's general WhatsApp text in the visitor's language.
 3. It hides while the footer is on screen (the footer already has WhatsApp twice) and never covers the cookie card (that sits bottom-left).
 4. Counts as a WhatsApp lead (same as every wa.me link). Hover audit, screenshots 1440.
+5. (19 Dec) Smaller: 48 px button, 24 px icon, 24 px from the corner.

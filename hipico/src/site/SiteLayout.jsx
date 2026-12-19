@@ -490,7 +490,7 @@ function WaFloat() {
     <a className={`swafloat ${on ? 'is-on' : ''}`} href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer"
       aria-label={t('site.waFloat')} aria-hidden={on ? undefined : 'true'} tabIndex={on ? undefined : -1}>
       <span className="swafloat__label" aria-hidden="true">{t('site.waFloat')}</span>
-      <span className="swafloat__dot"><SiteIcon name="whatsapp" size={30} /></span>
+      <span className="swafloat__dot"><SiteIcon name="whatsapp" size={24} /></span>
     </a>
   )
 }

@@ -45,15 +45,14 @@ function ProfileCard({ item, open }) {
 function Details({ item, close, classes, staff }) {
   const { t, fmtMoney } = useI18n()
   const [message, write] = useState('')
-  const [first, second] = item.photos
+  const [first] = item.photos
   const sale = item.tags?.includes('venta')
   const action = (key) => <button className="sbtn sbtn--sage" onClick={() => write(t('profiles.' + key + 'Msg', { name: item.name }))}>{t('profiles.' + key)}</button>
-  return <SiteDialog photo={{ src: first, w: 800, h: 1000 }} alt={item.name} labelledBy="club-name" onClose={close}>
+  return <SiteDialog photo={{ src: first, w: 800, h: 1000 }} gallery={item.photos} alt={item.name} labelledBy="club-name" onClose={close}>
     {message ? <div className="ssheet2__body">
       <ContactForm titleId="club-name" prefill={message} onBack={() => write('')} />
       <a className="sbtn sbtn--deep" href={waLink(message)}>{t('profiles.write')} · {t('profiles.wa')}</a>
     </div> : <div className="ssheet2__body club-detail">
-      {second && <img src={second} alt={item.name} />}
       <h2 className="kinetic is-in" id="club-name">{item.name}</h2>
       <HorseTags horse={item} />
       {item.title && <strong>{item.title}</strong>}

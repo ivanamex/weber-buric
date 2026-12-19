@@ -675,7 +675,12 @@
       "cookies": "Cookies"
     },
     "privacyLine": "Quelles données nous gardons, pourquoi, et comment les consulter ou les supprimer.",
-    "waFloat": "Une question ? Écrivez-nous"
+    "waFloat": "Une question ? Écrivez-nous",
+    "photoGallery": {
+      "label": "Photos de {name}",
+      "prev": "Photo précédente",
+      "next": "Photo suivante"
+    }
   },
   "shop": {
     "nav": "Boutique",
