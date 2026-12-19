@@ -36,6 +36,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-98B Signed documents download as a real PDF built on the phone (jsPDF): full text, answers, signature, record, page numbers; share sheet on phones, download on computers.
 STEP-99 English says "lesson" (trial/single/extra lesson, N-lesson package and plan) and "Book"; packages button "Buy a package". Competition "classes" in the blog stay.
 STEP-101 Changing language opens the page in the new language at the top.
 STEP-98 Consent forms in the app: carta responsiva, ficha médica (+ emergency authorisation), uso de imagen; per rider; finger signature + full name + INE o pasaporte photo; record with text SHA-256, date, email, IP, device; copy to print/PDF; club tablet signing from Familias → Firmas; booking blocked in the database until responsiva + ficha are signed (Ajustes switch); ficha re-confirmed every 12 months. Texts in src/data/consentDocs.js (migration 20261230). Wording to be reviewed by Mara + a lawyer.

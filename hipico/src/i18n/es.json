@@ -2818,7 +2818,7 @@
     "signed": "{doc} firmado para {name}",
     "legalNote": "Tu firma electrónica vale como tu firma autógrafa. Guardamos la fecha, tu correo, el dispositivo y una huella del texto firmado. Puedes ver y descargar una copia cuando quieras.",
     "signatureOf": "Firma de {name}",
-    "print": "Imprimir o guardar en PDF",
+    "print": "Descargar PDF",
     "seeId": "Ver identificación",
     "rec": {
       "date": "Firmado",
@@ -2844,6 +2844,7 @@
       "forbidden": "No puedes firmar por este jinete.",
       "uploadFailed": "No se pudo subir la foto. Inténtalo de nuevo.",
       "fileTooBig": "La foto pesa más de 10 MB."
-    }
+    },
+    "pdfMaking": "Preparando el PDF…"
   }
 }

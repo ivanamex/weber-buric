@@ -11,6 +11,7 @@ import { SectionTitle } from '../components/ui.jsx'
 import { StatusPill } from '../components/Colors.jsx'
 import { useToast } from '../components/Toast.jsx'
 import { SignaturePad } from '../components/SignaturePad.jsx'
+import { consentPdf, deliverPdf } from '../lib/consentPdf.js'
 
 /** STEP-98: consent forms. The same screens serve the family (/familia/firmas) and the club's tablet (/direccion/firmas). */
 
@@ -236,6 +237,28 @@ export function ConsentView({ admin = false }) {
   const rider = byId(s.riders, sig.riderId)
   const a = sig.answers || {}
   const showId = async () => { const r = await idPhotoUrl(sig.idPath); if (r.ok) setIdUrl(r.url) }
+  const [making, setMaking] = useState(false)
+  const download = async () => {
+    setMaking(true)
+    try {
+      const when = fmtInstant(sig.signedAt, { dateStyle: 'long', timeStyle: 'short' })
+      const answers = sig.documentId === 'ficha' ? [
+        ...['bloodType', 'allergies', 'conditions', 'medication', 'notes', 'insurance'].map((k) => [t('consents.ficha.' + k), a[k] || '-']),
+        ...['contact1', 'contact2'].filter((c) => a[c]?.name).map((c, i) => [t(i ? 'consents.ficha.contact2' : 'consents.ficha.contact1'), `${a[c].name}${a[c].relation ? ` (${a[c].relation})` : ''} · ${a[c].phone}`]),
+      ] : []
+      const blob = await consentPdf({
+        club: 'Hípico Riviera Maya', title: text.title, rider: t('consents.forRider', { name: rider?.name || '-' }), body: text.body,
+        answersTitle: t('consents.ficha.title'), answers,
+        choice: sig.documentId === 'imagen' ? t(a.allow ? 'consents.imageYesLong' : 'consents.imageNoLong') : '',
+        signature: sig.signature, signer: `${sig.signerName} · ${t('consents.relations.' + sig.signerRelation)}`,
+        record: [[t('consents.rec.date'), when], [t('consents.rec.method'), t('consents.rec.' + sig.method)], ...(sig.email ? [[t('consents.rec.email'), sig.email]] : []),
+          ...(sig.ip ? [['IP', sig.ip]] : []), [t('consents.rec.version'), `${sig.documentId} v${sig.version} · ${sig.lang.toUpperCase()}`], [t('consents.rec.hash'), sig.textHash]],
+        footer: `${text.title} · ${rider?.name || ''}`,
+      })
+      const slug = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+      await deliverPdf(blob, `firma-${sig.documentId}-${slug(rider?.name)}-${sig.signedAt.slice(0, 10)}.pdf`)
+    } finally { setMaking(false) }
+  }
   return (
     <div className="page consent-view">
       <Link to={`${base}/${zone}/firmas`} className="tlink noprint"><Icon name="arrowLeft" size={16} /> {t('consents.title')}</Link>
@@ -263,7 +286,7 @@ export function ConsentView({ admin = false }) {
         </dl>
       </div>
       <div className="row gap-sm wrap mt12 noprint">
-        <button type="button" className="btn btn--primary" onClick={() => window.print()}><Icon name="printer" size={18} /> {t('consents.print')}</button>
+        <button type="button" className="btn btn--primary" disabled={making} onClick={download}><Icon name="download" size={18} /> {t(making ? 'consents.pdfMaking' : 'consents.print')}</button>
         {admin && sig.idPath && <button type="button" className="btn btn--outline" onClick={showId}><Icon name="user" size={18} /> {t('consents.seeId')}</button>}
       </div>
       {idUrl && <img className="cid noprint" src={idUrl} alt={t('consents.idPhoto')} />}
