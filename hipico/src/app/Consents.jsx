@@ -169,6 +169,7 @@ export function ConsentSign({ admin = false }) {
     setError('')
     if (!read) return setError(t('consents.errors.read'))
     if (!familyDoc && String(answers.riderFullName || '').trim().split(/\s+/).length < 2) return setError(t('consents.errors.riderName'))
+    if (docId === 'imagen' && typeof answers.allow !== 'boolean') return setError(t('consents.errors.consentChoice'))
     setBusy(true)
     const res = await signConsent({ riderId, docId, version: doc.version, lang: lang === 'en' ? 'en' : 'es', signerName: name, relation, signature,
       idFile: useKnown ? null : idFile, idPath: useKnown ? knownId : null, answers })
