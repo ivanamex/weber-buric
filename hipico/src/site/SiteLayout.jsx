@@ -11,6 +11,7 @@ import { BrandLogo, Logo } from '../components/Logo.jsx'
 import { CourseHorse } from './Course.jsx'
 import { SiteIcon } from '../components/site/Icons.jsx'
 import { waLink } from '../components/ui.jsx'
+import { lockScroll } from '../lib/scrollLock.js'
 import { isStandalone } from '../lib/install.js'
 import { SECTIONS, pages, topicPath, pagePath, routeFor, homePath, sectionId } from './routes.js'
 import { CONTACT, PHOTOS, SHOP_NEW_UNTIL, SLOGAN, mapDirections } from './content.js'
@@ -154,7 +155,7 @@ function LangMenu({ active, onDone, long, up }) {
     if (!open) return undefined
     const away = (e) => { if (!box.current?.contains(e.target)) setOpen(false) }
     const key = (e) => {
-      if (e.key === 'Escape') { setOpen(false); box.current?.querySelector('.langm__btn')?.focus() }
+      if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); box.current?.querySelector('.langm__btn')?.focus() }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault()
         const items = [...box.current.querySelectorAll('[role="menuitemradio"]')]
@@ -239,11 +240,29 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
       className={active === key ? 'is-active' : ''} aria-current={active === key ? entry ? 'page' : 'location' : undefined}>{label}</Link>
   }
   const openBag = () => (onShop ? openCart() : navigate(`${shopPath(lang)}?carrito=1`))
+  const toggle = useRef(null)
+  const panel = useRef(null)
   useEffect(() => {
-    if (!open) return undefined
-    const key = (e) => { if (e.key === 'Escape') setOpen(false) }
+    if (!open) return
+    const unlock = lockScroll()
+    const trigger = toggle.current
+    panel.current.querySelector('a')?.focus({ preventScroll: true })
+    const key = e => {
+      if (e.key === 'Escape') setOpen(false)
+      if (e.key !== 'Tab') return
+      const controls = panel.current.querySelectorAll('a[href], button:not(:disabled)')
+      const first = controls[0], last = controls[controls.length - 1]
+      if (document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault()
+        ;(e.shiftKey ? last : first).focus()
+      }
+    }
     window.addEventListener('keydown', key)
-    return () => window.removeEventListener('keydown', key)
+    return () => {
+      window.removeEventListener('keydown', key)
+      unlock()
+      trigger?.focus({ preventScroll: true })
+    }
   }, [open])
   return (
     <>
@@ -261,7 +280,7 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
             <Link reloadDocument to="/app" className="sbar__login">{t('landing.signIn')}</Link>
             <Bag onOpen={openBag} />
             <AppButton className="sbtn--sm" tone="sage" />
-            <button type="button" className="sbar__menu" aria-expanded={open} aria-controls="ssheet" onClick={() => setOpen(true)} aria-label={t('site.menuOpen')}>
+            <button type="button" className="sbar__menu" ref={toggle} aria-expanded={open} aria-controls="ssheet" onClick={() => setOpen(true)} aria-label={t('site.menuOpen')}>
               <SiteIcon name="menu" size={24} />
             </button>
           </div>
@@ -270,8 +289,8 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
       </header>
       {open && (
         <div className="ssheet" id="ssheet" role="dialog" aria-modal="true" aria-label={t('site.navLabel')}>
-          <button type="button" className="ssheet__scrim" aria-label={t('site.menuClose')} onClick={() => setOpen(false)} />
-          <div className="ssheet__panel">
+          <button type="button" className="ssheet__scrim" tabIndex={-1} aria-label={t('site.menuClose')} onClick={() => setOpen(false)} />
+          <div className="ssheet__panel" ref={panel}>
             <span className="ssheet__grab" aria-hidden="true" />
             <nav className="ssheet__nav">
               <strong>{t('site.pages.club')}</strong>
