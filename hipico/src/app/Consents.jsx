@@ -170,6 +170,15 @@ export function ConsentSign({ admin = false }) {
     if (!read) return setError(t('consents.errors.read'))
     if (!familyDoc && String(answers.riderFullName || '').trim().split(/\s+/).length < 2) return setError(t('consents.errors.riderName'))
     if (docId === 'imagen' && typeof answers.allow !== 'boolean') return setError(t('consents.errors.consentChoice'))
+    // Catch incomplete forms before sending a copy of the signer's ID.
+    const signer = name.trim().replace(/\s+/g, ' ')
+    if (signer.length < 5 || !signer.includes(' ')) return setError(t('consents.errors.consentName'))
+    if (!relation) return setError(t('consents.errors.consentRelation'))
+    if (minor && relation === 'self') return setError(t('consents.errors.consentMinor'))
+    if (!signature || signature.length < 400 || signature.length > 400000) return setError(t('consents.errors.consentSignature'))
+    if (docId === 'ficha' && (!answers.contact1?.name?.trim() || String(answers.contact1?.phone || '').replace(/\D/g, '').length < 8)) {
+      return setError(t('consents.errors.consentContact'))
+    }
     setBusy(true)
     const res = await signConsent({ riderId, docId, version: doc.version, lang: lang === 'en' ? 'en' : 'es', signerName: name, relation, signature,
       idFile: useKnown ? null : idFile, idPath: useKnown ? knownId : null, answers })
