@@ -28,6 +28,11 @@ const initialPath = typeof window === 'undefined' ? '' : window.location.pathnam
 let redirected = false
 const storedLang = () => { try { return localStorage.getItem(LANG_KEY) } catch { return null } }
 
+function fragmentId(hash) {
+  const id = hash.slice(1)
+  try { return decodeURIComponent(id) } catch { return id }
+}
+
 /** Signed in on this device, or the app is installed: "App del club" opens the app, otherwise the download page. */
 function hasApp() {
   if (isStandalone()) return true
@@ -231,7 +236,7 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
     const to = topicPath(key, lang)
     const again = () => { // same address again: the router doesn't move, so land here
       const [path, id] = to.split('#')
-      if (id && path === pathname && decodeURIComponent(window.location.hash.slice(1)) === id) {
+      if (id && path === pathname && fragmentId(window.location.hash) === id) {
         const el = document.getElementById(id)
         if (el) landOnTitle(el)
       }
@@ -429,8 +434,7 @@ export default function SiteLayout({ lang }) {
   // Land on the section in the address (old page links and the language switch use it).
   useEffect(() => {
     if (current !== lang) return undefined
-    let id = hash.slice(1)
-    try { id = decodeURIComponent(id) } catch { /* A pasted link may contain a literal %. */ }
+    const id = fragmentId(hash)
     let stop = () => {}
     const go = () => {
       const el = id && id !== 'top' ? document.getElementById(id) : null
