@@ -4,14 +4,13 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-102**: demo uses the real horses (no invented data); filter "General" → "Del club"
-2. **STEP-103**: Documentos tab: edit/add the documents families sign (new version = sign again), upload contracts and files
-3. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
-4. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
-5. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-6. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-7. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
-8. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-103**: Documentos tab: edit/add the documents families sign (new version = sign again), upload contracts and files
+2. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
+3. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
+4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+6. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
+7. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -38,6 +37,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-102 Demo shows the 64 real horses (real caballerango, tags, photos; nothing invented); sample families own Rio, Ibalak, Fabian in the demo only; filter "General" → "Del club".
 STEP-98B Signed documents download as a real PDF built on the phone (jsPDF): full text, answers, signature, record, page numbers; share sheet on phones, download on computers.
 STEP-99 English says "lesson" (trial/single/extra lesson, N-lesson package and plan) and "Book"; packages button "Buy a package". Competition "classes" in the blog stay.
 STEP-101 Changing language opens the page in the new language at the top.

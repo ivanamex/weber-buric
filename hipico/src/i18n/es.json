@@ -1152,14 +1152,14 @@
   },
   "horses": {
     "status": {
-      "school": "General",
+      "school": "Del club",
       "boarded": "Pensión",
       "for_sale": "En venta",
       "retired": "Retirado",
       "sold": "Vendido"
     },
     "group": {
-      "school": "General",
+      "school": "Del club",
       "boarded": "Caballos en pensión",
       "for_sale": "En venta",
       "retired": "Retirados",

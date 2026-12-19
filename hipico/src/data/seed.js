@@ -1,4 +1,5 @@
 // Realistic demo data, generated relative to "today" so the demo always looks alive.
+import { REAL_HORSE_ROSTER } from './realHorses.js'
 import { planPrice, BOARDING_MONTHLY, CAMP } from './prices.js'
 import {
   todayKey, addDays, weekdayOf, monthKeyOf, monthEnd, nextMonthKey, hoursUntil, toInstant,
@@ -40,34 +41,22 @@ const REAL_HORSES = {
   Luminous: ['Pinto alazán', []],
 }
 
-const horses = [
-  { id: 'h1', name: 'Vainilla', type: 'school', birthYear: 2014, sex: 'mare', breed: 'Cuarto de milla', coat: 'Alazán', heightCm: 150, level: 'beginner', photos: ['/img/club/horse-fence.webp'] },
-  { id: 'h2', name: 'Mad Hatter', type: 'school', birthYear: 2012, sex: 'gelding', breed: 'Criollo mexicano', coat: 'Tordo', heightCm: 148, level: 'beginner', photos: ['/img/club/jump-grey.webp'] },
-  { id: 'h3', name: 'Chocolate', type: 'school', birthYear: 2015, sex: 'gelding', breed: 'Pura sangre', coat: 'Negro', heightCm: 163, level: 'advanced', photos: ['/img/club/jump-bay.webp'] },
-  { id: 'h4', name: 'Lucy', type: 'school', birthYear: 2013, sex: 'mare', breed: 'Árabe', coat: 'Bayo', heightCm: 152, level: 'intermediate', photos: ['/img/club/rider-buckskin.webp'] },
-  { id: 'h5', name: 'Cacao', type: 'school', status: 'for_sale', salePrice: 165000, age: 9, birthYear: 2017, sex: 'gelding', breed: 'Cuarto de milla', coat: 'Castaño', heightCm: 155, level: 'intermediate', description: 'Noble y tranquilo, ideal para salto bajo y paseos.', photos: ['/img/club/rider-buckskin.webp'] },
-  { id: 'h6', name: 'Suri', type: 'boarded', ownerFamilyId: 'f1', birthYear: 2011, sex: 'mare', breed: 'Warmblood', coat: 'Castaño oscuro', heightCm: 168, level: 'competition', photos: ['/img/club/horse-blaze-800.webp', '/img/club/girl-horse-closeup-800.webp'], familyPhotos: ['/img/club/girl-horse-nose-800.webp'] },
-  { id: 'h7', name: 'Rosa Negra', type: 'boarded', ownerFamilyId: 'f2', birthYear: 2016, sex: 'mare', breed: 'Andaluz', coat: 'Tordo', heightCm: 158, photos: ['/img/gallery/horse-rope-jungle.webp'] },
-  { id: 'h8', name: 'Ziva', type: 'boarded', ownerFamilyId: 'f3', birthYear: 2018, sex: 'mare', breed: 'Appaloosa', coat: 'Atigrado', heightCm: 150, photos: ['/img/club/paddock-herd.webp'] },
-  ...['Holy Moly', 'Fabian', 'Ginto', 'Mani', 'Luminous', 'Raitos', 'Chula', 'Elias'].map((name, index) => ({
-    id: 'h' + (index + 9), name, type: 'school',
-  })),
-].map((horse) => {
-  // The club's real horses: only their own photos and coats (data/horses.md); no photo → the coat drawing on the website.
-  const real = REAL_HORSES[horse.name]
-  return real ? { ...horse, coat: real[0], photos: real[1].map((f) => '/img/horses/club/' + f + '.webp') } : { ...horse, coat: undefined, photos: [] }
-}).map((horse, i) => ({
-  ...horse, noRent: horse.name === 'Rosa Negra', public: true, groomId: grooms[[7, 7, 5, 5, 6, 0, 2, 1, 2, 0, 1, 5, 7, 7, 7, 5][i]].id,
-  tags: ['Ginto', 'Fabian'].includes(horse.name) || horse.type === 'boarded' ? ['privado']
-    : horse.status === 'for_sale' ? ['venta'] : ['escuela'],
-}))
-
-for (const [name, slug, count, groomId] of [
-  ['Capish', 'capish', 3, 'g1'], ['Tucán', 'tucan', 2, 'g6'], ['H', 'hache', 1, 'g2'], ['Nylah', 'nylah', 2, 'g2'],
-]) {
-  horses.push({ id: slug, name, type: 'school', public: true, tags: [], groomId, noRent: ['H', 'Nylah'].includes(name),
-    photos: Array.from({ length: count }, (_, i) => '/img/horses/club/' + slug + '-' + (i + 1) + '.webp') })
-}
+// STEP-102: the demo shows the stables' real horses (src/data/realHorses.js), nothing invented: no breed, age, height,
+// level or price until Mara gives them. The sample families' boarded horses are three real private horses (Rio, Ibalak,
+// Fabian), owned by those sample families in the demo only.
+const DEMO_OWNED = { Rio: ['h6', 'f1'], Ibalak: ['h7', 'f2'], Fabian: ['h8', 'f3'] }
+const groomIdOf = (name) => grooms.find((g) => g.name === name)?.id || null
+const slugOf = (name) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const horses = REAL_HORSE_ROSTER.map((r) => {
+  const owned = DEMO_OWNED[r.name]
+  return {
+    id: owned ? owned[0] : 'hr-' + slugOf(r.name), name: r.name, type: owned ? 'boarded' : 'school',
+    ...(owned ? { ownerFamilyId: owned[1] } : {}),
+    coat: REAL_HORSES[r.name]?.[0], groomId: groomIdOf(r.groom), groomNote: r.note || null,
+    tags: [...r.tags], photos: [...r.photos], photosPublic: [...r.public], public: true,
+    noRent: ['H', 'Rosa Negra', 'Nylah'].includes(r.name),
+  }
+})
 
 /** Daily ration and health history for the sample horses (realistic, all made up). */
 function horseSample(today) {
@@ -76,11 +65,6 @@ function horseSample(today) {
     { type: 'Alfalfa', kg: alfalfa }, ...(avena ? [{ type: 'Avena', kg: avena }] : []), ...(conc ? [{ type: 'Concentrado', kg: conc }] : []),
   ]
   const horseCare = [
-    { horseId: 'h1', feed: feed(2.5, 0.5, 0.5), rationsPerDay: 3, supplements: 'Sal mineral', notes: 'Come despacio; dejarle agua limpia siempre.' },
-    { horseId: 'h2', feed: feed(2.5, 0, 0.5), rationsPerDay: 3, supplements: 'Aceite de maíz 50 ml', notes: 'Sin azúcar: nada de melaza ni premios dulces.' },
-    { horseId: 'h3', feed: feed(3, 1, 1), rationsPerDay: 3, supplements: 'Electrolitos en días de calor', notes: '' },
-    { horseId: 'h4', feed: feed(2.5, 0.5, 0.5), rationsPerDay: 3, supplements: '', notes: 'Remojar el heno 20 minutos.' },
-    { horseId: 'h5', feed: feed(2.5, 0.5, 0.5), rationsPerDay: 3, supplements: '', notes: '' },
     { horseId: 'h6', feed: feed(3, 1, 1.5), rationsPerDay: 3, supplements: 'Biotina para cascos', notes: 'Heno remojado; revisar vendas después de entrenar.' },
     { horseId: 'h7', feed: feed(2.5, 0.5, 0.5), rationsPerDay: 2, supplements: 'Sal mineral', notes: '' },
     { horseId: 'h8', feed: feed(2, 0, 0.5), rationsPerDay: 3, supplements: '', notes: 'Poca avena: se pone nerviosa.' },
@@ -88,11 +72,6 @@ function horseSample(today) {
   let n = 0
   const e = (horseId, kind, done, next, note = '') => ({ id: `hh${++n}`, horseId, kind, doneOn: d(done), nextDue: next == null ? null : d(next), note })
   const horseHealth = [
-    e('h1', 'vaccine', -170, 10, 'Influenza y tétanos'), e('h1', 'farrier', -38, 4, 'Herrado completo'), e('h1', 'deworming', -60, 30, 'Ivermectina'),
-    e('h2', 'vaccine', -120, 60, 'Influenza y tétanos'), e('h2', 'farrier', -30, 12, 'Solo recorte'), e('h2', 'vet', -20, null, 'Revisión de dientes'),
-    e('h3', 'farrier', -45, -3, 'Herrado completo'), e('h3', 'deworming', -85, 5, 'Ivermectina'),
-    e('h4', 'vaccine', -30, 150, 'Encefalitis'), e('h4', 'farrier', -20, 22, 'Herrado de manos'),
-    e('h5', 'vet', -10, null, 'Revisión para venta: sano'), e('h5', 'farrier', -25, 17, 'Herrado completo'),
     e('h6', 'vaccine', -175, 8, 'Influenza, tétanos y rinoneumonitis'), e('h6', 'farrier', -35, 7, 'Herrado de competencia'), e('h6', 'deworming', -40, 50, 'Pamoato de pirantel'), e('h6', 'vet', -15, null, 'Revisión de tendones: bien'),
     e('h7', 'vaccine', -60, 120, 'Influenza y tétanos'), e('h7', 'farrier', -28, 14, 'Solo recorte'),
     e('h8', 'deworming', -80, 10, 'Ivermectina'), e('h8', 'farrier', -30, 12, 'Herrado completo'),
@@ -361,7 +340,7 @@ export function createSeed() {
   payments.push(...shop.payments)
 
   return {
-    version: 14,
+    version: 15,
     seededAt: new Date().toISOString(),
     session: null,
     instructors,

@@ -121,6 +121,8 @@ export function activate(setState, inMemory = false) {
     const out = (p) => (p.service === 'boarding' && !BOARDING_MONTHLY) || p.service === 'rental' || (p.service === 'events' && p.meta?.kind === 'birthday')
     state = persist({ ...state, version: 14, payments: state.payments.filter((p) => !out(p)), rentals: [] })
   }
+  // STEP-102: the demo's horses are now the stables' real ones (nothing invented): start again from the sample data.
+  if (state.version < 15 && !memoryOnly) state = persist({ ...createSeed(), version: 15 })
   // Demo states saved before FreeRide's catalog: add the sample piece of it once.
   if (!state.freCatalog && !memoryOnly) {
     state = persist({ ...state, freCatalog: freCatalogSeed(), settings: { freMxnFactor: FRE_DEFAULTS.factor, freDiscount: FRE_DEFAULTS.discount, freHiddenTypes: [], freLastSync: now(), freLastCount: 19, ...state.settings } })

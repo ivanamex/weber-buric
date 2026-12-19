@@ -1152,14 +1152,14 @@
   },
   "horses": {
     "status": {
-      "school": "General",
+      "school": "Club's",
       "boarded": "Boarding",
       "for_sale": "For sale",
       "retired": "Retired",
       "sold": "Sold"
     },
     "group": {
-      "school": "General",
+      "school": "Club's",
       "boarded": "Boarded horses",
       "for_sale": "For sale",
       "retired": "Retired",
