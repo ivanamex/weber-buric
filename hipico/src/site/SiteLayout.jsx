@@ -435,7 +435,7 @@ export default function SiteLayout({ lang }) {
     const go = () => {
       const el = id && id !== 'top' ? document.getElementById(id) : null
       if (el) stop = landOnTitle(el)
-      else if (!state?.keep) window.scrollTo(0, 0)
+      else if (!state?.keep) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     }
     const raf = requestAnimationFrame(go)
     return () => { cancelAnimationFrame(raf); stop() }
