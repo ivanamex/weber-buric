@@ -82,7 +82,7 @@ function Figure({ id }) {
   )
 }
 const words = (text) => text.split(/\s+/).filter(Boolean).length
-const slugify = (text) => text.replace(/<[^>]+>/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const slugify = (text) => text.replace(/<[^>]+>/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
 
 function PostCard({ post, lang, heading: H = 'h3', wide }) {
   const { t } = useI18n()
@@ -216,7 +216,9 @@ export function LearnPost() {
       .replace(/<p>\[\[chart:(\w+)\]\]<\/p>/g, '§chart:$1§')
       .replace(/<table>[\s\S]*?<\/table>/g, (table) => `<div class="lpost__table" tabindex="0" role="region" aria-label="${t('learn.table')}">${table}</div>`)
       .replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, depth, text) => {
-        const id = slugify(text)
+        const stem = slugify(text) || 'section'
+        let id = stem
+        for (let i = 2; toc.some(h => h.id === id); i++) id = stem + '-' + i
         toc.push({ id, depth: Number(depth), text: text.replace(/<[^>]+>/g, '') })
         return `<h${depth} id="${id}">${text}</h${depth}>`
       })
