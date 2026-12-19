@@ -429,10 +429,11 @@ export default function SiteLayout({ lang }) {
   // Land on the section in the address (old page links and the language switch use it).
   useEffect(() => {
     if (current !== lang) return undefined
-    const id = hash.replace(/^#/, '')
+    let id = hash.slice(1)
+    try { id = decodeURIComponent(id) } catch { /* A pasted link may contain a literal %. */ }
     let stop = () => {}
     const go = () => {
-      const el = id && id !== 'top' ? document.getElementById(decodeURIComponent(id)) : null
+      const el = id && id !== 'top' ? document.getElementById(id) : null
       if (el) stop = landOnTitle(el)
       else if (!state?.keep) window.scrollTo(0, 0)
     }

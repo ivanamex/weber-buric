@@ -20,3 +20,4 @@ Pantalla · ancho en px · pasos · resultado observado · resultado esperado ·
 - TXT01 · Código de envío de altas · todos · revisar los archivos de la API · comentario con un identificador interno que no aparece en los correos · retirar la referencia · minor · corregido.
 - APP04 · Iconos compartidos · todos · compilar el proyecto · advertencia por dos definiciones idénticas de la flecha hacia abajo · una sola definición · minor · corregido sin cambiar el dibujo.
 - TXT02 · Inicio, perfiles y blog · todos · leer las versiones ES, EN, FR y RU · fórmulas promocionales repetidas en cumpleaños, presentación y clases, y un inciso largo en pensión · lenguaje directo con el mismo sentido · minor · corregido, se conservan las etiquetas de ilustración.
+- WEB06 · Enlaces de sección · 390 · abrir /en#100% · la decodificación del ancla lanza una excepción · ignorar fragmentos no válidos y permitir la navegación · minor · corregido.
