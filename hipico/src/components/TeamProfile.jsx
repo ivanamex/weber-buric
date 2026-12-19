@@ -20,17 +20,17 @@ export function Portrait({ path }) {
 }
 
 function ProfileSheet({ person, horse, close }) {
-  const { t, lang, fmtMoney } = useI18n()
+  const { t, lang, fmtMoney, pick } = useI18n()
   const s = useStore()
   useEffect(() => lockScroll(), [])
   const base = useBase()
   const rentable = canRent(horse, s.settings)
   const item = person || horse
   const age = horse && horseAge(horse)
-  const title = person ? (lang === 'en' ? person.titleEn : person.titleEs)
+  const title = person ? pick(person, 'title')
     : [horse.coat, age != null && t('horses.years', { n: age }), horse.level && t('levels.' + horse.level)].filter(Boolean).join(' · ')
-  const line = lang === 'en' ? item.taglineEn : item.taglineEs
-  const bio = lang === 'en' ? item.bioEn : item.bioEs
+  const line = pick(item, 'tagline')
+  const bio = pick(item, 'bio')
   const favorite = horse && byId(s.instructors, horse.favoriteInstructor)
   const photos = person ? [person.photo, person.photoRiding].filter(Boolean).map(teamPhotoUrl)
     : visiblePhotos(horse).slice(0, 2).map(horsePhotoUrl)
@@ -76,7 +76,7 @@ export function AssignedHorse({ horse, own, compact }) {
 }
 
 export function Directory() {
-  const { t, lang } = useI18n()
+  const { t, lang, pick } = useI18n()
   const { instructors, horses } = useStore()
   const [selected, select] = useState(null)
   const staff = instructors.filter((i) => i.active !== false).sort((a, b) => a.sort - b.sort)
@@ -93,7 +93,7 @@ export function Directory() {
         <h2>{t(grooms ? 'stable.grooms' : 'team.heading')}</h2>
         <div className="staff-grid">
           {group.map((person) => {
-            const line = lang === 'en' ? person.taglineEn : person.taglineEs
+            const line = pick(person, 'tagline')
             return <ProfileButton key={person.id} person={person} card>
               <Portrait path={person.photo} /><strong>{person.name}</strong>
               {line && <em className="small">{line}</em>}

@@ -2,11 +2,11 @@
 // this file is plain JS so the prerender script can read it too. Health posts stay off the site (`live: false`)
 // until Mara or the club's vet has read them; then set `reviewedBy` and `live: true`.
 export const CATEGORIES = {
-  health: { es: 'Salud', en: 'Health' },
-  care: { es: 'Cuidado', en: 'Care' },
-  breeds: { es: 'Razas', en: 'Breeds' },
-  riding: { es: 'Equitación', en: 'Riding' },
-  tack: { es: 'Equipo', en: 'Tack' },
+  health: { es: 'Salud', en: 'Health', fr: 'Santé', ru: 'Здоровье' },
+  care: { es: 'Cuidado', en: 'Care', fr: 'Soins', ru: 'Уход' },
+  breeds: { es: 'Razas', en: 'Breeds', fr: 'Races', ru: 'Породы' },
+  riding: { es: 'Equitación', en: 'Riding', fr: 'Équitation', ru: 'Верховая езда' },
+  tack: { es: 'Equipo', en: 'Tack', fr: 'Matériel', ru: 'Снаряжение' },
 }
 
 const S = {
@@ -48,6 +48,12 @@ export const POSTS = [
     en: { slug: 'horse-breeds', file: 'razas-de-caballos.en.md', label: 'Horse breeds', title: 'Horse breeds and their sizes',
       lead: 'Quarter Horse, Azteca, Arabian, Thoroughbred and ponies: how a horse is measured and what sets each breed apart.',
       description: 'Meet the horse breeds you see most in Mexico, learn how height is measured in centimetres and hands, and find out which breed suits someone learning to ride.' },
+    fr: { slug: 'races-de-chevaux', file: 'razas-de-caballos.fr.md', label: 'Races de chevaux', title: 'Races de chevaux et leurs tailles',
+      lead: "Quarter Horse, Azteca, Arabe, Pur-sang et poneys : comment on mesure un cheval et ce qui distingue chaque race.",
+      description: "Découvrez les races de chevaux les plus courantes au Mexique, comment se mesure la taille au garrot en centimètres et quelle race convient pour apprendre." },
+    ru: { slug: 'porody-loshadey', file: 'razas-de-caballos.ru.md', label: 'Породы лошадей', title: 'Породы лошадей и их рост',
+      lead: 'Квотерхорс, ацтека, арабская, чистокровная верховая и пони: как измеряют лошадь и чем отличается каждая порода.',
+      description: 'Самые распространённые в Мексике породы лошадей: как измеряют рост в холке в сантиметрах и какая порода лучше подходит тем, кто учится ездить верхом.' },
   },
   {
     id: 'feeding', offer: 'boarding', category: 'care', live: true, date: '2026-12-18',
@@ -61,6 +67,12 @@ export const POSTS = [
     en: { slug: 'feeding-horses', file: 'alimentacion-del-caballo.en.md', label: 'Feeding', title: 'Feeding horses: why 7 meals a day',
       lead: 'A small stomach that makes acid non-stop: why we split our horses\' food into 7 meals a day.',
       description: 'Why our horses eat 7 times a day: how a horse\'s stomach works, how much forage and water it needs, and the signs that tell you something is wrong.' },
+    fr: { slug: 'alimentation-du-cheval', file: 'alimentacion-del-caballo.fr.md', label: 'Alimentation', title: 'Alimentation : pourquoi 7 repas',
+      lead: "Un petit estomac qui produit de l'acide sans arrêt : pourquoi nous répartissons la nourriture de nos chevaux en 7 repas par jour.",
+      description: "Pourquoi nos chevaux mangent 7 fois par jour : comment fonctionne leur estomac, combien de fourrage et d'eau il leur faut et quels signes doivent alerter." },
+    ru: { slug: 'kormlenie-loshadi', file: 'alimentacion-del-caballo.ru.md', label: 'Кормление', title: 'Кормление: почему 7 раз в день',
+      lead: 'Маленький желудок, который всё время вырабатывает кислоту: почему мы делим корм наших лошадей на 7 приёмов в день.',
+      description: 'Почему наши лошади едят 7 раз в день: как устроен их желудок, сколько им нужно грубого корма и воды и какие признаки говорят о том, что что-то не так.' },
   },
   {
     id: 'riding', offer: 'trial', category: 'riding', live: true, date: '2026-12-18',
@@ -74,6 +86,12 @@ export const POSTS = [
     en: { slug: 'riding-styles', file: 'estilos-de-monta.en.md', label: 'Riding styles', title: 'English riding, dressage and western',
       lead: 'Show jumping, dressage, eventing, western, charrería and doma vaquera: where each style comes from and how they differ.',
       description: 'How English riding differs from western, charrería and doma vaquera, what show jumping, dressage and eventing involve, and which style we teach at the club.' },
+    fr: { slug: 'styles-d-equitation', file: 'estilos-de-monta.fr.md', label: "Styles d'équitation", title: 'Équitation anglaise, dressage, western',
+      lead: "Saut d'obstacles, dressage, concours complet, western, charrería et doma vaquera : d'où vient chaque style et en quoi ils diffèrent.",
+      description: "Ce qui distingue l'équitation anglaise du western, de la charrería et de la doma vaquera, ce que sont le saut et le dressage, et quel style le club enseigne." },
+    ru: { slug: 'stili-verkhovoy-ezdy', file: 'estilos-de-monta.ru.md', label: 'Стили верховой езды', title: 'Английская езда, выездка и вестерн',
+      lead: 'Конкур, выездка, троеборье, вестерн, чаррерия и дома вакера: откуда пришёл каждый стиль и чем они отличаются.',
+      description: 'Чем английская езда отличается от вестерна, чаррерии и дома вакера, что такое конкур, выездка и троеборье и какой стиль преподают в нашем конном клубе.' },
   },
   {
     id: 'tack', offer: 'trial', category: 'tack', live: true, date: '2026-12-18',
@@ -87,6 +105,12 @@ export const POSTS = [
     en: { slug: 'horse-tack', file: 'equipo-del-caballo.en.md', label: 'Horse tack', title: 'Horse tack: a beginner\'s guide',
       lead: 'Halter, bridle, snaffle, saddle, girth and boots: what each piece of tack is for, from head to hoof.',
       description: 'A head-to-hoof guide to horse tack: the bridle, snaffle and curb bits, types of English saddle, the girth, leg protection and what the rider needs to wear.' },
+    fr: { slug: 'materiel-du-cheval', file: 'equipo-del-caballo.fr.md', label: 'Matériel du cheval', title: 'Matériel du cheval : guide de base',
+      lead: "Licol, filet, mors, selle, sangle et protections : à quoi sert chaque pièce du matériel, de la tête aux sabots.",
+      description: "Guide du matériel du cheval de la tête aux sabots : filet, mors de filet ou de bride, types de selle anglaise, sangle, protections et équipement du cavalier." },
+    ru: { slug: 'snaryazhenie-loshadi', file: 'equipo-del-caballo.ru.md', label: 'Снаряжение лошади', title: 'Снаряжение лошади: основы',
+      lead: 'Недоуздок, уздечка, трензель, седло, подпруга и ногавки: для чего нужна каждая часть снаряжения, от головы до копыт.',
+      description: 'Снаряжение лошади от головы до копыт: уздечка, трензель или мундштук, виды английских сёдел, подпруга, защита ног и экипировка всадника — понятное пособие.' },
   },
   {
     id: 'colic', offer: 'boarding', category: 'health', live: false, date: '2026-12-18',
@@ -100,6 +124,12 @@ export const POSTS = [
     en: { slug: 'colic-in-horses', file: 'colicos-en-caballos.en.md', label: 'Colic', title: 'Colic in horses: what to do',
       lead: 'How to recognise colic, what to do while you wait for the vet, and how to lower the risk.',
       description: 'How to recognise colic in your horse, what to do and avoid while the vet is on the way, normal vital signs, and how good management lowers the risk of colic.' },
+    fr: { slug: 'coliques-chez-le-cheval', file: 'colicos-en-caballos.fr.md', label: 'Coliques', title: 'Coliques chez le cheval : que faire',
+      lead: "Comment reconnaître une colique, que faire en attendant le vétérinaire et comment réduire le risque.",
+      description: "Comment reconnaître une colique chez votre cheval, que faire et ne pas faire en attendant le vétérinaire, ses signes vitaux normaux et comment la prévenir." },
+    ru: { slug: 'kolika-u-loshadey', file: 'colicos-en-caballos.ru.md', label: 'Колики', title: 'Колики у лошадей: что делать',
+      lead: 'Как распознать колики, что делать до приезда ветеринара и как снизить риск.',
+      description: 'Как распознать колики у лошади, что делать и чего не делать до приезда ветеринара, нормальные жизненные показатели и как предотвратить колики уходом.' },
   },
   {
     id: 'heat', offer: 'boarding', category: 'health', live: false, date: '2026-12-18',
@@ -112,9 +142,15 @@ export const POSTS = [
     en: { slug: 'horses-in-the-heat', file: 'caballos-y-calor.en.md', label: 'Horses and heat', title: 'Horses and the Caribbean heat',
       lead: 'Heat and humidity: how a horse cools down, what anhidrosis is and how to cool an overheated horse.',
       description: 'Caring for a horse in the humid heat of the Riviera Maya: the signs of heat stress, what anhidrosis is, and how to cool down an overheated horse quickly.' },
+    fr: { slug: 'chevaux-et-chaleur', file: 'caballos-y-calor.fr.md', label: 'Chevaux et chaleur', title: 'Le cheval et la chaleur des Caraïbes',
+      lead: "Chaleur et humidité : comment un cheval se rafraîchit, ce qu'est l'anhidrose et comment refroidir un cheval qui a trop chaud.",
+      description: "Prendre soin d'un cheval dans la chaleur humide de la Riviera Maya : signes de coup de chaleur, ce qu'est l'anhidrose et comment rafraîchir vite un cheval." },
+    ru: { slug: 'loshadi-i-zhara', file: 'caballos-y-calor.ru.md', label: 'Лошади и жара', title: 'Лошадь и карибская жара',
+      lead: 'Жара и влажность: как лошадь охлаждается, что такое ангидроз и как охладить перегревшуюся лошадь.',
+      description: 'Уход за лошадью во влажной жаре Ривьеры-Майя: признаки теплового стресса, что такое ангидроз и как быстро и безопасно охладить перегревшуюся лошадь.' },
   },
 ]
 
 export const LIVE_POSTS = POSTS.filter((p) => p.live)
-export const learnIndexPath = (lang) => (lang === 'es' ? '/blog' : '/en/blog')
+export const learnIndexPath = (lang) => (lang === 'es' ? '/blog' : `/${lang}/blog`)
 export const postPath = (post, lang) => `${learnIndexPath(lang)}/${post[lang].slug}`

@@ -141,7 +141,7 @@ function useLangGo(active, onDone) {
   }
 }
 
-const LANGS = ['es', 'en']
+const LANGS = ['es', 'en', 'fr', 'ru']
 /** "ES ▾": a small card with Español / English (the current one checked); Esc or a click outside closes it, arrows move. */
 function LangMenu({ active, onDone, long, up }) {
   const { lang, t } = useI18n()
@@ -417,9 +417,10 @@ export default function SiteLayout({ lang }) {
   const root = useRef(null)
   const [motion, setMotion] = useState(false)
   useEffect(() => { setMotion(!reducedMotion()) }, [])
-  const toEnglish = !redirected && lang === 'es' && pathname === '/' && initialPath === '/' && storedLang() === 'en'
+  const stored = storedLang()
+  const toEnglish = !redirected && lang === 'es' && pathname === '/' && initialPath === '/' && ['en', 'fr', 'ru'].includes(stored)
   const navigate = useNavigate()
-  useEffect(() => { if (toEnglish) navigate('/en', { replace: true }); redirected = true }, [])
+  useEffect(() => { if (toEnglish) navigate('/' + stored, { replace: true }); redirected = true }, [])
   useEffect(() => { if (!toEnglish && current !== lang) setLang(lang) }, [lang, current, setLang, toEnglish])
   // Land on the section in the address (old page links and the language switch use it).
   useEffect(() => {

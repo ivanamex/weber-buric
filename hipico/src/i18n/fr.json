@@ -1,0 +1,1239 @@
+{
+  "site": {
+    "pages": {
+      "more": "Plus",
+      "about": "Qui sommes-nous",
+      "club": "Le club",
+      "activities": "Activités",
+      "details": "En savoir plus",
+      "crumbs": "Fil d'Ariane",
+      "eyebrow": "Hípico Riviera Maya",
+      "line": "Trouvez le club à Paamul et préparez votre visite.",
+      "trial": "Réservez votre cours d'essai",
+      "related": "Vous aimerez aussi",
+      "whatsapp": "WhatsApp",
+      "nextTitle": "On se retrouve sur la piste ?",
+      "nextLine": "Votre premier cours dure de 15 à 20 minutes et coûte ${price}.",
+      "nextLineNoPrice": "Votre premier cours dure de 15 à 20 minutes.",
+      "see": "Voir",
+      "relatedLine": {
+        "classes": "Pour enfants et adultes, dès le premier jour.",
+        "horses": "Découvrez le troupeau qui va vous apprendre.",
+        "team": "Les personnes qui font vivre le club.",
+        "visit": "Comment venir à Paamul.",
+        "shop": "Vêtements et accessoires d'équitation.",
+        "learn": "Des guides clairs sur les races, les soins, le matériel et les styles d'équitation.",
+        "boarding": "Votre cheval, soigné chaque jour."
+      }
+    },
+    "notFound": "Page introuvable",
+    "appButton": "App du club",
+    "homeLabel": "Hípico Riviera Maya, accueil",
+    "navLabel": "Sections du club",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer",
+    "skip": "Aller au contenu",
+    "tagSoon": "Bientôt",
+    "askPrices": "Demander les tarifs",
+    "mapTitle": "Carte : Hípico Riviera Maya à Paamul",
+    "directions": "Itinéraire",
+    "ctaTrial": "Réserver un cours d'essai",
+    "nav": {
+      "services": "Ce que nous faisons",
+      "competitions": "Concours",
+      "therapy": "Équithérapie",
+      "boarding": "Pension",
+      "community": "Familles",
+      "app": "L'app",
+      "visit": "Nous rendre visite",
+      "enjoy": "Galerie",
+      "team": "Équipe",
+      "horses": "Chevaux",
+      "classes": "Cours"
+    },
+    "meta": {
+      "title": "Hípico Riviera Maya · Cours d'équitation à Playa del Carmen et Paamul",
+      "desc": "Club équestre à Paamul, Riviera Maya : cours d'équitation à Playa del Carmen dès 2 ans, pension pour chevaux, saut d'obstacles, stages d'été et équithérapie.",
+      "download": "Télécharger l'app · Hípico Riviera Maya",
+      "pay": "Paiement · Hípico Riviera Maya"
+    },
+    "wa": {
+      "general": "Bonjour, je souhaite des informations sur Hípico Riviera Maya.",
+      "trial": "Bonjour, je souhaite réserver un cours d'essai à Hípico Riviera Maya. Quels jours et horaires avez-vous ?",
+      "competitions": "Bonjour, je souhaite des informations sur l'entraînement et les concours de saut d'obstacles.",
+      "boarding": "Bonjour, je souhaite des informations sur la pension pour mon cheval.",
+      "early": "Bonjour, je souhaite des informations sur l'éveil avec les chevaux.",
+      "camps": "Bonjour, je souhaite des informations sur les prochains stages et le Pony Friday.",
+      "parties": "Bonjour, je souhaite des informations sur une fête d'enfants au club.",
+      "coaching": "Bonjour, je souhaite des informations sur le coaching avec les chevaux.",
+      "therapy": "Bonjour, je souhaite m'inscrire sur la liste d'intérêt pour l'équithérapie.",
+      "pony": "Bonjour, je souhaite réserver une place au prochain Pony Friday.",
+      "horses": "Bonjour, je souhaite me renseigner sur les chevaux disponibles.",
+      "horse": "Bonjour, {name}, le cheval à vendre, m'intéresse.",
+      "classes": "Bonjour, je souhaite des informations sur les cours d'équitation.",
+      "rent": "Bonjour, la location d'un cheval m'intéresse."
+    },
+    "alt": {
+      "hero": "Un cheval avec une liste blanche regarde l'objectif",
+      "closeup": "Une fillette près de la tête de son cheval",
+      "riding": "Une fillette monte à cheval sous un flamboyant rouge",
+      "jumpBay": "Un cavalier saute un obstacle sur un cheval bai",
+      "jumpGrey": "Un cheval gris saute un obstacle en concours",
+      "rosette": "Flot de Champion d'État 2024",
+      "paddock": "Des chevaux au paddock du club",
+      "fence": "Un cheval près de la clôture du paddock",
+      "families": "Les familles du club fêtent avec leurs chevaux",
+      "nose": "Une fillette approche son visage du nez de son cheval",
+      "rider": "Un cavalier sur un cheval isabelle",
+      "hooves": "Des sabots sur le sable au coucher du soleil",
+      "grooming": "Des mains brossent un cheval",
+      "paddockFace": "Un cheval regarde depuis le paddock",
+      "jumpSunset": "Un cheval franchit un obstacle au coucher du soleil",
+      "jumpClip": "Un cheval saute un obstacle sur la piste",
+      "kids": "Une fillette monte un poney sur la piste",
+      "kidPony": "Une fillette monte un poney sous un flamboyant",
+      "horseJungle": "Un cheval alezan regarde par-dessus la clôture de corde, dans la jungle",
+      "grazing": "Un cheval qui broute au club",
+      "mareFoal": "Une jument et son poulain mangent du foin",
+      "coverBreeds": "Cinq chevaux de races différentes, du poney Shetland au Pur-sang, le long d'une clôture sous les tropiques",
+      "coverFeeding": "Un cheval alezan mange du foin dans un filet à côté d'un seau d'eau, dans une écurie ouverte",
+      "coverRiding": "Une cavalière saute un obstacle coloré sur un cheval bai dans une carrière de sable au coucher du soleil",
+      "coverTack": "Selle anglaise sur un tapis blanc, filet avec mors de filet, bombe et guêtres dans une sellerie",
+      "coverColic": "Un vétérinaire ausculte le ventre d'un cheval bai pendant qu'une femme le tient à la longe",
+      "tackDiagram": "Cheval bai de profil avec tout le harnachement d'équitation anglaise sur fond clair",
+      "fig_bits": "Un filet brisé à anneaux et un mors de bride avec gourmette sur du lin",
+      "fig_saddles": "Une selle anglaise et une selle western ciselée sur leurs porte-selles",
+      "fig_colicSigns": "Un cheval alezan dans un paddock, son foin intact à côté de lui",
+      "coverHeat": "Une personne rafraîchit au jet l'encolure d'un cheval gris dans une douche ombragée",
+      "fig_hayNet": "Un cheval tire du foin d'un filet accroché à un mur en bois"
+    },
+    "hero": {
+      "label": "Bienvenue",
+      "title": "Un club d'équitation dans la jungle de Paamul",
+      "sub": "Cours d'équitation dès 2 ans, pension et saut d'obstacles, à 15 minutes de Playa del Carmen.",
+      "prices": "Voir les cours et les tarifs",
+      "scenes": {
+        "jumps": {
+          "alt": "Un cavalier saute un obstacle sur un cheval bai"
+        },
+        "horses": {
+          "alt": "Un cheval avec une liste blanche regarde l'objectif"
+        },
+        "kids": {
+          "alt": "Une fillette monte à cheval sous un flamboyant rouge"
+        }
+      }
+    },
+    "services": {
+      "title": "Ce que nous faisons",
+      "classes": {
+        "title": "Cours",
+        "text": "Du débutant au confirmé, par âge et par niveau, dès 2 ans.",
+        "trial": "Cours d'essai",
+        "plan": "{n} cours par mois",
+        "card": "Du débutant au confirmé, dès 2 ans. Forfaits mensuels, tous les jours ou sur mesure."
+      },
+      "competitions": {
+        "title": "Saut d'obstacles",
+        "text": "Entraînement au saut et concours."
+      },
+      "boarding": {
+        "title": "Pension",
+        "text": "Votre cheval, soigné chaque jour."
+      },
+      "early": {
+        "title": "Éveil",
+        "text": "Les tout-petits découvrent les chevaux en jouant."
+      },
+      "camps": {
+        "title": "Stages et Pony Friday",
+        "text": "L'été, les vacances et un vendredi par mois avec les poneys."
+      },
+      "parties": {
+        "title": "Fêtes d'enfants",
+        "text": "Un anniversaire inoubliable avec des poneys."
+      },
+      "coaching": {
+        "title": "Développement personnel avec les chevaux",
+        "text": "Des séances avec les chevaux pour personnes et équipes."
+      },
+      "lead": "Un club dans la jungle de Paamul où l'on apprend à monter dès 2 ans, jusqu'à la compétition. Touchez un service pour voir tout ce qu'il comprend.",
+      "open": "Tout savoir sur {name}",
+      "more": "Voir plus"
+    },
+    "competitions": {
+      "title": "Nous nous entraînons pour concourir",
+      "training": {
+        "title": "Du premier saut au concours",
+        "text": "Technique, rythme et lignes sur la piste de saut. Les barres montent quand le cavalier et le cheval sont prêts."
+      },
+      "events": {
+        "title": "Concours ici et ailleurs",
+        "text": "Nous préparons et accompagnons les cavaliers aux concours locaux et hors de l'État."
+      },
+      "champion": {
+        "title": "Champion d'État 2024",
+        "text": "Une réussite du club au championnat d'État de saut d'obstacles, fruit du travail quotidien des cavaliers, des chevaux et des moniteurs."
+      },
+      "cta": "Je veux concourir",
+      "lead": "Technique, rythme et confiance : du premier saut au championnat d'État.",
+      "more": "Voir l'entraînement",
+      "video": "Vidéo"
+    },
+    "therapy": {
+      "title": "Grandir aux côtés des chevaux",
+      "what": "Un nouveau programme d'activités thérapeutiques avec les chevaux pour les enfants, mené par un équithérapeute certifié avec un professionnel de santé (kinésithérapeute ou psychologue). Le mouvement du cheval et le contact avec l'animal soutiennent le développement de l'enfant.",
+      "who": "Pour les enfants dès 3 ans. Il peut aider l'équilibre et la posture, la coordination, l'attention, la communication, la confiance et la régulation des émotions.",
+      "alongside": "Il accompagne le traitement médical, il ne le remplace jamais.",
+      "steps": {
+        "evaluation": {
+          "title": "Évaluation",
+          "text": "Un entretien avec la famille, avec l'accord du médecin de l'enfant."
+        },
+        "weekly": {
+          "title": "Séances hebdomadaires",
+          "text": "30 à 45 minutes, avec un cheval de thérapie calme, un meneur, des accompagnants latéraux et une bombe."
+        },
+        "review": {
+          "title": "Bilan des progrès",
+          "text": "Toutes les 8 séances, nous faisons le point ensemble."
+        }
+      },
+      "cta": "S'inscrire sur la liste d'intérêt",
+      "footnote": "Programme en préparation. Les séances seront menées par des professionnels certifiés.",
+      "lead": "Équithérapie pour les enfants dès 3 ans, avec un équithérapeute certifié et un professionnel de santé."
+    },
+    "boarding": {
+      "title": "Pension pour chevaux et vente",
+      "panel": "Pension",
+      "care": {
+        "daily": "Soins et contrôle tous les jours",
+        "feed": "7 repas par jour, adaptés à votre cheval",
+        "vet": "Vaccins, vermifuges et vétérinaire à jour",
+        "farrier": "Maréchal-ferrant à temps",
+        "app": "Dans l'app, vous voyez sa ration, sa santé et le paiement de la pension"
+      },
+      "cta": "Se renseigner sur la pension",
+      "rentCta": "Location de cheval",
+      "intro": "Nous prenons soin de votre cheval comme du nôtre, avec une attention particulière à l'alimentation : nos chevaux mangent 7 fois par jour. Cela demande du travail et de la constance, mais cela respecte sa façon naturelle de manger, en petites portions tout au long de la journée, et préserve sa digestion et sa santé.",
+      "introLead": "Vous avez déjà un cheval, ou vous pensez en avoir un ? Ici, en Riviera Maya, il a sa maison."
+    },
+    "sales": {
+      "title": "Chevaux à vendre",
+      "empty": "Renseignez-vous sur les chevaux disponibles : nous vous dirons lesquels conviennent à votre niveau.",
+      "cta": "Se renseigner sur les chevaux disponibles",
+      "age": "{n} ans",
+      "photoAlt": "Photo du cheval {name}",
+      "askAbout": "Demander des infos sur {name} par WhatsApp",
+      "looking": "Vous cherchez un cheval ? Demandez lesquels sont disponibles"
+    },
+    "community": {
+      "title": "Des familles qui montent ensemble",
+      "text": "Parents, enfants et moniteurs partagent la piste, les paddocks et les fêtes.",
+      "rowLabel": "Pony Friday, stages et prochains événements",
+      "pony": {
+        "kicker": "Chaque mois",
+        "text": "Le dernier vendredi du mois, de 9 h à 12 h 30, dès 2 ans. Tarif à confirmer.",
+        "next": "Prochain : {date}",
+        "cta": "Réserver une place"
+      },
+      "types": {
+        "camp": "Stage",
+        "birthday": "Fête",
+        "clinic": "Clinic",
+        "show": "Concours"
+      },
+      "ages": "{ages} ans",
+      "price": "à partir de {price}",
+      "campKicker": "Stages",
+      "camps": {
+        "summer": {
+          "title": "Stage d'été",
+          "text": "Des semaines pour monter, soigner les chevaux et apprendre en groupe."
+        },
+        "holiday": {
+          "title": "Stages de vacances",
+          "text": "Pendant les vacances scolaires, places limitées."
+        }
+      },
+      "ask": "Demander les dates",
+      "all": "Tout voir ({n})",
+      "fewer": "Voir moins"
+    },
+    "app": {
+      "title": "Le club, dans votre téléphone",
+      "steps": {
+        "confirm": {
+          "title": "Confirmez vos cours",
+          "text": "Choisissez le jour et l'heure ; votre forfait compte le cours pour vous."
+        },
+        "plan": {
+          "title": "Consultez votre forfait",
+          "text": "Combien de cours il vous reste et quand il se renouvelle."
+        },
+        "pay": {
+          "title": "Payez depuis votre téléphone",
+          "text": "Faites un virement et téléversez votre reçu ; le club le vérifie."
+        }
+      },
+      "cta": "Télécharger l'app"
+    },
+    "visit": {
+      "title": "Rendez-vous à Paamul"
+    },
+    "footer": {
+      "place": "Paamul, Riviera Maya",
+      "download": "Télécharger l'app",
+      "admin": "Accès du club",
+      "map": "Plan du site",
+      "allPosts": "Voir tout le blog",
+      "contact": "Contact",
+      "writeTitle": "On en parle ?",
+      "writeLead": "Laissez-nous un message et nous vous répondrons par WhatsApp ou par e-mail."
+    },
+    "learn": {
+      "title": "Apprendre à monter",
+      "lead": "Comme un parcours de saut : un obstacle à la fois, à votre rythme.",
+      "steps": {
+        "trial": {
+          "title": "Cours d'essai",
+          "text": "Rencontrez le cheval, le moniteur et le club."
+        },
+        "plan": {
+          "title": "Votre forfait",
+          "text": "1, 2 ou 3 cours par semaine, de date à date."
+        },
+        "pony": {
+          "title": "Pony Friday",
+          "text": "Le dernier vendredi du mois, dès 2 ans."
+        },
+        "show": {
+          "title": "Votre premier concours",
+          "text": "Entraînez-vous au saut et concourez avec le club."
+        }
+      }
+    },
+    "enjoy": {
+      "word": "Profitez",
+      "gallery": "Photos du club",
+      "title": "Galerie du club"
+    },
+    "gallery": {
+      "label": "Photos et vidéos du club",
+      "open": "Voir en grand : {name}",
+      "video": "Vidéo",
+      "dialog": "Galerie du club",
+      "close": "Fermer",
+      "prev": "Précédente",
+      "next": "Suivante",
+      "count": "{n} sur {total}",
+      "filterLabel": "Filtrer la galerie",
+      "filters": {
+        "all": "Tout",
+        "clases": "Cours",
+        "salto": "Saut",
+        "caballos": "Chevaux",
+        "comunidad": "Communauté"
+      },
+      "more": "Voir plus de photos ({n})"
+    },
+    "rail": {
+      "services": "Le club",
+      "competitions": "Saut",
+      "therapy": "Thérapie",
+      "boarding": "Pension",
+      "community": "Familles",
+      "app": "L'app",
+      "team": "Équipe",
+      "horses": "Chevaux",
+      "classes": "Tarifs"
+    },
+    "boxes": {
+      "camps": {
+        "text": "Été et vacances : monter, soigner les chevaux et apprendre ensemble.",
+        "go": "Demander les dates",
+        "next": "Prochain : {date}",
+        "title": "Stages"
+      },
+      "pony": {
+        "text": "Le dernier vendredi du mois, dès 2 ans.",
+        "go": "Prochain : {date}"
+      },
+      "parties": {
+        "text": "Un anniversaire inoubliable avec des poneys.",
+        "go": "Demander les détails",
+        "title": "Fêtes d'enfants"
+      },
+      "coaching": {
+        "text": "Ateliers pour particuliers et équipes.",
+        "go": "En savoir plus"
+      }
+    },
+    "sheet": {
+      "close": "Fermer",
+      "ask": "Nous demander",
+      "from": "à partir de {price}",
+      "write": "Nous écrire",
+      "classes": {
+        "title": "Cours",
+        "text": "Du débutant au confirmé, dès 2 ans.",
+        "trial": "Cours d'essai",
+        "trialNote": "Pour découvrir le club",
+        "plans": "{list} cours par mois",
+        "plansNote": "Les forfaits vont de date à date",
+        "daily": "Tous les jours",
+        "dailyNote": "Pour ceux qui montent chaque jour",
+        "custom": "Sur mesure",
+        "customNote": "Jours, horaires et niveau à votre façon",
+        "single": "Cours à l'unité",
+        "singleNote": "Sans forfait, quand vous voulez",
+        "plan": "{n} cours par mois"
+      },
+      "competitions": {
+        "title": "Saut d'obstacles",
+        "text": "Entraînement au saut pour tous les niveaux, avec la compétition pour objectif.",
+        "items": [
+          "Technique, rythme et parcours sur la piste de saut",
+          "Préparation aux concours dans l'État et au-delà",
+          "Le club vous accompagne à chaque concours",
+          "Champion d'État 2024"
+        ]
+      },
+      "boarding": {
+        "title": "Pension",
+        "text": "Nous prenons soin de votre cheval comme du nôtre, avec une attention particulière à l'alimentation : nos chevaux mangent 7 fois par jour. Cela demande du travail et de la constance, mais cela respecte sa façon naturelle de manger, en petites portions tout au long de la journée, et préserve sa digestion et sa santé.",
+        "monthly": "Pension mensuelle",
+        "monthlyNote": "Par cheval, chaque mois",
+        "ask": "Demandez-nous les disponibilités et le tarif"
+      },
+      "early": {
+        "title": "Éveil",
+        "text": "Pour les plus petits, dès 2 ans : des séances courtes et des jeux avec les poneys pour découvrir les chevaux en confiance.",
+        "items": [
+          "Dès 2 ans",
+          "Séances courtes, à leur rythme",
+          "Jeux avec les poneys et soins aux chevaux",
+          "Toujours avec un moniteur à côté"
+        ],
+        "cta": "Demander des informations"
+      },
+      "shop": {
+        "title": "Boutique"
+      },
+      "rent": {
+        "title": "Location de cheval",
+        "text": "Vivez l'expérience d'avoir votre propre cheval sans l'acheter : le cheval est à vous seul pour les cours et les concours, vous le connaissez à fond et vous progressez ensemble comme un couple.",
+        "incTitle": "Ce qui est inclus",
+        "inc": {
+          "0": "Cours à horaires fixes (selon la formule)",
+          "1": "Le cheval rien que pour vous en concours",
+          "2": "L'entretien du cheval : pension, alimentation et copeaux",
+          "3": "Ferrure",
+          "4": "Soins préventifs : vaccins, Coggins tous les 6 mois, dentiste une fois par an, vermifuges et 2 visites vétérinaires générales",
+          "5": "Matériel prêté : selle, sangle, tapis, amortisseur et filets"
+        },
+        "excTitle": "Non inclus",
+        "exc": {
+          "0": "Le rattrapage des cours annulés ou manqués",
+          "1": "Les frais vétérinaires au-delà des soins préventifs (à la charge du cavalier ; sur un cheval partagé, au prorata)",
+          "2": "Un cheval de remplacement après une blessure ou des soins vétérinaires"
+        },
+        "typesTitle": "Types de location",
+        "full": "Location complète",
+        "fullNote": "Un seul cavalier, cours quotidiens · 6 mois minimum",
+        "fullPrice": "Selon le cheval",
+        "fullHow": "Entretien + cours + 3 % de la valeur du cheval",
+        "half": "Demi-location",
+        "halfNote": "Partagée par 2 cavaliers, cours quotidiens à horaires fixes · 6 mois minimum",
+        "partial": "Location partielle",
+        "partialNote": "Un cheval plus avancé, partagé avec d'autres cavaliers, 4 cours par semaine · 4 mois minimum",
+        "note": "Dans toutes les formules, les cours annulés ou manqués ne sont pas rattrapés, comme pour les propriétaires.",
+        "cta": "Je veux louer",
+        "perMonth": "{price}/mois",
+        "short": "Vivez l'expérience d'avoir votre propre cheval sans l'acheter : à vous seul pour les cours et les concours.",
+        "incShort": {
+          "0": "Cours à horaires fixes",
+          "1": "Le cheval rien que pour vous en concours",
+          "2": "Pension, alimentation et copeaux",
+          "3": "Ferrure",
+          "4": "Soins préventifs (vaccins, Coggins, dents, vermifuges, 2 visites vétérinaires)",
+          "5": "Matériel prêté : selle, sangle, tapis et filets"
+        },
+        "excShort": {
+          "0": "Rattrapage des cours annulés ou manqués",
+          "1": "Frais vétérinaires au-delà des soins préventifs",
+          "2": "Cheval de remplacement après blessure ou soins"
+        },
+        "halfShort": "2 cavaliers · cours quotidiens · 6 mois min.",
+        "partialShort": "4 cours par semaine · 4 mois min.",
+        "fullShort": "Un cavalier · tous les jours · 6 mois min."
+      }
+    },
+    "families": {
+      "drag": "← faites glisser la bande →",
+      "label": "Photos et vidéos du club"
+    },
+    "contact": {
+      "title": "Écrivez-nous",
+      "lead": "Dites-nous ce qui vous intéresse et nous vous répondrons aujourd'hui.",
+      "back": "Retour",
+      "name": "Nom",
+      "phone": "Téléphone (WhatsApp)",
+      "email": "E-mail",
+      "oneOf": "Laissez votre WhatsApp ou votre e-mail, comme vous préférez.",
+      "channel": "Comment préférez-vous être contacté ?",
+      "channels": {
+        "whatsapp": "WhatsApp",
+        "email": "E-mail"
+      },
+      "message": "Message",
+      "prefill": "Ce qui m'intéresse : {service}",
+      "send": "Envoyer le message",
+      "sending": "Envoi…",
+      "done": "Merci, {name} ! Nous vous répondrons aujourd'hui par {channel}.",
+      "doneChannels": {
+        "whatsapp": "WhatsApp",
+        "email": "e-mail"
+      },
+      "another": "Envoyer un autre message",
+      "website": "Site web",
+      "errors": {
+        "name": "Indiquez votre nom.",
+        "contact": "Laissez votre WhatsApp ou votre e-mail pour que nous puissions répondre.",
+        "needPhone": "Pour répondre par WhatsApp, il nous faut votre numéro.",
+        "needEmail": "Pour répondre par e-mail, il nous faut votre adresse.",
+        "badEmail": "Vérifiez l'e-mail : il semble incomplet.",
+        "badPhone": "Vérifiez le numéro : il manque des chiffres.",
+        "tooMany": "Nous avons reçu plusieurs messages de votre part. Patientez un peu ou écrivez-nous sur WhatsApp.",
+        "network": "L'envoi a échoué. Réessayez ou écrivez-nous sur WhatsApp."
+      }
+    },
+    "info": {
+      "whatsapp": "WhatsApp",
+      "message": "Message",
+      "title": "Des questions ?"
+    },
+    "enroll": {
+      "perClass": "{price} le cours",
+      "continue": "Continuer",
+      "back": "Retour",
+      "riderName": "Nom du cavalier",
+      "riderAge": "Âge",
+      "contact": "Nom du parent ou tuteur",
+      "phone": "Téléphone (WhatsApp)",
+      "email": "E-mail",
+      "start": "Date de début",
+      "startClass": "Jour souhaité",
+      "startHint": "Le club confirme l'horaire avec vous.",
+      "pay": "Payer {amount}",
+      "paying": "Un instant…",
+      "howPay": "Comment souhaitez-vous payer ?",
+      "transfer": "Virement bancaire",
+      "card": "Carte",
+      "bankPending": "Le club vous enverra les coordonnées de paiement.",
+      "copy": "Copier",
+      "later": "Je le téléverserai plus tard depuis l'app",
+      "doneTitle": "C'est fait, {name} !",
+      "transferDone": "Nous avons reçu votre reçu. Le club le vérifie et confirme par WhatsApp ou e-mail.",
+      "laterDone": "Votre place est réservée. Faites le virement quand vous pouvez et téléversez le reçu depuis l'app.",
+      "appLine": "Connectez-vous à l'app avec {email} : un code à 6 chiffres arrive par e-mail.",
+      "appBtn": "Ouvrir l'app",
+      "another": "Inscrire un autre cavalier",
+      "errors": {
+        "riderName": "Indiquez le nom du cavalier.",
+        "contact": "Indiquez votre nom.",
+        "email": "Indiquez un e-mail valide.",
+        "phone": "Vérifiez le numéro : il manque des chiffres.",
+        "age": "Indiquez un âge entre 2 et 99 ans.",
+        "date": "Choisissez une date à partir d'aujourd'hui."
+      },
+      "methodTransfer": "Téléversez votre reçu",
+      "methodCard": "Crédit ou débit",
+      "club": "Au club",
+      "methodClub": "Espèces ou carte au bureau",
+      "dropTitle": "Téléversez votre reçu",
+      "dropHint": "Photo ou PDF · jusqu'à 10 Mo · touchez ou glissez",
+      "change": "Changer",
+      "send": "Envoyer le reçu",
+      "clubLine": "Votre place est réservée ; payez au bureau du club.",
+      "clubBtn": "Réserver ma place",
+      "clubDone": "Votre place est réservée. Payez au bureau du club ; dès que le club l'enregistre, elle apparaît comme Payée dans l'app.",
+      "tabPlan": "Forfait mensuel",
+      "tabSingle": "Cours à l'unité",
+      "howMany": "Combien de cours par mois ?",
+      "perWeek": "{n} par semaine",
+      "planLine1": "{n} par semaine, vous choisissez le jour et l'heure dans l'app",
+      "planLine2": "Payé dans les 5 premiers jours du mois",
+      "planLine3": "Annulez 12 heures avant et le cours est rattrapé",
+      "save": "Vous économisez {pct} % par rapport au cours à l'unité",
+      "singleLabel": "Un cours, sans forfait",
+      "trialName": "Cours d'essai",
+      "trialNote": "15 à 20 min · idéal pour commencer",
+      "singleName": "Cours à l'unité",
+      "singleNote": "Un cours, sans forfait",
+      "youChose": "Votre choix",
+      "chooseHow": "Choisissez comment payer",
+      "needReceipt": "Téléversez votre reçu ou choisissez « Je le téléverserai plus tard depuis l'app ».",
+      "laterOn": "Votre place est réservée ; téléversez le reçu depuis l'app une fois le virement fait.",
+      "uploadNow": "Le téléverser maintenant",
+      "copiedShort": "Copié",
+      "amountLabel": "Montant",
+      "refLabel": "Référence",
+      "paidDone": "Nous avons reçu votre paiement par carte. Merci !",
+      "cardPendingDone": "Mercado Pago vérifie votre paiement ; nous vous écrirons dès qu'il sera confirmé.",
+      "emailMore": "vous vous connecterez à l'app avec celui-ci",
+      "tabPacks": "Carnets",
+      "perMonth": "/mois",
+      "enrollFee": "+ {price} d'inscription annuelle",
+      "rulesTitle": "Comment ça marche",
+      "planRules": {
+        "0": "La mensualité se paie dans les 5 premiers jours du mois.",
+        "1": "Le club rattrape les cours le même mois ou le suivant ; la mensualité et la date de paiement restent les mêmes.",
+        "2": "Pour rattraper un cours, annulez au moins 12 heures avant, sauf force majeure ou mauvais temps.",
+        "3": "Les mois de vacances se paient en entier ; les cours peuvent être rattrapés ensuite.",
+        "4": "L'inscription annuelle se paie en janvier ; en cours d'année, vous payez la partie proportionnelle."
+      },
+      "packsLabel": "Combien de cours ?",
+      "packName": "Carnet de {n} cours",
+      "packLine": "{per} le cours · vous économisez {save}",
+      "packLine1": "Sans inscription, sans horaire fixe",
+      "packLine2": "Toute la famille peut le partager",
+      "packLine3": "À utiliser dans les 6 mois",
+      "packNote": "Un cours réservé compte, sauf annulation 12 heures avant, force majeure ou mauvais temps.",
+      "want": "Je le veux",
+      "wantMsg": "Ce qui m'intéresse : {what}",
+      "introName": "Expérience découverte",
+      "introNote": "1 heure",
+      "privateName": "Cours particulier",
+      "privateNote": "1 heure",
+      "buyPack": "S'inscrire",
+      "ratherWrite": "Je préfère écrire →"
+    },
+    "pay": {
+      "received": {
+        "title": "Paiement reçu !",
+        "text": "Merci. Votre paiement par carte est enregistré et votre place est confirmée. Ouvrez l'app pour voir vos cours."
+      },
+      "pending": {
+        "title": "Paiement en cours",
+        "text": "Mercado Pago confirme encore votre paiement. Une fois approuvé, vous le verrez dans l'app ; inutile de payer à nouveau."
+      },
+      "rejected": {
+        "title": "Le paiement n'est pas passé",
+        "text": "Votre carte a été refusée. Essayez-en une autre depuis l'app ou payez par virement."
+      },
+      "back": "Retour au site"
+    },
+    "langLabel": "Langue :",
+    "langName": {
+      "es": "Español",
+      "en": "English",
+      "fr": "Français",
+      "ru": "Русский"
+    },
+    "prices": {
+      "title": "Cours et tarifs",
+      "lead": "Du débutant au confirmé, dès 2 ans. Choisissez comment vous voulez monter et réservez en ligne.",
+      "perWeek": "{n} par semaine",
+      "perClass": "{per} le cours",
+      "planNote": "+ {price} d'inscription annuelle. Vous choisissez le jour et l'heure dans l'app.",
+      "packNote": "Sans inscription, sans horaire fixe. Partagé en famille ; valable 6 mois.",
+      "singleNote": "Sans forfait ni inscription : idéal pour nous découvrir.",
+      "planCta": "S'inscrire",
+      "trialCta": "Réserver un cours d'essai",
+      "start": "Idéal pour commencer",
+      "trialNote": "15 à 20 min",
+      "askTitle": "Des questions ? Nous répondons aujourd'hui.",
+      "askLead": "Envoyez-nous un WhatsApp ou écrivez-nous.",
+      "write": "Écrivez-nous",
+      "writeNote": "Nous répondons par e-mail",
+      "buy": "S'inscrire"
+    },
+    "follow": {
+      "title": "Suivez-nous sur Instagram",
+      "instagram": "Voir sur Instagram"
+    }
+  },
+  "shop": {
+    "nav": "Boutique",
+    "orderTitle": "Boutique · commande n° {n}",
+    "balanceTitle": "Boutique · solde de la commande n° {n}",
+    "eyebrow": "LA BOUTIQUE DU CLUB",
+    "title": "FreeRide Equestrian en Riviera Maya",
+    "heroAlt": "Vêtements d'équitation FreeRide à la boutique du club",
+    "heroLine": "Vêtements techniques d'équitation à prix d'ouverture. À retirer au club.",
+    "heroBtn": "Voir les produits",
+    "catLabel": "Catégories",
+    "cat": {
+      "all": "Tout",
+      "pants": "Pantalons",
+      "shirts": "Chemises",
+      "accessories": "Accessoires",
+      "jackets": "Vestes",
+      "horse": "Pour votre cheval"
+    },
+    "emptyCat": "D'autres {cat} arrivent bientôt.",
+    "emptyAsk": "Vous cherchez quelque chose ? Écrivez-nous →",
+    "sticker": {
+      "none": "Aucun",
+      "inauguracion": "Prix d'ouverture",
+      "promo": "Promo",
+      "nuevo": "Nouveau",
+      "ultimas": "Dernières pièces",
+      "agotado": "Épuisé",
+      "off": "−{pct} %"
+    },
+    "sizes": "Tailles :",
+    "colors": "Couleurs",
+    "color": "Couleur :",
+    "save": "Vous économisez {amount}",
+    "size": "Taille",
+    "sizeShort": "Taille {size}",
+    "left": "Plus que {n}",
+    "left_one": "Plus qu'une",
+    "onOrder": "Sur commande",
+    "onOrderLine": "Arrive en 2 à 3 semaines · acompte de 50 %",
+    "sizeGuide": "Guide des tailles",
+    "qty": "Quantité",
+    "less": "Un de moins",
+    "more": "Un de plus",
+    "add": "Ajouter au panier",
+    "added": "Ajouté ✓",
+    "chooseSize": "Choisissez votre taille.",
+    "pickup": "À retirer au club, à Paamul.",
+    "prevPhoto": "Photo précédente",
+    "nextPhoto": "Photo suivante",
+    "waAsk": "Bonjour, j'ai une question sur {product} de la boutique.",
+    "cart": {
+      "title": "Votre panier",
+      "open": "Panier ({n})",
+      "close": "Fermer le panier",
+      "empty": "Votre panier est vide",
+      "browse": "Voir les produits",
+      "remove": "Retirer",
+      "subtotal": "Sous-total",
+      "saving": "Vous économisez {amount}",
+      "today": "Aujourd'hui vous payez {amount}",
+      "todayNote": "(acompte de 50 % sur ce qui est commandé)",
+      "later": "À l'arrivée : {amount}",
+      "todayShort": "Aujourd'hui vous payez",
+      "total": "Total",
+      "pay": "Payer {amount}",
+      "back": "Retour au panier",
+      "gone": "La taille {size} vient d'être épuisée",
+      "fix": "Retirez les pièces épuisées pour continuer."
+    },
+    "checkout": {
+      "emailMore": "vous suivez votre commande dans l'app avec celui-ci",
+      "methodClub": "Payer au retrait",
+      "clubLine": "Payez au moment du retrait au club ; votre commande est mise de côté.",
+      "clubBtn": "Mettre ma commande de côté",
+      "needReceipt": "Téléversez votre reçu de virement.",
+      "gone": "La taille {size} de {product} vient d'être épuisée.",
+      "ref": "Commande {n}",
+      "doneLine": "Votre commande n° {n} est mise de côté. Nous vous écrirons sur WhatsApp quand elle sera prête à retirer.",
+      "doneReceipt": "Nous avons reçu votre reçu ; le club le vérifie et confirme.",
+      "doneClub": "Vous payez au retrait, au bureau du club.",
+      "appLine": "Suivez votre commande dans l'app avec {email} : vous recevrez un code à 6 chiffres."
+    },
+    "meta": {
+      "title": "Boutique FreeRide Equestrian · Hípico Riviera Maya",
+      "desc": "Vêtements d'équitation FreeRide Equestrian : ce que le club a en stock à prix d'ouverture et tout le catalogue sur commande. Payez en ligne ou au club, retrait à Paamul."
+    },
+    "status": {
+      "nuevo": "Nouvelle",
+      "apartado": "Mise de côté",
+      "pagado": "Payée",
+      "pedido_a_fre": "Commandée chez FreeRide",
+      "listo": "Prête à retirer",
+      "entregado": "Remise",
+      "cancelado": "Annulée"
+    },
+    "filters": {
+      "label": "Filtres",
+      "clear": "Effacer les filtres",
+      "none": "Rien avec ces filtres. Essayez une autre taille ou couleur.",
+      "paraOn": "Pour : {v}",
+      "size": "Taille",
+      "sizeOn": "Taille : {v}",
+      "color": "Couleur",
+      "colorOn": "Couleur : {v}",
+      "results": "{n} produits",
+      "results_one": "1 produit",
+      "see": "Voir {n} produits",
+      "see_one": "Voir 1 produit",
+      "noneHere": "Rien à choisir dans cette vue.",
+      "button": "Filtres"
+    },
+    "mine": {
+      "title": "Disponible au club aujourd'hui",
+      "line": "Ce que nous avons ici, prêt à emporter."
+    },
+    "fre": {
+      "title": "Tout FreeRide · sur commande",
+      "line": "Ajoutez-le à votre liste d'envies et Mara vous envoie le prix final.",
+      "none": "Aucun produit FreeRide dans cette vue.",
+      "loading": "Chargement…",
+      "more": "Voir plus ({n})",
+      "colors": "{n} couleurs",
+      "gone": "Ce produit n'est plus au catalogue FreeRide.",
+      "oneSize": "Taille unique",
+      "orderLine": "Sur commande · arrive en 2 à 3 semaines · Mara confirme le prix final avant de commander",
+      "tag": "Sur commande",
+      "approxShort": "env.",
+      "approx": "Prix approximatif"
+    },
+    "quiet": {
+      "before": "Vous ne trouvez pas quelque chose ?",
+      "link": "Écrivez-nous sur WhatsApp",
+      "after": "et nous le commandons pour vous.",
+      "waText": "Bonjour, je cherche un article FreeRide que je ne trouve pas dans la boutique du club"
+    },
+    "wish": {
+      "title": "Ma liste d'envies",
+      "add": "Ajouter à ma liste",
+      "added": "Dans votre liste",
+      "empty": "Rien dans votre liste pour l'instant. Choisissez des pièces FreeRide et ajoutez-les avec le cœur.",
+      "back": "Retour à ma liste",
+      "sendLead": "Où Mara peut-elle vous écrire ? Elle envoie le prix final par WhatsApp.",
+      "phone": "WhatsApp",
+      "email": "E-mail (facultatif)",
+      "note": "Note (facultatif)",
+      "total": "Total approximatif",
+      "terms": "Mara confirme le prix et la disponibilité. Acompte de 50 % à la confirmation, le reste à l'arrivée ; livraison et importation comprises.",
+      "send": "Envoyer à Mara",
+      "sending": "Envoi…",
+      "doneTitle": "C'est fait, {name} !",
+      "doneLine": "Mara vous écrira sur WhatsApp avec votre prix. Votre liste est la L-{number}.",
+      "alsoWa": "L'envoyer aussi par WhatsApp",
+      "waText": "Bonjour Mara, voici ma liste FreeRide :\n{lines}\nTotal approximatif {total}. Liste L-{number}",
+      "sizeWord": "taille",
+      "gone": "{product} en taille {size} n'est plus disponible chez FreeRide. Retirez-le de votre liste.",
+      "listOf": "Liste L-{number} · {date}",
+      "waiting": "Liste envoyée · en attente du prix"
+    },
+    "para": {
+      "label": "Pour",
+      "all": "Tous",
+      "women": "Femmes",
+      "men": "Hommes",
+      "kids": "Enfants",
+      "everyone": "Tous"
+    },
+    "catTab": {
+      "pants": "Pantalons"
+    },
+    "opt": {
+      "grip": "Grip",
+      "length": "Longueur",
+      "sleeve": "Manche",
+      "style": "Style",
+      "pockets": "Poches"
+    },
+    "optv": {
+      "fullSeat": "Fond intégral",
+      "kneePatch": "Basanes aux genoux",
+      "petite": "Petite",
+      "regular": "Normale",
+      "tall": "Longue",
+      "long": "Longue",
+      "short": "Courte",
+      "sleeveless": "Sans manches",
+      "cellPhone": "Téléphone"
+    },
+    "see": "Voir",
+    "search": {
+      "placeholder": "Chercher dans la boutique",
+      "clear": "Effacer la recherche",
+      "none": "Nous n'avons pas trouvé « {q} ». On le cherche pour vous ?",
+      "waLink": "Écrivez-nous sur WhatsApp",
+      "wa": "Bonjour, je cherche « {q} » dans la boutique du club. Pouvez-vous m'aider à le trouver ?"
+    },
+    "newTag": "Nouveau"
+  },
+  "learn": {
+    "title": "Blog : tout sur les chevaux",
+    "line": "Des guides pour cavaliers et propriétaires : races, alimentation, santé, matériel et styles d'équitation. Écrits au club, avec des sources d'écoles vétérinaires et de fédérations équestres.",
+    "read": "Lire",
+    "all": "Tout",
+    "filter": "Filtrer par thème",
+    "listLabel": "Articles",
+    "sources": "Sources",
+    "updated": "Mis à jour le {date}",
+    "reviewed": "Relu par {name}",
+    "more": "Continuer à apprendre",
+    "latest": "Le plus récent",
+    "topics": "Explorer par thème",
+    "blog": "Blog",
+    "minRead": "{n} min de lecture",
+    "toc": "Dans cet article",
+    "share": "Partager",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "related": "À lire aussi",
+    "progress": "Progression de la lecture",
+    "atClub": "Au club",
+    "trialTitle": "Cours d'essai",
+    "trialText": "15 à 20 minutes pour rencontrer les chevaux et monter pour la première fois.",
+    "trialCta": "Réservez votre cours d'essai",
+    "boardingTitle": "Pension pour chevaux",
+    "boardingText": "Votre cheval soigné chaque jour : 7 repas par jour, vétérinaire et maréchal-ferrant à jour.",
+    "boardingCta": "Se renseigner sur la pension",
+    "table": "Tableau, faites défiler pour tout voir",
+    "illustration": "Illustration",
+    "tack": {
+      "bridle": "Filet : têtière et frontal",
+      "noseband": "Muserolle",
+      "bit": "Mors de filet",
+      "reins": "Rênes",
+      "breastplate": "Collier de chasse",
+      "saddle": "Selle anglaise d'obstacle",
+      "pad": "Tapis de selle",
+      "stirrup": "Étrier et étrivière",
+      "girth": "Sangle",
+      "boots": "Guêtres",
+      "bellBoots": "Cloches"
+    },
+    "fig": {
+      "tack": "Le harnachement anglais, pièce par pièce. Touchez un numéro pour le voir",
+      "bits": "À gauche, un filet brisé à anneaux ; à droite, un mors de bride avec gourmette",
+      "saddles": "Selle anglaise (à gauche) et selle western avec pommeau (à droite)",
+      "colicSigns": "Un cheval qui souffre délaisse sa nourriture et regarde son flanc",
+      "hayNet": "Un filet à foin oblige le cheval à manger lentement, par petites bouchées, comme au pâturage"
+    },
+    "offers": "Aussi au club",
+    "offer": {
+      "trial": {
+        "title": "Cours d'essai",
+        "text": "15 à 20 minutes pour rencontrer les chevaux.",
+        "cta": "Réserver votre cours"
+      },
+      "boarding": {
+        "title": "Pension pour chevaux",
+        "text": "7 repas par jour, vétérinaire et maréchal-ferrant à jour.",
+        "cta": "Se renseigner sur la pension"
+      },
+      "rent": {
+        "title": "Location de cheval",
+        "text": "Un cheval rien que pour vos cours, sans l'acheter.",
+        "cta": "Se renseigner sur la location"
+      },
+      "packs": {
+        "title": "Cours et carnets",
+        "text": "Forfaits mensuels et carnets de 5 à 20 cours.",
+        "cta": "Voir les tarifs"
+      }
+    }
+  },
+  "profiles": {
+    "findHorse": "Chercher un cheval…",
+    "findPerson": "Chercher une personne…",
+    "findTeam": "Chercher dans l'équipe…",
+    "searchAll": "Chercher parmi {n} chevaux…",
+    "changeHorse": "Changer de cheval",
+    "none": "Aucun résultat",
+    "teachers": "Moniteurs",
+    "contact": "Contact",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "notes": "Notes",
+    "pay": "Payer",
+    "seePay": "Voir dans la paie",
+    "linkPay": "Lier à la paie…",
+    "createPay": "Ajouter à la paie",
+    "enablePay": "Activer la paie dans les réglages",
+    "call": "Appeler",
+    "wa": "WhatsApp",
+    "hisHorses": "Chevaux à sa charge",
+    "week": "Cours de la semaine",
+    "change": "Changer",
+    "times": "Horaires des repas",
+    "bio": "Biographie",
+    "favorite": "Aime travailler avec",
+    "rentAll": "Tous les chevaux peuvent être loués",
+    "noRent": "Non disponible à la location",
+    "rentable": "Disponible à la location",
+    "rentThis": "Louer ce cheval",
+    "noHorses": "Aucun cheval n'est disponible à la location pour le moment.",
+    "write": "Écrire à Mara",
+    "reserve": "Réserver",
+    "failed": "Impossible de vérifier la disponibilité. Essayez un autre horaire.",
+    "busy": "Non disponible. Choisissez un autre cheval ou horaire.",
+    "sample": "Photo d'exemple sur le site",
+    "meet": "Découvrir",
+    "meetHorse": "Découvrir",
+    "team": "Découvrez l'équipe",
+    "horses": "Découvrez les chevaux",
+    "search": "Trouver un cheval",
+    "interest": "Ça m'intéresse",
+    "interestMsg": "{name} m'intéresse",
+    "rent": "Je veux louer ce cheval",
+    "rentMsg": "Je veux louer {name}",
+    "buy": "Je suis intéressé par l'achat",
+    "buyMsg": "Je suis intéressé par l'achat de {name}",
+    "lesson": "Réserver un cours",
+    "lessonWith": "Réserver un cours avec {name}",
+    "photoSoon": "Photo bientôt",
+    "seeAll": "Voir tous les chevaux ({n})",
+    "byLetter": "Par lettre",
+    "allLetters": "Tous",
+    "drawn": "Dessin sur le site",
+    "horsesLead": "Ils sont {n}, chacun avec son nom, son caractère et son palefrenier. Nous en prenons soin tous les jours : ils mangent 7 fois par jour, le vétérinaire les suit et ils travaillent à leur rythme. Faites leur connaissance avant de les monter."
+  },
+  "common": {
+    "language": "Langue",
+    "today": "Aujourd'hui",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "month": "mois",
+    "from": "à partir de",
+    "soon": "Bientôt",
+    "samplePrices": "*Prix d'exemple",
+    "close": "Fermer"
+  },
+  "levels": {
+    "beginner": "Débutant",
+    "intermediate": "Intermédiaire",
+    "advanced": "Confirmé",
+    "competition": "Compétition"
+  },
+  "disciplines": {
+    "therapy": "Équithérapie",
+    "basics": "Bases de l'équitation",
+    "dressage": "Dressage",
+    "jumping": "Saut d'obstacles",
+    "ponies": "Poneys"
+  },
+  "stable": {
+    "escuela": "École",
+    "privado": "Privé",
+    "renta": "À louer",
+    "venta": "À vendre",
+    "none": "Sans étiquette",
+    "tags": "Étiquettes",
+    "note": "Note du palefrenier",
+    "terms": "Conditions de location",
+    "assign": "Attribuer un palefrenier",
+    "apply": "Ajouter une étiquette",
+    "remove": "Retirer",
+    "groomed": "Soigné par {name}",
+    "grooms": "Palefreniers",
+    "choose": "Sélectionner {name}",
+    "price": "Prix sur demande",
+    "groomedMare": "Soignée par {name}"
+  },
+  "landing": {
+    "signIn": "Se connecter",
+    "phoneTitle": "Aperçu de l'application"
+  },
+  "admin": {
+    "today": {
+      "own": "propre"
+    }
+  },
+  "boarding": {
+    "monthOf": "Pension de {month}"
+  },
+  "calendar": {
+    "classes": "{n} cours",
+    "mine": "{n} confirmés"
+  },
+  "card": {
+    "cvv": "CVV",
+    "expiry": "Expiration",
+    "failed": "Le formulaire de carte n'a pas pu se charger. Choisissez Virement ou Au club, ou réessayez plus tard.",
+    "loading": "Chargement du formulaire de paiement…",
+    "name": "Nom sur la carte",
+    "number": "Numéro de carte",
+    "redirect": "Nous vous emmenons sur Mercado Pago pour payer par carte, puis nous vous ramenons ici.",
+    "secure": "Paiement sécurisé avec Mercado Pago",
+    "soon": "Le paiement par carte arrive très bientôt. En attendant, choisissez Virement ou Au club."
+  },
+  "desk": {
+    "noRows": "Rien à afficher.",
+    "sortBy": "Trier par {col}"
+  },
+  "edit": {
+    "discard": "Abandonner",
+    "discardText": "Vos modifications n'ont pas été enregistrées.",
+    "discardTitle": "Abandonner les modifications ?",
+    "keepEditing": "Continuer",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "uploading": "Envoi de la photo…"
+  },
+  "errors": {
+    "cardInvalid": "Vérifiez les données de la carte.",
+    "cardRejected": "La banque a refusé la carte. Vérifiez les données ou choisissez un autre moyen de paiement.",
+    "fileTooBig": "Le fichier dépasse 10 Mo."
+  },
+  "history": {
+    "empty": "Aucun paiement pour l'instant.",
+    "from": "à partir de {month}",
+    "noChanges": "Aucun changement de formule.",
+    "receipt": "Voir le justificatif"
+  },
+  "horseProfile": {
+    "feed": "Alimentation",
+    "lastOn": "Dernier : {date}",
+    "noRation": "Aucune ration enregistrée.",
+    "perDay": "Par jour",
+    "perRation": "Par ration",
+    "ration": "Ration quotidienne",
+    "rationsDay": "{n} rations par jour",
+    "supplements": "Compléments",
+    "tapToLog": "Touchez pour noter"
+  },
+  "horses": {
+    "assigned": "Cheval",
+    "photos": "Photos",
+    "years": "{n} ans"
+  },
+  "install": {
+    "andHint": "En haut à droite dans Chrome. « Ajouter à l'écran d'accueil » fonctionne aussi.",
+    "andStep": "Ouvrez le menu ⋮ et touchez « Installer l'application »",
+    "andTitle": "Installer sur Android",
+    "close": "Fermer",
+    "copied": "Lien copié. Collez-le dans {browser}.",
+    "copy": "Copier le lien",
+    "illAdd": "Sur l'écran d'accueil",
+    "illHistory": "Historique",
+    "illInstall": "Installer l'application",
+    "illNewTab": "Nouvel onglet",
+    "inAppText": "Vous êtes dans {app}, qui ne peut pas installer d'applications. Copiez le lien et collez-le dans {browser}.",
+    "inAppTitle": "Ouvrez ce lien dans {browser}",
+    "installed": "C'est fait ! Cherchez l'icône sur votre écran d'accueil.",
+    "iosStep1": "Touchez Partager",
+    "iosStep1Hint": "Le carré avec la flèche, en bas de Safari. Si vous voyez ⋯, touchez-le d'abord.",
+    "iosStep2": "Choisissez « Sur l'écran d'accueil »",
+    "iosStep2Hint": "Faites défiler la liste si vous ne le voyez pas, puis touchez Ajouter.",
+    "iosTitle": "Installer sur iPhone",
+    "later": "Plus tard",
+    "otherApp": "une autre application",
+    "otherPhone": "Ouvrez cette page sur votre téléphone et suivez ces étapes.",
+    "promptText": "Un geste pour l'ouvrir, comme n'importe quelle application. Sans store.",
+    "promptTitle": "Gardez l'application sur votre écran d'accueil",
+    "yours": "Votre téléphone"
+  },
+  "more": {
+    "password": {
+      "new": "Nouveau mot de passe (8 caractères ou plus)",
+      "saved": "Mot de passe enregistré"
+    },
+    "reset": "Réinitialiser la démo",
+    "resetBtn": "Réinitialiser",
+    "resetConfirm": "Vos changements dans la démo seront effacés.",
+    "resetHint": "Restaure les données d'exemple",
+    "resetSure": "Sûr ? Touchez encore"
+  },
+  "myHorse": {
+    "addPhoto": "Ajouter une photo",
+    "next": "À venir",
+    "openPhoto": "Photo {n} de {name}",
+    "photoAdded": "Photo ajoutée",
+    "photosHint": "Le club voit vos photos et peut les masquer.",
+    "readOnly": "Le club tient ces informations à jour. Si quelque chose change, dites-le-nous sur WhatsApp."
+  },
+  "nudge": {
+    "save": "Enregistrer",
+    "title": "Créez un mot de passe pour ouvrir l'application installée sans attendre le code"
+  },
+  "pay": {
+    "amount": "Montant",
+    "card": "Carte",
+    "cardBtn": "Payer {amount} par carte",
+    "cardDemo": "Simulation de démo",
+    "cardProcessing": "Traitement…",
+    "change": "Changer",
+    "club": "Au club",
+    "clubBtn": "Prévenir le club que je paierai sur place",
+    "clubSaid": "Le {date}, vous avez indiqué que vous paieriez au club.",
+    "clubText": "Payez en espèces ou par carte à l'accueil du club. Une fois le paiement enregistré par le club, il apparaît ici comme Payé.",
+    "copied": "Copié",
+    "copyAmount": "Copier le montant",
+    "copyRef": "Copier la référence",
+    "done": "Terminé",
+    "dropHint": "Photo ou PDF · jusqu'à 10 Mo · touchez ou glissez",
+    "how": "Comment souhaitez-vous payer ?",
+    "optCard": "Crédit ou débit",
+    "optClub": "Espèces ou carte à l'accueil",
+    "optTransfer": "Envoyez votre justificatif",
+    "reference": "Référence",
+    "rejected": "Le club a refusé le justificatif : envoyez-en un autre.",
+    "saidPaid": "J'ai déjà payé au club",
+    "saidPaidHint": "Le club le confirme et nous arrêtons les rappels.",
+    "saidWaiting": "Vous avez indiqué au club avoir déjà payé. Il le confirmera bientôt ; en attendant, nous ne vous enverrons pas de rappels.",
+    "send": "Envoyer le justificatif",
+    "sending": "Envoi…",
+    "title": "Payer",
+    "transfer": "Virement",
+    "uploadTitle": "Envoyez votre justificatif",
+    "waiting": "Votre justificatif est en cours de vérification. Nous vous préviendrons dès que le club l'aura validé."
+  },
+  "plan": {
+    "cardSecure": "Paiement sécurisé avec Mercado Pago",
+    "classesPlan": "Formule {n} cours",
+    "paid": "Payé"
+  },
+  "planCard": {
+    "popular": "Le plus choisi"
+  },
+  "receipt": {
+    "bank": "Banque",
+    "copied": "CLABE copiée",
+    "copy": "Copier",
+    "formats": "Photo ou PDF · jusqu'à 10 Mo",
+    "holder": "Titulaire",
+    "instructions": "Virez {amount} sur ce compte et envoyez votre justificatif.",
+    "noBank": "Le club vous enverra les coordonnées de paiement.",
+    "orTransfer": "ou par virement bancaire",
+    "reference": "Dans le champ référence, écrivez : {ref}",
+    "status": {
+      "review": "En vérification"
+    },
+    "uploading": "Envoi…",
+    "waiting": "Nous avons reçu votre justificatif. Le club le vérifiera bientôt."
+  },
+  "schedule": {
+    "closedDay": "Fermé",
+    "horses": "Chevaux"
+  },
+  "services": {
+    "boarding": "Pension",
+    "packN": "Carnet de {n} cours",
+    "plan": "Formule mensuelle",
+    "planDiff": "Différence de formule ({from} → {to} cours)"
+  },
+  "team": {
+    "directory": "Équipe et chevaux",
+    "loves": "Adore travailler avec {name}.",
+    "show": "Afficher sur le site",
+    "years": "Années d'expérience"
+  },
+  "toasts": {
+    "receiptSent": "Justificatif envoyé. Il est en cours de vérification.",
+    "reset": "Démo réinitialisée avec les données d'exemple"
+  },
+  "update": {
+    "apply": "Mettre à jour",
+    "latest": "Vous avez la dernière version",
+    "loadFailed": "Impossible de charger cet écran",
+    "loadFailedText": "L'application a peut-être été mise à jour pendant qu'elle était ouverte.",
+    "ready": "Une nouvelle version de l'application est disponible.",
+    "reload": "Recharger",
+    "updating": "Mise à jour…",
+    "version": "Version {v}"
+  },
+  "wa": {
+    "boarding": "le paiement de la pension de {horse}",
+    "camp": "l'acompte du stage{of}",
+    "class": "le paiement du {kind}{of}",
+    "of": " pour {name}",
+    "other": "le paiement de {what}{of}",
+    "plan": "le paiement de la formule {n} cours{of}",
+    "shop": "le paiement de votre commande boutique n° {n}",
+    "upgrade": "la différence pour le passage de {from} à {to} cours{of}"
+  }
+}

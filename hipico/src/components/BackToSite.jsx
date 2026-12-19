@@ -4,7 +4,7 @@ import { Icon } from './Icon.jsx'
 
 /** "← Volver al sitio": the club's website in the app's language (`/` or `/en`). */
 export function siteHome(lang) {
-  return lang === 'en' ? '/en' : '/'
+  return lang === 'es' ? '/' : `/${lang}`
 }
 
 export function BackToSite({ className = 'link backsite', label = 'app.backToSite', iconSize = 18, children }) {

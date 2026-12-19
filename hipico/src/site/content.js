@@ -91,4 +91,4 @@ export const TESTIMONIALS = []
 // Tienda carries a small "Nuevo" tag in the bar until this day.
 export const SHOP_NEW_UNTIL = '2026-11-30'
 
-export const SLOGAN = { es: 'Tu lugar feliz tiene caballos.', en: 'Your happy place has horses.' }
+export const SLOGAN = { es: 'Tu lugar feliz tiene caballos.', en: 'Your happy place has horses.', fr: 'Votre endroit préféré a des chevaux.', ru: 'Ваше счастливое место — там, где лошади.' }

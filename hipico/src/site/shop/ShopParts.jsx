@@ -509,8 +509,8 @@ function ProductSheet({ product, siblings, inApp, onClose, onSwitch, onAsk }) {
   const title = productTitle(product)
   const max = variant ? maxQty(product, variant) : 1
   const saving = listPrice(product, variant) - unitPrice(product, variant)
-  const features = product.features?.[lang] || product.features?.es || []
-  const desc = lang === 'en' ? product.descriptionEn || product.descriptionEs : product.descriptionEs
+  const features = product.features?.[lang] || (lang !== 'es' && product.features?.en) || product.features?.es || []
+  const desc = lang === 'es' ? product.descriptionEs : product.descriptionEn || product.descriptionEs
   const add = () => {
     if (!variant) { setPulse((n) => n + 1); return }
     cartApi.add(product.slug, variant.size, qty, max)

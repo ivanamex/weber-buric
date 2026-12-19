@@ -8,6 +8,8 @@ import { POSTS } from '../src/site/learn/posts.js'
 import { CONTACT } from '../src/site/content.js'
 import { render, publicData, source, stockNum, unitPrice, shopPhoto } from '../node_modules/.site-ssr/entry-server.js'
 
+const HTML_LANG = { es: 'es-MX', en: 'en', fr: 'fr', ru: 'ru' }
+const OG_LOCALE = { es: 'es_MX', en: 'en_US', fr: 'fr_FR', ru: 'ru_RU' }
 const env = loadEnv('production', process.cwd(), '')
 const demo = 'https://hipico-riviera-maya.vercel.app'
 const origin = new URL(env.SITE_URL || demo).origin
@@ -102,7 +104,7 @@ function structured(route) {
       ({ '@type': 'ListItem', position: i + 1, name: r.label, item: absolute(r.path) })) })
   }
   const post = page.post && POSTS.find(p => p.id === page.post)
-  if (post) graph.push({ '@type': 'Article', headline: post[lang].title, description: route.description, inLanguage: lang === 'es' ? 'es-MX' : 'en',
+  if (post) graph.push({ '@type': 'Article', headline: post[lang].title, description: route.description, inLanguage: HTML_LANG[lang],
     image: absolute((post.cover || post.photo).src), datePublished: post.date, dateModified: post.date, mainEntityOfPage: url,
     author: { '@id': club['@id'] }, publisher: { '@id': club['@id'] }, citation: post.sources.map(s => s.url) })
   if (page.key === 'shop' && data.shop.on) {
@@ -122,7 +124,7 @@ function structured(route) {
   return json({ '@context': 'https://schema.org', '@graph': graph })
 }
 
-const alternates = page => Object.entries({ 'es-MX': page.es.path, en: page.en.path, 'x-default': page.es.path })
+const alternates = page => Object.entries({ 'es-MX': page.es.path, en: page.en.path, fr: page.fr.path, ru: page.ru.path, 'x-default': page.es.path })
 const heads = {}
 const sitemap = []
 for (const route of publicRoutes) {
@@ -133,7 +135,7 @@ for (const route of publicRoutes) {
   const meta = {
     description, robots: index ? 'index, follow' : 'noindex, nofollow',
     'og:type': 'website', 'og:title': title, 'og:description': description, 'og:url': url,
-    'og:locale': lang === 'es' ? 'es_MX' : 'en_US', 'og:image': absolute(image),
+    'og:locale': OG_LOCALE[lang], 'og:image': absolute(image),
     'og:image:width': 1200, 'og:image:height': 630,
     'twitter:card': 'summary_large_image', 'twitter:title': title, 'twitter:description': description, 'twitter:image': absolute(image),
   }
@@ -152,7 +154,7 @@ function documentFor(path, lang, head, payload) {
   const html = render(path, lang, data)
   if (html.includes('<!--$!')) throw new Error('Incomplete server render for ' + path)
   const preload = html.match(/^(?:<link [^>]+>)+/)?.[0] || ''
-  return shell.replace('<html lang="es">', '<html lang="' + (lang === 'es' ? 'es-MX' : 'en') + '">')
+  return shell.replace('<html lang="es">', '<html lang="' + HTML_LANG[lang] + '">')
     .replace(/<!--page-head-->[\s\S]*?<!--\/page-head-->/, () => [head, fonts, preload].join('\n'))
     .replace('<div id="root"></div>', () => '<div id="root">' + html.slice(preload.length) + '</div>' + payload)
 }

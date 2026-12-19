@@ -7,6 +7,10 @@ export const pages = [
       description: 'Aprende a montar en Paamul, cerca de Playa del Carmen. Explora clases de equitación para niños y adultos, salto, equinoterapia y pensión para caballos.' },
     en: { path: '/en', label: 'Home', title: 'Riding lessons in Playa del Carmen · Hípico Riviera Maya',
       description: 'Learn to ride in Paamul near Playa del Carmen. Explore riding lessons for children and adults, show jumping, equine therapy and boarding for your horse.' },
+    fr: { path: '/fr', label: 'Accueil', title: 'Équitation à Playa del Carmen · Hípico Riviera Maya',
+      description: "Apprenez à monter à Paamul, près de Playa del Carmen : cours d'équitation pour enfants et adultes, saut d'obstacles, équithérapie et pension pour chevaux." },
+    ru: { path: '/ru', label: 'Главная', title: 'Верховая езда в Плайя-дель-Кармен · Hípico Riviera Maya',
+      description: 'Научитесь ездить верхом в Паамуле рядом с Плайя-дель-Кармен: уроки верховой езды для детей и взрослых, конкур, иппотерапия и постой для вашей лошади.' },
   },
   {
     key: 'shop', image: '/img/shop/hero.webp',
@@ -14,6 +18,10 @@ export const pages = [
       description: 'Elige pantalones, camisas y accesorios de equitación FreeRide para tus clases. Consulta tallas, colores y precios, y recoge tu pedido en el club en Paamul.' },
     en: { path: '/en/shop', label: 'Shop', title: 'Equestrian shop in Paamul · Hípico Riviera Maya',
       description: 'Shop FreeRide riding breeches, shirts and accessories for your lessons. Check colours, sizes and prices online and pick up your order at the club in Paamul.' },
+    fr: { path: '/fr/boutique', label: 'Boutique', title: 'Boutique équestre à Paamul · Hípico Riviera Maya',
+      description: "Pantalons, chemises et accessoires d'équitation FreeRide pour vos cours. Tailles, couleurs et prix en ligne, et retrait de votre commande au club à Paamul." },
+    ru: { path: '/ru/magazin', label: 'Магазин', title: 'Конный магазин в Паамуле · Hípico Riviera Maya',
+      description: 'Бриджи, рубашки и аксессуары для верховой езды FreeRide для ваших занятий. Размеры, цвета и цены онлайн, а заказ можно забрать в клубе в Паамуле.' },
   },
   {
     key: 'visit', image: '/video/paddock-herd.webp',
@@ -21,6 +29,10 @@ export const pages = [
       description: 'Encuentra el Hípico Riviera Maya en Paamul, cerca de Playa del Carmen. Consulta el mapa, pide indicaciones o escríbenos para agendar tu clase muestra.' },
     en: { path: '/en/visit', label: 'Visit us', title: 'Directions to Paamul · Hípico Riviera Maya',
       description: 'Find Hípico Riviera Maya in Paamul, near Playa del Carmen. See the map, get directions to the riding club or contact us to book your first riding lesson.' },
+    fr: { path: '/fr/nous-rendre-visite', label: 'Nous rendre visite', title: 'Venir à Paamul · Hípico Riviera Maya',
+      description: "Trouvez Hípico Riviera Maya à Paamul, près de Playa del Carmen. Consultez la carte, obtenez l'itinéraire ou écrivez-nous pour réserver un cours d'essai." },
+    ru: { path: '/ru/kontakty', label: 'Как нас найти', title: 'Как добраться до Паамула · Hípico Riviera Maya',
+      description: 'Найдите Hípico Riviera Maya в Паамуле рядом с Плайя-дель-Кармен. Смотрите карту, стройте маршрут или напишите нам, чтобы записаться на пробное занятие.' },
   },
   {
     key: 'learn', image: '/video/hero-2-face.webp', alt: 'hero',
@@ -28,34 +40,40 @@ export const pages = [
       description: 'Blog del club con guías claras sobre caballos: razas, alimentación, salud, equipo y estilos de monta, con fuentes de veterinarios y federaciones ecuestres.' },
     en: { path: learnIndexPath('en'), label: 'Blog', title: 'Blog: horse guides · Hípico Riviera Maya',
       description: 'The club blog with clear guides about horses: breeds, feeding, health, tack and riding styles, with sources from vet schools and equestrian federations.' },
+    fr: { path: learnIndexPath('fr'), label: 'Blog', title: 'Blog : guides sur les chevaux · Hípico Riviera Maya',
+      description: "Le blog du club, avec des guides clairs sur les chevaux : races, alimentation, santé, matériel et styles d'équitation, sources vétérinaires à l'appui." },
+    ru: { path: learnIndexPath('ru'), label: 'Блог', title: 'Блог: всё о лошадях · Hípico Riviera Maya',
+      description: 'Блог клуба с понятными статьями о лошадях: породы, кормление, здоровье, снаряжение и стили верховой езды, с источниками ветеринарных школ и федераций.' },
   },
   // One page per published post (STEP-89): off the menus, under Blog in the crumbs.
   ...LIVE_POSTS.map((post) => ({
     key: 'post-' + post.id, post: post.id, parent: 'learn', hidden: true, image: post.cover?.src || post.photo.src,
     es: { path: postPath(post, 'es'), label: post.es.label, title: post.es.title + ' · Hípico Riviera Maya', description: post.es.description },
     en: { path: postPath(post, 'en'), label: post.en.label, title: post.en.title + ' · Hípico Riviera Maya', description: post.en.description },
+    fr: { path: postPath(post, 'fr'), label: post.fr.label, title: post.fr.title + ' · Hípico Riviera Maya', description: post.fr.description },
+    ru: { path: postPath(post, 'ru'), label: post.ru.label, title: post.ru.title + ' · Hípico Riviera Maya', description: post.ru.description },
   })),
 ]
-export const languages = ['es', 'en']
+export const languages = ['es', 'en', 'fr', 'ru']
 export const publicRoutes = pages.flatMap(page => languages.map(lang => ({ ...page[lang], lang, page })))
 export const routeFor = path => publicRoutes.find(r => r.path === (path.replace(/\/+$/, '') || '/'))
 export const pagePath = (key, lang) => pages.find(p => p.key === key)[lang].path
 
 // Numbered sections of the home tour.
 export const SECTIONS = [
-  { key: 'classes', n: '01', es: 'clases', en: 'classes' },
-  { key: 'services', n: '02', es: 'que-hacemos', en: 'what-we-do' },
-  { key: 'competitions', n: '03', es: 'competencias', en: 'show-jumping' },
-  { key: 'team', n: '04', es: 'equipo', en: 'team' },
-  { key: 'horses', n: '05', es: 'caballos', en: 'horses' },
-  { key: 'therapy', n: '06', es: 'equinoterapia', en: 'equine-therapy' },
-  { key: 'boarding', n: '07', es: 'pension', en: 'boarding' },
-  { key: 'community', n: '08', es: 'familias', en: 'families' },
-  { key: 'app', n: '09', es: 'app', en: 'app' },
-  { key: 'visit', n: '10', es: 'visitanos', en: 'visit' },
+  { key: 'classes', n: '01', es: 'clases', en: 'classes', fr: 'cours', ru: 'zanyatiya' },
+  { key: 'services', n: '02', es: 'que-hacemos', en: 'what-we-do', fr: 'ce-que-nous-faisons', ru: 'chto-my-delaem' },
+  { key: 'competitions', n: '03', es: 'competencias', en: 'show-jumping', fr: 'concours', ru: 'konkur' },
+  { key: 'team', n: '04', es: 'equipo', en: 'team', fr: 'equipe', ru: 'komanda' },
+  { key: 'horses', n: '05', es: 'caballos', en: 'horses', fr: 'chevaux', ru: 'loshadi' },
+  { key: 'therapy', n: '06', es: 'equinoterapia', en: 'equine-therapy', fr: 'equitherapie', ru: 'ippoterapiya' },
+  { key: 'boarding', n: '07', es: 'pension', en: 'boarding', fr: 'pension', ru: 'postoy' },
+  { key: 'community', n: '08', es: 'familias', en: 'families', fr: 'familles', ru: 'semi' },
+  { key: 'app', n: '09', es: 'app', en: 'app', fr: 'app', ru: 'prilozhenie' },
+  { key: 'visit', n: '10', es: 'visitanos', en: 'visit', fr: 'nous-rendre-visite', ru: 'kontakty' },
 ]
 // Places inside a section that old links point to.
-export const ANCHORS = { sales: { es: 'venta-de-caballos', en: 'horses-for-sale' } }
+export const ANCHORS = { sales: { es: 'venta-de-caballos', en: 'horses-for-sale', fr: 'chevaux-a-vendre', ru: 'loshadi-na-prodazhu' } }
 
 export const sectionId = (key, lang) => (SECTIONS.find((s) => s.key === key) || ANCHORS[key])?.[lang] || ''
 export const homePath = (lang) => pagePath('home', lang)
@@ -87,7 +105,7 @@ export function translateHash(hash, from, to) {
 export function siteLangOf(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (routeFor(path)) return routeFor(path).lang
-  if (path === '/en' || path.startsWith('/en/')) return 'en'
+  for (const l of ['en', 'fr', 'ru']) if (path === '/' + l || path.startsWith('/' + l + '/')) return l
   if (OLD_PAGES.es[path.slice(1)]) return 'es'
   return null
 }

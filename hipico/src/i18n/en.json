@@ -2054,7 +2054,9 @@
     "langLabel": "Language:",
     "langName": {
       "es": "Español",
-      "en": "English"
+      "en": "English",
+      "fr": "Français",
+      "ru": "Русский"
     },
     "prices": {
       "title": "Classes and prices",

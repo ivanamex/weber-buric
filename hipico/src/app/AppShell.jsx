@@ -155,7 +155,6 @@ function DeskShell({ onLogout, toReview, demoBar }) {
           </nav>
           <div className="desk__foot">
             <p className="desk__who" title={s.session?.email || ''}><Icon name="user" size={18} /> <span className="desk__label">{s.mode === 'demo' ? t('app.roleAdmin') : s.session?.email}</span></p>
-            <div className="desk__label"><LangToggle light /></div>
             <BackToSite className="desk__link desk__site">
               <span className="desk__icon"><Icon name="arrowLeft" size={20} /></span><span className="desk__label">{t('app.backToSite')}</span>
             </BackToSite>
@@ -293,6 +292,9 @@ function DemoBar({ role }) {
 }
 
 export default function AppShell({ role }) {
+  const { lang: appLang, setLang: setAppLang } = useI18n()
+  // STEP-92: the back office is Spanish only.
+  useEffect(() => { if (role === 'admin' && appLang !== 'es') setAppLang('es') }, [role, appLang, setAppLang])
   useScrollMemory()
   const { t } = useI18n()
   const s = useStore()
@@ -335,7 +337,7 @@ export default function AppShell({ role }) {
       <header className="appbar">
         <Link to={`${base}/${role === 'admin' ? 'direccion' : 'familia'}`} className="applogo" aria-label={t('site.homeLabel')}><Logo light compact /></Link>
         <div className="appbar__right">
-          <LangToggle light />
+          {role !== 'admin' && <LangToggle light />}
           <button type="button" className="iconbtn" onClick={onLogout} aria-label={t('app.logout')} title={t('app.logout')}>
             <Icon name="logout" size={20} />
           </button>

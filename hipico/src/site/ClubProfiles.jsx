@@ -101,15 +101,15 @@ function Herd({ horses, open }) {
 }
 
 export function ClubProfiles({ onClasses }) {
-  const { t, lang } = useI18n()
+  const { t, lang, pick } = useI18n()
   const data = useSiteData()
   const [item, open] = useState(null)
   const staff = (data?.staff || []).filter((p) => ['owner','instructor'].includes(p.role) || (['groom','staff'].includes(p.role) && p.photo))
     .sort((a,b) => ({ groom: 2, staff: 1 }[a.role] || 0) - ({ groom: 2, staff: 1 }[b.role] || 0))
-    .map((p) => ({ ...p, photos: [p.photo, p.photoRiding].filter(Boolean), title: lang === 'es' ? p.titleEs : p.titleEn,
-      line: lang === 'es' ? p.taglineEs : p.taglineEn, bio: lang === 'es' ? p.bioEs : p.bioEn }))
+    .map((p) => ({ ...p, photos: [p.photo, p.photoRiding].filter(Boolean), title: pick(p, 'title'),
+      line: pick(p, 'tagline'), bio: pick(p, 'bio') }))
   const horses = (data?.horses || []).map((h) => ({ ...h, title: [h.coat, h.level && t('levels.' + h.level)].filter(Boolean).join(' · '),
-    subtitle: h.coat || '', line: lang === 'es' ? h.bioEs : h.bioEn, drawn: !h.photos?.length,
+    subtitle: h.coat || '', line: pick(h, 'bio'), drawn: !h.photos?.length,
     photos: h.photos?.length ? h.photos.slice(0, 2) : coatArt(h.coat) }))
     .sort((a, b) => String(a.name ?? '').localeCompare(String(b.name ?? ''), lang))
   return <>

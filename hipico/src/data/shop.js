@@ -6,9 +6,11 @@ export const CATEGORIES = ['pants', 'shirts', 'jackets', 'accessories', 'horse']
 export const CATEGORY_SLUGS = {
   es: { pants: 'pantalones', shirts: 'camisas', jackets: 'chamarras', accessories: 'accesorios', horse: 'caballo' },
   en: { pants: 'breeches', shirts: 'shirts', jackets: 'jackets', accessories: 'accessories', horse: 'horse' },
+  fr: { pants: 'pantalons', shirts: 'chemises', jackets: 'vestes', accessories: 'accessoires', horse: 'cheval' },
+  ru: { pants: 'bridzhi', shirts: 'rubashki', jackets: 'kurtki', accessories: 'aksessuary', horse: 'loshad' },
 }
 export const categoryFromSlug = (slug) => {
-  for (const l of ['es', 'en']) {
+  for (const l of ['es', 'en', 'fr', 'ru']) {
     const hit = Object.entries(CATEGORY_SLUGS[l]).find(([, v]) => v === slug)
     if (hit) return hit[0]
   }
@@ -66,9 +68,9 @@ export const siblingsOf = (products, p) => products.filter((x) => (x.model || x.
 
 /* ───────── Who it's for, sizes and colors (the shop's three filter menus) ───────── */
 export const AUDIENCES = ['women', 'men', 'kids'] // "all" items (belts, socks, the horse's things) show under each
-export const PARA_SLUGS = { es: { women: 'mujer', men: 'hombre', kids: 'ninos' }, en: { women: 'women', men: 'men', kids: 'kids' } }
+export const PARA_SLUGS = { es: { women: 'mujer', men: 'hombre', kids: 'ninos' }, en: { women: 'women', men: 'men', kids: 'kids' }, fr: { women: 'femmes', men: 'hommes', kids: 'enfants' }, ru: { women: 'zhenshchiny', men: 'muzhchiny', kids: 'deti' } }
 export const paraFromSlug = (slug) => {
-  for (const l of ['es', 'en']) { const hit = Object.entries(PARA_SLUGS[l]).find(([, v]) => v === slug); if (hit) return hit[0] }
+  for (const l of ['es', 'en', 'fr', 'ru']) { const hit = Object.entries(PARA_SLUGS[l]).find(([, v]) => v === slug); if (hit) return hit[0] }
   return null
 }
 export const audienceOfProduct = (p) => p.audience || 'women'

@@ -5,7 +5,7 @@ import { useToast } from './Toast.jsx'
 import { Icon } from './Icon.jsx'
 import { daysBetween, todayKey } from '../lib/time.js'
 
-const fmtKg = (n, lang) => new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'es-MX', { maximumFractionDigits: 2 }).format(n)
+const fmtKg = (n, lang) => new Intl.NumberFormat(lang === 'es' ? 'es-MX' : lang === 'en' ? 'en-US' : lang, { maximumFractionDigits: 2 }).format(n)
 
 /** Main photo, or a pictogram when there's none. */
 export function HorsePhoto({ horse, size = 56 }) {

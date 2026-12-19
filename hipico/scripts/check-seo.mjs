@@ -24,7 +24,7 @@ for (const { path, page, lang, title, description } of publicRoutes) {
   const check = (ok, label) => { if (!ok) errors.push(path + ' — ' + label) }
   const meta = key => attr(all('meta').find(n => [attr(n, 'name'), attr(n, 'property')].includes(key)), 'content')
   const links = rel => all('link').filter(n => attr(n, 'rel') === rel)
-  check(attr(all('html')[0], 'lang') === (lang === 'es' ? 'es-MX' : 'en'), 'language')
+  check(attr(all('html')[0], 'lang') === ({ es: 'es-MX', en: 'en', fr: 'fr', ru: 'ru' })[lang], 'language')
   check(all('title').length === 1 && content(all('title')[0]) === title && title.length <= 60 && title.endsWith('· Hípico Riviera Maya'), 'title')
   check(!titles.has(title), 'duplicate title')
   titles.add(title)
@@ -47,7 +47,7 @@ for (const { path, page, lang, title, description } of publicRoutes) {
   check(links('canonical').length === 1 && url.pathname === path && url.href === url.origin + path, 'canonical')
   const entry = sitemap.split('<url>').find(s => s.includes('<loc>' + canonical + '</loc>'))
   check(entry && /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(entry), 'sitemap entry')
-  for (const [key, locale] of [['es-MX', 'es'], ['en', 'en'], ['x-default', 'es']]) {
+  for (const [key, locale] of [['es-MX', 'es'], ['en', 'en'], ['fr', 'fr'], ['ru', 'ru'], ['x-default', 'es']]) {
     const href = url.origin + page[locale].path
     check(links('alternate').some(n => attr(n, 'hreflang') === key && attr(n, 'href') === href), 'alternate ' + key)
     check(entry?.includes('hreflang="' + key + '" href="' + href + '"'), 'sitemap ' + key)
