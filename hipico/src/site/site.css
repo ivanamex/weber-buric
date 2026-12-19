@@ -1458,3 +1458,10 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
   .smap__cols > div:nth-child(3) { grid-column: 1 / -1; }
   .smap ul { gap: 8px; }
 }
+/* STEP-100: team cards stack on phones: each sticks under the bar, the next slides over it */
+@media (max-width: 759px) and (prefers-reduced-motion: no-preference) {
+  .club-team { gap: 0; }
+  .club-team__slot { position: sticky; top: calc(var(--bar-h) + 12px + var(--i) * 12px); padding-bottom: 16px; }
+  .club-team__slot:last-child { padding-bottom: 0; }
+  .club-team__slot .club-tile { width: 100%; max-height: calc(100svh - var(--bar-h) - 120px); box-shadow: 0 -8px 24px rgba(16,39,31,.18); }
+}

@@ -115,7 +115,7 @@ export function ClubProfiles({ onClasses }) {
   return <>
     {!!staff.length && <section className="club-profiles" id={sectionId('team', lang)} aria-labelledby="team-title">
       <h2 className="kinetic is-in" id="team-title">{t('profiles.team')}</h2>
-      <div className="club-team">{staff.map((p) => <ProfileCard key={p.id} item={p} open={open} />)}</div>
+      <div className="club-team">{staff.map((p, i) => <div className="club-team__slot" key={p.id} style={{ '--i': i }}><ProfileCard item={p} open={open} /></div>)}</div>
     </section>}
     {!!horses.length && <section className="club-profiles" id={sectionId('horses', lang)} aria-labelledby="horses-title">
       <h2 className="kinetic is-in" id="horses-title">{t('profiles.horses')}</h2>

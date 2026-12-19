@@ -21,7 +21,11 @@ Ivana (18 Dec): families sign the consent forms once, in the app. Best practice 
 - A copy: "Ver y descargar" (PDF from the browser) in Más → Documentos.
 - At the club: management opens a rider's pending forms on the club's tablet ("Firmar en el club") for families without the app.
 - Management: Familias → each rider shows signed / pending; a list of everyone pending; the signed document with its record.
-- Booking: decided by Ivana/Mara (see questions).
+- Booking: blocked until the rider has a signed responsiva and ficha médica (Ajustes switch "Pedir firmas antes de reservar", on by default). Enforced in the database (a booking trigger), so no screen can skip it; management bookings and the website's own flow are not blocked.
+- Identification: a photo of the signer's INE o pasaporte, once per signer (foreign families have no INE); private, only management sees it.
+
+## Decided (Ivana, 18 Dec)
+Documents 1–3 now (4 when Mara sends her rules) · booking blocked until signed · finger signature + full name + INE o pasaporte photo · sign once, again only when a text changes; ficha médica confirmed every 12 months.
 
 ## Check
 - Sign as parent for a minor and as an adult rider; a second rider; re-sign after a version change; demo and live; RLS: a family sees only its own signatures; check:seo, hover audit, screenshots 390 / 1440.

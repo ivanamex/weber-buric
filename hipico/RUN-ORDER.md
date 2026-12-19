@@ -4,12 +4,14 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-2. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
-3. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
-4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-6. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
-7. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-98**: consent forms signed in the app (responsiva, ficha médica, uso de imagen; finger signature + INE o pasaporte; booking blocked until signed)
+2. **STEP-99**: English says "lesson" and "book" everywhere
+3. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
+4. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
+5. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+6. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+7. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
+8. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -35,6 +37,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-100 Team cards stack on phones: each sticks under the bar, the next slides over it (12 px steps).
 STEP-97B Phone fixes: tack choice stays after a tap, tack list in 2 columns, club card photo fills its height, footer El club + Actividades side by side.
 STEP-97 Tack diagram: the part's name shows on the picture beside its dot; the list item gets a mustard number and underline.
 STEP-96 Cookie card (Aceptar / Rechazar / Elegir, 4 languages, reopened from "Cookies" in the footer), Consent Mode v2, Aviso de privacidad page, GA4 page views + generate_lead (form, WhatsApp, enrolment, shop), Google Ads conversion with hashed email/phone, Clarity, Search Console tag, lead source saved on messages and families; Ajustes → Medición y publicidad. All off until the IDs are in Vercel.
