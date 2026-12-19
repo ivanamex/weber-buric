@@ -1510,3 +1510,6 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 @media (max-width: 759px) { .smap { grid-template-columns: 1fr; } }
 /* STEP-100 fix: the card fills its slot at every width (a <button> with only an aspect ratio shrinks to nothing) */
 .club-team__slot > .club-tile { display: block; width: 100%; }
+.smap__cols a { display: inline-block; }
+.smap__logo { transition: transform .25s ease, opacity .25s ease; }
+.smap__logo:is(:hover, :focus-visible) { transform: translateY(-2px); opacity: .85; }

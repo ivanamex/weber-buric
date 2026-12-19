@@ -493,7 +493,7 @@ function FollowCarousel() {
           </div>
         </div>
         <div className="sfollow__stage">
-          <ul className="sfollow__tiles" ref={track} onScroll={update} tabIndex={0} aria-label={t('site.follow.photos')}>
+          <ul className="sfollow__tiles" ref={track} onScroll={update} aria-label={t('site.follow.photos')}>
             {FOLLOW_TILES.map(p => <li key={p.src}>
               <a className="sfollow__tile" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${t('site.alt.' + p.alt)} · ${t('site.follow.instagram')}`}>
                 <img src={p.src} width={p.w} height={p.h} loading="lazy" alt={t('site.alt.' + p.alt)} />
