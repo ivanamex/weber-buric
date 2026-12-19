@@ -34,7 +34,13 @@ function persist(s) {
 let state = null
 let memoryOnly = false // the landing's phone preview: fresh sample data, nothing saved in the browser
 let publish = () => {}
-const view = () => ({ ...state, mode: memoryOnly ? 'preview' : 'demo', status: 'ready', loadedAt: Date.now() })
+// The demo cannot fetch photos restricted to signed-in club members.
+const view = () => ({
+  ...state, mode: memoryOnly ? 'preview' : 'demo', status: 'ready', loadedAt: Date.now(),
+  horses: state.horses.map((h) => h.photosPublic?.includes(false)
+    ? { ...h, photos: h.photos.filter((_, i) => h.photosPublic[i] !== false), photosPublic: h.photosPublic.filter(Boolean) }
+    : h),
+})
 
 function commit(next) {
   state = persist(next)
