@@ -652,7 +652,12 @@
     },
     "follow": {
       "title": "Мы в Instagram",
-      "instagram": "Смотреть в Instagram"
+      "instagram": "Смотреть в Instagram",
+      "title2": "Мы в соцсетях",
+      "lead": "Занятия, соревнования и жизнь клуба — каждую неделю.",
+      "photos": "Фото клуба",
+      "prev": "Предыдущие фото",
+      "next": "Ещё фото"
     },
     "cookies": {
       "title": "Cookies?",

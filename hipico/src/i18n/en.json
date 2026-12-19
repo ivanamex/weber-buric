@@ -2080,7 +2080,12 @@
     },
     "follow": {
       "title": "Follow us on Instagram",
-      "instagram": "See on Instagram"
+      "instagram": "See on Instagram",
+      "title2": "Follow us",
+      "lead": "Lessons, competitions and life at the club, every week.",
+      "photos": "Club photos",
+      "prev": "Previous photos",
+      "next": "More photos"
     },
     "cookies": {
       "title": "Cookies?",

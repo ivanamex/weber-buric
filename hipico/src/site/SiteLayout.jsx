@@ -315,6 +315,20 @@ function SiteMap() {
   const posts = [...LIVE_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4)
   return (
     <div className="scontainer smap">
+      <section className="smap__contact" aria-labelledby="smap-contact-title">
+        <a className="smap__logo" href={`${homePath(lang)}#top`}><Logo /></a>
+        <h2 className="smap__title" id="smap-contact-title">{t('site.footer.contact')}</h2>
+        <ul>
+          <li><a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer"><SiteIcon name="whatsapp" size={18} /> {CONTACT.phone}</a></li>
+          <li><a href={`mailto:${CONTACT.email}`}><SiteIcon name="mail" size={18} /> <span className="break">{CONTACT.email}</span></a></li>
+          <li><a href={mapDirections} target="_blank" rel="noopener noreferrer"><SiteIcon name="pin" size={18} /> <span>{CONTACT.address}</span></a></li>
+        </ul>
+        <div className="sfooter__social">
+          <a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><SiteIcon name="whatsapp" /></a>
+          <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><SiteIcon name="instagram" /></a>
+          <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><SiteIcon name="facebook" /></a>
+        </div>
+      </section>
       <nav className="smap__cols" aria-label={t('site.footer.map')}>
         <div>
           <h2 className="smap__title">{t('site.pages.club')}</h2>
@@ -345,40 +359,10 @@ function SiteFooter() {
   const { t, lang } = useI18n()
   return (
     <footer className="sfooter" data-tone="light">
-      {/* STEP-83L: club photos linked to Instagram; STEP-83I swaps them for the real latest posts, same markup */}
-      <section className="scontainer sfollow" aria-labelledby="sfollow-title">
-        <div className="sfollow__head">
-          <h2 id="sfollow-title" className="sfollow__title">{t('site.follow.title')}</h2>
-          <a className="sfollow__handle" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">{CONTACT.instagramHandle}</a>
-        </div>
-        <div className="sfollow__row">
-          <ul className="sfollow__tiles">
-            {FOLLOW_TILES.map(p => <li key={p.src}>
-              <a className="sfollow__tile" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label={t('site.follow.instagram')}>
-                <img src={p.src} width={p.w} height={p.h} loading="lazy" alt={t('site.alt.' + p.alt)} />
-                <span className="sfollow__glyph" aria-hidden="true"><SiteIcon name="instagram" size={26} /></span>
-              </a>
-            </li>)}
-          </ul>
-          <a className="sbtn sbtn--line sfollow__cta" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer"><span className="sbtn__in"><SiteIcon name="instagram" size={18} /> {t('site.follow.instagram')}</span></a>
-        </div>
-      </section>
+      <FollowCarousel />
       <p className="sfooter__slogan">{SLOGAN[lang] || SLOGAN.es}</p>
       <div ref={footer} className="sgallop" aria-hidden="true">{near && <CourseHorse />}</div>
       <SiteMap />
-      <div className="scontainer sfooter__row">
-        <a href={`${homePath(lang)}#top`} ><Logo /></a>
-        <ul className="sfooter__contact">
-          <li><a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer"><SiteIcon name="whatsapp" size={18} /> {CONTACT.phone}</a></li>
-          <li><a href={`mailto:${CONTACT.email}`}><SiteIcon name="mail" size={18} /> {CONTACT.email}</a></li>
-          <li><a href={mapDirections} target="_blank" rel="noopener noreferrer"><SiteIcon name="pin" size={18} /> {CONTACT.address}</a></li>
-        </ul>
-        <div className="sfooter__social">
-          <a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><SiteIcon name="whatsapp" /></a>
-          <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><SiteIcon name="instagram" /></a>
-          <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><SiteIcon name="facebook" /></a>
-        </div>
-      </div>
       <div className="scontainer sfooter__legal">
         <span>© {new Date().getFullYear()} Hípico Riviera Maya · {t('site.footer.place')}</span>
         <span className="sfooter__links"><Link to={pagePath('privacy', lang)}>{t('site.cookies.privacy')}</Link><button type="button" className="sfooter__cookies" onClick={openCookies}>{t('site.cookies.cookies')}</button><Link to="/descargar">{t('site.footer.download')}</Link><Link to="/app">{t('landing.signIn')}</Link><Link to="/admin">{t('site.footer.admin')}</Link></span>
@@ -478,4 +462,50 @@ export default function SiteLayout({ lang }) {
   )
 }
 
-const FOLLOW_TILES = ['jumpBay', 'mareFoal', 'rosette', 'paddock', 'rider', 'jumpGrey'].map(k => ({ ...PHOTOS[k], alt: k }))
+const FOLLOW_TILES = [
+  { ...PHOTOS.jumpBay, alt: 'jumpBay' }, { ...PHOTOS.mareFoal, alt: 'mareFoal' }, { src: '/img/gallery/kid-pony-flamboyan.webp', alt: 'kidPony' },
+  { ...PHOTOS.rosette, alt: 'rosette' }, { ...PHOTOS.rider, alt: 'rider' }, { src: '/img/gallery/grooming-hands.webp', alt: 'grooming' },
+  { ...PHOTOS.paddock, alt: 'paddock' }, { ...PHOTOS.jumpGrey, alt: 'jumpGrey' }, { src: '/img/gallery/horse-rope-jungle.webp', alt: 'horseJungle' },
+  { ...PHOTOS.families, alt: 'families' }, { src: '/img/club/girl-riding-flamboyan-800.webp', alt: 'riding' }, { src: '/img/gallery/hooves-sand-sunset.webp', alt: 'hooves' },
+  { ...PHOTOS.fence, alt: 'fence' }, { src: '/img/club/horse-grazing.webp', alt: 'grazing' }, { src: '/img/gallery/jump-sunset.webp', alt: 'jumpSunset' },
+]
+
+/** STEP-104: Síguenos — a card with Instagram and Facebook, and a carousel of club photos (each opens Instagram).
+ * When the real feed is connected (Behold / Instagram API), the same carousel shows the latest posts. */
+function FollowCarousel() {
+  const { t } = useI18n()
+  const track = useRef(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
+  const update = () => { const el = track.current; if (el) setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 }) }
+  useEffect(() => { update(); window.addEventListener('resize', update); return () => window.removeEventListener('resize', update) }, [])
+  const go = (dir) => { const el = track.current; el?.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+  return (
+    <section className="scontainer sfollow" aria-labelledby="sfollow-title">
+      <div className="sfollow__card">
+        <div className="sfollow__head">
+          <div>
+            <h2 id="sfollow-title" className="sfollow__title">{t('site.follow.title2')}</h2>
+            <p className="sfollow__lead">{t('site.follow.lead')}</p>
+          </div>
+          <div className="sfollow__nets">
+            <a className="sbtn sbtn--line sbtn--sm" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer"><span className="sbtn__in"><SiteIcon name="instagram" size={18} /> Instagram</span></a>
+            <a className="sbtn sbtn--line sbtn--sm" href={CONTACT.facebook} target="_blank" rel="noopener noreferrer"><span className="sbtn__in"><SiteIcon name="facebook" size={18} /> Facebook</span></a>
+          </div>
+        </div>
+        <div className="sfollow__stage">
+          <ul className="sfollow__tiles" ref={track} onScroll={update} tabIndex={0} aria-label={t('site.follow.photos')}>
+            {FOLLOW_TILES.map(p => <li key={p.src}>
+              <a className="sfollow__tile" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${t('site.alt.' + p.alt)} · ${t('site.follow.instagram')}`}>
+                <img src={p.src} loading="lazy" alt="" />
+                <span className="sfollow__glyph" aria-hidden="true"><SiteIcon name="instagram" size={26} /></span>
+              </a>
+            </li>)}
+          </ul>
+          <button type="button" className="sfollow__arrow sfollow__arrow--prev" onClick={() => go(-1)} disabled={edge.start} aria-label={t('site.follow.prev')}><SiteIcon name="arrowLeft" size={20} /></button>
+          <button type="button" className="sfollow__arrow sfollow__arrow--next" onClick={() => go(1)} disabled={edge.end} aria-label={t('site.follow.next')}><SiteIcon name="arrowRight" size={20} /></button>
+        </div>
+        <a className="sfollow__handle" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">{CONTACT.instagramHandle}</a>
+      </div>
+    </section>
+  )
+}

@@ -2080,7 +2080,12 @@
     },
     "follow": {
       "title": "Síguenos en Instagram",
-      "instagram": "Ver en Instagram"
+      "instagram": "Ver en Instagram",
+      "title2": "Síguenos",
+      "lead": "Clases, competencias y la vida del club, todas las semanas.",
+      "photos": "Fotos del club",
+      "prev": "Fotos anteriores",
+      "next": "Más fotos"
     },
     "cookies": {
       "title": "¿Cookies?",

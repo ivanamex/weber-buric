@@ -1465,3 +1465,46 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
   .club-team__slot:last-child { padding-bottom: 0; }
   .club-team__slot .club-tile { width: 100%; max-height: calc(100svh - var(--bar-h) - 120px); box-shadow: 0 -8px 24px rgba(16,39,31,.18); }
 }
+
+/* STEP-104: Síguenos card + carousel; slogan on the course; contact as the footer's first column */
+.sfollow { margin: 96px auto 0; }
+.sfollow__card { position: relative; padding: 32px 32px 24px; border-radius: 28px; background: linear-gradient(135deg, #E4E7D6 0%, #EFE7D2 100%); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 24px 60px -36px rgba(16,39,31,.35); }
+.sfollow__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 22px; }
+.sfollow__title { margin: 0; font-family: var(--site-font); font-stretch: 72%; font-weight: 800; font-size: 40px; line-height: 1.05; color: var(--ink); }
+.sfollow__lead { margin: 6px 0 0; font-size: 16px; color: var(--bark); }
+.sfollow__nets { display: flex; flex-wrap: wrap; gap: 10px; }
+.sfollow__nets .sbtn__in { display: inline-flex; align-items: center; gap: 8px; }
+.sfollow__stage { position: relative; }
+.sfollow .sfollow__tiles { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 14px) / 5); grid-template-columns: none; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0; scrollbar-width: none; margin: 0; padding: 4px 0 8px; list-style: none; outline: none; }
+.sfollow .sfollow__tiles::-webkit-scrollbar { display: none; }
+.sfollow .sfollow__tiles:focus-visible { box-shadow: 0 0 0 3px var(--mustard); border-radius: 18px; }
+.sfollow .sfollow__tiles > li { scroll-snap-align: start; }
+.sfollow .sfollow__tile { aspect-ratio: 4 / 5; border-radius: 18px; box-shadow: 0 10px 24px -16px rgba(16,39,31,.5); }
+.sfollow__arrow { position: absolute; top: 50%; z-index: 2; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #FFFBF5; color: var(--ink); box-shadow: 0 8px 22px -8px rgba(16,39,31,.45); cursor: pointer; transform: translateY(-50%); transition: background-color .2s, color .2s, opacity .2s, transform .2s; }
+.sfollow__arrow--prev { left: -18px; }
+.sfollow__arrow--next { right: -18px; }
+.sfollow__arrow:is(:hover, :focus-visible):not(:disabled) { background: var(--mustard); color: var(--deep); transform: translateY(-50%) scale(1.06); }
+.sfollow__arrow:disabled { opacity: 0; pointer-events: none; }
+.sfollow__card > .sfollow__handle { display: inline-block; margin-top: 10px; font-size: 15px; }
+@media (max-width: 1023px) { .sfollow .sfollow__tiles { grid-auto-columns: calc((100% - 2 * 14px) / 3); } }
+@media (max-width: 599px) {
+  .sfollow { margin-top: 64px; }
+  .sfollow__card { padding: 24px 16px 18px; border-radius: 22px; }
+  .sfollow__title { font-size: 32px; }
+  .sfollow .sfollow__tiles { grid-auto-columns: 70%; gap: 10px; }
+  .sfollow__arrow { display: none; }
+}
+.sfooter__slogan { padding-top: 64px; margin-bottom: 0; }
+.sgallop { height: 150px; }
+@media (min-width: 600px) { .sgallop { height: 190px; } .sfooter__slogan { padding-top: 80px; } }
+/* Footer: Contacto · El club · Actividades · Blog · Escríbenos */
+.smap { grid-template-columns: minmax(0, 1.25fr) minmax(0, 3fr) minmax(0, 1.25fr); gap: 40px; }
+.smap__logo { display: inline-block; margin-bottom: 18px; }
+.smap__contact ul { gap: 12px; }
+.smap__contact li a { display: inline-flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.45; color: var(--deep); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+.smap__contact li a:is(:hover, :focus-visible) { color: var(--jungle); text-decoration-color: var(--mustard); }
+.smap__contact li svg { flex: none; margin-top: 2px; color: var(--jungle); }
+.smap__contact .sfooter__social { margin-top: 20px; justify-content: flex-start; }
+.break { overflow-wrap: anywhere; }
+@media (max-width: 1199px) { .smap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } .smap__form { grid-column: 1 / -1; max-width: 520px; } }
+@media (max-width: 759px) { .smap { grid-template-columns: 1fr; } }

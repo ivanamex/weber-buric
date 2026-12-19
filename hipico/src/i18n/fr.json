@@ -652,7 +652,12 @@
     },
     "follow": {
       "title": "Suivez-nous sur Instagram",
-      "instagram": "Voir sur Instagram"
+      "instagram": "Voir sur Instagram",
+      "title2": "Suivez-nous",
+      "lead": "Cours, compétitions et vie du club, chaque semaine.",
+      "photos": "Photos du club",
+      "prev": "Photos précédentes",
+      "next": "Plus de photos"
     },
     "cookies": {
       "title": "Des cookies ?",
