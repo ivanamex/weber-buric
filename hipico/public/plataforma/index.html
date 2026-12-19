@@ -20,7 +20,7 @@ body{margin:0;background:var(--surface);color:var(--ink);font:17px/1.6 var(--san
 a{color:var(--ink);text-underline-offset:3px}
 .shell{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
 
-.cover{border-bottom:2px solid var(--ink)}
+.cover{}
 .cover__top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
 .cover__top img.club{height:52px;display:block}
 .cover__top a.by{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none}
@@ -30,8 +30,8 @@ a{color:var(--ink);text-underline-offset:3px}
 h1{font-family:var(--display);font-weight:900;font-size:clamp(36px,5.2vw,62px);line-height:1;letter-spacing:-.035em;margin:16px 0 18px}
 .lede{font-size:clamp(17px,1.8vw,20px);color:#3a3530;margin:0 0 22px;max-width:36em}
 .meta{display:flex;flex-wrap:wrap;gap:8px 32px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.cover__photo{margin:0;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line)}
-.cover__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.cover__photo{margin:0;aspect-ratio:1/1;overflow:hidden;border:1px solid var(--line)}
+.cover__photo img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;display:block}
 
 .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(32px,5vw,72px)}
 nav.index{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:36px 0 24px;scrollbar-width:none}
@@ -108,7 +108,7 @@ footer a{color:var(--surface)}
 
 @media (max-width:980px){
   .cover__grid{grid-template-columns:1fr}
-  .cover__photo{aspect-ratio:16/7}
+  .cover__photo{aspect-ratio:4/3}.cover__photo img{object-position:60% 20%}
   .layout{display:block}
   nav.index{display:none}
   .mbar{display:block;position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1*var(--gut))}
@@ -156,7 +156,7 @@ footer a{color:var(--surface)}
         <p class="lede">Qué se construyó, cómo trabaja, cómo se protege y qué falta para abrirlo a las familias.</p>
         <div class="meta"><span>Versión del 19 de diciembre de 2026</span><span>Preparado por 20 North</span></div>
       </div>
-      <figure class="cover__photo"><img src="/img/club/jump-bay.webp" alt="Salto en la pista del club"></figure>
+      <figure class="cover__photo"><img src="/plataforma/horse-stall.webp" alt="Caballo del club asomado a su caballeriza"></figure>
     </div>
   </div>
 </header>
