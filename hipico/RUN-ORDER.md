@@ -7,7 +7,7 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 1. **STEP-94**: menu and footer links stop on the section title, not past it
 2. **STEP-90**: site map in the footer (El club · Actividades · Blog · Contacto)
 3. **STEP-91**: blog contents rail marks the section you're reading
-4. **STEP-92**: French and Russian on the public site (Russian gated until a native reads it); back office Spanish only
+4. **STEP-92** (Codex, in parallel): French and Russian on the public site, all live; back office Spanish only
 5. **STEP-93**: blog illustrations from docs/blog-illustrations.md (Ivana runs Gemini, Claude places)
 6. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
 7. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
