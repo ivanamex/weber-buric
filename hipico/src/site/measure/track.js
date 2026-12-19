@@ -93,6 +93,7 @@ export function choose(measurement, ads) {
 let reopen = false
 /** "Cookies" in the footer: the banner again, with the two choices open. */
 export function openCookies() { reopen = true; emit() }
+export function closeCookies() { reopen = false; emit() }
 export const isReopened = () => reopen
 
 function send(name, params) {

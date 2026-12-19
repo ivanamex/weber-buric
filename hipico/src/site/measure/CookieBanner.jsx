@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { pagePath } from '../routes.js'
-import { choose, consentChoice, isReopened, needsAnswer, onConsentChange } from './track.js'
+import { choose, closeCookies, consentChoice, isReopened, needsAnswer, onConsentChange } from './track.js'
 
 /**
  * STEP-96: a light card bottom-left (clear of the WhatsApp button on the right). Aceptar and Rechazar equally
@@ -20,10 +20,20 @@ export default function CookieBanner() {
     if (isReopened()) { const c = consentChoice(); setM(Boolean(c?.measurement)); setA(Boolean(c?.ads)); setChoosing(true) }
   }), [])
   const open = needsAnswer() || isReopened()
-  useEffect(() => { if (open && isReopened()) box.current?.focus() }, [open])
+  useEffect(() => {
+    if (!open || !isReopened()) return
+    const trigger = document.activeElement
+    box.current?.focus()
+    return () => trigger?.focus()
+  }, [open])
+  function onKeyDown(e) {
+    if (e.key !== 'Escape') return
+    if (isReopened()) closeCookies()
+    setChoosing(false)
+  }
   if (!open) return null
   return (
-    <div className="ccookie" role="dialog" aria-modal="false" aria-labelledby="ccookie-title" ref={box} tabIndex={-1} data-clarity-mask="True">
+    <div className="ccookie" role="dialog" aria-modal="false" aria-labelledby="ccookie-title" ref={box} onKeyDown={onKeyDown} tabIndex={-1} data-clarity-mask="True">
       <p className="ccookie__text">
         <strong id="ccookie-title">{t('site.cookies.title')}</strong> {t('site.cookies.body')}{' '}
         <Link to={pagePath('privacy', lang)}>{t('site.cookies.privacy')}</Link>
