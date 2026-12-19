@@ -13,6 +13,7 @@ import IncomeChart from './IncomeChart.jsx'
 import { LevelPill } from '../../components/Colors.jsx'
 import { BackToSite } from '../../components/BackToSite.jsx'
 import { newOrders, newWishlists } from '../../data/shop.js'
+import { expiringFiles } from './Documents.jsx'
 
 /** WhatsApp link to a family's phone (Mexican numbers get +52), with a friendly reminder. */
 export function familyWaLink(phone, text) {
@@ -60,6 +61,12 @@ export default function AdminSummary() {
         <Stat to={`${base}/direccion/horario?vista=caballos&estado=boarded`} n={counts.boarded} label={t('summary.boarded')} hint={t('summary.counts.boarded')} />
       </div>
       </section>
+      {expiringFiles(s).length > 0 && <Link to={`${base}/direccion/documentos`} className="card consent-banner">
+        <span className="tile-icon"><Icon name="file" size={20} /></span>
+        <span className="grow"><strong>{t('documents.expiringTitle')}</strong>
+          <span className="small muted">{expiringFiles(s).map((f) => f.title).join(' · ')}</span></span>
+        <Icon name="chevronRight" size={18} />
+      </Link>}
 
       <div className="sumgrid">
       <section className="sumblock sumblock--money">

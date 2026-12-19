@@ -5,7 +5,7 @@ import { monthKeyOf, currentMonthKey, nextMonthKey, hoursUntil, todayKey, period
 import { shopProductsSeed, shopOrdersSeed, photosOf, bgOf } from './shopSeed.js'
 import { stockNum, unitPrice, listPrice, ORDER_MAX, frePrice, FRE_DEFAULTS, sizeKey, photoBg, matchesWords } from './shop.js'
 import { freCatalogSeed, wishlistsSeed } from './freSeed.js'
-import { consentDocs, missingConsents, consentsRequired, docText, sha256Hex } from './consents.js'
+import { consentDocs, missingConsents, consentsRequired, docText, sha256Hex, allConsentRows } from './consents.js'
 import { canRent, byId, isActiveBooking, getPlan, planRemaining, canCancel, boardingStatus, LEVELS, planStart, planEnd, planRenewal, HORSE_STATUSES, nextPayAfter, HEALTH_KINDS, slotRuns, isClosed, isOneOff, pickHorse, horseBusy, riderBusy, slotMinutes, closedWeekdays, horseStatus, activePack } from './queries.js'
 
 // The demo keeps its data under its own names, apart from the real app. The chosen role is never saved:
@@ -1692,7 +1692,7 @@ async function signConsent({ riderId, docId, version, lang, signerName, relation
     const name = String(signerName || '').trim().replace(/\s+/g, ' ')
     if (name.length < 5 || !name.includes(' ')) return fail('consentName')
     if (!['self', 'mother', 'father', 'guardian'].includes(relation)) return fail('consentRelation')
-    if (relation === 'self' && rider.age != null && rider.age < 18) return fail('consentMinor')
+    if (doc.scope !== 'family' && relation === 'self' && rider.age != null && rider.age < 18) return fail('consentMinor')
     if (!/^data:image\/png;base64,/.test(signature || '') || signature.length < 400) return fail('consentSignature')
     let path = idPath
     if (!path) {
@@ -1705,18 +1705,65 @@ async function signConsent({ riderId, docId, version, lang, signerName, relation
     if (docId === 'imagen' && typeof a.allow !== 'boolean') return fail('consentChoice')
     s.consentSignatures ||= []
     s.consentSignatures.unshift({
-      id: nextId(s, 'cs'), familyId: rider.familyId, riderId, documentId: docId, version, lang: lang === 'en' ? 'en' : 'es', textHash: hash,
+      id: nextId(s, 'cs'), familyId: rider.familyId, riderId: doc.scope === 'family' ? null : riderId, documentId: docId, version, lang: lang === 'en' ? 'en' : 'es', textHash: hash,
       signerName: name, signerRelation: relation, signature, idPath: path, answers: a, method: s.session?.role === 'admin' ? 'club' : 'app',
       email: s.session?.role === 'admin' ? 'club@demo' : 'familia@demo', ip: 'demo', userAgent: navigator.userAgent.slice(0, 300), signedAt: now(),
     })
     return { ok: true }
   })
 }
+/* STEP-103: management edits the documents (each save = a new version) and keeps the club's files. */
+function saveConsentDoc(f) {
+  return mutate((s) => {
+    s.consentDocs = s.consentDocs?.length ? s.consentDocs : structuredClone(allConsentRows(s))
+    const title = String(f.titleEs || '').trim(); const body = String(f.bodyEs || '').trim()
+    if (title.length < 3 || body.length < 20) return fail('docText')
+    let id = f.id || title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
+    if (!f.id && s.consentDocs.some((d) => d.id === id)) id += '-' + Date.now().toString(36)
+    const prev = s.consentDocs.filter((d) => d.id === id).sort((a, b) => b.version - a.version)[0]
+    const scope = ['responsiva', 'ficha', 'imagen'].includes(id) ? 'rider' : f.scope === 'family' ? 'family' : 'rider'
+    const required = f.required ?? prev?.required ?? true
+    const titleEn = String(f.titleEn || '').trim() || title; const bodyEn = String(f.bodyEn || '').trim() || body
+    if (prev && prev.titleEs === title && prev.bodyEs === body && prev.titleEn === titleEn && prev.bodyEn === bodyEn && prev.scope === scope && prev.required === required) return { ok: true, unchanged: true, id }
+    s.consentDocs.push({ id, version: (prev?.version || 0) + 1, scope, required, renewMonths: prev?.renewMonths || 0, titleEs: title, bodyEs: body, titleEn, bodyEn, active: prev?.active ?? true, createdAt: now() })
+    return { ok: true, id }
+  })
+}
+const setConsentDocActive = (id, on) => mutate((s) => {
+  s.consentDocs = s.consentDocs?.length ? s.consentDocs : structuredClone(allConsentRows(s))
+  s.consentDocs.forEach((d) => { if (d.id === id) d.active = Boolean(on) })
+  return { ok: true }
+})
+const clubFiles = new Map()
+function uploadClubFile(file, meta) {
+  if (!file) return fail('missing')
+  if (file.size > 25 * 1024 * 1024) return fail('fileTooBig')
+  return mutate((s) => {
+    const id = nextId(s, 'cf'); const path = `demo/${id}/${file.name}`
+    clubFiles.set(path, URL.createObjectURL(file))
+    s.clubFiles ||= []
+    s.clubFiles.unshift({ id, ...cleanFileMeta(meta, file.name), path, fileName: file.name, mime: file.type, sizeBytes: file.size, uploadedAt: now(), updatedAt: now() })
+    return { ok: true, id }
+  })
+}
+const cleanFileMeta = (m, fallback) => ({
+  title: String(m.title || '').trim() || fallback, category: ['contract', 'paper_consent', 'insurance', 'permit', 'rules', 'other'].includes(m.category) ? m.category : 'other',
+  familyId: m.familyId || null, horseId: m.horseId || null, docDate: m.docDate || null, expiresOn: m.expiresOn || null, notes: String(m.notes || '').trim() || null,
+})
+const saveClubFile = (id, meta, file) => mutate((s) => {
+  const f = (s.clubFiles || []).find((x) => x.id === id)
+  if (!f) return fail('notFound')
+  Object.assign(f, cleanFileMeta(meta, f.fileName), { updatedAt: now() })
+  if (file) { const path = `demo/${id}/${Date.now()}-${file.name}`; clubFiles.set(path, URL.createObjectURL(file)); Object.assign(f, { path, fileName: file.name, mime: file.type, sizeBytes: file.size }) }
+  return { ok: true }
+})
+const deleteClubFile = (id) => mutate((s) => { s.clubFiles = (s.clubFiles || []).filter((x) => x.id !== id); return { ok: true } })
+const clubFileUrl = (f) => ({ ok: true, url: clubFiles.get(f.path) || NO_PREVIEW })
 const idPhotoUrl = (path) => ({ ok: true, url: idFiles.get(path) || NO_PREVIEW })
 const setConsentsRequired = (on) => mutate((s) => { s.settings = { ...s.settings, consentsRequired: Boolean(on) }; return { ok: true } })
 
 export const actions = {
-  signConsent, idPhotoUrl, setConsentsRequired,
+  signConsent, idPhotoUrl, setConsentsRequired, saveConsentDoc, setConsentDocActive, uploadClubFile, saveClubFile, deleteClubFile, clubFileUrl,
   login, logout, resetDemo, markContactMessage, placeShopOrder, setShopOrderStatus, saveShopProduct, setShopProductActive, uploadShopPhoto, uploadTeamPhoto: uploadShopPhoto, teamPhotoUrl: horsePhotoUrl, loadFreCatalog, saveFreSettings, setFreHidden, setFreAudience, syncFre, sendWishlist, setWishlistStatus, convertWishlist, refreshData: () => { publish(view()); return { ok: true } }, bookClass, cancelBooking, markAttendance, choosePlan, changePlan,
   requestBoardingPayment, markPaid, registerCamp, bookRental, availableRentals, assignClassHorse,
   createFamily, saveFamily, setFamilyActive, deleteFamily,

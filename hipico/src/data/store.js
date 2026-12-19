@@ -123,4 +123,11 @@ export const convertWishlist = act('convertWishlist') // management: the list â†
 export const signConsent = act('signConsent') // family (or management at the club): one document for one rider
 export const idPhotoUrl = act('idPhotoUrl') // short-lived link to the signer's ID photo
 export const setConsentsRequired = act('setConsentsRequired') // management: no booking without the forms, or not
+// STEP-103: Documentos
+export const saveConsentDoc = act('saveConsentDoc') // management: new document or new version ({ id?, titleEs, bodyEs, titleEn?, bodyEn?, scope, required })
+export const setConsentDocActive = act('setConsentDocActive') // management: pause / resume a document
+export const uploadClubFile = act('uploadClubFile') // management: (file, { title, category, familyId, horseId, docDate, expiresOn, notes })
+export const saveClubFile = act('saveClubFile') // management: (id, meta, file?) â€” edit details, optionally replace the file
+export const deleteClubFile = act('deleteClubFile')
+export const clubFileUrl = act('clubFileUrl') // short-lived link to open a file
 export const refreshData = act('refreshData') // load everything again (the "Actualizar" icon on Resumen)

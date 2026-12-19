@@ -38,6 +38,7 @@ const SIDEBAR = [
   { to: 'direccion/caballos', icon: 'horseHead', label: 'schedule.horses', match: (p, q) => p.endsWith('/caballos') || p.includes('/caballos/') || (p.endsWith('/horario') && q.get('vista') === 'caballos') },
   { to: 'direccion/equipo', icon: 'users', label: 'team.heading' },
   { to: 'direccion/familias', icon: 'family', label: 'tabs.families' },
+  { to: 'direccion/documentos', icon: 'file', label: 'documents.title', match: (p) => p.includes('/documentos') || p.includes('/firmas') },
   { group: 'money' },
   { to: 'direccion/cobros', icon: 'receipt', label: 'tabs.payments', badge: 'review' },
   { to: 'direccion/nomina', icon: 'users', label: 'payroll.title', module: 'modulePayroll' },
@@ -55,6 +56,7 @@ function deskTitle(pathname, search) {
   if (pathname.endsWith('/caballos') || pathname.includes('/caballos/') || q.get('vista') === 'caballos') return 'schedule.horses'
   if (pathname.includes('/equipo/') || pathname.endsWith('/equipo') || q.get('vista') === 'instructores') return 'team.heading'
   if (pathname.includes('/firmas')) return 'consents.title'
+  if (pathname.includes('/documentos')) return 'documents.title'
   const last = pathname.replace(/\/$/, '').split('/').pop()
   return { direccion: 'tabs.summary', hoy: 'tabs.today', horario: 'tabs.schedule', cobros: 'tabs.payments', familias: 'tabs.families',
     nomina: 'payroll.title', rentabilidad: 'profit.title', ajustes: 'modules.title', reportes: 'tabs.reports', mensajes: 'messages.title', tienda: 'shop.nav' }[last] || 'tabs.summary'

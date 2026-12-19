@@ -127,7 +127,8 @@ async function load() {
     const shop = await loadShop(who.data.is_admin)
     const packs = await sb.from('class_packs').select('*').order('expires_on') // packages (STEP-83J); before the update the table doesn't exist
     // STEP-98: consent documents and signatures (RLS: a family sees only its own; before the update the tables don't exist).
-    const [cDocs, cSigs] = await Promise.all([sb.from('consent_documents').select('*'), sb.from('consent_signatures').select('*').order('signed_at', { ascending: false })])
+    const [cDocs, cSigs, cFiles] = await Promise.all([sb.from('consent_documents').select('*'), sb.from('consent_signatures').select('*').order('signed_at', { ascending: false }),
+      who.data.is_admin ? sb.from('club_files').select('*').order('uploaded_at', { ascending: false }) : Promise.resolve({ data: [] })])
     lastRiders = riderRows
     lastClosedWeekdays = settings.data?.closed_weekdays ?? [1]
     lastLoad = Date.now()
@@ -139,6 +140,7 @@ async function load() {
       classPacks: packs.error ? [] : rows(packs),
       consentDocs: cDocs.error ? [] : rows(cDocs),
       consentSignatures: cSigs.error ? [] : rows(cSigs),
+      clubFiles: cFiles.error ? [] : rows(cFiles),
       email,
       hasPassword: Boolean(session.user?.user_metadata?.has_password),
       viaLink,
@@ -702,6 +704,54 @@ async function idPhotoUrl(path) {
 }
 const setConsentsRequired = (on) => call('set_consents_required', { p_on: Boolean(on) })
 
+/* ───────── STEP-103: Documentos (documents to sign + the club's private files in 'club-docs') ───────── */
+const saveConsentDoc = (f) => call('save_consent_document', { p: { id: f.id || null, title_es: f.titleEs, body_es: f.bodyEs, title_en: f.titleEn || null, body_en: f.bodyEn || null, scope: f.scope, required: f.required } })
+const setConsentDocActive = (id, on) => call('set_consent_document_active', { p_id: id, p_on: Boolean(on) })
+const DOC_TYPES = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic', heif: 'image/heif', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }
+const docType = (file) => file.type || DOC_TYPES[file.name.split('.').pop().toLowerCase()] || ''
+const fileMeta = (m, fallback) => ({
+  title: String(m.title || '').trim() || fallback, category: m.category || 'other', family_id: m.familyId || null, horse_id: m.horseId || null,
+  doc_date: m.docDate || null, expires_on: m.expiresOn || null, notes: String(m.notes || '').trim() || null,
+})
+async function putClubFile(file) {
+  const type = docType(file)
+  if (!Object.values(DOC_TYPES).includes(type)) return { error: 'fileType' }
+  if (file.size > 25 * 1024 * 1024) return { error: 'fileTooBig' }
+  const path = `${new Date().toISOString().slice(0, 7)}/${crypto.randomUUID()}-${file.name.replace(/[^\w.-]+/g, '_')}`
+  const up = await sb.storage.from('club-docs').upload(path, file, { contentType: type, upsert: false })
+  return up.error ? { error: 'uploadFailed' } : { path, type }
+}
+async function uploadClubFile(file, meta) {
+  if (!file) return { ok: false, code: 'missing' }
+  const put = await putClubFile(file)
+  if (put.error) return { ok: false, code: put.error }
+  const res = await sb.from('club_files').insert({ ...fileMeta(meta, file.name), path: put.path, file_name: file.name, mime: put.type, size_bytes: file.size })
+  if (res.error) { console.error('[hipico] club file', res.error); return { ok: false, code: 'network' } }
+  await refresh(); return { ok: true }
+}
+async function saveClubFile(id, meta, file) {
+  let extra = {}
+  if (file) {
+    const put = await putClubFile(file)
+    if (put.error) return { ok: false, code: put.error }
+    extra = { path: put.path, file_name: file.name, mime: put.type, size_bytes: file.size }
+  }
+  const res = await sb.from('club_files').update({ ...fileMeta(meta, meta.title || 'Documento'), ...extra, updated_at: new Date().toISOString() }).eq('id', id)
+  if (res.error) return { ok: false, code: 'network' }
+  await refresh(); return { ok: true }
+}
+async function deleteClubFile(id) {
+  const row = (await sb.from('club_files').select('path').eq('id', id).maybeSingle()).data
+  const res = await sb.from('club_files').delete().eq('id', id)
+  if (res.error) return { ok: false, code: 'network' }
+  if (row?.path) await sb.storage.from('club-docs').remove([row.path])
+  await refresh(); return { ok: true }
+}
+async function clubFileUrl(f) {
+  const { data, error } = await sb.storage.from('club-docs').createSignedUrl(f.path, 600)
+  return error ? { ok: false, code: 'network' } : { ok: true, url: data.signedUrl }
+}
+
 async function saveSettings(fields) {
   const clabe = (fields.clabe || '').replace(/\s/g, '')
   if (clabe && !/^\d{18}$/.test(clabe)) return { ok: false, code: 'badClabe' }
@@ -796,6 +846,6 @@ export const actions = {
   setWishlistStatus,
   convertWishlist,
   markContactMessage: (id, status) => call('mark_contact_message', { p_id: id, p_status: status }),
-  signConsent, idPhotoUrl, setConsentsRequired,
+  signConsent, idPhotoUrl, setConsentsRequired, saveConsentDoc, setConsentDocActive, uploadClubFile, saveClubFile, deleteClubFile, clubFileUrl,
   refreshData: async () => { await refresh(); return { ok: true } },
 }

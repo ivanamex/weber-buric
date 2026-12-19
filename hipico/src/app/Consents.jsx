@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import {
-  useStore, byId, familyRiders, consentDocs, riderConsents, familyConsentGaps, docText, docRow, docBlocks,
+  useStore, byId, familyRiders, consentDocs, riderConsents, familyConsents, missingConsents, familyConsentGaps, docText, docRow, docBlocks,
   signConsent, idPhotoUrl, consentsRequired,
 } from '../data/store.js'
 import { useBase } from './Backend.jsx'
@@ -25,16 +25,18 @@ export function DocText({ body }) {
 }
 
 /** One rider's documents with their status and the button to sign or see each. */
-export function RiderConsents({ rider, admin }) {
+export function RiderConsents({ rider, admin, items }) {
   const { t, lang, fmtInstant } = useI18n()
   const s = useStore()
   const base = useBase()
   const zone = admin ? 'direccion' : 'familia'
+  const list = items || riderConsents(s, rider.id)
+  if (!list.length) return null
   return (
     <ul className="list card consents">
-      {riderConsents(s, rider.id).map(({ doc, signature, status }) => (
+      {list.map(({ doc, signature, status }) => (
         <li key={doc.id} className="list__row">
-          <span className="tile-icon"><Icon name={doc.id === 'ficha' ? 'heart' : doc.id === 'imagen' ? 'camera' : 'shield'} size={20} /></span>
+          <span className="tile-icon"><Icon name={doc.id === 'ficha' ? 'heart' : doc.id === 'imagen' ? 'camera' : doc.scope === 'family' ? 'family' : 'shield'} size={20} /></span>
           <div className="grow">
             <p className="list__title">{docText(doc, lang).title}{!doc.required && <span className="muted small"> · {t('consents.optional')}</span>}</p>
             <p className="small"><StatusPill status={TONE[status]}>{t('consents.status.' + status)}</StatusPill>
@@ -75,7 +77,7 @@ export function ConsentsGate({ riderId, children }) {
   const s = useStore()
   const base = useBase()
   const rider = byId(s.riders, riderId)
-  const missing = rider && consentsRequired(s) ? riderConsents(s, riderId).filter((c) => c.doc.required && c.status !== 'signed') : []
+  const missing = rider && consentsRequired(s) ? missingConsents(s, riderId) : []
   if (!missing.length) return children
   return (
     <div className="card consent-gate">
@@ -97,6 +99,8 @@ export function ConsentsPage({ admin = false }) {
     <div className="page">
       <h1 className="page__title">{t('consents.title')}</h1>
       <p className="small muted">{t('consents.intro')}</p>
+      {riders[0] && familyConsents(s, s.session.familyId).length > 0 && <section><SectionTitle icon="family">{t('consents.forFamily')}</SectionTitle>
+        <RiderConsents rider={riders[0]} items={familyConsents(s, s.session.familyId)} /></section>}
       {riders.map((r) => <section key={r.id}><SectionTitle icon="helmet">{r.name}</SectionTitle><RiderConsents rider={r} /></section>)}
     </div>
   )
@@ -107,7 +111,7 @@ function AdminConsents() {
   const s = useStore()
   const [q, setQ] = useState('')
   const families = (s.families || []).filter((f) => f.active !== false)
-  const rows = families.flatMap((f) => familyRiders(s, f.id).map((r) => ({ f, r, gaps: riderConsents(s, r.id).filter((c) => c.doc.required && c.status !== 'signed').length })))
+  const rows = families.flatMap((f) => familyRiders(s, f.id).map((r, i) => ({ f, r, first: i === 0, gaps: missingConsents(s, r.id).length })))
     .filter(({ f, r }) => !q || `${f.name} ${f.contact} ${r.name}`.toLowerCase().includes(q.toLowerCase()))
     .sort((a, b) => b.gaps - a.gaps || a.r.name.localeCompare(b.r.name))
   const pending = rows.filter((x) => x.gaps).length
@@ -116,7 +120,8 @@ function AdminConsents() {
       <h1 className="page__title">{t('consents.title')}</h1>
       <p className="small muted">{t('consents.adminIntro', { n: pending })}</p>
       <label className="field"><span>{t('consents.search')}</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} /></label>
-      {rows.map(({ f, r }) => <section key={r.id}><SectionTitle icon="helmet">{r.name} · <span className="muted">{f.name}</span></SectionTitle><RiderConsents rider={r} admin /></section>)}
+      {rows.map(({ f, r }) => <section key={r.id}><SectionTitle icon="helmet">{r.name} · <span className="muted">{f.name}</span></SectionTitle>
+        <RiderConsents rider={r} admin items={[...riderConsents(s, r.id), ...familyConsents(s, f.id)]} /></section>)}
     </div>
   )
 }
@@ -134,9 +139,10 @@ export function ConsentSign({ admin = false }) {
   const doc = consentDocs(s).find((d) => d.id === docId)
   const famSigs = useMemo(() => (s.consentSignatures || []).filter((x) => x.familyId === rider?.familyId)
     .sort((a, b) => b.signedAt.localeCompare(a.signedAt)), [s.consentSignatures, rider?.familyId])
-  const lastSame = famSigs.find((x) => x.riderId === riderId && x.documentId === docId)
+  const familyDoc = doc?.scope === 'family'
+  const lastSame = famSigs.find((x) => (familyDoc ? !x.riderId : x.riderId === riderId) && x.documentId === docId)
   const lastAny = famSigs[0]
-  const minor = rider?.age != null && rider.age < 18
+  const minor = !familyDoc && rider?.age != null && rider.age < 18
   const [relation, setRelation] = useState(lastSame?.signerRelation || lastAny?.signerRelation || (rider?.age >= 18 ? 'self' : ''))
   const [name, setName] = useState(lastSame?.signerName || lastAny?.signerName || '')
   const knownId = famSigs.find((x) => x.signerName.toLowerCase() === name.trim().toLowerCase().replace(/\s+/g, ' ') && x.idPath)?.idPath
@@ -162,14 +168,14 @@ export function ConsentSign({ admin = false }) {
       idFile: useKnown ? null : idFile, idPath: useKnown ? knownId : null, answers })
     setBusy(false)
     if (!res.ok) return setError(t(ERR.includes(res.code) ? 'consents.errors.' + res.code : 'errors.network'))
-    toast(t('consents.signed', { doc: text.title, name: rider.name }))
+    toast(t('consents.signed', { doc: text.title, name: familyDoc ? byId(s.families, rider.familyId)?.name || '' : rider.name }))
     nav(`${base}/${zone}/firmas`)
   }
   return (
     <div className="page consent-sign">
       <Link to={`${base}/${zone}/firmas`} className="tlink"><Icon name="arrowLeft" size={16} /> {t('consents.title')}</Link>
       <h1 className="page__title">{text.title}</h1>
-      <p className="small muted">{t('consents.forRider', { name: rider.name })}{admin && ` · ${t('consents.atClubNote')}`}</p>
+      <p className="small muted">{familyDoc ? t('consents.forFamilyName', { name: byId(s.families, rider.familyId)?.name || '' }) : t('consents.forRider', { name: rider.name })}{admin && ` · ${t('consents.atClubNote')}`}</p>
       <div className="card cdoc-box" tabIndex={0} aria-label={text.title}><DocText body={text.body} /></div>
 
       {docId === 'ficha' && <div className="card mt12">
@@ -235,6 +241,7 @@ export function ConsentView({ admin = false }) {
   const doc = docRow(s, sig.documentId, sig.version) || consentDocs(s).find((d) => d.id === sig.documentId)
   const text = docText(doc, sig.lang)
   const rider = byId(s.riders, sig.riderId)
+  const who = sig.riderId ? t('consents.forRider', { name: rider?.name || '-' }) : t('consents.forFamilyName', { name: byId(s.families, sig.familyId)?.name || '' })
   const a = sig.answers || {}
   const showId = async () => { const r = await idPhotoUrl(sig.idPath); if (r.ok) setIdUrl(r.url) }
   const [making, setMaking] = useState(false)
@@ -247,16 +254,16 @@ export function ConsentView({ admin = false }) {
         ...['contact1', 'contact2'].filter((c) => a[c]?.name).map((c, i) => [t(i ? 'consents.ficha.contact2' : 'consents.ficha.contact1'), `${a[c].name}${a[c].relation ? ` (${a[c].relation})` : ''} · ${a[c].phone}`]),
       ] : []
       const blob = await consentPdf({
-        club: 'Hípico Riviera Maya', title: text.title, rider: t('consents.forRider', { name: rider?.name || '-' }), body: text.body,
+        club: 'Hípico Riviera Maya', title: text.title, rider: who, body: text.body,
         answersTitle: t('consents.ficha.title'), answers,
         choice: sig.documentId === 'imagen' ? t(a.allow ? 'consents.imageYesLong' : 'consents.imageNoLong') : '',
         signature: sig.signature, signer: `${sig.signerName} · ${t('consents.relations.' + sig.signerRelation)}`,
         record: [[t('consents.rec.date'), when], [t('consents.rec.method'), t('consents.rec.' + sig.method)], ...(sig.email ? [[t('consents.rec.email'), sig.email]] : []),
           ...(sig.ip ? [['IP', sig.ip]] : []), [t('consents.rec.version'), `${sig.documentId} v${sig.version} · ${sig.lang.toUpperCase()}`], [t('consents.rec.hash'), sig.textHash]],
-        footer: `${text.title} · ${rider?.name || ''}`,
+        footer: `${text.title} · ${rider?.name || byId(s.families, sig.familyId)?.name || ''}`,
       })
       const slug = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-      await deliverPdf(blob, `firma-${sig.documentId}-${slug(rider?.name)}-${sig.signedAt.slice(0, 10)}.pdf`)
+      await deliverPdf(blob, `firma-${sig.documentId}-${slug(rider?.name || byId(s.families, sig.familyId)?.name)}-${sig.signedAt.slice(0, 10)}.pdf`)
     } finally { setMaking(false) }
   }
   return (
@@ -265,7 +272,7 @@ export function ConsentView({ admin = false }) {
       <div className="consent-print">
         <p className="small muted">Hípico Riviera Maya</p>
         <h1 className="page__title">{text.title}</h1>
-        <p className="small">{t('consents.forRider', { name: rider?.name || '—' })}</p>
+        <p className="small">{who}</p>
         <DocText body={text.body} />
         {sig.documentId === 'ficha' && <dl className="cdl">
           {['bloodType', 'allergies', 'conditions', 'medication', 'notes', 'insurance'].map((k) => <div key={k}><dt>{t('consents.ficha.' + k)}</dt><dd>{a[k] || '—'}</dd></div>)}

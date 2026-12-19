@@ -27,6 +27,7 @@ import { UpdateBar } from '../components/UpdateBar.jsx'
 import FamilyShop from './family/Shop.jsx'
 import AdminShop from './admin/Shop.jsx'
 import { ConsentsPage, ConsentSign, ConsentView } from './Consents.jsx'
+import AdminDocuments, { DocEditor } from './admin/Documents.jsx'
 
 const BaseContext = createContext('/app')
 /** '/app' (live, or demo when Supabase isn't set up) or '/demo'. */
@@ -126,6 +127,8 @@ export default function Backend({ mode, base }) {
           <Route path="reportes" element={<AdminReports />} />
           <Route path="mensajes" element={<AdminMessages />} />
           <Route path="tienda" element={<AdminShop />} />
+          <Route path="documentos" element={<AdminDocuments />} />
+          <Route path="documentos/:docId" element={<DocEditor />} />
           <Route path="firmas" element={<ConsentsPage admin />} />
           <Route path="firmas/ver/:sigId" element={<ConsentView admin />} />
           <Route path="firmas/:riderId/:docId" element={<ConsentSign admin />} />
