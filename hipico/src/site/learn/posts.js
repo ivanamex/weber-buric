@@ -35,7 +35,7 @@ const S = {
 }
 const src = (...keys) => keys.map((k) => ({ title: S[k][0], url: S[k][1] }))
 
-export const POSTS = typeof __PUBLISHED_POSTS__ !== 'undefined' ? __PUBLISHED_POSTS__ : [
+export const POSTS = typeof __SITE_BUNDLE__ !== 'undefined' ? __PUBLISHED_POSTS__ : [
   {
     id: 'breeds', offer: 'trial', category: 'breeds', live: true, date: '2026-12-18', chart: 'razas',
     photo: { src: '/img/club/paddock-herd.webp', w: 1002, h: 668, alt: 'paddock' },

@@ -44,6 +44,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   define: {
     __SUPABASE_URL__: JSON.stringify(supabase.url),
     __SUPABASE_KEY__: JSON.stringify(supabase.key),
+    __SITE_BUNDLE__: true,
     __PUBLISHED_POSTS__: JSON.stringify(LIVE_POSTS),
     __ARTICLE_BODIES__: JSON.stringify(articles),
     __BUILD__: JSON.stringify(build.label),
