@@ -1,0 +1,9 @@
+# Hípico Riviera Maya · revisión para el lanzamiento
+
+Base revisada en `main` desde `aa343d0`. Las pruebas con cambios de datos usan familias de muestra y archivos sintéticos. La revisión de producción usa datos públicos, recuentos y permisos sin recopilar datos personales.
+
+## Hallazgos
+
+Pantalla · ancho en px · pasos · resultado observado · resultado esperado · gravedad · estado
+
+- BD01 · Dirección y Firmas · todos · revisar permisos efectivos en la base de producción · nueve funciones internas conservaban permiso de ejecución para visitantes, incluso por herencia de PUBLIC. Las operaciones de Dirección tienen además una validación interna de rol · permitir solo las funciones públicas previstas y reservar la comprobación de pendientes al disparador de reservas · blocker · corregido en la migración de permisos.
