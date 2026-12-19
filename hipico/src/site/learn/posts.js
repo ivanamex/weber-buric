@@ -50,7 +50,7 @@ export const POSTS = typeof __PUBLISHED_POSTS__ !== 'undefined' ? __PUBLISHED_PO
       description: 'Meet the horse breeds you see most in Mexico, learn how height is measured in centimetres and hands, and find out which breed suits someone learning to ride.' },
     fr: { slug: 'races-de-chevaux', file: 'razas-de-caballos.fr.md', label: 'Races de chevaux', title: 'Races de chevaux et leurs tailles',
       lead: "Quarter Horse, Azteca, Arabe, Pur-sang et poneys : comment on mesure un cheval et ce qui distingue chaque race.",
-      description: "Découvrez les races de chevaux les plus courantes au Mexique, comment se mesure la taille au garrot en centimètres et quelle race convient pour apprendre." },
+      description: "Quelles races de chevaux croise-t-on au Mexique ? Comment mesurer la taille au garrot en centimètres et choisir un cheval pour apprendre à monter ?" },
     ru: { slug: 'porody-loshadey', file: 'razas-de-caballos.ru.md', label: 'Породы лошадей', title: 'Породы лошадей и их рост',
       lead: 'Квотерхорс, ацтека, арабская, чистокровная верховая и пони: как измеряют лошадь и чем отличается каждая порода.',
       description: 'Самые распространённые в Мексике породы лошадей: как измеряют рост в холке в сантиметрах и какая порода лучше подходит тем, кто учится ездить верхом.' },

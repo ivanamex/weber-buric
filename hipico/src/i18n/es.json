@@ -1579,7 +1579,7 @@
       },
       "parties": {
         "title": "Fiestas infantiles",
-        "text": "Un cumpleaños inolvidable con ponis."
+        "text": "Festeja tu cumpleaños con ponis."
       },
       "coaching": {
         "title": "Desarrollo personal con caballos",
@@ -1788,7 +1788,7 @@
         "go": "Próximo: {date}"
       },
       "parties": {
-        "text": "Un cumpleaños inolvidable con ponis.",
+        "text": "Festeja tu cumpleaños con ponis.",
         "go": "Pedir informes",
         "title": "Fiestas infantiles"
       },

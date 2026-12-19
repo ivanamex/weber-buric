@@ -1571,7 +1571,7 @@
       },
       "early": {
         "title": "Early stimulation",
-        "text": "The little ones discover horses through play."
+        "text": "Young children get to know horses through play."
       },
       "camps": {
         "title": "Camps and Pony Friday",
@@ -1579,7 +1579,7 @@
       },
       "parties": {
         "title": "Kids' parties",
-        "text": "An unforgettable birthday with ponies."
+        "text": "Celebrate your birthday with ponies."
       },
       "coaching": {
         "title": "Personal growth with horses",
@@ -1788,7 +1788,7 @@
         "go": "Next: {date}"
       },
       "parties": {
-        "text": "An unforgettable birthday with ponies.",
+        "text": "Celebrate your birthday with ponies.",
         "go": "Ask for details",
         "title": "Kids' parties"
       },

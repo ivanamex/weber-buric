@@ -18,7 +18,7 @@
       "see": "Voir",
       "relatedLine": {
         "classes": "Pour enfants et adultes, dès le premier jour.",
-        "horses": "Découvrez le troupeau qui va vous apprendre.",
+        "horses": "Les chevaux avec qui vous apprendrez à monter.",
         "team": "Les personnes qui font vivre le club.",
         "visit": "Comment venir à Paamul.",
         "shop": "Vêtements et accessoires d'équitation.",
@@ -151,7 +151,7 @@
       },
       "parties": {
         "title": "Fêtes d'enfants",
-        "text": "Un anniversaire inoubliable avec des poneys."
+        "text": "Fêtez votre anniversaire avec les poneys."
       },
       "coaching": {
         "title": "Développement personnel avec les chevaux",
@@ -360,7 +360,7 @@
         "go": "Prochain : {date}"
       },
       "parties": {
-        "text": "Un anniversaire inoubliable avec des poneys.",
+        "text": "Fêtez votre anniversaire avec les poneys.",
         "go": "Demander les détails",
         "title": "Fêtes d'enfants"
       },
@@ -990,8 +990,8 @@
     "sample": "Photo d'exemple sur le site",
     "meet": "Découvrir",
     "meetHorse": "Découvrir",
-    "team": "Découvrez l'équipe",
-    "horses": "Découvrez les chevaux",
+    "team": "L’équipe du club",
+    "horses": "Les chevaux du club",
     "search": "Trouver un cheval",
     "interest": "Ça m'intéresse",
     "interestMsg": "{name} m'intéresse",
