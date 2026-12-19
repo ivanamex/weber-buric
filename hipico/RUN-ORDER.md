@@ -7,16 +7,18 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 **Feature freeze (19 Dec): only bug fixes until the soft launch.**
 
 1. **STEP-107** (Codex): independent QA + no AI traces in what ships → `docs/QA-REPORT.md`
-1. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
-2. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
-3. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-4. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-5. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
-6. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+2. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
+3. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
+4. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
 ## Next
+
+**After launch (frozen):**
+- **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
+- **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+- **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
 
 - **Consent texts review (Mara + lawyer):** read src/data/consentDocs.js; legal name of the club's owner; does the club have accident insurance (if yes, add it to the carta); Mara's reglamento → 4th document. Any wording change = version 2 + new migration.
 - **Connect the tools (Ivana/Mara):** create GA4, Google Ads, Clarity and Search Console for the club, then set in Vercel: VITE_GA4_ID, VITE_GADS_ID, VITE_GADS_LEAD_LABEL, VITE_CLARITY_ID, VITE_GSC_VERIFICATION, and redeploy. Search Console waits for the final domain.
