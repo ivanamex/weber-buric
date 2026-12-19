@@ -7,3 +7,4 @@ Base revisada en `main` desde `aa343d0`. Las pruebas con cambios de datos usan f
 Pantalla · ancho en px · pasos · resultado observado · resultado esperado · gravedad · estado
 
 - BD01 · Dirección y Firmas · todos · revisar permisos efectivos en la base de producción · nueve funciones internas conservaban permiso de ejecución para visitantes, incluso por herencia de PUBLIC. Las operaciones de Dirección tienen además una validación interna de rol · permitir solo las funciones públicas previstas y reservar la comprobación de pendientes al disparador de reservas · blocker · corregido en la migración de permisos.
+- BD02 · Dirección → Documentos · todos · modificar solo el título inglés o retirar la traducción y guardar · la base respondía «sin cambios» y conservaba una versión obsoleta · comparar también el título inglés y usar el español cuando se borra la traducción, sin alterar firmas previas · major · corregido y probado con versiones de muestra.
