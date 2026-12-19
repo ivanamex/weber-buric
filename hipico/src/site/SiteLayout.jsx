@@ -463,11 +463,11 @@ export default function SiteLayout({ lang }) {
 }
 
 const FOLLOW_TILES = [
-  { ...PHOTOS.jumpBay, alt: 'jumpBay' }, { ...PHOTOS.mareFoal, alt: 'mareFoal' }, { src: '/img/gallery/kid-pony-flamboyan.webp', alt: 'kidPony' },
-  { ...PHOTOS.rosette, alt: 'rosette' }, { ...PHOTOS.rider, alt: 'rider' }, { src: '/img/gallery/grooming-hands.webp', alt: 'grooming' },
-  { ...PHOTOS.paddock, alt: 'paddock' }, { ...PHOTOS.jumpGrey, alt: 'jumpGrey' }, { src: '/img/gallery/horse-rope-jungle.webp', alt: 'horseJungle' },
-  { ...PHOTOS.families, alt: 'families' }, { src: '/img/club/girl-riding-flamboyan-800.webp', alt: 'riding' }, { src: '/img/gallery/hooves-sand-sunset.webp', alt: 'hooves' },
-  { ...PHOTOS.fence, alt: 'fence' }, { src: '/img/club/horse-grazing.webp', alt: 'grazing' }, { src: '/img/gallery/jump-sunset.webp', alt: 'jumpSunset' },
+  { ...PHOTOS.jumpBay, alt: 'jumpBay' }, { ...PHOTOS.mareFoal, alt: 'mareFoal' }, { src: '/img/gallery/kid-pony-flamboyan.webp', w: 2000, h: 1091, alt: 'kidPony' },
+  { ...PHOTOS.rosette, alt: 'rosette' }, { ...PHOTOS.rider, alt: 'rider' }, { src: '/img/gallery/grooming-hands.webp', w: 2000, h: 1091, alt: 'grooming' },
+  { ...PHOTOS.paddock, alt: 'paddock' }, { ...PHOTOS.jumpGrey, alt: 'jumpGrey' }, { src: '/img/gallery/horse-rope-jungle.webp', w: 1600, h: 873, alt: 'horseJungle' },
+  { ...PHOTOS.families, alt: 'families' }, { src: '/img/club/girl-riding-flamboyan-800.webp', w: 800, h: 1067, alt: 'riding' }, { src: '/img/gallery/hooves-sand-sunset.webp', w: 2000, h: 1091, alt: 'hooves' },
+  { ...PHOTOS.fence, alt: 'fence' }, { src: '/img/club/horse-grazing.webp', w: 808, h: 1080, alt: 'grazing' }, { src: '/img/gallery/jump-sunset.webp', w: 2000, h: 1091, alt: 'jumpSunset' },
 ]
 
 /** STEP-104: Síguenos — a card with Instagram and Facebook, and a carousel of club photos (each opens Instagram).
@@ -496,7 +496,7 @@ function FollowCarousel() {
           <ul className="sfollow__tiles" ref={track} onScroll={update} tabIndex={0} aria-label={t('site.follow.photos')}>
             {FOLLOW_TILES.map(p => <li key={p.src}>
               <a className="sfollow__tile" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${t('site.alt.' + p.alt)} · ${t('site.follow.instagram')}`}>
-                <img src={p.src} loading="lazy" alt="" />
+                <img src={p.src} width={p.w} height={p.h} loading="lazy" alt={t('site.alt.' + p.alt)} />
                 <span className="sfollow__glyph" aria-hidden="true"><SiteIcon name="instagram" size={26} /></span>
               </a>
             </li>)}
