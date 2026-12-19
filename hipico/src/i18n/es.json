@@ -1933,7 +1933,8 @@
         "badPhone": "Revisa el número: faltan dígitos.",
         "tooMany": "Ya recibimos varios mensajes tuyos. Espera un rato o escríbenos por WhatsApp.",
         "network": "No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp."
-      }
+      },
+      "reach": "WhatsApp o correo"
     },
     "info": {
       "whatsapp": "WhatsApp",

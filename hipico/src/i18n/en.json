@@ -1933,7 +1933,8 @@
         "badPhone": "Check the number: some digits are missing.",
         "tooMany": "We've received several messages from you. Wait a while or message us on WhatsApp.",
         "network": "It couldn't be sent. Try again or message us on WhatsApp."
-      }
+      },
+      "reach": "WhatsApp or email"
     },
     "info": {
       "whatsapp": "WhatsApp",

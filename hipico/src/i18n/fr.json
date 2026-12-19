@@ -506,7 +506,8 @@
         "badPhone": "Vérifiez le numéro : il manque des chiffres.",
         "tooMany": "Nous avons reçu plusieurs messages de votre part. Patientez un peu ou écrivez-nous sur WhatsApp.",
         "network": "L'envoi a échoué. Réessayez ou écrivez-nous sur WhatsApp."
-      }
+      },
+      "reach": "WhatsApp ou e-mail"
     },
     "info": {
       "whatsapp": "WhatsApp",

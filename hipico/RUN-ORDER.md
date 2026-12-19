@@ -4,7 +4,6 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-92** (Codex, in parallel): French and Russian on the public site, all live; back office Spanish only
 2. **STEP-93**: blog illustrations from docs/blog-illustrations.md (Ivana runs Gemini, Claude places) · done: 6 covers, tack diagram (numbered), bits, saddles, colic signs (10/11); hay-net still to come
 3. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
 4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
@@ -34,6 +33,8 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-95B Footer rolled back to columns in the page colour: El club · Actividades · Blog · small Escríbenos form (name, WhatsApp or email, message); contact line and social icons under it. Dark band and photo removed.
+STEP-92 French and Russian public site: pages, menus, blog (6 posts each), shop, team bios, breed chart; back office Spanish only; returning FR/RU visitors land on their language.
 STEP-95 Footer option A on a dark olive band ("¿Hablamos?" form, contact card with photo to Cómo llegar, social icons, one row of links; sand variant = FOOTER_TONE 'sand'); in-article club card max 240 px; posts end with "En el club también", a sliding row of 4 offers.
 STEP-91 Blog contents rail marks the section being read (mustard bar, aria-current); on phones the folded box stays under the menu and shows the current section.
 STEP-90 Site map in the footer: El club · Actividades · Blog (4 newest + all) · Contacto.

@@ -16,9 +16,9 @@ const MSG_OF = { missing: 'name', contactRequired: 'contact', badEmail: 'badEmai
  * the service, a hidden field that only bots fill in. "Enviar mensaje" shows a spinner; then a calm thank-you.
  * `service`: the lightbox's service key (null from Visítanos). `onBack`: "← Volver" to the service text.
  */
-export function ContactForm({ service = null, prefill = null, onBack, titleId, autoFocus = true, title, lead, headingLevel = 2 }) {
+export function ContactForm({ service = null, prefill = null, onBack, titleId, autoFocus = true, title, lead, headingLevel = 2, compact = false }) {
   const { t, lang } = useI18n()
-  const fresh = () => ({ name: '', phone: '', email: '', channel: 'whatsapp', website: '', message: prefill ?? (service ? t('site.contact.prefill', { service: t(`site.sheet.${service}.title`) }) : '') })
+  const fresh = () => ({ name: '', reach: '', phone: '', email: '', channel: 'whatsapp', website: '', message: prefill ?? (service ? t('site.contact.prefill', { service: t(`site.sheet.${service}.title`) }) : '') })
   const [f, setF] = useState(fresh)
   const [errors, setErrors] = useState({})
   const [busy, setBusy] = useState(false)
@@ -44,7 +44,13 @@ export function ContactForm({ service = null, prefill = null, onBack, titleId, a
   const submit = async (ev) => {
     ev.preventDefault()
     if (busy) return
+    if (compact) {
+      const r = f.reach.trim()
+      const mail = r.includes('@')
+      Object.assign(f, { phone: mail ? '' : r, email: mail ? r : '', channel: mail ? 'email' : 'whatsapp' })
+    }
     const e = check()
+    if (compact && (e.phone || e.email)) { e.reach = e.phone || e.email; delete e.phone; delete e.email }
     if (Object.keys(e).length) { setErrors(e); return }
     setBusy(true)
     const res = await sendContactMessage({
@@ -68,6 +74,31 @@ export function ContactForm({ service = null, prefill = null, onBack, titleId, a
         <p className="cform__thanks" id={titleId}>{t('site.contact.done', { name: sent.name, channel: t(`site.contact.doneChannels.${sent.channel}`) })}</p>
         <button type="button" className="slinkarrow" onClick={() => setSent(null)}>{t('site.contact.another')}</button>
       </div>
+    )
+  }
+  if (compact) {
+    return (
+      <form className="cform cform--compact" onSubmit={submit} noValidate>
+        <h3 className="cform__title" id={titleId}>{title || t('site.contact.title')}</h3>
+        <FloatField label={t('site.contact.name')} error={errors.name} keepLine={false}>
+          <input name="name" autoComplete="name" value={f.name} onChange={set('name')} aria-invalid={Boolean(errors.name)} />
+        </FloatField>
+        <FloatField label={t('site.contact.reach')} error={errors.reach} keepLine={false}>
+          <input name="reach" autoComplete="email" value={f.reach} onChange={set('reach')} aria-invalid={Boolean(errors.reach)} />
+        </FloatField>
+        <FloatField label={t('site.contact.message')} keepLine={false} className="ffield--area">
+          <textarea name="message" rows={2} value={f.message} onChange={set('message')} maxLength={2000} />
+        </FloatField>
+        <div className="cform__hp" aria-hidden="true">
+          <label>{t('site.contact.website')}<input name="website" tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} /></label>
+        </div>
+        <div className="cform__foot">
+          <button type="submit" className={`sbtn sbtn--deep sbtn--sm ${busy ? 'is-busy' : ''}`} disabled={busy} aria-busy={busy}>
+            <span className="sbtn__in">{busy && <span className="sspin" aria-hidden="true" />}{t(busy ? 'site.contact.sending' : 'site.contact.send')}</span>
+          </button>
+          {errors.general && <small className="cform__err" role="alert">{errors.general} <a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer">WhatsApp</a></small>}
+        </div>
+      </form>
     )
   }
   return (
