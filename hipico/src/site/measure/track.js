@@ -69,9 +69,20 @@ export const needsAnswer = () => started && !choice
 export function onConsentChange(f) { listeners.add(f); return () => listeners.delete(f) }
 
 export function choose(measurement, ads) {
+  const previous = choice
   choice = makeChoice(measurement, ads)
   safe(() => store('localStorage')?.setItem(CONSENT_KEY, JSON.stringify(choice)))
   g('consent', 'update', consentState(choice))
+  if (ids.ga4) window['ga-disable-' + ids.ga4] = !measurement
+  if (loaded.clarity && previous?.measurement !== measurement) {
+    if (measurement) {
+      window.clarity('start')
+      window.clarity('consent')
+    } else {
+      window.clarity('consent', false)
+      window.clarity('stop')
+    }
+  }
   load()
   if (measurement) while (pending.length) send(...pending.shift())
   pending.length = 0
@@ -85,7 +96,7 @@ export function openCookies() { reopen = true; emit() }
 export const isReopened = () => reopen
 
 function send(name, params) {
-  if (loaded.ga4) g('event', name, params || {})
+  if (loaded.ga4 && choice?.measurement) g('event', name, { ...params, send_to: ids.ga4 })
 }
 
 /** A GA4 event; kept until the visitor answers, dropped if they say no. */
@@ -114,11 +125,13 @@ export async function lead(kind, { email, phone, value, currency = 'MXN', id, ..
   track('generate_lead', params)
   const may = tagsToLoad(choice, ids)
   if (!may.ads || !ids.gadsLabel) return
+  const permission = choice
   const data = {}
   const e = normaliseEmail(email)
   const p = normalisePhone(phone)
   if (e) data.sha256_email_address = await sha256(e).catch(() => '')
   if (p) data.sha256_phone_number = await sha256(p).catch(() => '')
+  if (permission !== choice) return
   if (data.sha256_email_address || data.sha256_phone_number) g('set', 'user_data', data)
   g('event', 'conversion', { send_to: `${ids.gads}/${ids.gadsLabel}`, ...(value ? { value, currency } : {}), ...(id ? { transaction_id: String(id) } : {}) })
 }
