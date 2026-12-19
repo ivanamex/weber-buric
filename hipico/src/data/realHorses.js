@@ -172,12 +172,20 @@ true
 ]
 },
 {
-"name": "Eek",
+"name": "Equinox",
 "groom": "Pepe",
 "note": null,
 "tags": [],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/equinox-1.webp",
+"/img/horses/club/equinox-2.webp",
+"/img/horses/club/equinox-3.webp"
+],
+"public": [
+true,
+true,
+true
+]
 },
 {
 "name": "Ziva",
@@ -220,12 +228,16 @@ true
 ]
 },
 {
-"name": "Diggy",
+"name": "Biggy",
 "groom": "David",
 "note": null,
 "tags": [],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/biggy-1.webp"
+],
+"public": [
+true
+]
 },
 {
 "name": "Cassandra",
@@ -312,8 +324,12 @@ true
 "groom": "Mario",
 "note": "Lo cubre: Carlos",
 "tags": [],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/cometa-1.webp"
+],
+"public": [
+true
+]
 },
 {
 "name": "Riskal",
@@ -342,8 +358,12 @@ true
 "groom": "Mario",
 "note": "Lo cubre: Carlos",
 "tags": [],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/darrys-1.webp"
+],
+"public": [
+true
+]
 },
 {
 "name": "Wizard",
@@ -398,8 +418,14 @@ true
 "groom": "Fran",
 "note": null,
 "tags": [],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/caetano-1.webp",
+"/img/horses/club/caetano-2.webp"
+],
+"public": [
+true,
+true
+]
 },
 {
 "name": "Inox",
@@ -410,12 +436,20 @@ true
 "public": []
 },
 {
-"name": "Eduard",
+"name": "Edward",
 "groom": "Fran",
 "note": null,
 "tags": [],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/edward-1.webp",
+"/img/horses/club/edward-2.webp",
+"/img/horses/club/edward-3.webp"
+],
+"public": [
+true,
+true,
+true
+]
 },
 {
 "name": "Henry",
@@ -450,8 +484,12 @@ true
 "groom": "Jorgito",
 "note": null,
 "tags": [],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/dolly-1.webp"
+],
+"public": [
+true
+]
 },
 {
 "name": "Lucy",
@@ -488,8 +526,14 @@ true
 "tags": [
 "escuela"
 ],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/elias-1.webp",
+"/img/horses/club/elias-2.webp"
+],
+"public": [
+true,
+true
+]
 },
 {
 "name": "Mani",
@@ -554,8 +598,12 @@ true
 "groom": "Hector",
 "note": null,
 "tags": [],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/cubana-1.webp"
+],
+"public": [
+true
+]
 },
 {
 "name": "Dante",
@@ -598,8 +646,12 @@ true
 "tags": [
 "escuela"
 ],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/cacao-1.webp"
+],
+"public": [
+true
+]
 },
 {
 "name": "Mad Hatter",
@@ -608,8 +660,12 @@ true
 "tags": [
 "escuela"
 ],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/mad-hatter-1.webp"
+],
+"public": [
+true
+]
 },
 {
 "name": "Floki",
@@ -650,8 +706,12 @@ false
 "tags": [
 "escuela"
 ],
-"photos": [],
-"public": []
+"photos": [
+"/img/horses/club/chula-1.webp"
+],
+"public": [
+true
+]
 },
 {
 "name": "Mafalda",

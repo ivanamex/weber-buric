@@ -8,10 +8,10 @@ Every horse in the stables and the caballerango who looks after it. Names as wri
 | Caballerango | Horses |
 |---|---|
 | Carlos | Minis · Fabian · Hercules · Finidi · Libertador · Ibalak · Suri |
-| Pepe | Duquesa · Capish · Cristiano · Ginto · Zoe · Churrito · Eek · Ziva |
-| David | Monty · H · Diggy · Cassandra · Nylah · Rosa Negra (board: "R.N.") · Haiku · Holy Moly (board: "Holly", to confirm) · Rio |
+| Pepe | Duquesa · Capish · Cristiano · Ginto · Zoe · Churrito · Equinox · Ziva |
+| David | Monty · H · Biggy · Cassandra · Nylah · Rosa Negra (board: "R.N.") · Haiku · Holy Moly (board: "Holly", to confirm) · Rio |
 | Mario | Cometa · Riskal · Pacífico · Darry's · Wizard · Perla · Troya · Kamelia |
-| Fran | Apolo · Harley · Caetano · Inox · Eduard · Henry · Paloma · Alexander |
+| Fran | Apolo · Harley · Caetano · Inox · Edward · Henry · Paloma · Alexander |
 | Jorgito | Dolly · Lucy · Marengo · Chocolate · Elias · Mani (board: "Maani") · Ritual · Violeta |
 | Hector | Alaska · Antares · Maui · Cubana · Dante · Tekax · Tucan · Cacao |
 | Trino | Mad Hatter (board: "M. Hatter") · Floki · Luminous (board: "Luminus") · Star · Chula · Mafalda · Vainilla · Raitos (board: "Rayito") |

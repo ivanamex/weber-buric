@@ -123,6 +123,16 @@ export function activate(setState, inMemory = false) {
   }
   // STEP-102: the demo's horses are now the stables' real ones (nothing invented): start again from the sample data.
   if (state.version < 15 && !memoryOnly) state = persist({ ...createSeed(), version: 15 })
+  // STEP-110: renamed horses (Equinox, Biggy, Edward) and new real photos; keep any photo already added in the demo.
+  if (state.version < 16 && !memoryOnly) {
+    const fresh = new Map(createSeed().horses.map((h) => [h.id, h]))
+    state = persist({ ...state, version: 16, horses: state.horses.map((h) => {
+      const f = fresh.get(h.id)
+      if (!f) return h
+      const rename = { Eek: 'Equinox', Diggy: 'Biggy', Eduard: 'Edward' }[h.name]
+      return { ...h, name: rename || h.name, ...((h.photos || []).length ? {} : { photos: f.photos, photosPublic: f.photosPublic }) }
+    }) })
+  }
   // Demo states saved before FreeRide's catalog: add the sample piece of it once.
   if (!state.freCatalog && !memoryOnly) {
     state = persist({ ...state, freCatalog: freCatalogSeed(), settings: { freMxnFactor: FRE_DEFAULTS.factor, freDiscount: FRE_DEFAULTS.discount, freHiddenTypes: [], freLastSync: now(), freLastCount: 19, ...state.settings } })

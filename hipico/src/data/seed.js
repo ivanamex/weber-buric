@@ -340,7 +340,7 @@ export function createSeed() {
   payments.push(...shop.payments)
 
   return {
-    version: 15,
+    version: 16,
     seededAt: new Date().toISOString(),
     session: null,
     instructors,
