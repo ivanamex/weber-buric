@@ -1531,7 +1531,8 @@
       "fig_bits": "A jointed loose-ring snaffle and a curb bit with a curb chain on linen",
       "fig_saddles": "An English saddle and a tooled western saddle on their racks",
       "fig_colicSigns": "A chestnut horse in a paddock with its hay untouched beside it",
-      "coverHeat": "A person cools a grey horse's neck with a hose in a shaded wash bay"
+      "coverHeat": "A person cools a grey horse's neck with a hose in a shaded wash bay",
+      "fig_hayNet": "A horse pulls hay from a net hanging on a wooden wall"
     },
     "hero": {
       "label": "Welcome",
@@ -1713,7 +1714,9 @@
       "admin": "Club staff",
       "map": "Site map",
       "allPosts": "See the whole blog",
-      "contact": "Contact"
+      "contact": "Contact",
+      "writeTitle": "Let's talk",
+      "writeLead": "Leave us a message and we'll reply on WhatsApp or by email."
     },
     "learn": {
       "title": "Learn to ride",
@@ -2680,7 +2683,31 @@
       "tack": "English tack, piece by piece. Tap a number to see it",
       "bits": "Left, a jointed loose-ring snaffle; right, a curb bit with a curb chain",
       "saddles": "English saddle (left) and western saddle with a horn (right)",
-      "colicSigns": "A horse in pain leaves its food and looks at its flank"
+      "colicSigns": "A horse in pain leaves its food and looks at its flank",
+      "hayNet": "A hay net makes the horse eat slowly, in small bites, as if grazing"
+    },
+    "offers": "Also at the club",
+    "offer": {
+      "trial": {
+        "title": "Trial lesson",
+        "text": "15 to 20 minutes to meet the horses.",
+        "cta": "Book your lesson"
+      },
+      "boarding": {
+        "title": "Horse boarding",
+        "text": "7 meals a day, vet and farrier kept up to date.",
+        "cta": "Ask about boarding"
+      },
+      "rent": {
+        "title": "Horse rental",
+        "text": "A horse just for your lessons, without buying one.",
+        "cta": "Ask about renting"
+      },
+      "packs": {
+        "title": "Lessons and packages",
+        "text": "Monthly plans and packages of 5 to 20 lessons.",
+        "cta": "See prices"
+      }
     }
   }
 }

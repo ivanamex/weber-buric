@@ -9,7 +9,11 @@ Ivana, 18 Dec (screenshots):
 - Copy sits centred; the card is no wider than the article plus the contents rail.
 - Phones: photo strip at 16:9 on top, copy below.
 
-## 2. Footer
+## 1b. Ivana, 18 Dec: in-article card half as tall; end of post = a row of club offers
+- The card inside the article: at most 240 px tall, photo cropped.
+- End of post: "En el club también", a sliding row of offers (Clase muestra, Pensión, Renta de caballo, Clases y paquetes), with this post's own offer first and arrows on a computer.
+
+## 2. Footer (A chosen, dark olive; sand available as a variant)
 Ivana picks one of the options shown in chat (18 Dec):
 - **A. Escríbenos**: a quick-message form (name, WhatsApp or email, message), sent through the existing contact form path. Next to it, a contact card (address, days, WhatsApp, email) with round social icons. The links sit in one compact row below.
 - **B. Dark olive**: logo, slogan and social icons; two short link columns with icons; a monthly "Noticias del club" email signup.

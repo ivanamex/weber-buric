@@ -4,14 +4,13 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-95**: end-of-post club card compact; footer redesign (Ivana picks A, B or C)
-2. **STEP-92** (Codex, in parallel): French and Russian on the public site, all live; back office Spanish only
-3. **STEP-93**: blog illustrations from docs/blog-illustrations.md (Ivana runs Gemini, Claude places) · done: 6 covers, tack diagram (numbered), bits, saddles, colic signs (10/11); hay-net still to come
-4. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
-5. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-6. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-7. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
-8. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-92** (Codex, in parallel): French and Russian on the public site, all live; back office Spanish only
+2. **STEP-93**: blog illustrations from docs/blog-illustrations.md (Ivana runs Gemini, Claude places) · done: 6 covers, tack diagram (numbered), bits, saddles, colic signs (10/11); hay-net still to come
+3. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
+4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+6. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
+7. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -35,6 +34,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-95 Footer option A on a dark olive band ("¿Hablamos?" form, contact card with photo to Cómo llegar, social icons, one row of links; sand variant = FOOTER_TONE 'sand'); in-article club card max 240 px; posts end with "En el club también", a sliding row of 4 offers.
 STEP-91 Blog contents rail marks the section being read (mustard bar, aria-current); on phones the folded box stays under the menu and shows the current section.
 STEP-90 Site map in the footer: El club · Actividades · Blog (4 newest + all) · Contacto.
 STEP-94 Menu/footer links land on the section title 24 px under the bar, re-aligned while photos load (tested every link, 1440/390, from top, bottom and /blog).

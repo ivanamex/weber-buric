@@ -52,6 +52,7 @@ export const POSTS = [
   {
     id: 'feeding', offer: 'boarding', category: 'care', live: true, date: '2026-12-18',
     photo: { src: '/img/club/mare-foal.webp', w: 824, h: 1080, alt: 'mareFoal', position: '50% 60%' },
+    figures: [{ id: 'hayNet', before: 4 }],
     cover: { src: '/img/blog/cover-alimentacion-2400.webp', small: '/img/blog/cover-alimentacion-1200.webp', w: 2400, h: 1350, alt: 'coverFeeding', position: '62% 45%' },
     sources: src('osuGut', 'bhsGut', 'ufUlcers', 'unlGut', 'umnColic'),
     es: { slug: 'alimentacion-del-caballo', file: 'alimentacion-del-caballo.es.md', label: 'Alimentación', title: 'Alimentación: por qué 7 veces al día',

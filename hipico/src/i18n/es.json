@@ -1531,7 +1531,8 @@
       "fig_bits": "Un filete articulado de anillas y un bocado de palanca con barbada sobre lino",
       "fig_saddles": "Una silla inglesa y una silla vaquera labrada en sus soportes",
       "fig_colicSigns": "Un caballo alazán en un corral, con el heno sin tocar a su lado",
-      "coverHeat": "Una persona enfría con manguera el cuello de un caballo tordo en un lavadero a la sombra"
+      "coverHeat": "Una persona enfría con manguera el cuello de un caballo tordo en un lavadero a la sombra",
+      "fig_hayNet": "Un caballo saca heno de una red colgada en una pared de madera"
     },
     "hero": {
       "label": "Bienvenida",
@@ -1713,7 +1714,9 @@
       "admin": "Acceso del club",
       "map": "Mapa del sitio",
       "allPosts": "Ver todo el blog",
-      "contact": "Contacto"
+      "contact": "Contacto",
+      "writeTitle": "¿Hablamos?",
+      "writeLead": "Déjanos tu mensaje y te contestamos por WhatsApp o por correo."
     },
     "learn": {
       "title": "Aprende a montar",
@@ -2680,7 +2683,31 @@
       "tack": "El equipo de monta inglesa, pieza por pieza. Toca un número para verlo",
       "bits": "A la izquierda, un filete articulado de anillas; a la derecha, un bocado de palanca con barbada",
       "saddles": "Silla inglesa (izquierda) y silla vaquera con cuerno (derecha)",
-      "colicSigns": "Un caballo con dolor deja la comida y se mira el costado"
+      "colicSigns": "Un caballo con dolor deja la comida y se mira el costado",
+      "hayNet": "Una red de heno obliga al caballo a comer despacio, en bocados pequeños, como pastando"
+    },
+    "offers": "En el club también",
+    "offer": {
+      "trial": {
+        "title": "Clase muestra",
+        "text": "15 a 20 minutos para conocer a los caballos.",
+        "cta": "Agenda tu clase"
+      },
+      "boarding": {
+        "title": "Pensión para caballos",
+        "text": "7 comidas al día, veterinario y herrador al día.",
+        "cta": "Preguntar por la pensión"
+      },
+      "rent": {
+        "title": "Renta de caballo",
+        "text": "Un caballo exclusivo para tus clases, sin comprarlo.",
+        "cta": "Preguntar por la renta"
+      },
+      "packs": {
+        "title": "Clases y paquetes",
+        "text": "Planes al mes y paquetes de 5 a 20 clases.",
+        "cta": "Ver precios"
+      }
     }
   }
 }

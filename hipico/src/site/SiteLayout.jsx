@@ -1,5 +1,6 @@
 import { InnerPage } from './InnerPage.jsx'
-import { LIVE_POSTS, learnIndexPath, postPath } from './learn/posts.js'
+import { ContactForm } from './ContactForm.jsx'
+import { learnIndexPath } from './learn/posts.js'
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
@@ -10,7 +11,7 @@ import { SiteIcon } from '../components/site/Icons.jsx'
 import { waLink } from '../components/ui.jsx'
 import { isStandalone } from '../lib/install.js'
 import { SECTIONS, pages, topicPath, pagePath, routeFor, homePath, sectionId, translateHash } from './routes.js'
-import { CONTACT, PHOTOS, SHOP_NEW_UNTIL, SLOGAN } from './content.js'
+import { CONTACT, PHOTOS, SHOP_NEW_UNTIL, SLOGAN, mapDirections } from './content.js'
 import { reducedMotion, useReveal, useNearby } from './motion.jsx'
 import { openCart, useCart, useShop } from './shop/shopApi.js'
 import { ScreenBoundary } from '../components/ScreenError.jsx'
@@ -304,40 +305,44 @@ function Bag({ onOpen }) {
   )
 }
 
-/** STEP-90: the whole site, in the footer (what "Más" hides is here too). */
-function SiteMap() {
+// The footer band's colour: 'dark' (olive) or 'sand'. Ivana chooses (STEP-95).
+const FOOTER_TONE = 'dark'
+
+/** STEP-95 (option A): "¿Hablamos?" — a quick message to the club, the contact card and every page, on a dark band. */
+function FooterContact() {
   const { t, lang } = useI18n()
   const label = key => pages.find(p => p.key === key)?.[lang].label || t(key === 'team' ? 'site.pages.about' : 'site.nav.' + key)
-  const link = key => <li key={key}><Link to={topicPath(key, lang)}>{label(key)}</Link></li>
-  const posts = [...LIVE_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4)
+  const keys = ['classes', 'horses', 'team', 'competitions', 'boarding', 'therapy', 'services', 'community', 'app', 'visit']
   return (
-    <nav className="scontainer smap" aria-label={t('site.footer.map')}>
-      <div>
-        <h2 className="smap__title">{t('site.pages.club')}</h2>
-        <ul>{['home', 'team', 'horses', 'visit'].map(link)}</ul>
+    <section className="sfoot2" aria-labelledby="sfoot2-title">
+      <div className="scontainer sfoot2__grid">
+        <div className="sfoot2__form">
+          <ContactForm titleId="sfoot2-title" autoFocus={false} headingLevel={3} title={t('site.footer.writeTitle')} lead={t('site.footer.writeLead')} />
+        </div>
+        <div className="sfoot2__card">
+          <h3 className="sfoot2__h">{t('site.footer.contact')}</h3>
+          <ul className="sfoot2__lines">
+            <li><SiteIcon name="pin" size={20} /><span>{CONTACT.address}</span></li>
+            {CONTACT.hours && <li><SiteIcon name="clock" size={20} /><span>{CONTACT.hours}</span></li>}
+            <li><SiteIcon name="whatsapp" size={20} /><a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer">{CONTACT.phone}</a></li>
+            <li><SiteIcon name="mail" size={20} /><a className="break" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          </ul>
+          <a className="sfoot2__visit" href={mapDirections} target="_blank" rel="noopener noreferrer">
+            <img src={PHOTOS.paddock.src} width={PHOTOS.paddock.w} height={PHOTOS.paddock.h} loading="lazy" alt={t('site.alt.paddock')} />
+            <span><SiteIcon name="map" size={18} /> {t('site.directions')}</span>
+          </a>
+          <div className="sfoot2__social">
+            <a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><SiteIcon name="whatsapp" /></a>
+            <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><SiteIcon name="instagram" /></a>
+            <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><SiteIcon name="facebook" /></a>
+          </div>
+        </div>
       </div>
-      <div>
-        <h2 className="smap__title">{t('site.pages.activities')}</h2>
-        <ul>{['classes', 'services', 'competitions', 'therapy', 'boarding', 'community', 'app'].map(link)}</ul>
-      </div>
-      <div>
-        <h2 className="smap__title">{t('learn.blog')}</h2>
-        <ul>
-          {posts.map(p => <li key={p.id}><Link to={postPath(p, lang)}>{p[lang].title}</Link></li>)}
-          <li><Link className="smap__all" to={learnIndexPath(lang)}>{t('site.footer.allPosts')} <span aria-hidden="true">→</span></Link></li>
-        </ul>
-      </div>
-      <div>
-        <h2 className="smap__title">{t('site.footer.contact')}</h2>
-        <ul>
-          <li><a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.phone}</a></li>
-          <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-          <li><a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
-          <li className="smap__address">{CONTACT.address}</li>
-        </ul>
-      </div>
-    </nav>
+      <nav className="scontainer sfoot2__links" aria-label={t('site.footer.map')}>
+        {keys.map(key => <Link key={key} to={topicPath(key, lang)}>{label(key)}</Link>)}
+        <Link to={learnIndexPath(lang)}>{t('learn.blog')}</Link>
+      </nav>
+    </section>
   )
 }
 
@@ -367,18 +372,15 @@ function SiteFooter() {
       </section>
       <p className="sfooter__slogan">{SLOGAN[lang] || SLOGAN.es}</p>
       <div ref={footer} className="sgallop" aria-hidden="true">{near && <CourseHorse />}</div>
-      <SiteMap />
-      <div className="scontainer sfooter__row">
-        <a href={`${homePath(lang)}#top`} ><Logo /></a>
-        <div className="sfooter__social">
-          <a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><SiteIcon name="whatsapp" /></a>
-          <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><SiteIcon name="instagram" /></a>
-          <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><SiteIcon name="facebook" /></a>
+      <div className={`sfoot2__wrap ${FOOTER_TONE === 'sand' ? 'sfoot2__wrap--sand' : ''}`}>
+        <FooterContact />
+        <div className="scontainer sfooter__row">
+          <a href={`${homePath(lang)}#top`} ><Logo light={FOOTER_TONE !== 'sand'} /></a>
         </div>
-      </div>
-      <div className="scontainer sfooter__legal">
+        <div className="scontainer sfooter__legal">
         <span>© {new Date().getFullYear()} Hípico Riviera Maya · {t('site.footer.place')}</span>
-        <span className="sfooter__links"><Link to="/descargar">{t('site.footer.download')}</Link><Link to="/app">{t('landing.signIn')}</Link><Link to="/admin">{t('site.footer.admin')}</Link></span>
+          <span className="sfooter__links"><Link to="/descargar">{t('site.footer.download')}</Link><Link to="/app">{t('landing.signIn')}</Link><Link to="/admin">{t('site.footer.admin')}</Link></span>
+        </div>
       </div>
     </footer>
   )

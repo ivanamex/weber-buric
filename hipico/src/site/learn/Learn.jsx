@@ -7,7 +7,7 @@ import { SiteIcon } from '../../components/site/Icons.jsx'
 import { CLASS_PRICES } from '../../data/prices.js'
 import { SERVICE_PHOTOS } from '../content.js'
 import { ServiceSheet } from '../ServiceSheet.jsx'
-import { routeFor } from '../routes.js'
+import { routeFor, homePath, sectionId } from '../routes.js'
 import { CATEGORIES, LIVE_POSTS, POSTS, learnIndexPath, postPath } from './posts.js'
 import { BreedChart } from './BreedChart.jsx'
 
@@ -22,6 +22,7 @@ const FIGURES = {
   bits: { src: '/img/blog/bits-1440.webp', small: '/img/blog/bits-800.webp', w: 1440, h: 960 },
   saddles: { src: '/img/blog/saddles-1440.webp', small: '/img/blog/saddles-800.webp', w: 1440, h: 960 },
   colicSigns: { src: '/img/blog/colic-signs-1440.webp', small: '/img/blog/colic-signs-800.webp', w: 1440, h: 960 },
+  hayNet: { src: '/img/blog/hay-net-1440.webp', small: '/img/blog/hay-net-800.webp', w: 1440, h: 960 },
 }
 // The numbered points on the tack illustration (% of width, % of height).
 const TACK_POINTS = [
@@ -116,6 +117,46 @@ export function LearnIndex() {
         <div className="learn__grid">{shown.map((p) => <PostCard key={p.id} post={p} lang={lang} />)}</div>
       </section>
     </div>
+  )
+}
+
+/** STEP-95: "En el club" at the end of a post: a row of the club's offers (this post's first), sliding on small screens. */
+function ClubOffers({ first, onTrial }) {
+  const { t, fmtMoney, lang } = useI18n()
+  const row = useRef(null)
+  const offers = [
+    { key: 'trial', photo: SERVICE_PHOTOS.classes, price: CLASS_PRICES.trial, action: onTrial },
+    { key: 'boarding', photo: SERVICE_PHOTOS.boarding, href: waLink(t('site.wa.boarding')) },
+    { key: 'rent', photo: SERVICE_PHOTOS.rent, href: waLink(t('site.wa.rent')) },
+    { key: 'packs', photo: SERVICE_PHOTOS.early, href: `${homePath(lang)}#${sectionId('classes', lang)}` },
+  ].sort((a, b) => (b.key === first) - (a.key === first))
+  const slide = (dir) => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.8, behavior: 'smooth' })
+  return (
+    <section className="loffers" aria-labelledby="loffers-title">
+      <div className="loffers__head">
+        <h2 id="loffers-title" className="learn__section">{t('learn.offers')}</h2>
+        <div className="loffers__arrows">
+          <button type="button" onClick={() => slide(-1)} aria-label={t('site.gallery.prev')}><SiteIcon name="arrowRight" size={18} /></button>
+          <button type="button" onClick={() => slide(1)} aria-label={t('site.gallery.next')}><SiteIcon name="arrowRight" size={18} /></button>
+        </div>
+      </div>
+      <div className="loffers__row" ref={row}>
+        {offers.map((o) => {
+          const body = <>
+            <span className="loffers__ph"><img src={o.photo.src} width={o.photo.w} height={o.photo.h} loading="lazy" alt={t('site.alt.' + o.photo.alt)} style={{ objectPosition: o.photo.position || '50% 50%' }} /></span>
+            <span className="loffers__copy">
+              <strong>{t(`learn.offer.${o.key}.title`)}</strong>
+              <span>{t(`learn.offer.${o.key}.text`)}</span>
+              {o.price > 0 && <b>{fmtMoney(o.price)}</b>}
+              <em>{t(`learn.offer.${o.key}.cta`)} <span aria-hidden="true">→</span></em>
+            </span>
+          </>
+          return o.action
+            ? <button key={o.key} type="button" className="loffers__card" onClick={o.action}>{body}</button>
+            : <a key={o.key} className="loffers__card" href={o.href} {...(o.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{body}</a>
+        })}
+      </div>
+    </section>
   )
 }
 
@@ -265,7 +306,7 @@ export function LearnPost() {
         </div>
       </div>
       <div className="scontainer lpost__tail">
-        <ClubCard kind={post.offer} end onTrial={trialSheet} />
+        <ClubOffers first={post.offer} onTrial={trialSheet} />
         <section className="lpost__share" aria-labelledby="lpost-share">
           <h2 id="lpost-share">{t('learn.share')}</h2>
           <div className="lpost__sharelinks">

@@ -16,7 +16,7 @@ const MSG_OF = { missing: 'name', contactRequired: 'contact', badEmail: 'badEmai
  * the service, a hidden field that only bots fill in. "Enviar mensaje" shows a spinner; then a calm thank-you.
  * `service`: the lightbox's service key (null from Visítanos). `onBack`: "← Volver" to the service text.
  */
-export function ContactForm({ service = null, prefill = null, onBack, titleId }) {
+export function ContactForm({ service = null, prefill = null, onBack, titleId, autoFocus = true, title, lead, headingLevel = 2 }) {
   const { t, lang } = useI18n()
   const fresh = () => ({ name: '', phone: '', email: '', channel: 'whatsapp', website: '', message: prefill ?? (service ? t('site.contact.prefill', { service: t(`site.sheet.${service}.title`) }) : '') })
   const [f, setF] = useState(fresh)
@@ -25,7 +25,7 @@ export function ContactForm({ service = null, prefill = null, onBack, titleId })
   const [sent, setSent] = useState(null)
   const nameRef = useRef(null)
   const doneRef = useRef(null)
-  useEffect(() => { nameRef.current?.focus() }, [])
+  useEffect(() => { if (autoFocus) nameRef.current?.focus() }, [autoFocus])
   useEffect(() => { if (sent) doneRef.current?.focus() }, [sent])
 
   const set = (k) => (e) => { setF({ ...f, [k]: e.target.value }); if (errors[k] || errors.general) setErrors({}) }
@@ -73,8 +73,10 @@ export function ContactForm({ service = null, prefill = null, onBack, titleId })
   return (
     <form className="cform" onSubmit={submit} noValidate>
       {onBack && <button type="button" className="sback" onClick={onBack}><span aria-hidden="true">←</span> {t('site.contact.back')}</button>}
-      <h2 className="kinetic is-in" id={titleId}>{t('site.contact.title')}</h2>
-      <p className="slead">{t('site.contact.lead')}</p>
+      {headingLevel === 2
+        ? <h2 className="kinetic is-in" id={titleId}>{title || t('site.contact.title')}</h2>
+        : <h3 className="cform__title" id={titleId}>{title || t('site.contact.title')}</h3>}
+      <p className="slead">{lead || t('site.contact.lead')}</p>
       <FloatField label={t('site.contact.name')} error={errors.name} keepLine={false}>
         <input ref={nameRef} name="name" autoComplete="name" value={f.name} onChange={set('name')} aria-invalid={Boolean(errors.name)} />
       </FloatField>
