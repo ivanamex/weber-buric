@@ -10,7 +10,7 @@ export function siteHome(lang) {
 export function BackToSite({ className = 'link backsite', label = 'app.backToSite', iconSize = 18, children }) {
   const { t, lang } = useI18n()
   return (
-    <Link to={siteHome(lang)} className={className}>
+    <Link reloadDocument to={siteHome(lang)} className={className}>
       {children || <><Icon name="arrowLeft" size={iconSize} /> <span>{t(label)}</span></>}
     </Link>
   )

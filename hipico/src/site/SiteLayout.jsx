@@ -43,7 +43,7 @@ export function AppButton({ className = '', children, tone = 'deep' }) {
   const { t } = useI18n()
   const [to, setTo] = useState('/descargar')
   useEffect(() => { setTo(hasApp() ? '/app' : '/descargar') }, [])
-  return <Link to={to} className={`sbtn sbtn--${tone} ${className}`}><span className="sbtn__in">{children || t('site.appButton')}</span></Link>
+  return <Link reloadDocument to={to} className={`sbtn sbtn--${tone} ${className}`}><span className="sbtn__in">{children || t('site.appButton')}</span></Link>
 }
 
 export const shopPath = (lang) => pagePath('shop', lang)
@@ -258,7 +258,7 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
           </nav>
           <div className="sbar__end">
             <span className="sbar__lang"><LangMenu active={scroll.active} /></span>
-            <Link to="/app" className="sbar__login">{t('landing.signIn')}</Link>
+            <Link reloadDocument to="/app" className="sbar__login">{t('landing.signIn')}</Link>
             <Bag onOpen={openBag} />
             <AppButton className="sbtn--sm" tone="sage" />
             <button type="button" className="sbar__menu" aria-expanded={open} aria-controls="ssheet" onClick={() => setOpen(true)} aria-label={t('site.menuOpen')}>
@@ -285,7 +285,7 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
             <AppButton tone="sage" />
             <div className="ssheet__foot">
               <LangMenu active={scroll.active} onDone={() => setOpen(false)} long up />
-              <Link to="/app" className="sbar__login">{t('landing.signIn')}</Link>
+              <Link reloadDocument to="/app" className="sbar__login">{t('landing.signIn')}</Link>
               <button type="button" className="ssheet__close" onClick={() => setOpen(false)}><SiteIcon name="x" size={20} /> {t('site.menuClose')}</button>
             </div>
           </div>
@@ -365,7 +365,7 @@ function SiteFooter() {
       <SiteMap />
       <div className="scontainer sfooter__legal">
         <span>© {new Date().getFullYear()} Hípico Riviera Maya · {t('site.footer.place')}</span>
-        <span className="sfooter__links"><Link to={pagePath('privacy', lang)}>{t('site.cookies.privacy')}</Link><button type="button" className="sfooter__cookies" onClick={openCookies}>{t('site.cookies.cookies')}</button><Link to="/descargar">{t('site.footer.download')}</Link><Link to="/app">{t('landing.signIn')}</Link><Link to="/admin">{t('site.footer.admin')}</Link></span>
+        <span className="sfooter__links"><Link to={pagePath('privacy', lang)}>{t('site.cookies.privacy')}</Link><button type="button" className="sfooter__cookies" onClick={openCookies}>{t('site.cookies.cookies')}</button><Link reloadDocument to="/descargar">{t('site.footer.download')}</Link><Link reloadDocument to="/app">{t('landing.signIn')}</Link><Link reloadDocument to="/admin">{t('site.footer.admin')}</Link></span>
       </div>
     </footer>
   )

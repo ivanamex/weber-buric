@@ -37,7 +37,7 @@ export default function Login() {
   return (
     <div className="login">
       <div className="login__top">
-        <Link to="/" className="login__back"><Icon name="chevronLeft" size={18} /> {t('login.back')}</Link>
+        <Link reloadDocument to="/" className="login__back"><Icon name="chevronLeft" size={18} /> {t('login.back')}</Link>
         <LangToggle />
       </div>
       <div className="login__body">
