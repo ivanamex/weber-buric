@@ -728,25 +728,44 @@ async function uploadClubFile(file, meta) {
   const put = await putClubFile(file)
   if (put.error) return { ok: false, code: put.error }
   const res = await sb.from('club_files').insert({ ...fileMeta(meta, file.name), path: put.path, file_name: file.name, mime: put.type, size_bytes: file.size })
-  if (res.error) { console.error('[hipico] club file', res.error); return { ok: false, code: 'network' } }
+  if (res.error) {
+    // Only undo a rejected write. A lost response may mean the insert succeeded.
+    if (res.status >= 400 && res.status < 500) await sb.storage.from('club-docs').remove([put.path])
+    return { ok: false, code: 'network' }
+  }
   await refresh(); return { ok: true }
 }
 async function saveClubFile(id, meta, file) {
+  let previous
   let extra = {}
   if (file) {
+    const row = await sb.from('club_files').select('path').eq('id', id).single()
+    if (row.error || !row.data?.path) return { ok: false, code: 'network' }
+    previous = row.data.path
     const put = await putClubFile(file)
     if (put.error) return { ok: false, code: put.error }
     extra = { path: put.path, file_name: file.name, mime: put.type, size_bytes: file.size }
   }
-  const res = await sb.from('club_files').update({ ...fileMeta(meta, meta.title || 'Documento'), ...extra, updated_at: new Date().toISOString() }).eq('id', id)
-  if (res.error) return { ok: false, code: 'network' }
-  await refresh(); return { ok: true }
+  const update = sb.from('club_files').update({ ...fileMeta(meta, meta.title || 'Documento'), ...extra, updated_at: new Date().toISOString() }).eq('id', id)
+  if (previous) update.eq('path', previous)
+  const res = await update.select('id').single()
+  if (res.error) {
+    if (extra.path && res.status >= 400 && res.status < 500) await sb.storage.from('club-docs').remove([extra.path])
+    return { ok: false, code: 'network' }
+  }
+  // Keep the original until the replacement is confirmed.
+  const removed = previous && await sb.storage.from('club-docs').remove([previous])
+  await refresh()
+  return removed?.error ? { ok: false, code: 'network' } : { ok: true }
 }
 async function deleteClubFile(id) {
-  const row = (await sb.from('club_files').select('path').eq('id', id).maybeSingle()).data
-  const res = await sb.from('club_files').delete().eq('id', id)
+  const { data: row } = await sb.from('club_files').select('path').eq('id', id).single()
+  if (!row?.path) return { ok: false, code: 'network' }
+  // Keep the record available for a retry if storage cannot remove the file.
+  const removed = await sb.storage.from('club-docs').remove([row.path])
+  if (removed.error) return { ok: false, code: 'network' }
+  const res = await sb.from('club_files').delete().eq('id', id).eq('path', row.path).select('id').single()
   if (res.error) return { ok: false, code: 'network' }
-  if (row?.path) await sb.storage.from('club-docs').remove([row.path])
   await refresh(); return { ok: true }
 }
 /* STEP-108: management users */
