@@ -1,5 +1,7 @@
 import { InnerPage } from './InnerPage.jsx'
 import { ContactForm } from './ContactForm.jsx'
+import CookieBanner from './measure/CookieBanner.jsx'
+import { openCookies, pageView, startMeasure } from './measure/track.js'
 import { learnIndexPath, LIVE_POSTS, postPath } from './learn/posts.js'
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
@@ -379,7 +381,7 @@ function SiteFooter() {
       </div>
       <div className="scontainer sfooter__legal">
         <span>© {new Date().getFullYear()} Hípico Riviera Maya · {t('site.footer.place')}</span>
-        <span className="sfooter__links"><Link to="/descargar">{t('site.footer.download')}</Link><Link to="/app">{t('landing.signIn')}</Link><Link to="/admin">{t('site.footer.admin')}</Link></span>
+        <span className="sfooter__links"><Link to={pagePath('privacy', lang)}>{t('site.cookies.privacy')}</Link><button type="button" className="sfooter__cookies" onClick={openCookies}>{t('site.cookies.cookies')}</button><Link to="/descargar">{t('site.footer.download')}</Link><Link to="/app">{t('landing.signIn')}</Link><Link to="/admin">{t('site.footer.admin')}</Link></span>
       </div>
     </footer>
   )
@@ -449,6 +451,13 @@ export default function SiteLayout({ lang }) {
       document.head.insertAdjacentHTML('beforeend', html)
     }
   }, [pathname])
+  // STEP-96: consent and measurement start on the public site only; one page view per route (after the head swap).
+  useEffect(() => { startMeasure() }, [])
+  useEffect(() => {
+    if (current !== lang) return undefined
+    const raf = requestAnimationFrame(() => pageView(lang))
+    return () => cancelAnimationFrame(raf)
+  }, [pathname, current, lang])
   useReveal(root, current)
   const [scroll, progress] = useScrollState(lang, pathname)
   const page = routeFor(pathname)?.page
@@ -464,6 +473,7 @@ export default function SiteLayout({ lang }) {
         target="_blank" rel="noopener noreferrer" aria-hidden={cta ? undefined : 'true'}
         tabIndex={cta ? undefined : -1}><span className="sbtn__in"><SiteIcon name="whatsapp" size={20} /> {t('site.ctaTrial')}</span></a>
       <SiteFooter />
+      <CookieBanner />
     </div>
   )
 }

@@ -38,7 +38,7 @@ export function InnerPage({ page, children, shopOn }) {
           </nav>
           <p className="shophero__eyebrow">{t(shop ? 'shop.eyebrow' : 'site.pages.eyebrow')}</p>
           <h1>{shop ? t('shop.title') : page.key === 'learn' ? t('learn.title') : label(page.key)}</h1>
-          <p>{t(shop ? 'shop.heroLine' : page.key === 'learn' ? 'learn.line' : 'site.pages.line')}</p>
+          <p>{t(shop ? 'shop.heroLine' : page.key === 'learn' ? 'learn.line' : page.key === 'privacy' ? 'site.privacyLine' : 'site.pages.line')}</p>
         </div>
       </div>
     </header>

@@ -10,6 +10,7 @@ import { useToast } from '../../components/Toast.jsx'
 import { todayKey } from '../../lib/time.js'
 import { useSave } from './useSave.js'
 import { VersionLine } from '../../components/UpdateBar.jsx'
+import { TAG_IDS } from '../../site/measure/consent.js'
 
 const WEEK = [1, 2, 3, 4, 5, 6, 0]
 
@@ -200,6 +201,20 @@ export default function AdminModules() {
                 aria-label={t(`modules.${m.name}.title`)} />
               <span aria-hidden="true" />
             </label>
+          </li>
+        ))}
+      </ul>
+
+      <SectionTitle icon="chart">{t('integrations.title')}</SectionTitle>
+      <p className="small muted">{t('integrations.intro')}</p>
+      <ul className="list card" id="integraciones">
+        {[['ga4', 'VITE_GA4_ID', TAG_IDS.ga4], ['gads', 'VITE_GADS_ID + VITE_GADS_LEAD_LABEL', TAG_IDS.gads && TAG_IDS.gadsLabel], ['clarity', 'VITE_CLARITY_ID', TAG_IDS.clarity], ['gsc', 'VITE_GSC_VERIFICATION', TAG_IDS.gsc]].map(([key, env, on]) => (
+          <li key={key} className="list__row">
+            <div className="grow">
+              <p className="list__title">{t(`integrations.${key}`)}</p>
+              {!on && <p className="small muted">{t('integrations.needs', { env })}</p>}
+            </div>
+            <span className={`chip ${on ? "is-active" : ""}`}>{t(on ? 'integrations.on' : 'integrations.off')}</span>
           </li>
         ))}
       </ul>

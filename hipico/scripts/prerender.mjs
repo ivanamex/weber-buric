@@ -150,12 +150,15 @@ for (const route of publicRoutes) {
   sitemap.push('<url><loc>' + escape(url) + '</loc><lastmod>' + lastmod + '</lastmod>' + links.map(attrs => '<xhtml:link ' + attrs + '/>').join('') + '</url>')
 }
 
+// STEP-96: Search Console's verification tag, from Vercel (or verify by DNS and leave it empty).
+const gsc = (process.env.VITE_GSC_VERIFICATION || '').trim()
+const verify = gsc ? '<meta name="google-site-verification" content="' + escape(gsc) + '">' : ''
 function documentFor(path, lang, head, payload) {
   const html = render(path, lang, data)
   if (html.includes('<!--$!')) throw new Error('Incomplete server render for ' + path)
   const preload = html.match(/^(?:<link [^>]+>)+/)?.[0] || ''
   return shell.replace('<html lang="es">', '<html lang="' + HTML_LANG[lang] + '">')
-    .replace(/<!--page-head-->[\s\S]*?<!--\/page-head-->/, () => [head, fonts, preload].join('\n'))
+    .replace(/<!--page-head-->[\s\S]*?<!--\/page-head-->/, () => [head, verify, fonts, preload].filter(Boolean).join('\n'))
     .replace('<div id="root"></div>', () => '<div id="root">' + html.slice(preload.length) + '</div>' + payload)
 }
 const payload = '<script id="public-data" type="application/json">' + json(data) + '</script>' +

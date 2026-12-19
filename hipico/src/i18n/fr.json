@@ -653,7 +653,23 @@
     "follow": {
       "title": "Suivez-nous sur Instagram",
       "instagram": "Voir sur Instagram"
-    }
+    },
+    "cookies": {
+      "title": "Des cookies ?",
+      "body": "Nous aimerions mesurer l'utilisation du site et ce qui vous a amené ici. Rien n'est mesuré sans votre accord.",
+      "privacy": "Confidentialité",
+      "accept": "Accepter",
+      "acceptAll": "Tout accepter",
+      "reject": "Refuser",
+      "choose": "Choisir",
+      "save": "Enregistrer mon choix",
+      "measurement": "Mesure",
+      "measurementHint": "Google Analytics et Microsoft Clarity : quelles pages sont visitées et comment elles sont utilisées.",
+      "ads": "Publicité",
+      "adsHint": "Google Ads : si un message ou une inscription vient de l'une de nos annonces.",
+      "cookies": "Cookies"
+    },
+    "privacyLine": "Quelles données nous gardons, pourquoi, et comment les consulter ou les supprimer."
   },
   "shop": {
     "nav": "Boutique",

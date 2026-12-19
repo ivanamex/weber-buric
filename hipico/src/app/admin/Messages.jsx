@@ -8,6 +8,7 @@ import { DataTable, useDeskSearch, useDesktop } from '../../components/Desk.jsx'
 import { StatusPill } from '../../components/Colors.jsx'
 import { useToast } from '../../components/Toast.jsx'
 import { waTo } from '../../lib/phone.js'
+import { sourceLine } from '../../site/measure/consent.js'
 
 const VIEWS = ['new', 'answered', 'all']
 
@@ -95,8 +96,9 @@ function MessageDetail({ m, serviceName, when }) {
       </p>
       <p className="small muted mt8">
         {t('messages.receivedOn', { date: when(m.createdAt) })} · {t('messages.prefers', { channel: t(`messages.channels.${m.channel}`) })}
-        {m.lang === 'en' ? ` · ${t('messages.writtenIn')}` : ''}
+        {['en', 'fr', 'ru'].includes(m.lang) ? ` · ${t('messages.writtenInLang', { lang: t(`messages.langNames.${m.lang}`) })}` : ''}
       </p>
+      {m.source && <p className="small muted mt8">{t('messages.source')}: {sourceLine(m.source)}</p>}
       <p className="msg__text">{m.message || '—'}</p>
       <ul className="msg__contact">
         {m.phone && <li><Icon name="phone" size={18} /><a href={`tel:${m.phone.replace(/[^\d+]/g, '')}`}>{m.phone}</a></li>}

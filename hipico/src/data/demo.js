@@ -1223,7 +1223,8 @@ export function addContactMessage(fields) {
     s.contactMessages.unshift({
       id: nextId(s, 'cm'), name, phone, email, channel, service: String(fields.service || '').slice(0, 60) || null,
       message: String(fields.message || '').trim().slice(0, 2000), page: String(fields.page || '').slice(0, 200) || null,
-      lang: fields.lang === 'en' ? 'en' : 'es', status: 'new', createdAt: now(), answeredAt: null,
+      lang: ['en', 'fr', 'ru'].includes(fields.lang) ? fields.lang : 'es', status: 'new', createdAt: now(), answeredAt: null,
+      source: fields.source && typeof fields.source === 'object' && Object.keys(fields.source).length ? fields.source : null,
     })
     return { ok: true }
   })

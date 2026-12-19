@@ -4,6 +4,7 @@ import SiteLayout from './site/SiteLayout.jsx'
 import OnePage, { VisitPage } from './site/OnePage.jsx'
 import { LearnIndex, LearnPost } from './site/learn/Learn.jsx'
 import PayResult from './site/PayResult.jsx'
+import PrivacyPage from './site/measure/PrivacyPage.jsx'
 import { publicRoutes, pages } from './site/routes.js'
 import { useI18n } from './i18n/I18nProvider.jsx'
 import { lazyRetry } from './lib/update.js'
@@ -36,7 +37,7 @@ export default function App({ shop = ShopPage }) {
     <Suspense fallback={<div className="route-wait" />}>
       <Routes>
         {publicRoutes.map(({ path, lang, page }) => {
-          const View = page.key === 'home' ? OnePage : page.key === 'shop' ? shop : page.key === 'visit' ? VisitPage : page.key === 'learn' ? LearnIndex : page.post ? LearnPost : page.component
+          const View = page.key === 'home' ? OnePage : page.key === 'shop' ? shop : page.key === 'visit' ? VisitPage : page.key === 'learn' ? LearnIndex : page.key === 'privacy' ? PrivacyPage : page.post ? LearnPost : page.component
           return <Route key={path} path={path} element={<SiteLayout lang={lang} />}>
             <Route index element={<View />} />
           </Route>

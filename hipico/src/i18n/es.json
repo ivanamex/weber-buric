@@ -2080,7 +2080,23 @@
     "follow": {
       "title": "Síguenos en Instagram",
       "instagram": "Ver en Instagram"
-    }
+    },
+    "cookies": {
+      "title": "¿Cookies?",
+      "body": "Nos gustaría medir cómo se usa el sitio y qué te trajo hasta aquí. No se mide nada si no dices que sí.",
+      "privacy": "Aviso de privacidad",
+      "accept": "Aceptar",
+      "acceptAll": "Aceptar todo",
+      "reject": "Rechazar",
+      "choose": "Elegir",
+      "save": "Guardar mi elección",
+      "measurement": "Medición",
+      "measurementHint": "Google Analytics y Microsoft Clarity: qué páginas se visitan y cómo se usan.",
+      "ads": "Publicidad",
+      "adsHint": "Google Ads: si un mensaje o una inscripción llegó desde uno de nuestros anuncios.",
+      "cookies": "Cookies"
+    },
+    "privacyLine": "Qué datos guardamos, para qué y cómo pedirnos verlos o borrarlos."
   },
   "wa": {
     "of": " de {name}",
@@ -2154,7 +2170,14 @@
     "tile": "Lo que escriben desde la página",
     "searchPh": "Buscar nombre o mensaje",
     "stateNew": "Nuevo",
-    "stateAnswered": "Contestado"
+    "stateAnswered": "Contestado",
+    "writtenInLang": "escrito en {lang}",
+    "langNames": {
+      "en": "inglés",
+      "fr": "francés",
+      "ru": "ruso"
+    },
+    "source": "Origen"
   },
   "pay": {
     "title": "Pagar",
@@ -2712,5 +2735,16 @@
         "cta": "Ver precios"
       }
     }
+  },
+  "integrations": {
+    "title": "Medición y publicidad",
+    "intro": "Cada herramienta se conecta poniendo su ID en Vercel (Settings → Environment Variables) y volviendo a publicar. Sin ID no carga nada.",
+    "on": "Conectado",
+    "off": "No conectado",
+    "needs": "Necesita {env} en Vercel",
+    "ga4": "Google Analytics 4",
+    "gads": "Google Ads (conversiones)",
+    "clarity": "Microsoft Clarity",
+    "gsc": "Google Search Console"
   }
 }

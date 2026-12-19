@@ -2080,7 +2080,23 @@
     "follow": {
       "title": "Follow us on Instagram",
       "instagram": "See on Instagram"
-    }
+    },
+    "cookies": {
+      "title": "Cookies?",
+      "body": "We would like to measure how the site is used and what brought you here. Nothing is measured unless you say yes.",
+      "privacy": "Privacy notice",
+      "accept": "Accept",
+      "acceptAll": "Accept all",
+      "reject": "Reject",
+      "choose": "Choose",
+      "save": "Save my choice",
+      "measurement": "Measurement",
+      "measurementHint": "Google Analytics and Microsoft Clarity: which pages are visited and how they are used.",
+      "ads": "Ads",
+      "adsHint": "Google Ads: whether a message or an enrolment came from one of our ads.",
+      "cookies": "Cookies"
+    },
+    "privacyLine": "What data we keep, what for, and how to ask us to see or delete it."
   },
   "wa": {
     "of": " for {name}",
@@ -2154,7 +2170,14 @@
     "tile": "What people write from the website",
     "searchPh": "Search name or message",
     "stateNew": "New",
-    "stateAnswered": "Answered"
+    "stateAnswered": "Answered",
+    "writtenInLang": "written in {lang}",
+    "langNames": {
+      "en": "English",
+      "fr": "French",
+      "ru": "Russian"
+    },
+    "source": "Source"
   },
   "pay": {
     "title": "Pay",
@@ -2712,5 +2735,16 @@
         "cta": "See prices"
       }
     }
+  },
+  "integrations": {
+    "title": "Measurement and ads",
+    "intro": "Each tool is connected by setting its ID in Vercel (Settings → Environment Variables) and redeploying. Without an ID nothing loads.",
+    "on": "Connected",
+    "off": "Not connected",
+    "needs": "Needs {env} in Vercel",
+    "ga4": "Google Analytics 4",
+    "gads": "Google Ads (conversions)",
+    "clarity": "Microsoft Clarity",
+    "gsc": "Google Search Console"
   }
 }

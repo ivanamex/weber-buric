@@ -4,6 +4,9 @@ import { SiteIcon } from '../components/site/Icons.jsx'
 import { waLink } from '../components/ui.jsx'
 import { sendContactMessage } from './contact.js'
 import { FloatField } from './FloatField.jsx'
+import { Link } from 'react-router-dom'
+import { pagePath } from './routes.js'
+import { attribution, lead as trackLead } from './measure/track.js'
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 const CHANNELS = ['whatsapp', 'email']
@@ -55,7 +58,7 @@ export function ContactForm({ service = null, prefill = null, onBack, titleId, a
     setBusy(true)
     const res = await sendContactMessage({
       name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), channel: f.channel, service: service || '', message: f.message.trim(),
-      page: window.location.pathname, lang, website: f.website,
+      page: window.location.pathname, lang, website: f.website, source: attribution(),
     })
     setBusy(false)
     if (!res.ok) {
@@ -63,6 +66,7 @@ export function ContactForm({ service = null, prefill = null, onBack, titleId, a
       setErrors({ [field]: t(`site.contact.errors.${MSG_OF[res.code] || 'network'}`) })
       return
     }
+    trackLead('contact', { email: f.email.trim(), phone: f.phone.trim(), service: service || '' })
     setSent({ name: f.name.trim().split(/\s+/)[0], channel: f.channel })
     setF(fresh())
   }
@@ -98,6 +102,7 @@ export function ContactForm({ service = null, prefill = null, onBack, titleId, a
           </button>
           {errors.general && <small className="cform__err" role="alert">{errors.general} <a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer">WhatsApp</a></small>}
         </div>
+        <small className="cform__privacy"><Link to={pagePath('privacy', lang)}>{t('site.cookies.privacy')}</Link></small>
       </form>
     )
   }
@@ -143,6 +148,7 @@ export function ContactForm({ service = null, prefill = null, onBack, titleId, a
         </button>
         {errors.general && <small className="cform__err" role="alert">{errors.general} <a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer">WhatsApp</a></small>}
       </div>
+      <small className="cform__privacy"><Link to={pagePath('privacy', lang)}>{t('site.cookies.privacy')}</Link></small>
     </form>
   )
 }

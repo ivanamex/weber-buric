@@ -45,6 +45,17 @@ export const pages = [
     ru: { path: learnIndexPath('ru'), label: 'Блог', title: 'Блог: всё о лошадях · Hípico Riviera Maya',
       description: 'Блог клуба с понятными статьями о лошадях: породы, кормление, здоровье, снаряжение и стили верховой езды, с источниками ветеринарных школ и федераций.' },
   },
+  {
+    key: 'privacy', hidden: true, image: '/video/paddock-herd.webp',
+    es: { path: '/aviso-de-privacidad', label: 'Aviso de privacidad', title: 'Aviso de privacidad · Hípico Riviera Maya',
+      description: 'Cómo usa Hípico Riviera Maya tus datos: qué guardamos al escribirnos o inscribirte, las cookies de medición y publicidad, y cómo pedir acceso o borrarlos.' },
+    en: { path: '/en/privacy', label: 'Privacy notice', title: 'Privacy notice · Hípico Riviera Maya',
+      description: 'How Hípico Riviera Maya uses your data: what we keep when you write or enrol, the measurement and ad cookies, and how to ask us to see or delete your data.' },
+    fr: { path: '/fr/confidentialite', label: 'Confidentialité', title: 'Confidentialité · Hípico Riviera Maya',
+      description: "Comment Hípico Riviera Maya utilise vos données : ce que nous gardons quand vous écrivez ou vous inscrivez, les cookies de mesure et comment les supprimer." },
+    ru: { path: '/ru/konfidentsialnost', label: 'Конфиденциальность', title: 'Конфиденциальность · Hípico Riviera Maya',
+      description: 'Как Hípico Riviera Maya использует ваши данные: что мы храним, когда вы пишете или записываетесь, cookies для измерения и как запросить доступ или удаление.' },
+  },
   // One page per published post (STEP-89): off the menus, under Blog in the crumbs.
   ...LIVE_POSTS.map((post) => ({
     key: 'post-' + post.id, post: post.id, parent: 'learn', hidden: true, image: post.cover?.src || post.photo.src,

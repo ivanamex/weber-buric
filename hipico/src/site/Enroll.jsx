@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { attribution, lead } from './measure/track.js'
 import { useI18n } from '../i18n/I18nProvider.jsx'
 import { SiteIcon } from '../components/site/Icons.jsx'
 import { AppButton } from './SiteLayout.jsx'
@@ -132,11 +133,12 @@ export function Enroll({ data, onWrite, initial }) {
       const key = `${option}|${f.email.trim().toLowerCase()}|${nameCase(f.rider)}`
       let o = order?.key === key ? order : null
       if (!o) {
-        const res = await enroll({ option, rider: { name: nameCase(f.rider), age: f.age === '' ? null : Number(f.age) }, contact: nameCase(f.contact), phone: f.phone.trim(), email: f.email.trim(), start: f.start, lang, website: f.website })
+        const res = await enroll({ option, rider: { name: nameCase(f.rider), age: f.age === '' ? null : Number(f.age) }, contact: nameCase(f.contact), phone: f.phone.trim(), email: f.email.trim(), start: f.start, lang, website: f.website, source: attribution() })
         if (!res.ok) { const k = FIELD_OF[res.code]; setErrors({ [k || 'general']: t(`errors.${res.code}`) }); if (k) focusFirst({ [k]: true }); return }
         if (res.bot) { setDone('later'); setStep('done'); return }
         o = { ...res, key }
         setOrder(o)
+        lead('enroll', { email: f.email.trim(), phone: f.phone.trim(), value: Number(res.amount) || undefined, id: res.payment_id, option })
       }
       let res
       if (method === 'club') res = await payAtClubWeb(o.payment_id)

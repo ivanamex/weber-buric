@@ -1,4 +1,5 @@
 import { snapshot } from '../snapshot.js'
+import { lead } from '../measure/track.js'
 // The shop on the website: the catalog from the database's public_shop() (nothing personal), orders through the
 // serverless function (it adds the visitor's address for the rate limit and sends the emails) or straight to the
 // database function if that's unreachable. Without a database (a local build) everything lands in the demo's data,
@@ -72,6 +73,7 @@ export async function placeOrder(fields) {
     }
   }
   if (r.ok || r.code === 'out_of_stock') loadShop(true)
+  if (r.ok) lead('shop', { email: fields.email, phone: fields.phone, value: Number(r.amount) || undefined, id: r.number || r.order })
   return r
 }
 

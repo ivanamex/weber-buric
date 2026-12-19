@@ -1404,3 +1404,33 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 @media (min-width: 1024px) { .sfooter__row { flex-wrap: nowrap; } .sfooter__contact { flex: 1 1 auto; justify-content: center; } }
 .smap .cform--compact .cform__title { color: #33352A; font-family: "Archivo Variable", "Archivo", sans-serif; }
 .sfooter__row > a { flex: none; }
+
+/* STEP-96: cookie card (bottom-left, light), footer Cookies button, Aviso de privacidad */
+.ccookie { position: fixed; z-index: 70; left: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 40px)); padding: 18px 20px; border-radius: 18px; background: #FFFBF5; color: var(--ink); box-shadow: 0 18px 48px rgba(16,39,31,.22); border: 1px solid rgba(51,53,42,.1); font-size: 14.5px; line-height: 1.5; outline: none; }
+.ccookie__text { margin: 0; }
+.ccookie__text strong { margin-right: 4px; }
+.ccookie__text a { color: var(--deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(51,53,42,.35); transition: color .2s, text-decoration-color .2s; }
+.ccookie__text a:is(:hover, :focus-visible) { color: var(--jungle); text-decoration-color: var(--mustard); }
+.ccookie__choose { display: grid; gap: 10px; margin-top: 12px; }
+.ccookie__choose label { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; font-size: 13.5px; cursor: pointer; }
+.ccookie__choose input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--jungle); }
+.ccookie__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.ccookie__actions .sbtn { min-height: 40px; }
+.ccookie__link { padding: 6px 4px; border: 0; background: none; font: inherit; font-weight: 700; color: var(--deep); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; cursor: pointer; transition: color .2s, text-decoration-color .2s; }
+.ccookie__link:is(:hover, :focus-visible) { color: var(--jungle); text-decoration-color: var(--mustard); }
+@media (max-width: 559px) { .ccookie { left: 10px; right: 10px; width: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); } }
+.sfooter__cookies { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 50% 100%; background-size: 0 2px; transition: background-size .2s ease, color .2s ease; }
+.sfooter__cookies:is(:hover, :focus-visible) { color: var(--hover-text); background-size: 100% 2px; }
+.sfooter__links { flex-wrap: wrap; }
+.sprivacy { max-width: 760px; padding-top: 48px; padding-bottom: 56px; }
+.sprivacy__updated { margin: 0 0 28px; font-size: 14px; color: var(--bark); }
+.sprivacy__part + .sprivacy__part { margin-top: 28px; }
+.sprivacy h2 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; }
+.sprivacy p { margin: 0; font-size: 17px; line-height: 1.65; }
+.sprivacy .sbtn { margin-top: 14px; }
+.cform__privacy { display: block; margin-top: 8px; font-size: 13px; }
+.cform__privacy a { color: var(--bark); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(51,53,42,.3); transition: color .2s, text-decoration-color .2s; }
+.cform__privacy a:is(:hover, :focus-visible) { color: var(--jungle); text-decoration-color: var(--mustard); }
+.sprivacy .sprivacy__updated { margin: 0 0 28px; }
+/* STEP-95B (7): one line only under the jumps: the dashed ground line, no rule above the columns */
+.smap { border-top: 0; padding-top: 40px; }

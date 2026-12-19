@@ -4,9 +4,11 @@ import { connect, makeSender } from './_reminders.js'
 import { CONTACT } from '../src/site/content.js'
 import { waTo } from '../src/lib/phone.js'
 import es from '../src/i18n/es.json' with { type: 'json' }
+import { parseAttribution, sourceLine } from '../src/site/measure/consent.js'
 
 const APP_URL = (process.env.APP_URL || 'https://hipico-riviera-maya.vercel.app').replace(/\/$/, '')
 const CLUB = 'Hípico Riviera Maya'
+const LANG_NAMES = { en: 'inglés', fr: 'francés', ru: 'ruso' }
 const FIELDS = ['name', 'phone', 'email', 'channel', 'service', 'message', 'page', 'lang', 'website']
 
 /** The service in Spanish (the club's language), whatever language the visitor wrote in. */
@@ -23,7 +25,8 @@ export function compose(m) {
     `Correo: ${m.email || '—'}`,
     `Prefiere: ${m.channel === 'email' ? 'correo' : 'WhatsApp'}`,
     `Servicio: ${service}`,
-    `Página: ${m.page || '/'}${m.lang === 'en' ? ' (en inglés)' : ''}`,
+    `Página: ${m.page || '/'}${LANG_NAMES[m.lang] ? ` (en ${LANG_NAMES[m.lang]})` : ''}`,
+    m.source && Object.keys(m.source).length ? `Origen: ${sourceLine(m.source)}` : null,
     '',
     'Mensaje:',
     m.message || '—',
@@ -43,6 +46,7 @@ export default async function handler(req, res) {
   if (typeof body === 'string') { try { body = JSON.parse(body) } catch { body = null } }
   if (!body || typeof body !== 'object') return res.status(400).json({ ok: false, code: 'missing' })
   const fields = Object.fromEntries(FIELDS.filter((k) => body[k] != null).map((k) => [k, String(body[k]).slice(0, 2000)]))
+  fields.source = parseAttribution(body.source)
   let client
   try {
     client = await connect()
