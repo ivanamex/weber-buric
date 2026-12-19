@@ -1434,3 +1434,15 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 .sprivacy .sprivacy__updated { margin: 0 0 28px; }
 /* STEP-95B (7): one line only under the jumps: the dashed ground line, no rule above the columns */
 .smap { border-top: 0; padding-top: 40px; }
+/* STEP-97: the part's name on the picture; the list item marked with a mustard number and underline */
+.ltack__tag { position: absolute; z-index: 2; transform: translateY(-50%); padding: 6px 12px; border-radius: 999px; background: var(--deep); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; box-shadow: 0 6px 18px rgba(16,39,31,.3); pointer-events: none; animation: ltag-in .18s ease-out; }
+.ltack__tag--right { margin-left: 24px; }
+.ltack__tag--left { margin-left: -24px; transform: translate(-100%, -50%); }
+@keyframes ltag-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ltack__tag { animation: none; } }
+@media (max-width: 559px) { .ltack__tag { font-size: 12.5px; padding: 4px 10px; } .ltack__tag--right { margin-left: 16px; } .ltack__tag--left { margin-left: -16px; } }
+.ltack__legend li.is-on { background: none; font-weight: inherit; }
+.ltack__legend .ltack__n { transition: background-color .2s, color .2s; }
+.ltack__legend li.is-on .ltack__n { background: var(--mustard); color: var(--deep); }
+.ltack__name { background-image: linear-gradient(var(--mustard), var(--mustard)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 2px; padding-bottom: 2px; transition: background-size .2s ease; }
+.ltack__legend li.is-on .ltack__name { background-size: 100% 2px; }

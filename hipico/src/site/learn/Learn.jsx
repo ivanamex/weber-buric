@@ -41,13 +41,18 @@ function TackDiagram() {
         {TACK_POINTS.map(([key, x, y], i) => (
           <button key={key} type="button" className={`ltack__dot ${on === i ? 'is-on' : ''}`} style={{ left: `${x}%`, top: `${y}%` }}
             aria-label={`${i + 1}. ${t('learn.tack.' + key)}`} aria-pressed={on === i}
-            onPointerEnter={() => setOn(i)} onPointerLeave={() => setOn(null)} onFocus={() => setOn(i)} onBlur={() => setOn(null)} onClick={() => setOn(on === i ? null : i)}>{i + 1}</button>
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOn(i) }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setOn(null) }}
+            onFocus={() => setOn(i)} onBlur={() => setOn(null)}>{i + 1}</button>
         ))}
+        {on != null && (() => { // STEP-97: the part's name on the picture, beside its dot, on the side with room
+          const [key, x, y] = TACK_POINTS[on]
+          return <span className={`ltack__tag ltack__tag--${x > 55 ? 'left' : 'right'}`} style={{ left: `${x}%`, top: `${y}%` }} aria-hidden="true">{t('learn.tack.' + key)}</span>
+        })()}
       </div>
       <ol className="ltack__legend">
         {TACK_POINTS.map(([key], i) => (
           <li key={key} className={on === i ? 'is-on' : ''} onPointerEnter={() => setOn(i)} onPointerLeave={() => setOn(null)}>
-            <span className="ltack__n">{i + 1}</span>{t('learn.tack.' + key)}
+            <span className="ltack__n">{i + 1}</span><span className="ltack__name">{t('learn.tack.' + key)}</span>
           </li>
         ))}
       </ol>
