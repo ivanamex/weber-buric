@@ -2,7 +2,7 @@
 
 Base revisada en `main` desde `aa343d0`. Las pruebas con cambios de datos usan familias de muestra y archivos sintéticos. La revisión de producción usa datos públicos, recuentos y permisos sin recopilar datos personales.
 
-Se corrigieron 3 bloqueos, 8 errores mayores y 10 menores. Queda una referencia externa por comprobar (WEB11). Las pruebas pendientes en teléfonos físicos y con cuentas del club se detallan al final.
+Se corrigieron 4 bloqueos, 8 errores mayores y 10 menores. Queda una referencia externa por comprobar (WEB11). Las pruebas pendientes en teléfonos físicos y con cuentas del club se detallan al final.
 
 ## Hallazgos
 
@@ -30,6 +30,7 @@ Pantalla · ancho en px · pasos · resultado observado · resultado esperado ·
 - WEB10 · Navegación por teclado · 1440 · entrar a /en#100% y activar Clases con Intro · el menú volvía a decodificar el fragmento anterior y registraba un error aunque el enlace funcionase · interpretar el ancla con la misma protección al entrar y al navegar · minor · corregido.
 - APP06 · Dirección → Resumen → Caballos · 1920 · abrir la demo en una pantalla ancha · la tarjeta de próximos pendientes dejaba 81 px vacíos al igualar la altura de la fila · repartir el espacio disponible entre los renglones sin cambiar el contenido · minor · corregido solo en escritorio.
 - WEB11 · Blog → Razas de caballos → Fuentes · todos · seguir el enlace [Horse Illustrated](https://www.horseillustrated.com/horse-breeds-horse-height-explained) desde la verificación automática · el servidor externo devolvió 403 en dos consultas · la referencia debería abrirse en un navegador normal · minor · pendiente de comprobación manual. El rechazo automático no confirma que la página esté rota.
+- REL01 · Despliegue de producción · todos · publicar varios cambios juntos en main · la copia de Vercel no incluía el commit de producción anterior y la comparación de Git detuvo el despliegue antes de compilar · iniciar la compilación cuando falta la referencia y conservar los filtros de documentación y vistas previas cuando está disponible · blocker · corregido en la configuración de Hípico.
 
 ## Cobertura
 

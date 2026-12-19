@@ -1,4 +1,5 @@
 {
+  "ignoreCommand": "if [ \"$VERCEL_GIT_COMMIT_REF\" != main ]; then case \"$VERCEL_GIT_COMMIT_MESSAGE\" in *\"[preview]\"*) exit 1;; esac; exit 0; fi; base=${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}; git cat-file -e \"$base^{commit}\" 2>/dev/null || exit 1; git diff --quiet \"$base\" HEAD -- . ':!*.md' ':!steps/'",
   "rewrites": [
     {
       "source": "/app/:path*",
