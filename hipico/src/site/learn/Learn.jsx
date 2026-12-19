@@ -34,15 +34,22 @@ function TackDiagram() {
   const { t } = useI18n()
   const [on, setOn] = useState(null)
   const f = FIGURES.tack
+  const fig = useRef(null)
+  useEffect(() => { // STEP-97B: a tap keeps the part chosen until a tap outside the figure
+    if (on == null) return undefined
+    const away = (e) => { if (!fig.current?.contains(e.target)) setOn(null) }
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [on])
   return (
-    <figure className="lfig ltack">
+    <figure className="lfig ltack" ref={fig}>
       <div className="ltack__pic">
         <img src={f.src} srcSet={`${f.small} 900w, ${f.src} 1600w`} sizes="(min-width: 760px) 720px, 100vw" width={f.w} height={f.h} loading="lazy" alt={t('site.alt.tackDiagram')} />
         {TACK_POINTS.map(([key, x, y], i) => (
           <button key={key} type="button" className={`ltack__dot ${on === i ? 'is-on' : ''}`} style={{ left: `${x}%`, top: `${y}%` }}
             aria-label={`${i + 1}. ${t('learn.tack.' + key)}`} aria-pressed={on === i}
             onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOn(i) }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setOn(null) }}
-            onFocus={() => setOn(i)} onBlur={() => setOn(null)}>{i + 1}</button>
+            onFocus={() => setOn(i)} onClick={() => setOn(i)}>{i + 1}</button>
         ))}
         {on != null && (() => { // STEP-97: the part's name on the picture, beside its dot, on the side with room
           const [key, x, y] = TACK_POINTS[on]
@@ -51,7 +58,8 @@ function TackDiagram() {
       </div>
       <ol className="ltack__legend">
         {TACK_POINTS.map(([key], i) => (
-          <li key={key} className={on === i ? 'is-on' : ''} onPointerEnter={() => setOn(i)} onPointerLeave={() => setOn(null)}>
+          <li key={key} className={on === i ? 'is-on' : ''} onClick={() => setOn(i)}
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOn(i) }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setOn(null) }}>
             <span className="ltack__n">{i + 1}</span><span className="ltack__name">{t('learn.tack.' + key)}</span>
           </li>
         ))}

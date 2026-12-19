@@ -35,6 +35,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-97B Phone fixes: tack choice stays after a tap, tack list in 2 columns, club card photo fills its height, footer El club + Actividades side by side.
 STEP-97 Tack diagram: the part's name shows on the picture beside its dot; the list item gets a mustard number and underline.
 STEP-96 Cookie card (Aceptar / Rechazar / Elegir, 4 languages, reopened from "Cookies" in the footer), Consent Mode v2, Aviso de privacidad page, GA4 page views + generate_lead (form, WhatsApp, enrolment, shop), Google Ads conversion with hashed email/phone, Clarity, Search Console tag, lead source saved on messages and families; Ajustes → Medición y publicidad. All off until the IDs are in Vercel.
 STEP-95B Footer rolled back to columns in the page colour: El club · Actividades · Blog · small Escríbenos form (name, WhatsApp or email, message); contact line and social icons under it. Dark band and photo removed.
