@@ -8,6 +8,7 @@ import * as live from './live.js'
 import { resetPrices } from './prices.js'
 
 export * from './queries.js'
+export * from './consents.js'
 export const LIVE_CONFIGURED = live.LIVE_CONFIGURED
 
 let state = { mode: null, status: 'idle', session: null }
@@ -118,4 +119,8 @@ export const syncFre = act('syncFre') // management: "Actualizar catálogo" (cop
 export const sendWishlist = act('sendWishlist') // family: the FreeRide wish list goes to Mara ({ items, note, lang })
 export const setWishlistStatus = act('setWishlistStatus') // management: cotizada · cerrada · nueva
 export const convertWishlist = act('convertWishlist') // management: the list → an order with her prices + the 50 % charge
+// STEP-98: consent forms
+export const signConsent = act('signConsent') // family (or management at the club): one document for one rider
+export const idPhotoUrl = act('idPhotoUrl') // short-lived link to the signer's ID photo
+export const setConsentsRequired = act('setConsentsRequired') // management: no booking without the forms, or not
 export const refreshData = act('refreshData') // load everything again (the "Actualizar" icon on Resumen)

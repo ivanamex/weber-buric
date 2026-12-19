@@ -126,6 +126,8 @@ async function load() {
     const ownerRows = (i) => (owner[i] && !owner[i].error ? rows(owner[i]) : [])
     const shop = await loadShop(who.data.is_admin)
     const packs = await sb.from('class_packs').select('*').order('expires_on') // packages (STEP-83J); before the update the table doesn't exist
+    // STEP-98: consent documents and signatures (RLS: a family sees only its own; before the update the tables don't exist).
+    const [cDocs, cSigs] = await Promise.all([sb.from('consent_documents').select('*'), sb.from('consent_signatures').select('*').order('signed_at', { ascending: false })])
     lastRiders = riderRows
     lastClosedWeekdays = settings.data?.closed_weekdays ?? [1]
     lastLoad = Date.now()
@@ -135,6 +137,8 @@ async function load() {
       status: 'ready',
       loadedAt: lastLoad,
       classPacks: packs.error ? [] : rows(packs),
+      consentDocs: cDocs.error ? [] : rows(cDocs),
+      consentSignatures: cSigs.error ? [] : rows(cSigs),
       email,
       hasPassword: Boolean(session.user?.user_metadata?.has_password),
       viaLink,
@@ -203,6 +207,7 @@ async function loadShop(admin) {
 async function call(fn, args) {
   try {
     const { data, error } = await sb.rpc(fn, args)
+    if (error && /consentsMissing/.test(error.message || '')) { await refresh(); return { ok: false, code: 'consentsMissing' } }
     if (error) throw error
     await refresh()
     return data?.ok ? { ...data, ok: true } : { ok: false, code: data?.code || 'network' }
@@ -675,6 +680,28 @@ async function receiptUrl(payment) {
   return { ok: true, url: data.signedUrl, type }
 }
 
+/* ───────── STEP-98: consent forms (signer's ID in the private 'ids' bucket: <family>/<file>) ───────── */
+async function signConsent({ riderId, docId, version, lang, signerName, relation, signature, idFile, idPath, answers }) {
+  let path = idPath || null
+  if (!path) {
+    const type = typeOf(idFile || {})
+    if (!idFile || !['image/jpeg', 'image/png', 'image/heic', 'image/heif'].includes(type)) return { ok: false, code: 'consentId' }
+    if (idFile.size > 10 * 1024 * 1024) return { ok: false, code: 'fileTooBig' }
+    const rider = lastRiders.find((r) => r.id === riderId)
+    if (!rider) return { ok: false, code: 'notFound' }
+    path = `${rider.family_id || rider.familyId}/${Date.now()}.${EXT[type]}`
+    const up = await sb.storage.from('ids').upload(path, idFile, { contentType: type, upsert: false })
+    if (up.error) { console.error('[hipico] id upload failed', up.error); return { ok: false, code: 'uploadFailed' } }
+  }
+  return call('sign_consent', { p: { rider: riderId, document: docId, version, lang, signer_name: signerName, relation, signature, id_path: path, answers: answers || {}, user_agent: navigator.userAgent } })
+}
+async function idPhotoUrl(path) {
+  if (!path) return { ok: false, code: 'notFound' }
+  const { data, error } = await sb.storage.from('ids').createSignedUrl(path, 600)
+  return error ? { ok: false, code: 'network' } : { ok: true, url: data.signedUrl }
+}
+const setConsentsRequired = (on) => call('set_consents_required', { p_on: Boolean(on) })
+
 async function saveSettings(fields) {
   const clabe = (fields.clabe || '').replace(/\s/g, '')
   if (clabe && !/^\d{18}$/.test(clabe)) return { ok: false, code: 'badClabe' }
@@ -769,5 +796,6 @@ export const actions = {
   setWishlistStatus,
   convertWishlist,
   markContactMessage: (id, status) => call('mark_contact_message', { p_id: id, p_status: status }),
+  signConsent, idPhotoUrl, setConsentsRequired,
   refreshData: async () => { await refresh(); return { ok: true } },
 }

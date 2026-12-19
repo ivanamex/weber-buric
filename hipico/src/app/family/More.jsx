@@ -246,6 +246,13 @@ export default function FamilyMore() {
           <span className="ctile__title">{t('team.directory')}</span>
         </Link>
       </nav>
+      <nav className="ctiles ctiles--one" aria-label={t('consents.title')}>
+        <Link to={base + '/familia/firmas'} className="ctile c-mustard">
+          <span className="ctile__icon"><Icon name="shield" size={22} /></span>
+          <span className="ctile__title">{t('consents.title')}</span>
+          <span className="ctile__text">{t('consents.tileText')}</span>
+        </Link>
+      </nav>
       <ShopTile />
       <MyHorseSection />
       <EventsSection />

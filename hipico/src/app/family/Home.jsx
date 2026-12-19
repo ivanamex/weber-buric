@@ -24,6 +24,7 @@ import { getPlan, planRenewal, moduleOn } from '../../data/store.js'
 import { useDesktop } from '../../components/Desk.jsx'
 import { StatusPill, LevelPill, RiderDot, riderColor, HorseAvatar } from '../../components/Colors.jsx'
 import { PayDialog } from '../../components/PayDialog.jsx'
+import { ConsentsBanner } from '../Consents.jsx'
 
 function greetingKey() {
   const h = Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: TZ }).format(new Date()))
@@ -219,6 +220,7 @@ export default function FamilyHome() {
   // Phone: the band, the plan card, the quick tiles, then the rest.
   return (
     <div className="page">
+      <ConsentsBanner />
       {desk ? (
         <>
           {head}

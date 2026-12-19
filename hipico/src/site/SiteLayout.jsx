@@ -12,7 +12,7 @@ import { CourseHorse } from './Course.jsx'
 import { SiteIcon } from '../components/site/Icons.jsx'
 import { waLink } from '../components/ui.jsx'
 import { isStandalone } from '../lib/install.js'
-import { SECTIONS, pages, topicPath, pagePath, routeFor, homePath, sectionId, translateHash } from './routes.js'
+import { SECTIONS, pages, topicPath, pagePath, routeFor, homePath, sectionId } from './routes.js'
 import { CONTACT, PHOTOS, SHOP_NEW_UNTIL, SLOGAN, mapDirections } from './content.js'
 import { reducedMotion, useReveal, useNearby } from './motion.jsx'
 import { openCart, useCart, useShop } from './shop/shopApi.js'
@@ -135,8 +135,8 @@ function useLangGo(active, onDone) {
       if (cat) q.set('cat', CATEGORY_SLUGS[l][cat])
       to = shopPath(l) + (q.toString() ? `?${q}` : '')
     } else if (page && page.key !== 'home') to = page[l].path
-    else to = homePath(l) + (active ? `#${sectionId(active, l)}` : translateHash(window.location.hash, lang, l))
-    const swap = () => flushSync(() => { setLang(l); navigate(to, { replace: false, state: { keep: true } }) })
+    else to = homePath(l) // STEP-101: a new language starts at the top of the page, not at the section in view
+    const swap = () => flushSync(() => { setLang(l); navigate(to, { replace: false }) })
     onDone?.()
     if (document.startViewTransition && !reducedMotion()) document.startViewTransition(swap)
     else swap()

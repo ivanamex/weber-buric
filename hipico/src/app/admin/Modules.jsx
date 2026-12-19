@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { DateInput } from '../../components/DateInput.jsx'
-import { useStore, saveModules, savePromoteDemo, closedWeekdays, saveClosedWeekdays, addClosedDates, deleteClosedDate, saveReminderSettings, closingImpact } from '../../data/store.js'
+import { setConsentsRequired, useStore, saveModules, savePromoteDemo, closedWeekdays, saveClosedWeekdays, addClosedDates, deleteClosedDate, saveReminderSettings, closingImpact } from '../../data/store.js'
 import { weekdayOf } from '../../lib/time.js'
 import { Icon } from '../../components/Icon.jsx'
 import { SectionTitle } from '../../components/ui.jsx'
@@ -203,6 +203,18 @@ export default function AdminModules() {
             </label>
           </li>
         ))}
+      </ul>
+
+      <SectionTitle icon="shield">{t('consents.title')}</SectionTitle>
+      <ul className="list card">
+        <li className="list__row">
+          <div className="grow">
+            <p className="list__title">{t('consents.requiredSetting')}</p>
+            <p className="small muted">{t('consents.requiredSettingText')}</p>
+          </div>
+          <label className="switch"><input type="checkbox" role="switch" checked={s.settings?.consentsRequired !== false} disabled={busy}
+            aria-label={t('consents.requiredSetting')} onChange={(e) => run(() => setConsentsRequired(e.target.checked), t('edit.saved'))} /><span aria-hidden="true" /></label>
+        </li>
       </ul>
 
       <SectionTitle icon="chart">{t('integrations.title')}</SectionTitle>

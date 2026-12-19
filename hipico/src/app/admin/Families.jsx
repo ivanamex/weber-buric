@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useBase } from '../Backend.jsx'
+import { familyConsentGaps } from '../../data/consents.js'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { DateInput } from '../../components/DateInput.jsx'
 import {
@@ -348,8 +350,12 @@ function FamiliesDesk() {
     { key: 'family', label: t('admin.families.riderCols.family'), value: (r) => r.family.name },
     { key: 'plan', label: t('admin.families.riderCols.plan'), value: (r) => r.planClasses || 0, render: (r) => (r.planClasses ? t('admin.families.planOf', { n: r.planClasses }) : <span className="muted">{t('admin.families.riderCols.noPlan')}</span>) },
   ]
-  // Page actions in the top bar (never in the filter row): Compartir la app, Exportar, and Nueva familia as the main one.
+  const navigateTo = useNavigate()
+  const deskBase = useBase()
+  const goConsents = () => navigateTo(`${deskBase}/direccion/firmas`)
+  // Page actions in the top bar (never in the filter row): Firmas, Compartir la app, Exportar, and Nueva familia as the main one.
   useDeskAction([
+    { label: t('consents.title'), icon: 'shield', onClick: () => goConsents() },
     { label: t('share.short'), icon: 'qr', onClick: () => setOpen('share') },
     { label: t('desk.export'), icon: 'download', onClick: () => exportCsv(`familias-${today}.csv`, columns, rows) },
     { label: t('admin.families.add'), icon: 'plus', onClick: () => setOpen('new') },
@@ -426,6 +432,7 @@ function AdminFamiliesPhone() {
         <h1 className="page__title">{t('admin.families.title')}</h1>
         {!panel && (
           <div className="row gap-sm">
+            <ConsentsLink />
             <button type="button" className="btn btn--primary btn--sm" onClick={() => setPanel('new')}>
               <Icon name="plus" size={16} /> {t('admin.families.add')}
             </button>
@@ -487,4 +494,13 @@ function FamilyPack({ s, familyId }) {
         : <button type="button" className="link" onClick={() => setOpen(true)}><Icon name="plus" size={14} /> {t('pack.add')}</button>}
     </div>
   )
+}
+
+/** STEP-98: Firmas — how many riders still have forms to sign; opens the list (and the club tablet's signing). */
+function ConsentsLink() {
+  const { t } = useI18n()
+  const s = useStore()
+  const base = useBase()
+  const n = (s.families || []).filter((f) => f.active !== false).reduce((sum, f) => sum + familyConsentGaps(s, f.id).length, 0)
+  return <Link className="btn btn--outline btn--sm" to={`${base}/direccion/firmas`}><Icon name="shield" size={16} /> {t('consents.title')}{n ? ` · ${n}` : ''}</Link>
 }

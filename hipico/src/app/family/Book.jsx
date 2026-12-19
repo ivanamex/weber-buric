@@ -8,6 +8,7 @@ import {
 } from '../../data/store.js'
 import { CLASS_PRICES } from '../../data/prices.js'
 import { RiderPicker, useFamilyContext } from '../RiderPicker.jsx'
+import { ConsentsGate } from '../Consents.jsx'
 import { useBase } from '../Backend.jsx'
 import { Icon } from '../../components/Icon.jsx'
 import { Badge, Empty } from '../../components/ui.jsx'
@@ -204,6 +205,7 @@ export default function FamilyBook() {
     <div className="page">
       <h1 className="page__title">{t('family.book.title')}</h1>
       <RiderPicker />
+      <ConsentsGate riderId={riderId}>
 
       <div className="planline">
         {plan ? (
@@ -292,6 +294,7 @@ export default function FamilyBook() {
       )}
       </>}
       {plan && <p className="muted small center mt16">{t('plan.expires', { date: fmtDate(planExpiry(plan), { day: 'numeric', month: 'long' }) })} · {t('family.book.cancelRule')}</p>}
+      </ConsentsGate>
     </div>
   )
 }

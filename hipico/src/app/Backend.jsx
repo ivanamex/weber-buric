@@ -26,6 +26,7 @@ import HorseProfile from './admin/HorseProfile.jsx'
 import { UpdateBar } from '../components/UpdateBar.jsx'
 import FamilyShop from './family/Shop.jsx'
 import AdminShop from './admin/Shop.jsx'
+import { ConsentsPage, ConsentSign, ConsentView } from './Consents.jsx'
 
 const BaseContext = createContext('/app')
 /** '/app' (live, or demo when Supabase isn't set up) or '/demo'. */
@@ -105,6 +106,9 @@ export default function Backend({ mode, base }) {
           <Route path="ajustes" element={<FamilySectionPage section="ajustes" />} />
           <Route path="equipo" element={<Directory />} />
           <Route path="tienda" element={<FamilyShop />} />
+          <Route path="firmas" element={<ConsentsPage />} />
+          <Route path="firmas/ver/:sigId" element={<ConsentView />} />
+          <Route path="firmas/:riderId/:docId" element={<ConsentSign />} />
         </Route>
         <Route path="direccion" element={<RequireRole role="admin"><AppShell role="admin" /></RequireRole>}>
           <Route index element={<AdminSummary />} />
@@ -122,6 +126,9 @@ export default function Backend({ mode, base }) {
           <Route path="reportes" element={<AdminReports />} />
           <Route path="mensajes" element={<AdminMessages />} />
           <Route path="tienda" element={<AdminShop />} />
+          <Route path="firmas" element={<ConsentsPage admin />} />
+          <Route path="firmas/ver/:sigId" element={<ConsentView admin />} />
+          <Route path="firmas/:riderId/:docId" element={<ConsentSign admin />} />
         </Route>
         <Route path="*" element={<Navigate to={base} replace />} />
       </Routes>

@@ -4,19 +4,19 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-98**: consent forms signed in the app (responsiva, ficha médica, uso de imagen; finger signature + INE o pasaporte; booking blocked until signed)
-2. **STEP-99**: English says "lesson" and "book" everywhere
-3. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
-4. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
-5. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-6. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-7. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
-8. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-99**: English says "lesson" and "book" everywhere
+2. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
+3. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
+4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+6. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
+7. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
 ## Next
 
+- **Consent texts review (Mara + lawyer):** read src/data/consentDocs.js; legal name of the club's owner; does the club have accident insurance (if yes, add it to the carta); Mara's reglamento → 4th document. Any wording change = version 2 + new migration.
 - **Connect the tools (Ivana/Mara):** create GA4, Google Ads, Clarity and Search Console for the club, then set in Vercel: VITE_GA4_ID, VITE_GADS_ID, VITE_GADS_LEAD_LABEL, VITE_CLARITY_ID, VITE_GSC_VERIFICATION, and redeploy. Search Console waits for the final domain.
 - **Google reviews (as Eco Tours):** review link, "Pedir reseña" by WhatsApp after a class, QR card for the club; needs the club's Google Business Profile
 - **Yearly fee and rentals in the app**: inscripción pro rata, monthly plans due days 1–5, rentals as monthly charges (packages: STEP-83J)
@@ -37,6 +37,8 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-101 Changing language opens the page in the new language at the top.
+STEP-98 Consent forms in the app: carta responsiva, ficha médica (+ emergency authorisation), uso de imagen; per rider; finger signature + full name + INE o pasaporte photo; record with text SHA-256, date, email, IP, device; copy to print/PDF; club tablet signing from Familias → Firmas; booking blocked in the database until responsiva + ficha are signed (Ajustes switch); ficha re-confirmed every 12 months. Texts in src/data/consentDocs.js (migration 20261230). Wording to be reviewed by Mara + a lawyer.
 STEP-100 Team cards stack on phones: each sticks under the bar, the next slides over it (12 px steps).
 STEP-97B Phone fixes: tack choice stays after a tap, tack list in 2 columns, club card photo fills its height, footer El club + Actividades side by side.
 STEP-97 Tack diagram: the part's name shows on the picture beside its dot; the list item gets a mustard number and underline.

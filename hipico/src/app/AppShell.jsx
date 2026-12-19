@@ -54,6 +54,7 @@ function deskTitle(pathname, search) {
   const q = new URLSearchParams(search)
   if (pathname.endsWith('/caballos') || pathname.includes('/caballos/') || q.get('vista') === 'caballos') return 'schedule.horses'
   if (pathname.includes('/equipo/') || pathname.endsWith('/equipo') || q.get('vista') === 'instructores') return 'team.heading'
+  if (pathname.includes('/firmas')) return 'consents.title'
   const last = pathname.replace(/\/$/, '').split('/').pop()
   return { direccion: 'tabs.summary', hoy: 'tabs.today', horario: 'tabs.schedule', cobros: 'tabs.payments', familias: 'tabs.families',
     nomina: 'payroll.title', rentabilidad: 'profit.title', ajustes: 'modules.title', reportes: 'tabs.reports', mensajes: 'messages.title', tienda: 'shop.nav' }[last] || 'tabs.summary'

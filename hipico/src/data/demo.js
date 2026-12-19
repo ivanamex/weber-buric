@@ -5,6 +5,7 @@ import { monthKeyOf, currentMonthKey, nextMonthKey, hoursUntil, todayKey, period
 import { shopProductsSeed, shopOrdersSeed, photosOf, bgOf } from './shopSeed.js'
 import { stockNum, unitPrice, listPrice, ORDER_MAX, frePrice, FRE_DEFAULTS, sizeKey, photoBg, matchesWords } from './shop.js'
 import { freCatalogSeed, wishlistsSeed } from './freSeed.js'
+import { consentDocs, missingConsents, consentsRequired, docText, sha256Hex } from './consents.js'
 import { canRent, byId, isActiveBooking, getPlan, planRemaining, canCancel, boardingStatus, LEVELS, planStart, planEnd, planRenewal, HORSE_STATUSES, nextPayAfter, HEALTH_KINDS, slotRuns, isClosed, isOneOff, pickHorse, horseBusy, riderBusy, slotMinutes, closedWeekdays, horseStatus, activePack } from './queries.js'
 
 // The demo keeps its data under its own names, apart from the real app. The chosen role is never saved:
@@ -181,6 +182,7 @@ function bookClass({ riderId, slotId, date }) {
     const rider = byId(s.riders, riderId)
     const slot = byId(s.slots, slotId)
     if (!rider || rider.active === false || !slot || slot.active === false || !slotRuns(slot, date)) return fail('notFound')
+    if (s.session?.role === 'family' && consentsRequired(s) && missingConsents(s, riderId).length) return fail('consentsMissing')
     if (hoursUntil(date, slot.time) <= 0) return fail('past')
     if (isClosed(s, date)) return fail('closed')
     if ((s.cancellations || []).some((c) => c.slotId === slotId && c.date === date)) return fail('classCancelled')
@@ -228,6 +230,7 @@ function bookSingleClass({ riderId, slotId, date, kind }) {
     const rider = byId(s.riders, riderId)
     const slot = byId(s.slots, slotId)
     if (!(CLASS_KINDS.includes(kind) || kind === 'pack') || !rider || rider.active === false || !slot || slot.active === false || !slotRuns(slot, date)) return fail('notFound')
+    if (s.session?.role === 'family' && consentsRequired(s) && missingConsents(s, riderId).length) return fail('consentsMissing')
     if (hoursUntil(date, slot.time) <= 0) return fail('past')
     if (isClosed(s, date)) return fail('closed')
     if ((s.cancellations || []).some((c) => c.slotId === slotId && c.date === date)) return fail('classCancelled')
@@ -1674,7 +1677,44 @@ function markContactMessage(id, status) {
   })
 }
 
+/* ───────── STEP-98: consent forms (same rules as sign_consent() in SQL) ───────── */
+const idFiles = new Map()
+async function signConsent({ riderId, docId, version, lang, signerName, relation, signature, idFile, idPath, answers }) {
+  const doc = consentDocs(state).find((d) => d.id === docId)
+  const hash = doc ? await sha256Hex(docText(doc, lang === 'en' ? 'en' : 'es').body) : ''
+  return mutate((s) => {
+    const rider = byId(s.riders, riderId)
+    if (!rider) return fail('notFound')
+    if (s.session?.role === 'family' && rider.familyId !== s.session.familyId) return fail('forbidden')
+    if (!doc || doc.version !== version) return fail('consentOutdated')
+    const name = String(signerName || '').trim().replace(/\s+/g, ' ')
+    if (name.length < 5 || !name.includes(' ')) return fail('consentName')
+    if (!['self', 'mother', 'father', 'guardian'].includes(relation)) return fail('consentRelation')
+    if (relation === 'self' && rider.age != null && rider.age < 18) return fail('consentMinor')
+    if (!/^data:image\/png;base64,/.test(signature || '') || signature.length < 400) return fail('consentSignature')
+    let path = idPath
+    if (!path) {
+      if (!idFile) return fail('consentId')
+      path = `${rider.familyId}/${Date.now()}-${idFile.name}`
+      idFiles.set(path, URL.createObjectURL(idFile))
+    }
+    const a = answers || {}
+    if (docId === 'ficha' && (!a.contact1?.name?.trim() || String(a.contact1?.phone || '').replace(/\D/g, '').length < 8)) return fail('consentContact')
+    if (docId === 'imagen' && typeof a.allow !== 'boolean') return fail('consentChoice')
+    s.consentSignatures ||= []
+    s.consentSignatures.unshift({
+      id: nextId(s, 'cs'), familyId: rider.familyId, riderId, documentId: docId, version, lang: lang === 'en' ? 'en' : 'es', textHash: hash,
+      signerName: name, signerRelation: relation, signature, idPath: path, answers: a, method: s.session?.role === 'admin' ? 'club' : 'app',
+      email: s.session?.role === 'admin' ? 'club@demo' : 'familia@demo', ip: 'demo', userAgent: navigator.userAgent.slice(0, 300), signedAt: now(),
+    })
+    return { ok: true }
+  })
+}
+const idPhotoUrl = (path) => ({ ok: true, url: idFiles.get(path) || NO_PREVIEW })
+const setConsentsRequired = (on) => mutate((s) => { s.settings = { ...s.settings, consentsRequired: Boolean(on) }; return { ok: true } })
+
 export const actions = {
+  signConsent, idPhotoUrl, setConsentsRequired,
   login, logout, resetDemo, markContactMessage, placeShopOrder, setShopOrderStatus, saveShopProduct, setShopProductActive, uploadShopPhoto, uploadTeamPhoto: uploadShopPhoto, teamPhotoUrl: horsePhotoUrl, loadFreCatalog, saveFreSettings, setFreHidden, setFreAudience, syncFre, sendWishlist, setWishlistStatus, convertWishlist, refreshData: () => { publish(view()); return { ok: true } }, bookClass, cancelBooking, markAttendance, choosePlan, changePlan,
   requestBoardingPayment, markPaid, registerCamp, bookRental, availableRentals, assignClassHorse,
   createFamily, saveFamily, setFamilyActive, deleteFamily,
