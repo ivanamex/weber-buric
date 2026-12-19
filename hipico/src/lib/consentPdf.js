@@ -8,52 +8,91 @@ const clean = (s) => String(s ?? '').replace(/[→]/g, '->').replace(/[“”]/g
  * data: { club, title, rider, body, answers: [[label, value]], choice, signature, signer, record: [[label, value]], footer }
  * → Blob (application/pdf)
  */
+const GREEN = [46, 83, 57]
+const INK = [34, 34, 30]
+const MUTED = [110, 104, 92]
+
+async function logoData() {
+  try {
+    const blob = await (await fetch('/logo-green.png')).blob()
+    return await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(blob) })
+  } catch { return null }
+}
+
+/**
+ * data: { club, contact: { place, phone, email, web }, title, facts: [[label, value]], body, answersTitle, answers: [[label, value]],
+ *         choice, signature, signer, record: [[label, value]], footer, pageLabel: (i, n) => string }
+ * → Blob (application/pdf), A4 with the club's letterhead on every page.
+ */
 export async function consentPdf(data) {
   const { jsPDF } = await import('jspdf')
+  const logo = await logoData()
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' })
-  const W = 210, M = 18, maxW = W - M * 2, bottom = 297 - 18
-  let y = M
-  const ensure = (h) => { if (y + h > bottom) { pdf.addPage(); y = M } }
-  const text = (s, { size = 10.5, bold = false, gap = 1.6, color = [34, 34, 30] } = {}) => {
-    pdf.setFont('helvetica', bold ? 'bold' : 'normal'); pdf.setFontSize(size); pdf.setTextColor(...color)
-    const lines = pdf.splitTextToSize(clean(s), maxW)
+  const W = 210, H = 297, M = 18, maxW = W - M * 2, top = 40, bottom = H - 22
+  let y = top
+  const newPage = () => { pdf.addPage(); y = top }
+  const ensure = (h) => { if (y + h > bottom) newPage() }
+  const font = (size, bold, color = INK) => { pdf.setFont('helvetica', bold ? 'bold' : 'normal'); pdf.setFontSize(size); pdf.setTextColor(...color) }
+  const text = (s, { size = 10.5, bold = false, gap = 1.6, color = INK, indent = 0 } = {}) => {
+    font(size, bold, color)
+    const lines = pdf.splitTextToSize(clean(s), maxW - indent)
     const lh = size * 0.42
-    for (const line of lines) { ensure(lh); pdf.text(line, M, y + lh * 0.8); y += lh }
+    for (const line of lines) { ensure(lh); pdf.text(line, M + indent, y + lh * 0.8); y += lh }
     y += gap
   }
-  text(data.club, { size: 9, color: [110, 104, 92], gap: 1 })
-  text(data.title, { size: 17, bold: true, gap: 2 })
-  text(data.rider, { size: 10.5, gap: 5 })
+  // Title + the facts box (first page)
+  text(data.title, { size: 18, bold: true, gap: 4, color: GREEN })
+  const boxTop = y
+  const colW = maxW / 2 - 4
+  pdf.setFillColor(242, 239, 230); pdf.setDrawColor(214, 208, 192)
+  const rows = Math.ceil(data.facts.length / 2)
+  const boxH = rows * 11 + 4
+  pdf.roundedRect(M, boxTop, maxW, boxH, 2.5, 2.5, 'FD')
+  data.facts.forEach(([k, v], i) => {
+    const x = M + 5 + (i % 2) * (colW + 4), yy = boxTop + 6 + Math.floor(i / 2) * 11
+    font(7.5, true, MUTED); pdf.text(clean(k).toUpperCase(), x, yy)
+    font(10.5, true, INK); pdf.text(pdf.splitTextToSize(clean(v), colW - 4)[0] || '', x, yy + 4.6)
+  })
+  y = boxTop + boxH + 7
   for (const b of docBlocks(data.body)) {
-    if (b.t === 'h') { y += 2; text(b.text, { size: 11.5, bold: true, gap: 1.2 }) }
-    else if (b.t === 'ul') for (const it of b.items) text('•  ' + it, { gap: 1 })
+    if (b.t === 'h') { y += 2; text(b.text, { size: 11.5, bold: true, gap: 1.2, color: GREEN }) }
+    else if (b.t === 'ul') for (const it of b.items) text('•  ' + it, { gap: 1, indent: 2 })
     else text(b.text, { gap: 2.4 })
   }
   if (data.answers?.length) {
-    y += 3; text(data.answersTitle, { size: 11.5, bold: true, gap: 1.5 })
-    for (const [k, v] of data.answers) { text(k, { size: 9, bold: true, gap: 0.4, color: [90, 84, 72] }); text(v || '-', { gap: 2 }) }
+    y += 3; text(data.answersTitle, { size: 11.5, bold: true, gap: 1.5, color: GREEN })
+    for (const [k, v] of data.answers) { text(k, { size: 8.5, bold: true, gap: 0.4, color: MUTED }); text(v || '-', { gap: 2 }) }
   }
   if (data.choice) { y += 3; text(data.choice, { bold: true, gap: 3 }) }
   // The signature
-  y += 4; ensure(42)
+  y += 4; ensure(46)
   try {
     const p = pdf.getImageProperties(data.signature)
-    const w = 70, h = Math.min(32, (p.height / p.width) * w)
+    const w = 70, h = Math.min(30, (p.height / p.width) * w)
     pdf.addImage(data.signature, 'PNG', M, y, w, h); y += h + 1
-  } catch { /* an unreadable image: the record still says who signed */ }
-  pdf.setDrawColor(60, 60, 55); pdf.line(M, y, M + 80, y); y += 4
-  text(data.signer, { bold: true, gap: 5 })
+  } catch { /* unreadable image: the record still says who signed */ }
+  pdf.setDrawColor(60, 60, 55); pdf.setLineWidth(0.3); pdf.line(M, y, M + 80, y); y += 4.5
+  text(data.signer, { bold: true, gap: 6 })
   // The record
-  ensure(10)
-  pdf.setFillColor(238, 241, 232)
-  const startY = y
-  for (const [k, v] of data.record) { text(k, { size: 8.5, bold: true, gap: 0.3, color: [90, 84, 72] }); text(v, { size: 9, gap: 1.4 }) }
-  pdf.setDrawColor(200, 205, 190); pdf.line(M, startY - 2, M + maxW, startY - 2)
-  // Page numbers
+  ensure(24)
+  text(data.recordTitle, { size: 9, bold: true, gap: 1.2, color: GREEN })
+  for (const [k, v] of data.record) { text(k, { size: 7.5, bold: true, gap: 0.2, color: MUTED }); text(v, { size: 8.5, gap: 1.2 }) }
+
+  // Letterhead and footer on every page
   const n = pdf.getNumberOfPages()
   for (let i = 1; i <= n; i++) {
-    pdf.setPage(i); pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8); pdf.setTextColor(130, 124, 112)
-    pdf.text(clean(`${data.footer} · ${i} / ${n}`), W / 2, 297 - 9, { align: 'center' })
+    pdf.setPage(i)
+    if (logo) { try { pdf.addImage(logo, 'PNG', M, 10, 13, 17.2) } catch { /* no logo */ } }
+    const tx = logo ? M + 17 : M
+    font(13, true, GREEN); pdf.text(clean(data.club), tx, 17)
+    font(8.5, false, MUTED); pdf.text(clean(data.contact.place), tx, 22)
+    font(8, false, MUTED)
+    ;[data.contact.phone, data.contact.email, data.contact.web].filter(Boolean).forEach((line, j) => pdf.text(clean(line), W - M, 14 + j * 4.2, { align: 'right' }))
+    pdf.setDrawColor(...GREEN); pdf.setLineWidth(0.6); pdf.line(M, 31, W - M, 31)
+    pdf.setDrawColor(214, 208, 192); pdf.setLineWidth(0.3); pdf.line(M, H - 15, W - M, H - 15)
+    font(7.5, false, MUTED)
+    pdf.text(pdf.splitTextToSize(clean(data.footer), maxW - 30)[0], M, H - 10)
+    pdf.text(clean(data.pageLabel(i, n)), W - M, H - 10, { align: 'right' })
   }
   return pdf.output('blob')
 }

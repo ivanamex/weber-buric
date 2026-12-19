@@ -2843,11 +2843,24 @@
       "consentChoice": "Elige sí o no.",
       "forbidden": "No puedes firmar por este jinete.",
       "uploadFailed": "No se pudo subir la foto. Inténtalo de nuevo.",
-      "fileTooBig": "La foto pesa más de 10 MB."
+      "fileTooBig": "La foto pesa más de 10 MB.",
+      "riderName": "Escribe el nombre completo del jinete (nombre y apellido)."
     },
     "pdfMaking": "Preparando el PDF…",
     "forFamily": "Para toda la familia",
-    "forFamilyName": "Familia: {name}"
+    "forFamilyName": "Familia: {name}",
+    "pdf": {
+      "rider": "Jinete",
+      "family": "Familia",
+      "signedBy": "Firmado por",
+      "date": "Fecha de firma",
+      "document": "Documento",
+      "record": "Registro de la firma electrónica",
+      "page": "Página {i} de {n}",
+      "signedOn": "firmado el {date}",
+      "version": "Versión {n}"
+    },
+    "riderFullName": "Nombre completo del jinete"
   },
   "documents": {
     "title": "Documentos",

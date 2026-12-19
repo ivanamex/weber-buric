@@ -12,6 +12,7 @@ import { StatusPill } from '../components/Colors.jsx'
 import { useToast } from '../components/Toast.jsx'
 import { SignaturePad } from '../components/SignaturePad.jsx'
 import { consentPdf, deliverPdf } from '../lib/consentPdf.js'
+import { CONTACT } from '../site/content.js'
 
 /** STEP-98: consent forms. The same screens serve the family (/familia/firmas) and the club's tablet (/direccion/firmas). */
 
@@ -148,7 +149,11 @@ export function ConsentSign({ admin = false }) {
   const knownId = famSigs.find((x) => x.signerName.toLowerCase() === name.trim().toLowerCase().replace(/\s+/g, ' ') && x.idPath)?.idPath
   const [newId, setNewId] = useState(false)
   const [idFile, setIdFile] = useState(null)
-  const [answers, setAnswers] = useState(() => (lastSame?.answers ? structuredClone(lastSame.answers) : docId === 'ficha' ? { contact1: {}, contact2: {} } : {}))
+  const [answers, setAnswers] = useState(() => {
+    const base = lastSame?.answers ? structuredClone(lastSame.answers) : docId === 'ficha' ? { contact1: {}, contact2: {} } : {}
+    const known = famSigs.find((x) => x.riderId === riderId && x.answers?.riderFullName)?.answers.riderFullName
+    return { ...base, riderFullName: base.riderFullName || known || '' }
+  })
   const [read, setRead] = useState(false)
   const [signature, setSignature] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -163,6 +168,7 @@ export function ConsentSign({ admin = false }) {
   const submit = async () => {
     setError('')
     if (!read) return setError(t('consents.errors.read'))
+    if (!familyDoc && String(answers.riderFullName || '').trim().split(/\s+/).length < 2) return setError(t('consents.errors.riderName'))
     setBusy(true)
     const res = await signConsent({ riderId, docId, version: doc.version, lang: lang === 'en' ? 'en' : 'es', signerName: name, relation, signature,
       idFile: useKnown ? null : idFile, idPath: useKnown ? knownId : null, answers })
@@ -212,6 +218,8 @@ export function ConsentSign({ admin = false }) {
             {['self', 'mother', 'father', 'guardian'].filter((r) => !(r === 'self' && minor)).map((r) => <option key={r} value={r}>{t('consents.relations.' + r)}</option>)}
           </select></label>
         <label className="field"><span>{t('consents.fullName')}</span><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
+        {!familyDoc && <label className="field"><span>{t('consents.riderFullName')}</span>
+          <input value={answers.riderFullName ?? ''} onChange={(e) => set('riderFullName', e.target.value)} autoComplete="off" placeholder={rider.name} /></label>}
         <div className="field"><span>{t('consents.idPhoto')}</span>
           {useKnown
             ? <p className="small"><Icon name="check" size={16} /> {t('consents.idKnown')} <button type="button" className="tlink" onClick={() => setNewId(true)}>{t('consents.idOther')}</button></p>
@@ -253,14 +261,26 @@ export function ConsentView({ admin = false }) {
         ...['bloodType', 'allergies', 'conditions', 'medication', 'notes', 'insurance'].map((k) => [t('consents.ficha.' + k), a[k] || '-']),
         ...['contact1', 'contact2'].filter((c) => a[c]?.name).map((c, i) => [t(i ? 'consents.ficha.contact2' : 'consents.ficha.contact1'), `${a[c].name}${a[c].relation ? ` (${a[c].relation})` : ''} · ${a[c].phone}`]),
       ] : []
+      const riderFull = a.riderFullName || rider?.name || ''
+      const familyName = byId(s.families, sig.familyId)?.name || ''
+      const date = fmtInstant(sig.signedAt, { day: 'numeric', month: 'long', year: 'numeric' })
       const blob = await consentPdf({
-        club: 'Hípico Riviera Maya', title: text.title, rider: who, body: text.body,
+        club: 'Hípico Riviera Maya', contact: { place: 'Paamul, Riviera Maya, Q. Roo', phone: CONTACT.phone, email: CONTACT.email, web: 'hipicorivieramaya.com' },
+        title: text.title, body: text.body,
+        facts: [
+          sig.riderId ? [t('consents.pdf.rider'), riderFull] : [t('consents.pdf.family'), familyName],
+          [t('consents.pdf.signedBy'), `${sig.signerName} (${t('consents.relations.' + sig.signerRelation)})`],
+          [t('consents.pdf.date'), date],
+          [t('consents.pdf.document'), `${t('consents.pdf.version', { n: sig.version })} · ${sig.lang === 'en' ? 'English' : 'Español'}`],
+        ],
+        recordTitle: t('consents.pdf.record'),
+        pageLabel: (i, n) => t('consents.pdf.page', { i, n }),
         answersTitle: t('consents.ficha.title'), answers,
         choice: sig.documentId === 'imagen' ? t(a.allow ? 'consents.imageYesLong' : 'consents.imageNoLong') : '',
         signature: sig.signature, signer: `${sig.signerName} · ${t('consents.relations.' + sig.signerRelation)}`,
         record: [[t('consents.rec.date'), when], [t('consents.rec.method'), t('consents.rec.' + sig.method)], ...(sig.email ? [[t('consents.rec.email'), sig.email]] : []),
           ...(sig.ip ? [['IP', sig.ip]] : []), [t('consents.rec.version'), `${sig.documentId} v${sig.version} · ${sig.lang.toUpperCase()}`], [t('consents.rec.hash'), sig.textHash]],
-        footer: `${text.title} · ${rider?.name || byId(s.families, sig.familyId)?.name || ''}`,
+        footer: `${text.title} · ${sig.riderId ? riderFull : familyName} · ${t('consents.pdf.signedOn', { date })}`,
       })
       const slug = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
       await deliverPdf(blob, `firma-${sig.documentId}-${slug(rider?.name || byId(s.families, sig.familyId)?.name)}-${sig.signedAt.slice(0, 10)}.pdf`)
