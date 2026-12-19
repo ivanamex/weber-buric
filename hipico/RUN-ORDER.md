@@ -9,7 +9,8 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 1. **STEP-107** (Codex): independent QA + no AI traces in what ships → `docs/QA-REPORT.md`
 2. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
 3. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
-4. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+4. **STEP-109**: platform guide for Mara at /plataforma (static page, docs only)
+5. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 

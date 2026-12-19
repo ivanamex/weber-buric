@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La plataforma del club · Hípico Riviera Maya</title>
+<link rel="icon" href="/favicon-32.png">
+<style>
+  @font-face { font-family: 'Archivo'; src: url('/plataforma/fonts/archivo-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  @font-face { font-family: 'Hanken Grotesk'; src: url('/plataforma/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+  :root {
+    --parchment: #F1EAD8; --card: #FFFBF5; --ink: #33352A; --olive: #5E6650;
+    --sage: #8A8E75; --sage-l: #BEC5A4; --sand: #D5C7AD; --bark: #68604D;
+    --line: #E2D8C3; --shadow: 0 18px 40px -24px rgba(51,53,42,.35), 0 2px 6px rgba(51,53,42,.05);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--parchment); color: var(--ink); font: 400 17px/1.6 'Hanken Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .num b { font-family: 'Archivo', system-ui, sans-serif; font-stretch: 72%; font-weight: 800; letter-spacing: -.01em; line-height: 1.08; margin: 0; }
+  a { color: var(--olive); text-underline-offset: 3px; }
+  a:hover { color: #866114; }
+
+  .hero { position: relative; color: var(--parchment); background: #2f3326; overflow: hidden; }
+  .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(47,51,38,.2), rgba(47,51,38,.85)); }
+  .hero__in { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; }
+  .hero__logo { height: 64px; display: block; margin-bottom: 72px; }
+  .kicker { font: 700 13px/1 'Archivo', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-l); margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 76px); max-width: 15ch; }
+  .hero p.lead { font-size: clamp(18px, 2vw, 21px); max-width: 60ch; margin: 22px 0 0; color: #EDE6D3; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; }
+  nav.toc { position: sticky; top: 24px; align-self: start; padding-top: 56px; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  nav.toc li { counter-increment: t; }
+  nav.toc a { display: block; padding: 6px 0; text-decoration: none; color: var(--bark); font-size: 14.5px; }
+  nav.toc a::before { content: counter(t, decimal-leading-zero) '  '; font: 700 12px 'Archivo', sans-serif; color: var(--sage); }
+  nav.toc a:hover { color: #866114; }
+  main { padding: 56px 0 96px; min-width: 0; }
+
+  .intro { background: var(--card); border-radius: 26px; box-shadow: var(--shadow); padding: clamp(24px, 3.4vw, 44px); }
+  .intro h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 14px; }
+  .intro > p { max-width: 64ch; margin: 0 0 26px; }
+  .gains { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .gain { background: #F6F0E2; border-radius: 18px; padding: 18px 20px; border-top: 4px solid var(--sage-l); }
+  .gain:nth-child(2) { border-top-color: var(--sand); } .gain:nth-child(3) { border-top-color: var(--sage); } .gain:nth-child(4) { border-top-color: #A9B193; } .gain:nth-child(5) { border-top-color: var(--bark); }
+  .gain h3 { font-size: 20px; margin-bottom: 6px; }
+  .gain p { margin: 0; font-size: 15.5px; color: #4a4c3e; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+  .num { text-align: center; padding: 16px 8px; border-radius: 18px; border: 1px solid var(--line); }
+  .num b { display: block; font-size: 40px; color: var(--olive); }
+  .num span { font-size: 14px; color: var(--bark); }
+
+  section.s { padding-top: 64px; }
+  section.s > h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 12px; display: flex; gap: 14px; align-items: baseline; }
+  section.s > h2 small { font: 700 14px 'Archivo', sans-serif; color: var(--sage); letter-spacing: .08em; }
+  section.s > p { max-width: 68ch; margin: 0 0 16px; }
+  .card { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: clamp(18px, 2.4vw, 30px); margin-top: 16px; }
+  ul.b, ol.n { margin: 0; padding-left: 1.2em; }
+  ul.b li, ol.n li { margin: 0 0 10px; }
+  ul.b li::marker { color: var(--sage); }
+  ol.n li::marker { font-weight: 700; color: var(--olive); }
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  th { text-align: left; font: 700 12.5px 'Archivo', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--bark); padding: 0 14px 10px 0; border-bottom: 2px solid var(--line); }
+  td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  .note { background: #EFE6D3; border-radius: 16px; padding: 14px 18px; margin-top: 16px; font-size: 15.5px; }
+  .total { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .total b { font: 800 44px/1 'Archivo', sans-serif; font-stretch: 72%; color: var(--olive); }
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .checks h3 { font-size: 19px; margin-bottom: 12px; }
+  ul.c { list-style: none; margin: 0; padding: 0; }
+  ul.c li { position: relative; padding-left: 30px; margin-bottom: 10px; font-size: 15.5px; }
+  ul.c li::before { content: ''; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border: 2px solid var(--sage); border-radius: 6px; }
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .phase { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 22px; }
+  .phase span { font: 700 12.5px 'Archivo', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--sage); }
+  .phase h3 { font-size: 21px; margin: 6px 0 8px; }
+  .phase p { margin: 0; font-size: 15.5px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 24px 48px; text-align: center; color: var(--bark); font-size: 14px; }
+
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; gap: 0; }
+    nav.toc { display: none; }
+    .nums { grid-template-columns: repeat(2, 1fr); }
+    .phases { grid-template-columns: 1fr; }
+    .hero__logo { margin-bottom: 48px; height: 52px; }
+    td:first-child { white-space: normal; }
+  }
+  @media print {
+    body { background: #fff; } nav.toc { display: none; } .wrap { grid-template-columns: 1fr; }
+    .card, .intro, .phase { box-shadow: none; border: 1px solid var(--line); } section.s { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="bg" src="/img/horse-beach-running.webp" alt="">
+  <div class="hero__in">
+    <img class="hero__logo" src="/logo-white.png" alt="Hípico Riviera Maya">
+    <div class="kicker">La plataforma del club · Diciembre 2026</div>
+    <h1>Más que una página web: el sistema del club</h1>
+    <p class="lead">Una plataforma moderna y sólida que une la web, la app de las familias y el panel de dirección. Ordena la cobranza, quita trabajo manual y da a cada familia una mejor experiencia con el club.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Contenido">
+    <ol>
+      <li><a href="#que-es">Qué es</a></li>
+      <li><a href="#web">La página web</a></li>
+      <li><a href="#app">La app de las familias</a></li>
+      <li><a href="#panel">El panel de dirección</a></li>
+      <li><a href="#usuarios">Usuarios y accesos</a></li>
+      <li><a href="#nomina">Personal y nómina</a></li>
+      <li><a href="#caballos">Caballos</a></li>
+      <li><a href="#datos">Datos y seguridad</a></li>
+      <li><a href="#costos">Costos</a></li>
+      <li><a href="#falta">Lo que falta</a></li>
+      <li><a href="#prueba">Fase de prueba</a></li>
+      <li><a href="#despues">Después</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <h2>Lo que cambia para el club</h2>
+      <p>Hípico Riviera Maya tiene ahora una plataforma propia, no solo un sitio. Todo trabaja con los mismos datos: lo que una familia hace en su teléfono aparece al momento en el panel de Mara.</p>
+      <div class="gains">
+        <div class="gain"><h3>Cobranza en orden</h3><p>Cada cargo tiene fecha. Los recordatorios salen solos y el panel muestra quién debe y cuánto entra cada mes.</p></div>
+        <div class="gain"><h3>Menos trabajo manual</h3><p>Las familias reservan, pagan, suben su comprobante y firman desde su teléfono.</p></div>
+        <div class="gain"><h3>Mejor experiencia</h3><p>Cada familia ve sus clases, su plan, sus pagos y su caballo en una app con la imagen del club.</p></div>
+        <div class="gain"><h3>Más familias nuevas</h3><p>Una web en cuatro idiomas, lista para Google y para anuncios, que convierte visitas en mensajes y reservas.</p></div>
+        <div class="gain"><h3>Respaldo legal</h3><p>Carta responsiva, ficha médica y uso de imagen firmados antes de montar, cada uno en PDF.</p></div>
+      </div>
+      <div class="nums">
+        <div class="num"><b>3</b><span>partes, un sistema</span></div>
+        <div class="num"><b>4</b><span>idiomas en la web</span></div>
+        <div class="num"><b>64</b><span>caballos cargados</span></div>
+        <div class="num"><b>15</b><span>pantallas de gestión</span></div>
+      </div>
+    </div>
+
+    <section class="s" id="que-es">
+      <h2><small>01</small>Qué es</h2>
+      <p>Un solo sistema con tres partes que comparten los mismos datos. Hay además una demo en <a href="/demo">/demo</a> con datos de ejemplo, para enseñarlo sin tocar los datos reales.</p>
+      <div class="card tbl">
+        <table>
+          <tr><th>Parte</th><th>Para quién</th><th>Dónde</th></tr>
+          <tr><td>Página web</td><td>Quien busca clases, pensión o información del club</td><td>hipicorivieramaya.com (hoy en hipico-riviera-maya.vercel.app)</td></tr>
+          <tr><td>App de las familias</td><td>Las familias del club: reservan, pagan, firman y siguen a sus jinetes</td><td>/app, instalada en el teléfono como una app</td></tr>
+          <tr><td>Panel de dirección</td><td>Mara y las personas que ella autorice</td><td>/admin</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="s" id="web">
+      <h2><small>02</small>La página web</h2>
+      <p>Reemplaza el sitio de Wix. Está en español, inglés, francés y ruso, con el mismo contenido en los cuatro idiomas.</p>
+      <div class="card"><ul class="b">
+        <li><b>Inicio:</b> clases y precios, qué hace el club, competencias, equinoterapia, pensión, familias, el equipo, los caballos, la app y cómo llegar.</li>
+        <li><b>Clases y precios:</b> planes de 4, 8 y 12 clases al mes, paquetes, clase muestra, suelta y adicional. La familia elige, deja sus datos y paga por transferencia o en el club; con tarjeta cuando se conecte Mercado Pago.</li>
+        <li><b>Equipo y caballos:</b> una tarjeta por persona y por caballo, con galería de fotos y botones para pedir información, rentar o agendar una clase. Los caballos sin foto real muestran un dibujo con la etiqueta «Ilustración».</li>
+        <li><b>Blog:</b> guías sobre razas, alimentación, estilos de monta y equipo. Los artículos de cólicos y calor esperan la revisión del veterinario.</li>
+        <li><b>Tienda:</b> ropa FreeRide y productos del club, con tallas y colores. El pedido se aparta y se paga en el club.</li>
+        <li><b>Contacto:</b> formulario en cada página, WhatsApp, mapa y redes.</li>
+        <li><b>Privacidad:</b> aviso de privacidad y aviso de cookies. Nada se mide sin que la persona acepte.</li>
+        <li><b>Google:</b> cada página está preparada para buscadores en los cuatro idiomas. Analytics, Ads, Clarity y Search Console están instalados y se activan al crear las cuentas del club.</li>
+      </ul></div>
+    </section>
+
+    <section class="s" id="app">
+      <h2><small>03</small>La app de las familias</h2>
+      <p>Se instala desde un enlace o el código QR del club, sin tiendas de apps, en iPhone y Android, en español o inglés.</p>
+      <div class="card"><ul class="b">
+        <li><b>Entrar:</b> con su correo y un código de 6 números, o con contraseña. Una familia nueva se registra sola y agrega a sus jinetes.</li>
+        <li><b>Firmas:</b> antes de la primera clase, cada jinete necesita su carta responsiva y su ficha médica firmadas; el uso de imagen es opcional. Firma el padre, la madre o el tutor si es menor, con el dedo en la pantalla y una foto de su INE o pasaporte. Cada documento se descarga en PDF con el membrete del club.</li>
+        <li><b>Reservar clases:</b> el calendario muestra las clases con lugar para el nivel del jinete. El plan descuenta la clase y el club asigna el caballo. Si cancela, la clase vuelve al plan.</li>
+        <li><b>Mi plan:</b> clases que quedan, fecha de renovación, cambio de plan (subir cobra solo la diferencia; bajar empieza en la siguiente renovación) e historial de pagos.</li>
+        <li><b>Pagos:</b> por transferencia (la familia sube el comprobante y el club lo aprueba), en el club, o con tarjeta cuando se conecte Mercado Pago. Los recordatorios avisan 5 días antes, el día y después.</li>
+        <li><b>Mi caballo:</b> las familias con caballo en pensión ven su ficha, fotos, alimentación, salud y el cobro de la pensión.</li>
+        <li><b>Tienda, campamentos y paquetes:</b> compras y reservas desde la misma app.</li>
+        <li><b>Actualizaciones:</b> cada mejora llega sola al teléfono, sin reinstalar.</li>
+      </ul></div>
+    </section>
+
+    <section class="s" id="panel">
+      <h2><small>04</small>El panel de dirección</h2>
+      <p>En español, para computadora (menú lateral) y teléfono (pestañas abajo).</p>
+      <div class="card tbl">
+        <table>
+          <tr><th>Pantalla</th><th>Qué hace</th></tr>
+          <tr><td>Resumen</td><td>Familias y jinetes activos, dinero del día y del mes (esperado contra cobrado), quién debe, planes por renovar, ocupación, sueldos próximos, documentos por vencer</td></tr>
+          <tr><td>Hoy</td><td>Las clases del día con jinetes y caballos; se marca quién vino</td></tr>
+          <tr><td>Horario</td><td>Crear clases (varios días y horas a la vez), editar una o la serie, cancelar fechas, copiar la semana, días cerrados</td></tr>
+          <tr><td>Caballos</td><td>Los 64 caballos con caballerango, etiquetas, nivel, fotos, alimentación, salud, pensión, venta y renta</td></tr>
+          <tr><td>Equipo</td><td>Instructores, caballerangos y personal: fotos y textos de la web</td></tr>
+          <tr><td>Familias</td><td>Alta, edición, planes, bloquear o eliminar; compartir la app con QR y cartel</td></tr>
+          <tr><td>Documentos</td><td>Los documentos que se firman en la app (editar crea una versión nueva) y el archivo del club: contratos, seguros, permisos, con aviso de vencimiento</td></tr>
+          <tr><td>Firmas</td><td>Quién firmó y quién falta; firmar en la tableta del club</td></tr>
+          <tr><td>Cobros</td><td>Por cobrar (vencido, hoy, próximos), flujo por mes, comprobantes por revisar, precios, datos para transferencia</td></tr>
+          <tr><td>Nómina</td><td>Empleados, sueldos y pagos quincenales o mensuales</td></tr>
+          <tr><td>Rentabilidad</td><td>Ingresos por fuente menos nómina y gastos, tendencia de 6 meses</td></tr>
+          <tr><td>Reportes</td><td>Ingresos por concepto y periodo, exportables a Excel</td></tr>
+          <tr><td>Mensajes</td><td>Los mensajes del formulario de la web, con su origen (por ejemplo, un anuncio de Google)</td></tr>
+          <tr><td>Tienda</td><td>Productos, tallas, existencias y pedidos</td></tr>
+          <tr><td>Ajustes</td><td>Usuarios de la dirección, módulos, días cerrados, recordatorios, firmas obligatorias, medición y publicidad</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="s" id="usuarios">
+      <h2><small>05</small>Usuarios y accesos</h2>
+      <p>Hay dos tipos de usuario: las familias y la dirección. El equipo del club aparece en la web y en la nómina, pero no entra al sistema.</p>
+      <div class="card tbl">
+        <table>
+          <tr><th>Quién</th><th>Cómo entra</th><th>Qué ve</th></tr>
+          <tr><td>Familia</td><td>/app con su correo y un código, o contraseña</td><td>Solo sus jinetes, reservas, pagos, firmas y su caballo</td></tr>
+          <tr><td>Dirección</td><td>/admin con su correo y un código</td><td>Todo el club</td></tr>
+        </table>
+      </div>
+      <div class="card"><ul class="b">
+        <li><b>Agregar a alguien a la dirección:</b> Ajustes → Usuarios de la dirección, con nombre y correo. Desde ese momento entra en /admin. Se le quita el acceso en la misma pantalla. Nadie puede quitarse a sí mismo y siempre queda al menos un usuario.</li>
+        <li><b>Agregar familias:</b> se registran solas desde la app, o la dirección las da de alta en Familias. Un mismo correo nunca crea dos familias.</li>
+      </ul></div>
+      <div class="note">Cada usuario de la dirección ve todo, incluidas fichas médicas e identificaciones. Solo deben tener acceso personas de total confianza.</div>
+    </section>
+
+    <section class="s" id="nomina">
+      <h2><small>06</small>Personal y nómina</h2>
+      <p>Quién trabaja en el club, cuánto gana, cuándo se le paga y qué se le ha pagado. Se activa o apaga en Ajustes.</p>
+      <div class="card"><ol class="n">
+        <li><b>Agregar persona:</b> nombre, puesto, sueldo, frecuencia (quincenal: día 15 y último día del mes; mensual: el mismo día cada mes), próximo pago y días de trabajo.</li>
+        <li><b>Pagar:</b> el botón Pagar registra el pago con monto y fecha, y calcula el siguiente.</li>
+        <li><b>Seguir:</b> Resumen muestra los sueldos de los próximos 15 días; cada persona tiene su historial; la lista se exporta a Excel.</li>
+        <li><b>Rentabilidad:</b> la nómina y los gastos se restan de los ingresos para ver lo que deja el club cada mes.</li>
+      </ol></div>
+      <div class="note">El sistema registra los pagos; no calcula impuestos, IMSS ni recibos timbrados. Eso sigue con el contador del club.</div>
+    </section>
+
+    <section class="s" id="caballos">
+      <h2><small>07</small>Caballos</h2>
+      <p>Los 64 caballos del club ya están cargados, cada uno con su caballerango. 24 tienen foto real; los otros 40 se ven con un dibujo hasta tener foto.</p>
+      <div class="card"><ul class="b">
+        <li><b>Ficha:</b> nombre, pelaje, caballerango, etiquetas (Escuela, Privado, En renta, En venta), nivel, fotos (cada una se muestra en la web o queda solo en la app), alimentación diaria y suplementos, historial de salud (veterinario, herrero, vacunas, desparasitación) con aviso de lo pendiente.</li>
+        <li><b>Estado:</b> del club, en pensión, en venta, retirado o vendido.</li>
+        <li><b>En las clases:</b> el sistema asigna un caballo de escuela libre del nivel del jinete; la dirección puede cambiarlo.</li>
+        <li><b>Pensión:</b> el caballo queda ligado a su familia; la pensión se cobra cada mes y la familia ve su caballo en la app.</li>
+        <li><b>Venta y renta:</b> con precio y condiciones, y botones en la web para que los interesados escriban.</li>
+      </ul></div>
+      <div class="note">Raza, edad y altura quedan vacías hasta que el club las confirme: la web no muestra datos inventados.</div>
+    </section>
+
+    <section class="s" id="datos">
+      <h2><small>08</small>Datos personales y seguridad</h2>
+      <p>Cada familia ve solo lo suyo y la dirección ve todo. Lo impone la base de datos, no solo la pantalla.</p>
+      <div class="card"><ul class="b">
+        <li><b>Qué se guarda:</b> nombre, correo y teléfono de la familia; nombre, nivel y fecha de nacimiento de cada jinete; ficha médica, contacto de emergencia, firmas y foto de la identificación; pagos y comprobantes.</li>
+        <li><b>Archivos privados:</b> comprobantes, identificaciones y documentos del club van en carpetas privadas y solo se abren con un enlace temporal para la familia dueña o la dirección.</li>
+        <li><b>Firmas:</b> cada firma guarda el texto exacto, su versión, la fecha, quién firmó y una huella digital del texto. Si el club cambia un documento, se pide firmar la versión nueva y las anteriores se conservan.</li>
+        <li><b>Bajas:</b> eliminar una familia la oculta y conserva su historial de pagos y firmas.</li>
+        <li><b>Web:</b> aviso de privacidad y aviso de cookies; la medición solo se activa si la persona acepta.</li>
+        <li><b>Respaldo:</b> con el plan Pro de la base de datos hay copia diaria guardada 7 días.</li>
+      </ul></div>
+      <div class="note">Pendiente: revisión de un abogado de la carta responsiva, la ficha médica, el uso de imagen y el aviso de privacidad.</div>
+    </section>
+
+    <section class="s" id="costos">
+      <h2><small>09</small>Costos para mantenerlo</h2>
+      <div class="card">
+        <div class="total"><b>45 USD</b><span>al mes de costo fijo. Los cobros con tarjeta pagan comisión por venta, sin cuota mensual.</span></div>
+        <div class="tbl"><table>
+          <tr><th>Servicio</th><th>Para qué</th><th>Costo</th></tr>
+          <tr><td>Vercel Pro</td><td>Publica la web y la app</td><td>20 USD/mes. El plan gratuito es solo para uso personal, no comercial</td></tr>
+          <tr><td>Supabase Pro</td><td>Base de datos, accesos y archivos</td><td>25 USD/mes, con respaldo diario guardado 7 días</td></tr>
+          <tr><td>Mercado Pago</td><td>Cobros con tarjeta</td><td>Terminal Point: 3.5 % + IVA por venta. En línea: porcentaje según el plazo de cobro + 4 MXN + IVA por venta</td></tr>
+          <tr><td>Correo (Gmail)</td><td>Recordatorios y avisos del formulario</td><td>Sin costo con la cuenta del club</td></tr>
+          <tr><td>Dominio</td><td>hipicorivieramaya.com</td><td>El que el club ya paga</td></tr>
+          <tr><td>Behold (opcional)</td><td>Instagram en vivo en la web, después del lanzamiento</td><td>10 USD/mes</td></tr>
+        </table></div>
+      </div>
+      <p style="margin-top:12px;font-size:14px;color:var(--bark)">Precios de diciembre de 2026, en dólares. El soporte y las mejoras después del lanzamiento se acuerdan aparte.</p>
+    </section>
+
+    <section class="s" id="falta">
+      <h2><small>10</small>Lo que falta para salir</h2>
+      <p>El sistema está terminado. Para abrirlo a las familias faltan datos del club.</p>
+      <div class="checks">
+        <div class="card"><h3>Del club · indispensable</h3><ul class="c">
+          <li>Correo de Mara para el panel, y de quien más tenga acceso</li>
+          <li>Datos bancarios: banco, titular, CLABE</li>
+          <li>Horario real de clases y precios confirmados</li>
+          <li>Precio de la pensión y mínimo de la renta parcial</li>
+          <li>Razón social, póliza de seguro y reglamento, para la carta responsiva</li>
+          <li>Acceso al dominio, para apuntarlo a la nueva web</li>
+          <li>3 a 5 familias que prueben la app desde el primer día</li>
+        </ul></div>
+        <div class="card"><h3>Del club · deseable</h3><ul class="c">
+          <li>Fotos de los caballos que hoy tienen dibujo</li>
+          <li>Acceso a Instagram</li>
+          <li>Cuenta de Mercado Pago, para cobrar con tarjeta</li>
+          <li>Revisión del veterinario de los artículos de cólicos y calor</li>
+        </ul></div>
+        <div class="card"><h3>De nuestro lado</h3><ul class="c">
+          <li>Revisión independiente de errores antes de abrir</li>
+          <li>Configurar el correo de envío de recordatorios</li>
+          <li>Revisión legal de los documentos y del aviso de privacidad</li>
+          <li>Cambiar la web al dominio del club</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="s" id="prueba">
+      <h2><small>11</small>La fase de prueba</h2>
+      <p>Lanzamiento suave: la web abierta al público y la app primero con un grupo pequeño de familias, unas 4 semanas. Durante la prueba solo se corrigen errores; las ideas nuevas se anotan para después.</p>
+      <div class="phases">
+        <div class="phase"><span>Semana 1</span><h3>Arranque</h3><p>Mara y el equipo usan el panel con datos reales. Las familias de prueba instalan la app, firman y reservan.</p></div>
+        <div class="phase"><span>Semanas 2 y 3</span><h3>Uso diario</h3><p>Pagos por transferencia, cancelaciones, cambios de plan y recordatorios. Cada error se manda por WhatsApp con captura.</p></div>
+        <div class="phase"><span>Semana 4</span><h3>Apertura</h3><p>Se corrige lo encontrado y se invita al resto de las familias con el cartel QR y un mensaje.</p></div>
+      </div>
+    </section>
+
+    <section class="s" id="despues">
+      <h2><small>12</small>Después del lanzamiento</h2>
+      <div class="card"><ol class="n">
+        <li><b>Herramientas de Google:</b> Analytics, Ads, Clarity y Search Console a nombre del club.</li>
+        <li><b>Reseñas en Google:</b> enlace por WhatsApp después de una clase y tarjeta QR en el club.</li>
+        <li><b>Cuota anual y rentas en la app:</b> inscripción proporcional, planes con pago del día 1 al 5, rentas como cobro mensual.</li>
+        <li><b>Instagram en vivo</b> en la web, en lugar de las fotos fijas de hoy.</li>
+        <li><b>Página del equipo</b> con una segunda foto en cada tarjeta.</li>
+        <li><b>Página de caballos:</b> una página por caballo con dos fotos.</li>
+        <li><b>Reglamento del club</b> como cuarto documento para firmar en la app.</li>
+      </ol></div>
+    </section>
+  </main>
+</div>
+
+<footer>Hípico Riviera Maya · Paamul, Quintana Roo</footer>
+</body>
+</html>
