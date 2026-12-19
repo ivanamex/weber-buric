@@ -29,9 +29,13 @@ export async function consentPdf(data) {
   const logo = await logoData()
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' })
   const W = 210, H = 297, M = 18, maxW = W - M * 2, top = 40, bottom = H - 22
+  pdf.setFont('helvetica', 'normal')
+  pdf.setFontSize(7.5)
+  const footer = pdf.splitTextToSize(clean(data.footer), maxW - 30)
+  const footerExtra = (footer.length - 1) * 3.2
   let y = top
   const newPage = () => { pdf.addPage(); y = top }
-  const ensure = (h) => { if (y + h > bottom) newPage() }
+  const ensure = (h) => { if (y + h > bottom - footerExtra) newPage() }
   const font = (size, bold, color = INK) => { pdf.setFont('helvetica', bold ? 'bold' : 'normal'); pdf.setFontSize(size); pdf.setTextColor(...color) }
   const text = (s, { size = 10.5, bold = false, gap = 1.6, color = INK, indent = 0 } = {}) => {
     font(size, bold, color)
@@ -42,18 +46,28 @@ export async function consentPdf(data) {
   }
   // Title + the facts box (first page)
   text(data.title, { size: 18, bold: true, gap: 4, color: GREEN })
-  const boxTop = y
   const colW = maxW / 2 - 4
+  font(10.5, true)
+  const facts = data.facts.map(([label, value]) => [label, pdf.splitTextToSize(clean(value), colW - 4)])
+  const rows = []
+  for (let i = 0; i < facts.length; i += 2) {
+    const row = facts.slice(i, i + 2)
+    rows.push({ row, height: 11 + (Math.max(...row.map(([, lines]) => lines.length)) - 1) * 4.6 })
+  }
+  const boxH = rows.reduce((sum, r) => sum + r.height, 4)
+  ensure(boxH)
   pdf.setFillColor(242, 239, 230); pdf.setDrawColor(214, 208, 192)
-  const rows = Math.ceil(data.facts.length / 2)
-  const boxH = rows * 11 + 4
-  pdf.roundedRect(M, boxTop, maxW, boxH, 2.5, 2.5, 'FD')
-  data.facts.forEach(([k, v], i) => {
-    const x = M + 5 + (i % 2) * (colW + 4), yy = boxTop + 6 + Math.floor(i / 2) * 11
-    font(7.5, true, MUTED); pdf.text(clean(k).toUpperCase(), x, yy)
-    font(10.5, true, INK); pdf.text(pdf.splitTextToSize(clean(v), colW - 4)[0] || '', x, yy + 4.6)
-  })
-  y = boxTop + boxH + 7
+  pdf.roundedRect(M, y, maxW, boxH, 2.5, 2.5, 'FD')
+  y += 1
+  for (const { row, height } of rows) {
+    row.forEach(([label, lines], col) => {
+      const x = M + 5 + col * (colW + 4)
+      font(7.5, true, MUTED); pdf.text(clean(label).toUpperCase(), x, y + 5)
+      font(10.5, true, INK); pdf.text(lines, x, y + 9.6)
+    })
+    y += height
+  }
+  y += 10
   for (const b of docBlocks(data.body)) {
     if (b.t === 'h') { y += 2; text(b.text, { size: 11.5, bold: true, gap: 1.2, color: GREEN }) }
     else if (b.t === 'ul') for (const it of b.items) text('•  ' + it, { gap: 1, indent: 2 })
@@ -89,9 +103,9 @@ export async function consentPdf(data) {
     font(8, false, MUTED)
     ;[data.contact.phone, data.contact.email, data.contact.web].filter(Boolean).forEach((line, j) => pdf.text(clean(line), W - M, 14 + j * 4.2, { align: 'right' }))
     pdf.setDrawColor(...GREEN); pdf.setLineWidth(0.6); pdf.line(M, 31, W - M, 31)
-    pdf.setDrawColor(214, 208, 192); pdf.setLineWidth(0.3); pdf.line(M, H - 15, W - M, H - 15)
+    pdf.setDrawColor(214, 208, 192); pdf.setLineWidth(0.3); pdf.line(M, H - 15 - footerExtra, W - M, H - 15 - footerExtra)
     font(7.5, false, MUTED)
-    pdf.text(pdf.splitTextToSize(clean(data.footer), maxW - 30)[0], M, H - 10)
+    pdf.text(footer, M, H - 10 - footerExtra)
     pdf.text(clean(data.pageLabel(i, n)), W - M, H - 10, { align: 'right' })
   }
   return pdf.output('blob')
