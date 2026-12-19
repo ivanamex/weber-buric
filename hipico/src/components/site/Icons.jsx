@@ -41,6 +41,7 @@ const P = {
   play: <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   x: <path d="M6 6l12 12M18 6 6 18" />,
+  share: <><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8 15.8 6.7M8.2 13.2l7.6 4.1" /></>,
   hanger: <><path d="M12 7.2V6.4a1.9 1.9 0 1 1 1.9 1.9c-.9 0-1.9.6-1.9 1.6v.3" /><path d="M12 10.2 3.4 16.6c-.8.6-.4 1.9.6 1.9h16c1 0 1.4-1.3.6-1.9z" /></>,
   bag: <><path d="M5 8h14l-1 12.5H6z" /><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" /></>,
   pants: <><path d="M7 3.5h10l1.6 17h-4.2L12 9.5l-2.4 11H5.4z" /><path d="M7 6.5h10M12 3.5v6" /></>,

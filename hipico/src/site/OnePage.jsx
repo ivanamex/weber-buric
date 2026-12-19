@@ -14,6 +14,7 @@ import { CLIPS, CONTACT, HERO_SCENES, PHOTOS, SERVICE_PHOTOS, mapDirections, map
 import { PageHoofprints } from './Hoofprints.jsx'
 import { planList, useSiteData } from './siteData.js'
 import { FilmStrip } from './Gallery.jsx'
+import { RouteVideoLink } from './RouteVideo.jsx'
 import { ContactSheet, InfoPills, ServiceSheet } from './ServiceSheet.jsx'
 import { PACKS } from './Enroll.jsx'
 
@@ -397,6 +398,7 @@ function Visit({ onWrite, standalone }) {
           </ul>
           <InfoPills waText={t('site.wa.general')} onMessage={onWrite} />
           <a className="slinkarrow" href={mapDirections} target="_blank" rel="noopener noreferrer"><SiteIcon name="map" size={20} /> {t('site.directions')}</a>
+          <RouteVideoLink />
           {!standalone && <MoreLink topic="visit" />}
         </div>
       </div>

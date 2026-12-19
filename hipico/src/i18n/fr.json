@@ -681,6 +681,13 @@
       "label": "Photos de {name}",
       "prev": "Photo précédente",
       "next": "Photo suivante"
+    },
+    "route": {
+      "open": "Voir la vidéo du trajet (1 min)",
+      "title": "Comment venir au club",
+      "note": "Tout le trajet jusqu'à l'entrée du club.",
+      "share": "Partager",
+      "copied": "Lien copié"
     }
   },
   "shop": {

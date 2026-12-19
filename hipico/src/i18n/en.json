@@ -2109,6 +2109,13 @@
       "label": "Photos of {name}",
       "prev": "Previous photo",
       "next": "Next photo"
+    },
+    "route": {
+      "open": "Watch the route video (1 min)",
+      "title": "How to get to the club",
+      "note": "The whole way to the club's entrance.",
+      "share": "Share",
+      "copied": "Link copied"
     }
   },
   "wa": {

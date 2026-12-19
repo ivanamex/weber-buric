@@ -2109,6 +2109,13 @@
       "label": "Fotos de {name}",
       "prev": "Foto anterior",
       "next": "Foto siguiente"
+    },
+    "route": {
+      "open": "Ver el video del camino (1 min)",
+      "title": "Cómo llegar al club",
+      "note": "El camino completo hasta la entrada del club.",
+      "share": "Compartir",
+      "copied": "Enlace copiado"
     }
   },
   "wa": {

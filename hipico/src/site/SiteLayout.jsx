@@ -1,6 +1,7 @@
 import { InnerPage } from './InnerPage.jsx'
 import { ContactForm } from './ContactForm.jsx'
 import CookieBanner from './measure/CookieBanner.jsx'
+import { RouteVideo, RouteVideoLink } from './RouteVideo.jsx'
 import { openCookies, pageView, startMeasure } from './measure/track.js'
 import { learnIndexPath, LIVE_POSTS, postPath } from './learn/posts.js'
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -346,6 +347,7 @@ function SiteMap() {
           <li><a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer"><SiteIcon name="whatsapp" size={18} /> {CONTACT.phone}</a></li>
           <li><a href={`mailto:${CONTACT.email}`}><SiteIcon name="mail" size={18} /> <span className="break">{CONTACT.email}</span></a></li>
           <li><a href={mapDirections} target="_blank" rel="noopener noreferrer"><SiteIcon name="pin" size={18} /> <span>{CONTACT.address}</span></a></li>
+          <li><RouteVideoLink className="smap__routebtn" size={18} /></li>
         </ul>
         <div className="sfooter__social">
           <a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><SiteIcon name="whatsapp" /></a>
@@ -483,6 +485,7 @@ export default function SiteLayout({ lang }) {
       <WaFloat />
       <SiteFooter />
       <CookieBanner />
+      <RouteVideo />
     </div>
   )
 }

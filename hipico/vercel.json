@@ -146,6 +146,26 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/como-llegar",
+      "destination": "/visitanos?video=como-llegar",
+      "statusCode": 307
+    },
+    {
+      "source": "/en/directions",
+      "destination": "/en/visit?video=como-llegar",
+      "statusCode": 307
+    },
+    {
+      "source": "/fr/itineraire",
+      "destination": "/fr/nous-rendre-visite?video=como-llegar",
+      "statusCode": 307
+    },
+    {
+      "source": "/ru/kak-dobratsya",
+      "destination": "/ru/kontakty?video=como-llegar",
+      "statusCode": 307
+    },
+    {
       "source": "/clases",
       "destination": "/#clases",
       "statusCode": 301
