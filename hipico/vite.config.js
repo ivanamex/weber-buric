@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, readFileSync } from 'node:fs'
-import { publicRoutes } from './src/site/routes.js'
+import { LIVE_POSTS } from './src/site/learn/posts.js'
+import { languages, publicRoutes } from './src/site/routes.js'
 import { clubPhotos } from './scripts/club-photos.mjs'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -32,12 +33,19 @@ function buildStamp() {
 export default defineConfig(({ mode, isSsrBuild }) => {
   const supabase = supabaseEnv(mode)
   const build = buildStamp()
+  // Filter before bundling, so unpublished articles never reach the browser.
+  const articles = Object.fromEntries(LIVE_POSTS.flatMap(post => languages.map(lang => {
+    const { file } = post[lang]
+    return [file, readFileSync(new URL('./content/aprende/' + file, import.meta.url), 'utf8')]
+  })))
   return {
   appType: 'mpa',
   build: { copyPublicDir: !isSsrBuild },
   define: {
     __SUPABASE_URL__: JSON.stringify(supabase.url),
     __SUPABASE_KEY__: JSON.stringify(supabase.key),
+    __PUBLISHED_POSTS__: JSON.stringify(LIVE_POSTS),
+    __ARTICLE_BODIES__: JSON.stringify(articles),
     __BUILD__: JSON.stringify(build.label),
     __BUILD_ID__: JSON.stringify(build.id),
   },

@@ -13,8 +13,7 @@ import { BreedChart } from './BreedChart.jsx'
 
 // STEP-89B: the blog, with the Eco Tours structure. Bodies are markdown in content/aprende;
 // [[chart:razas]] on its own line places the breed chart; the club card goes before the second section.
-const BODIES = import.meta.glob('../../../content/aprende/*.md', { query: '?raw', import: 'default', eager: true })
-const body = (file) => BODIES[`../../../content/aprende/${file}`] || ''
+const body = (file) => __ARTICLE_BODIES__[file]
 const CHARTS = { razas: BreedChart }
 // STEP-93: generated illustrations placed inside posts, before the post's n-th section (posts.js `figures`).
 const FIGURES = {
