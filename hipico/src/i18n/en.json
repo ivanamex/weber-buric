@@ -1471,7 +1471,7 @@
       "competitions": "Show jumping",
       "therapy": "Equine therapy",
       "boarding": "Boarding",
-      "community": "Families",
+      "community": "Community",
       "app": "The app",
       "visit": "Visit us",
       "enjoy": "Gallery",
@@ -1533,7 +1533,8 @@
       "fig_saddles": "An English saddle and a tooled western saddle on their racks",
       "fig_colicSigns": "A chestnut horse in a paddock with its hay untouched beside it",
       "coverHeat": "A person cools a grey horse's neck with a hose in a shaded wash bay",
-      "fig_hayNet": "A horse pulls hay from a net hanging on a wooden wall"
+      "fig_hayNet": "A horse pulls hay from a net hanging on a wooden wall",
+      "clubLife": "A day at the club with the families"
     },
     "hero": {
       "label": "Welcome",
@@ -1656,7 +1657,7 @@
       "looking": "Looking for a horse? Ask which ones are available"
     },
     "community": {
-      "title": "Families who ride together",
+      "title": "Our club, our family, our community",
       "text": "Parents, kids and instructors share the arena, the paddocks and the celebrations.",
       "rowLabel": "Pony Friday, camps and upcoming events",
       "pony": {
@@ -1770,7 +1771,7 @@
       "competitions": "Jumping",
       "therapy": "Therapy",
       "boarding": "Boarding",
-      "community": "Families",
+      "community": "Community",
       "app": "The app",
       "team": "Team",
       "horses": "Horses",

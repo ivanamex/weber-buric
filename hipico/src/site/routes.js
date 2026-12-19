@@ -79,7 +79,7 @@ export const SECTIONS = [
   { key: 'horses', n: '05', es: 'caballos', en: 'horses', fr: 'chevaux', ru: 'loshadi' },
   { key: 'therapy', n: '06', es: 'equinoterapia', en: 'equine-therapy', fr: 'equitherapie', ru: 'ippoterapiya' },
   { key: 'boarding', n: '07', es: 'pension', en: 'boarding', fr: 'pension', ru: 'postoy' },
-  { key: 'community', n: '08', es: 'familias', en: 'families', fr: 'familles', ru: 'semi' },
+  { key: 'community', n: '08', es: 'comunidad', en: 'community', fr: 'communaute', ru: 'soobshchestvo' },
   { key: 'app', n: '09', es: 'app', en: 'app', fr: 'app', ru: 'prilozhenie' },
   { key: 'visit', n: '10', es: 'visitanos', en: 'visit', fr: 'nous-rendre-visite', ru: 'kontakty' },
 ]

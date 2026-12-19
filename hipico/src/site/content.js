@@ -40,6 +40,8 @@ export const CLIPS = {
 // shows the poster with a play mark, plays muted on hover (computers),
 // and plays with controls in the lightbox.
 export const GALLERY_CLIPS = [
+  // Mara's phone video of a club day (vertical, silent): first in the strip on every device
+  { name: 'club-life', lead: true, video: '/video/club-life.mp4', src: '/video/club-life.webp', w: 480, h: 848, alt: 'clubLife', tag: 'comunidad' },
   { name: 'clip-jump', photo: 'jump-sunset', video: '/video/hero-1-jump.mp4', src: '/video/hero-1-jump.webp', w: 1280, h: 700, alt: 'jumpClip', tag: 'salto' },
   { name: 'clip-kids', photo: 'kid-pony-flamboyan', video: '/video/hero-3-kids.mp4', src: '/video/hero-3-kids.webp', w: 1280, h: 700, alt: 'kids', tag: 'clases' },
   { name: 'clip-hooves', photo: 'hooves-sand-sunset', video: '/video/hooves-sand.mp4', src: '/video/hooves-sand.webp', w: 1280, h: 720, alt: 'hooves', tag: 'salto' },

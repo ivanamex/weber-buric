@@ -1471,7 +1471,7 @@
       "competitions": "Competencias",
       "therapy": "Equinoterapia",
       "boarding": "Pensión",
-      "community": "Familias",
+      "community": "Comunidad",
       "app": "La app",
       "visit": "Visítanos",
       "enjoy": "Galería",
@@ -1533,7 +1533,8 @@
       "fig_saddles": "Una silla inglesa y una silla vaquera labrada en sus soportes",
       "fig_colicSigns": "Un caballo alazán en un corral, con el heno sin tocar a su lado",
       "coverHeat": "Una persona enfría con manguera el cuello de un caballo tordo en un lavadero a la sombra",
-      "fig_hayNet": "Un caballo saca heno de una red colgada en una pared de madera"
+      "fig_hayNet": "Un caballo saca heno de una red colgada en una pared de madera",
+      "clubLife": "Un día en el club con las familias"
     },
     "hero": {
       "label": "Bienvenida",
@@ -1656,7 +1657,7 @@
       "looking": "¿Buscas caballo? Pregunta por los disponibles"
     },
     "community": {
-      "title": "Familias que montan juntas",
+      "title": "Nuestro club, nuestra familia, nuestra comunidad",
       "text": "Padres, hijos e instructores comparten la pista, los potreros y las celebraciones.",
       "rowLabel": "Pony Friday, campamentos y próximos eventos",
       "pony": {
@@ -1770,7 +1771,7 @@
       "competitions": "Salto",
       "therapy": "Terapia",
       "boarding": "Pensión",
-      "community": "Familias",
+      "community": "Comunidad",
       "app": "La app",
       "team": "Equipo",
       "horses": "Caballos",

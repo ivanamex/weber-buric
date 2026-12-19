@@ -43,7 +43,7 @@
       "competitions": "Concours",
       "therapy": "Équithérapie",
       "boarding": "Pension",
-      "community": "Familles",
+      "community": "Communauté",
       "app": "L'app",
       "visit": "Nous rendre visite",
       "enjoy": "Galerie",
@@ -105,7 +105,8 @@
       "fig_saddles": "Une selle anglaise et une selle western ciselée sur leurs porte-selles",
       "fig_colicSigns": "Un cheval alezan dans un paddock, son foin intact à côté de lui",
       "coverHeat": "Une personne rafraîchit au jet l'encolure d'un cheval gris dans une douche ombragée",
-      "fig_hayNet": "Un cheval tire du foin d'un filet accroché à un mur en bois"
+      "fig_hayNet": "Un cheval tire du foin d'un filet accroché à un mur en bois",
+      "clubLife": "Une journée au club avec les familles"
     },
     "hero": {
       "label": "Bienvenue",
@@ -228,7 +229,7 @@
       "looking": "Vous cherchez un cheval ? Demandez lesquels sont disponibles"
     },
     "community": {
-      "title": "Des familles qui montent ensemble",
+      "title": "Notre club, notre famille, notre communauté",
       "text": "Parents, enfants et moniteurs partagent la piste, les paddocks et les fêtes.",
       "rowLabel": "Pony Friday, stages et prochains événements",
       "pony": {
@@ -342,7 +343,7 @@
       "competitions": "Saut",
       "therapy": "Thérapie",
       "boarding": "Pension",
-      "community": "Familles",
+      "community": "Communauté",
       "app": "L'app",
       "team": "Équipe",
       "horses": "Chevaux",

@@ -18,7 +18,7 @@ const GALLERY_ALT = {
 }
 const prefixTag = (name) => GALLERY_FILTERS.find((f) => name.startsWith(`${f}-`))
 
-/** Every photo in public/img/gallery/, the club photos and the clips; the families photo first. */
+/** The lead clip (Mara's club-day video), then every photo in public/img/gallery/, the club photos and the clips. */
 function buildItems() {
   const seen = new Set()
   const photos = []
@@ -28,13 +28,14 @@ function buildItems() {
   Object.entries(BIG).forEach(([k, p]) => add({ name: k, src: p.small || p.src, large: p.src, w: p.w, h: p.h, alt: k, tag: GALLERY_TAGS[k] }))
   // a clip of the same shot as a photo plays in that photo's tile, so the grid never shows it twice
   const clips = []
-  GALLERY_CLIPS.forEach((c) => {
+  const lead = GALLERY_CLIPS.filter((c) => c.lead)
+  GALLERY_CLIPS.filter((c) => !c.lead).forEach((c) => {
     const p = photos.find((g) => g.name === c.photo)
     if (p) Object.assign(p, { video: c.video, tag: p.tag || c.tag })
     else clips.push(c)
   })
-  const lead = photos.findIndex((g) => g.name === 'families')
-  if (lead > 0) photos.unshift(photos.splice(lead, 1)[0])
+  const fam = photos.findIndex((g) => g.name === 'families')
+  if (fam > 0) photos.unshift(photos.splice(fam, 1)[0])
   // the other clips: one after every two photos
   const out = []
   let c = 0
@@ -42,7 +43,7 @@ function buildItems() {
     out.push(p)
     if (i % 2 === 1 && c < clips.length) out.push(clips[c++])
   })
-  return out.concat(clips.slice(c))
+  return lead.concat(out, clips.slice(c))
 }
 const ITEMS = buildItems()
 
@@ -62,7 +63,7 @@ function StripClip({ g, alt }) {
 }
 
 /**
- * "Familias que montan juntas": a dark film strip with sprocket holes. Drag it with the mouse (momentum, then it
+ * "Nuestro club, nuestra familia, nuestra comunidad": a dark film strip with sprocket holes. Drag it with the mouse (momentum, then it
  * settles on the nearest photo), swipe it on phones, scroll it sideways on a trackpad, or use the arrows.
  * A photo opens the lightbox; clips play muted in the strip and with controls in the lightbox.
  */

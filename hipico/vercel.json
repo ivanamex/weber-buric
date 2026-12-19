@@ -177,7 +177,7 @@
     },
     {
       "source": "/campamentos",
-      "destination": "/#familias",
+      "destination": "/#comunidad",
       "statusCode": 307
     },
     {
@@ -227,7 +227,7 @@
     },
     {
       "source": "/en/camps",
-      "destination": "/en#families",
+      "destination": "/en#community",
       "statusCode": 307
     },
     {

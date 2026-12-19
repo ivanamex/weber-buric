@@ -326,7 +326,7 @@ function Boarding({ onOpen }) {
   )
 }
 
-/** Familias que montan juntas: the title, then the film strip across the whole width. */
+/** Comunidad: the title, then the film strip across the whole width. */
 function Families() {
   const { t } = useI18n()
   return (
