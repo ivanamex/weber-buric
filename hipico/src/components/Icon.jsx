@@ -37,7 +37,6 @@ const P = {
   arrowUp: <path d="M12 19V5M6 11l6-6 6 6" />,
   arrowDown: <path d="M12 5v14M6 13l6 6 6-6" />,
   sort: <><path d="M8 20V4M4.5 7.5 8 4l3.5 3.5" /><path d="M16 4v16M12.5 16.5 16 20l3.5-3.5" /></>,
-  arrowDown: <path d="M12 5v14M6 13l6 6 6-6" />,
   chevronLeft: <path d="m15 5-7 7 7 7" />,
   chevronRight: <path d="m9 5 7 7-7 7" />,
   logout: <><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14" /><path d="M10 16l-4-4 4-4M6 12h10" /></>,
