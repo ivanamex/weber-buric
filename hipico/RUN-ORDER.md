@@ -4,16 +4,13 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-94**: menu and footer links stop on the section title, not past it
-2. **STEP-90**: site map in the footer (El club · Actividades · Blog · Contacto)
-3. **STEP-91**: blog contents rail marks the section you're reading
-4. **STEP-92** (Codex, in parallel): French and Russian on the public site, all live; back office Spanish only
-5. **STEP-93**: blog illustrations from docs/blog-illustrations.md (Ivana runs Gemini, Claude places)
-6. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
-7. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-8. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-9. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
-10. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-92** (Codex, in parallel): French and Russian on the public site, all live; back office Spanish only
+2. **STEP-93**: blog illustrations from docs/blog-illustrations.md (Ivana runs Gemini, Claude places)
+3. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
+4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+6. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
+7. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -37,6 +34,9 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-91 Blog contents rail marks the section being read (mustard bar, aria-current); on phones the folded box stays under the menu and shows the current section.
+STEP-90 Site map in the footer: El club · Actividades · Blog (4 newest + all) · Contacto.
+STEP-94 Menu/footer links land on the section title 24 px under the bar, re-aligned while photos load (tested every link, 1440/390, from top, bottom and /blog).
 STEP-89B "Aprende" is now "Blog" (/blog, old links redirect) with the Eco Tours structure: latest post wide + topics + grid; posts with cover, dark title band, progress bar, sticky "En este artículo", club card (Clase muestra or Pensión) in the text and at the end, share, sources, related.
 STEP-89 Aprende: /aprende + /en/learn, 4 researched posts live (razas with our own height chart, alimentación, estilos de monta, equipo), ES+EN, sources listed, Article schema; Cólicos and Calor written and held for Mara/vet review.
 STEP-83N No invented prices: parties, coaching, early stimulation show no price; hourly rental replaced by Mara's monthly rental (renta parcial / media renta) in the app; pensión hidden until Mara prices it.

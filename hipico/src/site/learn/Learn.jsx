@@ -97,6 +97,7 @@ export function LearnPost() {
   const [booking, setBooking] = useState(false)
   const [origin, setOrigin] = useState('')
   const [copied, setCopied] = useState(false)
+  const [current, setCurrent] = useState(null)
   const bar = useRef(null)
   const reading = useRef(null)
   const tocRef = useRef(null)
@@ -127,6 +128,11 @@ export function LearnPost() {
       if (!el || !bar.current) return
       const end = el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight
       bar.current.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / Math.max(end, 1)))})`
+      // STEP-91: the section being read = the last heading past 30% of the screen
+      const heads = el.querySelectorAll('.prose h2[id], .prose h3[id]')
+      let id = null
+      for (const h of heads) if (h.getBoundingClientRect().top < window.innerHeight * 0.3) id = h.id
+      setCurrent(id)
     }
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -168,9 +174,13 @@ export function LearnPost() {
           {toc.length >= 3 && (
             <div className="lpost__rail">
               <details className="lpost__toc" ref={tocRef} open>
-                <summary>{t('learn.toc')}</summary>
+                <summary>{t('learn.toc')}{current && <span className="lpost__now">{toc.find((h) => h.id === current)?.text}</span>}</summary>
                 <nav aria-label={t('learn.toc')}>
-                  <ol>{toc.map((h) => <li key={h.id} className={h.depth > 2 ? 'is-nested' : ''}><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+                  <ol>{toc.map((h) => <li key={h.id} className={h.depth > 2 ? 'is-nested' : ''}>
+                    <a href={`#${h.id}`} className={current === h.id ? 'is-current' : ''} aria-current={current === h.id ? 'location' : undefined}
+                      onClick={(e) => { e.preventDefault(); const target = document.getElementById(h.id); if (!target) return
+                        target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+                        history.replaceState(null, '', `#${h.id}`); setCurrent(h.id) }}>{h.text}</a></li>)}</ol>
                 </nav>
               </details>
             </div>

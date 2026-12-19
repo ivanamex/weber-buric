@@ -1323,8 +1323,22 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 .smap__title { margin: 0 0 14px; font-family: inherit; font-stretch: 100%; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--jungle); }
 .smap ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .smap a { font-size: 16px; color: var(--deep); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s, color .2s; overflow-wrap: anywhere; }
-.smap a:is(:hover, :focus-visible) { color: var(--ink); text-decoration-color: var(--mustard); }
+.smap a:is(:hover, :focus-visible) { color: var(--jungle); text-decoration-color: var(--mustard); }
 .smap__all { font-weight: 700; }
 .smap__address { font-size: 15px; color: var(--bark); line-height: 1.5; }
 @media (max-width: 1023px) { .smap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 559px) { .smap { grid-template-columns: 1fr; gap: 28px; } }
+
+/* STEP-91: contents rail marks the section being read */
+.lpost__toc a { position: relative; padding-left: 12px; }
+.lpost__toc a::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: transparent; transition: background-color .2s; }
+.lpost__toc a.is-current { color: var(--ink); font-weight: 800; }
+.lpost__toc a.is-current::before { background: var(--mustard); }
+.lpost__now { display: none; }
+@media (max-width: 1039px) {
+  .lpost__progress { z-index: 49; }
+  .lpost__rail { position: sticky; top: var(--bar-h); z-index: 5; }
+  .lpost__toc[open] { max-height: calc(100vh - var(--bar-h) - 16px); overflow: auto; }
+  .prose h2, .prose h3 { scroll-margin-top: calc(var(--bar-h) + 100px); }
+  .lpost__toc:not([open]) .lpost__now { display: block; margin-top: 2px; font-family: inherit; font-stretch: 100%; font-weight: 600; font-size: 14px; color: var(--jungle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
