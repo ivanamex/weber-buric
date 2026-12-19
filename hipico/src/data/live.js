@@ -129,6 +129,7 @@ async function load() {
     // STEP-98: consent documents and signatures (RLS: a family sees only its own; before the update the tables don't exist).
     const [cDocs, cSigs, cFiles] = await Promise.all([sb.from('consent_documents').select('*'), sb.from('consent_signatures').select('*').order('signed_at', { ascending: false }),
       who.data.is_admin ? sb.from('club_files').select('*').order('uploaded_at', { ascending: false }) : Promise.resolve({ data: [] })])
+    const admins = who.data.is_admin ? await sb.rpc('list_admins') : { data: [] } // STEP-108
     lastRiders = riderRows
     lastClosedWeekdays = settings.data?.closed_weekdays ?? [1]
     lastLoad = Date.now()
@@ -141,6 +142,7 @@ async function load() {
       consentDocs: cDocs.error ? [] : rows(cDocs),
       consentSignatures: cSigs.error ? [] : rows(cSigs),
       clubFiles: cFiles.error ? [] : rows(cFiles),
+      admins: admins.error ? [] : rows(admins),
       email,
       hasPassword: Boolean(session.user?.user_metadata?.has_password),
       viaLink,
@@ -747,6 +749,9 @@ async function deleteClubFile(id) {
   if (row?.path) await sb.storage.from('club-docs').remove([row.path])
   await refresh(); return { ok: true }
 }
+/* STEP-108: management users */
+const addAdmin = (email, name) => call('add_admin', { p_email: email, p_name: name })
+const removeAdmin = (email) => call('remove_admin', { p_email: email })
 async function clubFileUrl(f) {
   const { data, error } = await sb.storage.from('club-docs').createSignedUrl(f.path, 600)
   return error ? { ok: false, code: 'network' } : { ok: true, url: data.signedUrl }
@@ -846,6 +851,6 @@ export const actions = {
   setWishlistStatus,
   convertWishlist,
   markContactMessage: (id, status) => call('mark_contact_message', { p_id: id, p_status: status }),
-  signConsent, idPhotoUrl, setConsentsRequired, saveConsentDoc, setConsentDocActive, uploadClubFile, saveClubFile, deleteClubFile, clubFileUrl,
+  addAdmin, removeAdmin, signConsent, idPhotoUrl, setConsentsRequired, saveConsentDoc, setConsentDocActive, uploadClubFile, saveClubFile, deleteClubFile, clubFileUrl,
   refreshData: async () => { await refresh(); return { ok: true } },
 }

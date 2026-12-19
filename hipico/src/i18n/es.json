@@ -2958,5 +2958,27 @@
     "deleteAsk": "¿Borrar \"{name}\"? No se puede deshacer.",
     "keep": "No borrar",
     "expiringTitle": "Documentos por vencer"
+  },
+  "admins": {
+    "title": "Usuarios de la dirección",
+    "intro": "Quienes entran al panel de dirección. Entran en /admin con su correo (les llega un código).",
+    "you": "tú",
+    "since": "desde el {date}",
+    "remove": "Quitar",
+    "confirmRemove": "Sí, quitar",
+    "keep": "No",
+    "name": "Nombre",
+    "email": "Correo",
+    "add": "Agregar usuario",
+    "warning": "Cada usuario de la dirección ve todo: familias, pagos, fichas médicas e identificaciones. Agrega solo a personas de tu total confianza.",
+    "added": "{email} ya puede entrar a la dirección.",
+    "removed": "{email} ya no tiene acceso.",
+    "err": {
+      "email": "Escribe un correo válido.",
+      "adminExists": "Ese correo ya es usuario de la dirección.",
+      "adminSelf": "No puedes quitarte a ti misma.",
+      "adminLast": "Tiene que quedar al menos un usuario.",
+      "forbidden": "Solo la dirección puede hacer esto."
+    }
   }
 }

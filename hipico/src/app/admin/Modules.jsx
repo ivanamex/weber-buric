@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useI18n } from '../../i18n/I18nProvider.jsx'
 import { DateInput } from '../../components/DateInput.jsx'
-import { setConsentsRequired, useStore, saveModules, savePromoteDemo, closedWeekdays, saveClosedWeekdays, addClosedDates, deleteClosedDate, saveReminderSettings, closingImpact } from '../../data/store.js'
+import { addAdmin, removeAdmin, setConsentsRequired, useStore, saveModules, savePromoteDemo, closedWeekdays, saveClosedWeekdays, addClosedDates, deleteClosedDate, saveReminderSettings, closingImpact } from '../../data/store.js'
 import { weekdayOf } from '../../lib/time.js'
 import { Icon } from '../../components/Icon.jsx'
 import { SectionTitle } from '../../components/ui.jsx'
@@ -205,6 +205,8 @@ export default function AdminModules() {
         ))}
       </ul>
 
+      <AdminUsers />
+
       <SectionTitle icon="shield">{t('consents.title')}</SectionTitle>
       <ul className="list card">
         <li className="list__row">
@@ -258,5 +260,61 @@ export default function AdminModules() {
       </div>
       <VersionLine />
     </div>
+  )
+}
+
+const DEMO_ADMINS = [{ email: 'mara@hipico.demo', name: 'Mara' }, { email: 'ivana@hipico.demo', name: 'Ivana' }]
+/** STEP-108: Usuarios de la dirección — Mara adds and removes managers. */
+function AdminUsers() {
+  const { t, fmtDate } = useI18n()
+  const s = useStore()
+  const toast = useToast()
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [asking, setAsking] = useState(null)
+  const list = s.admins?.length ? s.admins : (s.mode === 'demo' ? DEMO_ADMINS : [])
+  const me = (s.session?.email || (s.mode === 'demo' ? 'mara@hipico.demo' : '')).toLowerCase()
+  const errText = (code) => t(['email', 'adminExists', 'adminSelf', 'adminLast', 'forbidden'].includes(code) ? 'admins.err.' + code : 'errors.network')
+  const add = async (e) => {
+    e.preventDefault(); setError('')
+    setBusy(true); const res = await addAdmin(email, name); setBusy(false)
+    if (!res.ok) return setError(errText(res.code))
+    toast(t('admins.added', { email: email.trim().toLowerCase() })); setName(''); setEmail('')
+  }
+  const remove = async (a) => {
+    setBusy(true); const res = await removeAdmin(a.email); setBusy(false); setAsking(null)
+    if (!res.ok) return setError(errText(res.code))
+    toast(t('admins.removed', { email: a.email }))
+  }
+  return (
+    <>
+      <SectionTitle icon="users">{t('admins.title')}</SectionTitle>
+      <p className="small muted">{t('admins.intro')}</p>
+      <ul className="list card" id="usuarios">
+        {list.map((a) => (
+          <li key={a.email} className="list__row">
+            <div className="grow">
+              <p className="list__title">{a.name || a.email}{a.email === me && <span className="muted small"> · {t('admins.you')}</span>}</p>
+              <p className="small muted">{a.email}{a.addedAt && ` · ${t('admins.since', { date: fmtDate(a.addedAt.slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' }) })}`}</p>
+            </div>
+            {a.email !== me && (asking === a.email
+              ? <span className="row gap-sm"><button type="button" className="btn btn--sm btn--dangerSolid" disabled={busy} onClick={() => remove(a)}>{t('admins.confirmRemove')}</button>
+                  <button type="button" className="btn btn--sm btn--outline" onClick={() => setAsking(null)}>{t('admins.keep')}</button></span>
+              : <button type="button" className="btn btn--sm btn--outline" onClick={() => setAsking(a.email)}>{t('admins.remove')}</button>)}
+          </li>
+        ))}
+      </ul>
+      <form className="card mt8" onSubmit={add}>
+        <div className="grid2">
+          <label className="field"><span>{t('admins.name')}</span><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" /></label>
+          <label className="field"><span>{t('admins.email')}</span><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="off" required /></label>
+        </div>
+        <p className="small muted">{t('admins.warning')}</p>
+        {error && <p className="form-error" role="alert">{error}</p>}
+        <button type="submit" className="btn btn--primary btn--sm mt8" disabled={busy || !email.trim()}>{t('admins.add')}</button>
+      </form>
+    </>
   )
 }

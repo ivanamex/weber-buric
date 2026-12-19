@@ -1734,6 +1734,24 @@ const setConsentDocActive = (id, on) => mutate((s) => {
   s.consentDocs.forEach((d) => { if (d.id === id) d.active = Boolean(on) })
   return { ok: true }
 })
+/* STEP-108: management users (demo: the sample managers) */
+const DEMO_ADMINS = [{ email: 'mara@hipico.demo', name: 'Mara', addedAt: '2026-09-27T15:00:00Z' }, { email: 'ivana@hipico.demo', name: 'Ivana', addedAt: '2026-09-27T15:00:00Z' }]
+const addAdmin = (email, name) => mutate((s) => {
+  s.admins ||= structuredClone(DEMO_ADMINS)
+  const e = String(email || '').trim().toLowerCase()
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return fail('email')
+  if (s.admins.some((a) => a.email === e)) return fail('adminExists')
+  s.admins.push({ email: e, name: String(name || '').trim() || null, addedAt: now() })
+  return { ok: true }
+})
+const removeAdmin = (email) => mutate((s) => {
+  s.admins ||= structuredClone(DEMO_ADMINS)
+  if (email === 'mara@hipico.demo') return fail('adminSelf')
+  if (s.admins.length <= 1) return fail('adminLast')
+  s.admins = s.admins.filter((a) => a.email !== email)
+  return { ok: true }
+})
+export const demoAdmins = (s) => s.admins || DEMO_ADMINS
 const clubFiles = new Map()
 function uploadClubFile(file, meta) {
   if (!file) return fail('missing')
@@ -1763,7 +1781,7 @@ const idPhotoUrl = (path) => ({ ok: true, url: idFiles.get(path) || NO_PREVIEW }
 const setConsentsRequired = (on) => mutate((s) => { s.settings = { ...s.settings, consentsRequired: Boolean(on) }; return { ok: true } })
 
 export const actions = {
-  signConsent, idPhotoUrl, setConsentsRequired, saveConsentDoc, setConsentDocActive, uploadClubFile, saveClubFile, deleteClubFile, clubFileUrl,
+  addAdmin, removeAdmin, signConsent, idPhotoUrl, setConsentsRequired, saveConsentDoc, setConsentDocActive, uploadClubFile, saveClubFile, deleteClubFile, clubFileUrl,
   login, logout, resetDemo, markContactMessage, placeShopOrder, setShopOrderStatus, saveShopProduct, setShopProductActive, uploadShopPhoto, uploadTeamPhoto: uploadShopPhoto, teamPhotoUrl: horsePhotoUrl, loadFreCatalog, saveFreSettings, setFreHidden, setFreAudience, syncFre, sendWishlist, setWishlistStatus, convertWishlist, refreshData: () => { publish(view()); return { ok: true } }, bookClass, cancelBooking, markAttendance, choosePlan, changePlan,
   requestBoardingPayment, markPaid, registerCamp, bookRental, availableRentals, assignClassHorse,
   createFamily, saveFamily, setFamilyActive, deleteFamily,

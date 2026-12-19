@@ -2958,5 +2958,27 @@
     "deleteAsk": "Delete \"{name}\"? This can't be undone.",
     "keep": "Don't delete",
     "expiringTitle": "Documents about to expire"
+  },
+  "admins": {
+    "title": "Management users",
+    "intro": "Who can open the management panel. They sign in at /admin with their email (they get a code).",
+    "you": "you",
+    "since": "since {date}",
+    "remove": "Remove",
+    "confirmRemove": "Yes, remove",
+    "keep": "No",
+    "name": "Name",
+    "email": "Email",
+    "add": "Add user",
+    "warning": "Every management user sees everything: families, payments, medical forms and IDs. Only add people you fully trust.",
+    "added": "{email} can now open management.",
+    "removed": "{email} no longer has access.",
+    "err": {
+      "email": "Write a valid email.",
+      "adminExists": "That email is already a management user.",
+      "adminSelf": "You can't remove yourself.",
+      "adminLast": "At least one user has to remain.",
+      "forbidden": "Only management can do this."
+    }
   }
 }

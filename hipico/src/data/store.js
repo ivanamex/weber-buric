@@ -123,6 +123,9 @@ export const convertWishlist = act('convertWishlist') // management: the list â†
 export const signConsent = act('signConsent') // family (or management at the club): one document for one rider
 export const idPhotoUrl = act('idPhotoUrl') // short-lived link to the signer's ID photo
 export const setConsentsRequired = act('setConsentsRequired') // management: no booking without the forms, or not
+// STEP-108: management users
+export const addAdmin = act('addAdmin') // (email, name)
+export const removeAdmin = act('removeAdmin') // (email)
 // STEP-103: Documentos
 export const saveConsentDoc = act('saveConsentDoc') // management: new document or new version ({ id?, titleEs, bodyEs, titleEn?, bodyEn?, scope, required })
 export const setConsentDocActive = act('setConsentDocActive') // management: pause / resume a document
