@@ -352,10 +352,10 @@ function FamiliesDesk() {
   ]
   const navigateTo = useNavigate()
   const deskBase = useBase()
-  const goConsents = () => navigateTo(`${deskBase}/direccion/firmas`)
+  const goConsents = () => navigateTo(`${deskBase}/direccion/documentos`)
   // Page actions in the top bar (never in the filter row): Firmas, Compartir la app, Exportar, and Nueva familia as the main one.
   useDeskAction([
-    { label: t('consents.title'), icon: 'shield', onClick: () => goConsents() },
+    { label: t('documents.title'), icon: 'file', onClick: () => goConsents() },
     { label: t('share.short'), icon: 'qr', onClick: () => setOpen('share') },
     { label: t('desk.export'), icon: 'download', onClick: () => exportCsv(`familias-${today}.csv`, columns, rows) },
     { label: t('admin.families.add'), icon: 'plus', onClick: () => setOpen('new') },
@@ -502,5 +502,5 @@ function ConsentsLink() {
   const s = useStore()
   const base = useBase()
   const n = (s.families || []).filter((f) => f.active !== false).reduce((sum, f) => sum + familyConsentGaps(s, f.id).length, 0)
-  return <Link className="btn btn--outline btn--sm" to={`${base}/direccion/firmas`}><Icon name="shield" size={16} /> {t('consents.title')}{n ? ` · ${n}` : ''}</Link>
+  return <Link className="btn btn--outline btn--sm" to={`${base}/direccion/documentos`}><Icon name="file" size={16} /> {t('documents.title')}{n ? ` · ${n}` : ''}</Link>
 }
