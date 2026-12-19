@@ -1342,3 +1342,8 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
   .prose h2, .prose h3 { scroll-margin-top: calc(var(--bar-h) + 100px); }
   .lpost__toc:not([open]) .lpost__now { display: block; margin-top: 2px; font-family: inherit; font-stretch: 100%; font-weight: 600; font-size: 14px; color: var(--jungle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* STEP-93: generated covers say so */
+.lpost__cover { position: relative; }
+.lpost__illus { position: absolute; right: 16px; bottom: 14px; padding: 4px 10px; border-radius: 999px; background: rgba(40,41,31,.6); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+@media (max-width: 759px) { .lpost__cover { height: auto; aspect-ratio: 16 / 9; } }

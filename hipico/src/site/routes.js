@@ -31,7 +31,7 @@ export const pages = [
   },
   // One page per published post (STEP-89): off the menus, under Blog in the crumbs.
   ...LIVE_POSTS.map((post) => ({
-    key: 'post-' + post.id, post: post.id, parent: 'learn', hidden: true, image: post.photo.src,
+    key: 'post-' + post.id, post: post.id, parent: 'learn', hidden: true, image: post.cover?.src || post.photo.src,
     es: { path: postPath(post, 'es'), label: post.es.label, title: post.es.title + ' · Hípico Riviera Maya', description: post.es.description },
     en: { path: postPath(post, 'en'), label: post.en.label, title: post.en.title + ' · Hípico Riviera Maya', description: post.en.description },
   })),

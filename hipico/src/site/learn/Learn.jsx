@@ -24,8 +24,9 @@ function PostCard({ post, lang, heading: H = 'h3', wide }) {
   const m = post[lang]
   return (
     <Link className={`lcard ${wide ? 'lcard--wide' : ''}`} to={postPath(post, lang)}>
-      <span className="lcard__ph"><img src={post.photo.src} width={post.photo.w} height={post.photo.h} loading="lazy"
-        alt={t('site.alt.' + post.photo.alt)} style={{ objectPosition: post.photo.position || '50% 50%' }} /></span>
+      <span className="lcard__ph">{post.cover
+        ? <img src={post.cover.small} width={1200} height={Math.round(1200 * post.cover.h / post.cover.w)} loading="lazy" alt={t('site.alt.' + post.cover.alt)} style={{ objectPosition: post.cover.position }} />
+        : <img src={post.photo.src} width={post.photo.w} height={post.photo.h} loading="lazy" alt={t('site.alt.' + post.photo.alt)} style={{ objectPosition: post.photo.position || '50% 50%' }} />}</span>
       <span className="lcard__body">
         <span className="spill">{CATEGORIES[post.category][lang]}</span>
         <H className="lcard__title">{m.title}</H>
@@ -156,8 +157,12 @@ export function LearnPost() {
       <div ref={reading}>
         <header className="lpost__opening">
           <div className="lpost__cover">
-            <img src={post.photo.src} width={post.photo.w} height={post.photo.h} fetchPriority="high"
-              alt={t('site.alt.' + post.photo.alt)} style={{ objectPosition: post.photo.position || '50% 50%' }} />
+            {post.cover
+              ? <><img src={post.cover.src} srcSet={`${post.cover.small} 1200w, ${post.cover.src} 2400w`} sizes="100vw" width={post.cover.w} height={post.cover.h} fetchPriority="high"
+                  alt={t('site.alt.' + post.cover.alt)} style={{ objectPosition: post.cover.position }} />
+                <span className="lpost__illus">{t('learn.illustration')}</span></>
+              : <img src={post.photo.src} width={post.photo.w} height={post.photo.h} fetchPriority="high"
+                  alt={t('site.alt.' + post.photo.alt)} style={{ objectPosition: post.photo.position || '50% 50%' }} />}
           </div>
           <div className="scontainer lpost__band">
             <nav className="lpost__crumbs" aria-label={t('site.pages.crumbs')}>

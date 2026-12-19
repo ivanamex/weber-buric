@@ -1521,7 +1521,8 @@
       "kidPony": "Una niña monta un poni bajo un flamboyán",
       "horseJungle": "Un caballo alazán se asoma por la cerca de cuerda, entre la selva",
       "grazing": "Un caballo pastando en el club",
-      "mareFoal": "Una yegua y su potro comiendo heno"
+      "mareFoal": "Una yegua y su potro comiendo heno",
+      "coverBreeds": "Cinco caballos de distintas razas, del poni Shetland al Pura Sangre, junto a una cerca en el trópico"
     },
     "hero": {
       "label": "Bienvenida",
@@ -2651,6 +2652,7 @@
     "boardingTitle": "Pensión para caballos",
     "boardingText": "Tu caballo, cuidado todos los días: 7 comidas al día, veterinario y herrador al día.",
     "boardingCta": "Preguntar por la pensión",
-    "table": "Tabla, desliza para ver todo"
+    "table": "Tabla, desliza para ver todo",
+    "illustration": "Ilustración"
   }
 }

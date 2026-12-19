@@ -39,6 +39,8 @@ export const POSTS = [
   {
     id: 'breeds', offer: 'trial', category: 'breeds', live: true, date: '2026-12-18', chart: 'razas',
     photo: { src: '/img/club/paddock-herd.webp', w: 1002, h: 668, alt: 'paddock' },
+    // STEP-93: generated illustration (labelled "Ilustración" on the page)
+    cover: { src: '/img/blog/cover-razas-2400.webp', small: '/img/blog/cover-razas-1200.webp', w: 2400, h: 1350, alt: 'coverBreeds', position: '50% 72%' },
     sources: src('okAzteca', 'ufPre', 'hiHeights', 'aspcaBreeds', 'shetland'),
     es: { slug: 'razas-de-caballos', file: 'razas-de-caballos.es.md', label: 'Razas de caballos', title: 'Razas de caballos y sus tamaños',
       lead: 'Cuarto de Milla, Azteca, Árabe, Pura Sangre y ponis: cómo se mide un caballo y en qué se distingue cada raza.',

@@ -1521,7 +1521,8 @@
       "kidPony": "A girl rides a pony under a flame tree",
       "horseJungle": "A chestnut horse looks over the rope fence, in the jungle",
       "grazing": "A horse grazing at the club",
-      "mareFoal": "A mare and her foal eating hay"
+      "mareFoal": "A mare and her foal eating hay",
+      "coverBreeds": "Five horses of different breeds, from a Shetland pony to a Thoroughbred, by a fence in the tropics"
     },
     "hero": {
       "label": "Welcome",
@@ -2651,6 +2652,7 @@
     "boardingTitle": "Horse boarding",
     "boardingText": "Your horse cared for every day: 7 meals a day, vet and farrier kept up to date.",
     "boardingCta": "Ask about boarding",
-    "table": "Table, scroll to see it all"
+    "table": "Table, scroll to see it all",
+    "illustration": "Illustration"
   }
 }

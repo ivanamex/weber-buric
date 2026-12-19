@@ -103,7 +103,7 @@ function structured(route) {
   }
   const post = page.post && POSTS.find(p => p.id === page.post)
   if (post) graph.push({ '@type': 'Article', headline: post[lang].title, description: route.description, inLanguage: lang === 'es' ? 'es-MX' : 'en',
-    image: absolute(post.photo.src), datePublished: post.date, dateModified: post.date, mainEntityOfPage: url,
+    image: absolute((post.cover || post.photo).src), datePublished: post.date, dateModified: post.date, mainEntityOfPage: url,
     author: { '@id': club['@id'] }, publisher: { '@id': club['@id'] }, citation: post.sources.map(s => s.url) })
   if (page.key === 'shop' && data.shop.on) {
     for (const p of data.shop.products) {
