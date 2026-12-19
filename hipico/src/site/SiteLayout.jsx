@@ -223,7 +223,15 @@ function SiteBar({ scroll, progress, onShop, shopOn }) {
   const navLink = key => {
     const entry = pages.find(p => p.key === key)
     const label = entry?.[lang].label || t(key === 'team' ? 'site.pages.about' : 'site.nav.' + key)
-    return <Link key={key} to={topicPath(key, lang)} data-key={key} onClick={() => setOpen(false)}
+    const to = topicPath(key, lang)
+    const again = () => { // same address again: the router doesn't move, so land here
+      const [path, id] = to.split('#')
+      if (id && path === pathname && decodeURIComponent(window.location.hash.slice(1)) === id) {
+        const el = document.getElementById(id)
+        if (el) landOnTitle(el)
+      }
+    }
+    return <Link key={key} to={to} data-key={key} onClick={() => { setOpen(false); again() }}
       className={active === key ? 'is-active' : ''} aria-current={active === key ? entry ? 'page' : 'location' : undefined}>{label}</Link>
   }
   const openBag = () => (onShop ? openCart() : navigate(`${shopPath(lang)}?carrito=1`))
@@ -337,6 +345,29 @@ function SiteFooter() {
   )
 }
 
+/** STEP-94: an anchor lands on the section's title (24 px under the bar), not on the section box. Photos above that
+ * finish loading can push the page down, so for 1.5 s the position is corrected, until the visitor scrolls themselves. */
+function landOnTitle(section) {
+  const labelled = section.getAttribute('aria-labelledby')
+  const target = (labelled && document.getElementById(labelled)) || section
+  const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h')) || 64
+  const place = () => window.scrollTo(0, Math.max(0, target.getBoundingClientRect().top + window.scrollY - bar - 24))
+  place()
+  let done = false
+  const finish = () => {
+    if (done) return
+    done = true
+    observer.disconnect()
+    clearTimeout(timer)
+    for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.removeEventListener(e, finish)
+  }
+  const observer = new ResizeObserver(() => { if (!done) place() })
+  observer.observe(document.body)
+  const timer = setTimeout(finish, 1500)
+  for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.addEventListener(e, finish, { passive: true })
+  return finish
+}
+
 /** The club website around the one page: the glass bar, the phone's sticky "clase muestra" button and the footer. */
 export default function SiteLayout({ lang }) {
   const { t, lang: current, setLang } = useI18n()
@@ -353,13 +384,14 @@ export default function SiteLayout({ lang }) {
   useEffect(() => {
     if (current !== lang) return undefined
     const id = hash.replace(/^#/, '')
+    let stop = () => {}
     const go = () => {
       const el = id && id !== 'top' ? document.getElementById(decodeURIComponent(id)) : null
-      if (el) el.scrollIntoView({ block: 'start' })
+      if (el) stop = landOnTitle(el)
       else if (!state?.keep) window.scrollTo(0, 0)
     }
     const raf = requestAnimationFrame(go)
-    return () => cancelAnimationFrame(raf)
+    return () => { cancelAnimationFrame(raf); stop() }
   }, [pathname, hash, current, lang, state])
   const onShop = isShopPath(pathname)
   useApplyOnRouteChange(pathname) // a new version waiting: taken on the next page change

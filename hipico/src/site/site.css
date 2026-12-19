@@ -1314,3 +1314,6 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
   .breedchart__unit { visibility: hidden; }
 }
 @media (min-width: 600px) and (max-width: 899px) { .learn__grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* STEP-94 */
+.club-profiles, .svisit2 { scroll-margin-top: var(--bar-h); }
