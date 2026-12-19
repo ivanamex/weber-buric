@@ -64,6 +64,7 @@ export const POSTS = [
   {
     id: 'riding', offer: 'trial', category: 'riding', live: true, date: '2026-12-18',
     photo: { src: '/img/gallery/jump-sunset.webp', w: 2000, h: 1091, alt: 'jumpSunset', position: '37% 40%' },
+    figures: [{ id: 'saddles', before: 3 }],
     cover: { src: '/img/blog/cover-estilos-2400.webp', small: '/img/blog/cover-estilos-1200.webp', w: 2400, h: 1350, alt: 'coverRiding', position: '45% 50%' },
     sources: src('disciplines', 'fei', 'unesco'),
     es: { slug: 'estilos-de-monta', file: 'estilos-de-monta.es.md', label: 'Estilos de monta', title: 'Monta inglesa, doma y vaquera',
@@ -76,6 +77,7 @@ export const POSTS = [
   {
     id: 'tack', offer: 'trial', category: 'tack', live: true, date: '2026-12-18',
     photo: { src: '/img/club/rider-buckskin.webp', w: 451, h: 673, alt: 'rider', position: '50% 30%' },
+    figures: [{ id: 'tack', before: 1 }, { id: 'bits', before: 3 }],
     cover: { src: '/img/blog/cover-equipo-2400.webp', small: '/img/blog/cover-equipo-1200.webp', w: 2400, h: 1350, alt: 'coverTack', position: '50% 45%' },
     sources: src('usuSnaffle', 'msuBits', 'rutgers', 'disciplines'),
     es: { slug: 'equipo-del-caballo', file: 'equipo-del-caballo.es.md', label: 'Equipo del caballo', title: 'Equipo del caballo: guía básica',
@@ -88,6 +90,7 @@ export const POSTS = [
   {
     id: 'colic', offer: 'boarding', category: 'health', live: false, date: '2026-12-18',
     photo: { src: '/img/club/horse-fence.webp', w: 504, h: 678, alt: 'fence', position: '50% 30%' },
+    figures: [{ id: 'colicSigns', before: 3 }],
     cover: { src: '/img/blog/cover-colicos-2400.webp', small: '/img/blog/cover-colicos-1200.webp', w: 2400, h: 1350, alt: 'coverColic', position: '50% 40%' },
     sources: src('ufColic', 'ucdColic', 'umnColic', 'vitals', 'psuVitals'),
     es: { slug: 'colicos-en-caballos', file: 'colicos-en-caballos.es.md', label: 'Cólicos', title: 'Cólicos en caballos: qué hacer',
@@ -100,6 +103,7 @@ export const POSTS = [
   {
     id: 'heat', offer: 'boarding', category: 'health', live: false, date: '2026-12-18',
     photo: { src: '/img/club/horse-grazing.webp', w: 808, h: 1080, alt: 'grazing', position: '50% 55%' },
+    cover: { src: '/img/blog/cover-calor-2400.webp', small: '/img/blog/cover-calor-1200.webp', w: 2400, h: 1350, alt: 'coverHeat', position: '50% 40%' },
     sources: src('ufHeat', 'ufAnhidrosis', 'vitals'),
     es: { slug: 'caballos-y-calor', file: 'caballos-y-calor.es.md', label: 'Caballos y calor', title: 'El caballo y el calor del Caribe',
       lead: 'Calor y humedad: cómo se enfría un caballo, qué es la anhidrosis y cómo enfriarlo si se acalora.',

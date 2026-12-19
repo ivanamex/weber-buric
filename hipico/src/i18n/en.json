@@ -1526,7 +1526,12 @@
       "coverFeeding": "A chestnut horse eats hay from a hay net next to a water bucket in an open stable",
       "coverRiding": "A rider jumps a colourful fence on a bay horse in a sand arena at sunset",
       "coverTack": "English saddle on a white saddle pad, a snaffle bridle, a helmet and boots in a tack room",
-      "coverColic": "A vet listens to a bay horse's belly with a stethoscope while a woman holds its lead rope"
+      "coverColic": "A vet listens to a bay horse's belly with a stethoscope while a woman holds its lead rope",
+      "tackDiagram": "Bay horse in profile wearing full English tack on a light background",
+      "fig_bits": "A jointed loose-ring snaffle and a curb bit with a curb chain on linen",
+      "fig_saddles": "An English saddle and a tooled western saddle on their racks",
+      "fig_colicSigns": "A chestnut horse in a paddock with its hay untouched beside it",
+      "coverHeat": "A person cools a grey horse's neck with a hose in a shaded wash bay"
     },
     "hero": {
       "label": "Welcome",
@@ -2657,6 +2662,25 @@
     "boardingText": "Your horse cared for every day: 7 meals a day, vet and farrier kept up to date.",
     "boardingCta": "Ask about boarding",
     "table": "Table, scroll to see it all",
-    "illustration": "Illustration"
+    "illustration": "Illustration",
+    "tack": {
+      "bridle": "Bridle: headpiece and browband",
+      "noseband": "Noseband",
+      "bit": "Snaffle bit",
+      "reins": "Reins",
+      "breastplate": "Breastplate",
+      "saddle": "English jumping saddle",
+      "pad": "Saddle pad",
+      "stirrup": "Stirrup iron and leather",
+      "girth": "Girth",
+      "boots": "Brushing boots",
+      "bellBoots": "Bell boots"
+    },
+    "fig": {
+      "tack": "English tack, piece by piece. Tap a number to see it",
+      "bits": "Left, a jointed loose-ring snaffle; right, a curb bit with a curb chain",
+      "saddles": "English saddle (left) and western saddle with a horn (right)",
+      "colicSigns": "A horse in pain leaves its food and looks at its flank"
+    }
   }
 }

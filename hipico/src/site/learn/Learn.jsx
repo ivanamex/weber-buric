@@ -16,6 +16,57 @@ import { BreedChart } from './BreedChart.jsx'
 const BODIES = import.meta.glob('../../../content/aprende/*.md', { query: '?raw', import: 'default', eager: true })
 const body = (file) => BODIES[`../../../content/aprende/${file}`] || ''
 const CHARTS = { razas: BreedChart }
+// STEP-93: generated illustrations placed inside posts, before the post's n-th section (posts.js `figures`).
+const FIGURES = {
+  tack: { src: '/img/blog/tack-diagram-1600.webp', small: '/img/blog/tack-diagram-900.webp', w: 1600, h: 1067 },
+  bits: { src: '/img/blog/bits-1440.webp', small: '/img/blog/bits-800.webp', w: 1440, h: 960 },
+  saddles: { src: '/img/blog/saddles-1440.webp', small: '/img/blog/saddles-800.webp', w: 1440, h: 960 },
+  colicSigns: { src: '/img/blog/colic-signs-1440.webp', small: '/img/blog/colic-signs-800.webp', w: 1440, h: 960 },
+}
+// The numbered points on the tack illustration (% of width, % of height).
+const TACK_POINTS = [
+  ['bridle', 79, 15], ['noseband', 84.5, 28], ['bit', 82.5, 35], ['reins', 70, 44], ['breastplate', 60.5, 38],
+  ['saddle', 46, 27], ['pad', 39, 40], ['stirrup', 48.5, 53], ['girth', 54, 58], ['boots', 55, 81], ['bellBoots', 62.5, 90],
+]
+
+function TackDiagram() {
+  const { t } = useI18n()
+  const [on, setOn] = useState(null)
+  const f = FIGURES.tack
+  return (
+    <figure className="lfig ltack">
+      <div className="ltack__pic">
+        <img src={f.src} srcSet={`${f.small} 900w, ${f.src} 1600w`} sizes="(min-width: 760px) 720px, 100vw" width={f.w} height={f.h} loading="lazy" alt={t('site.alt.tackDiagram')} />
+        {TACK_POINTS.map(([key, x, y], i) => (
+          <button key={key} type="button" className={`ltack__dot ${on === i ? 'is-on' : ''}`} style={{ left: `${x}%`, top: `${y}%` }}
+            aria-label={`${i + 1}. ${t('learn.tack.' + key)}`} aria-pressed={on === i}
+            onPointerEnter={() => setOn(i)} onPointerLeave={() => setOn(null)} onFocus={() => setOn(i)} onBlur={() => setOn(null)} onClick={() => setOn(on === i ? null : i)}>{i + 1}</button>
+        ))}
+      </div>
+      <ol className="ltack__legend">
+        {TACK_POINTS.map(([key], i) => (
+          <li key={key} className={on === i ? 'is-on' : ''} onPointerEnter={() => setOn(i)} onPointerLeave={() => setOn(null)}>
+            <span className="ltack__n">{i + 1}</span>{t('learn.tack.' + key)}
+          </li>
+        ))}
+      </ol>
+      <figcaption>{t('learn.fig.tack')} · {t('learn.illustration')}</figcaption>
+    </figure>
+  )
+}
+
+function Figure({ id }) {
+  const { t } = useI18n()
+  if (id === 'tack') return <TackDiagram />
+  const f = FIGURES[id]
+  if (!f) return null
+  return (
+    <figure className="lfig">
+      <img src={f.src} srcSet={`${f.small} 800w, ${f.src} 1440w`} sizes="(min-width: 760px) 720px, 100vw" width={f.w} height={f.h} loading="lazy" alt={t('site.alt.fig_' + id)} />
+      <figcaption>{t('learn.fig.' + id)} · {t('learn.illustration')}</figcaption>
+    </figure>
+  )
+}
 const words = (text) => text.split(/\s+/).filter(Boolean).length
 const slugify = (text) => text.replace(/<[^>]+>/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -115,7 +166,11 @@ export function LearnPost() {
         toc.push({ id, depth: Number(depth), text: text.replace(/<[^>]+>/g, '') })
         return `<h${depth} id="${id}">${text}</h${depth}>`
       })
-      .replace(/<h2 /g, (m) => (++n === 2 ? '§offer§' + m : m))
+      .replace(/<h2 /g, (m) => {
+        n += 1
+        const figs = (post.figures || []).filter((f) => f.before === n).map((f) => `§fig:${f.id}§`).join('')
+        return figs + (n === 2 ? '§offer§' : '') + m
+      })
     if (n < 2) html = html.replace('</p>', '</p>§offer§')
     return { parts: html.split(/§([\w:]+)§/), toc, minutes: Math.max(1, Math.round(words(md) / 200)) }
   }, [post, lang, t])
@@ -195,6 +250,7 @@ export function LearnPost() {
             {parts.map((part, i) => {
               if (i % 2 === 0) return part ? <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: part }} /> : null
               if (part === 'offer') return <ClubCard key={i} kind={post.offer} onTrial={trialSheet} />
+              if (part.startsWith('fig:')) return <Figure key={i} id={part.slice(4)} />
               const Chart = CHARTS[part.replace('chart:', '')]
               return Chart ? <Chart key={i} /> : null
             })}

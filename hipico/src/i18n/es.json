@@ -1526,7 +1526,12 @@
       "coverFeeding": "Un caballo alazán come heno de una red junto a un cubo de agua en una caballeriza abierta",
       "coverRiding": "Una amazona salta un obstáculo de colores con un caballo castaño en una pista de arena al atardecer",
       "coverTack": "Silla inglesa sobre un sudadero blanco, brida con filete, casco y protectores en un cuarto de monturas",
-      "coverColic": "Un veterinario ausculta el vientre de un caballo castaño mientras una mujer lo sostiene del ramal"
+      "coverColic": "Un veterinario ausculta el vientre de un caballo castaño mientras una mujer lo sostiene del ramal",
+      "tackDiagram": "Caballo castaño de perfil con todo el equipo de monta inglesa sobre fondo claro",
+      "fig_bits": "Un filete articulado de anillas y un bocado de palanca con barbada sobre lino",
+      "fig_saddles": "Una silla inglesa y una silla vaquera labrada en sus soportes",
+      "fig_colicSigns": "Un caballo alazán en un corral, con el heno sin tocar a su lado",
+      "coverHeat": "Una persona enfría con manguera el cuello de un caballo tordo en un lavadero a la sombra"
     },
     "hero": {
       "label": "Bienvenida",
@@ -2657,6 +2662,25 @@
     "boardingText": "Tu caballo, cuidado todos los días: 7 comidas al día, veterinario y herrador al día.",
     "boardingCta": "Preguntar por la pensión",
     "table": "Tabla, desliza para ver todo",
-    "illustration": "Ilustración"
+    "illustration": "Ilustración",
+    "tack": {
+      "bridle": "Brida: testera y frontalera",
+      "noseband": "Muserola",
+      "bit": "Filete (bocado)",
+      "reins": "Riendas",
+      "breastplate": "Pechopetral",
+      "saddle": "Silla inglesa de salto",
+      "pad": "Sudadero",
+      "stirrup": "Estribo y ación",
+      "girth": "Cincha",
+      "boots": "Protectores",
+      "bellBoots": "Campanas"
+    },
+    "fig": {
+      "tack": "El equipo de monta inglesa, pieza por pieza. Toca un número para verlo",
+      "bits": "A la izquierda, un filete articulado de anillas; a la derecha, un bocado de palanca con barbada",
+      "saddles": "Silla inglesa (izquierda) y silla vaquera con cuerno (derecha)",
+      "colicSigns": "Un caballo con dolor deja la comida y se mira el costado"
+    }
   }
 }

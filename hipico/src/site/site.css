@@ -1347,3 +1347,18 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 .lpost__cover { position: relative; }
 .lpost__illus { position: absolute; right: 16px; bottom: 14px; padding: 4px 10px; border-radius: 999px; background: rgba(40,41,31,.6); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
 @media (max-width: 759px) { .lpost__cover { height: auto; aspect-ratio: 16 / 9; } }
+
+/* STEP-93: illustrations inside posts */
+.lfig { margin: 8px 0 32px; }
+.lfig img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: var(--card-shadow); }
+.lfig figcaption { margin-top: 10px; font-size: 14px; color: var(--bark); }
+.ltack__pic { position: relative; }
+.ltack__dot { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; display: grid; place-items: center; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--deep); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px #0005; transition: transform .2s, background-color .2s; }
+.ltack__dot:is(:hover, :focus-visible), .ltack__dot.is-on { background: var(--mustard); color: var(--deep); transform: scale(1.15); }
+.ltack__legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; }
+.ltack__legend li { display: flex; align-items: center; gap: 10px; padding: 4px 6px; border-radius: 8px; transition: background-color .2s; }
+.ltack__legend li.is-on { background: #EFE8DA; font-weight: 700; }
+.ltack__n { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--deep); color: #fff; font-size: 12px; font-weight: 700; }
+@media (max-width: 559px) { .ltack__dot { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 11px; border-width: 1.5px; } .ltack__legend { grid-template-columns: 1fr; } }
+.ltack .ltack__pic .ltack__dot { color: #fff; }
+.ltack .ltack__pic .ltack__dot:is(:hover, :focus-visible), .ltack .ltack__pic .ltack__dot.is-on { color: var(--deep); }

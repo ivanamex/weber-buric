@@ -4,13 +4,14 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-1. **STEP-92** (Codex, in parallel): French and Russian on the public site, all live; back office Spanish only
-2. **STEP-93**: blog illustrations from docs/blog-illustrations.md (Ivana runs Gemini, Claude places) · done: covers razas, alimentación, estilos, equipo, cólicos (5/11)
-3. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
-4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
-5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
-6. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
-7. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-95**: end-of-post club card compact; footer redesign (Ivana picks A, B or C)
+2. **STEP-92** (Codex, in parallel): French and Russian on the public site, all live; back office Spanish only
+3. **STEP-93**: blog illustrations from docs/blog-illustrations.md (Ivana runs Gemini, Claude places) · done: 6 covers, tack diagram (numbered), bits, saddles, colic signs (10/11); hay-net still to come
+4. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
+5. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
+6. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
+7. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
+8. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
