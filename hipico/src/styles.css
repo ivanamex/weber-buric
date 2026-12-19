@@ -1728,6 +1728,7 @@ select.input { padding-right: 38px; background: #fff url("data:image/svg+xml,%3C
 .duecard .list__row .btn--sm { flex: none; }
 @media (min-width: 1024px) {
   .sumgrid { align-items: stretch; }
+  .sumblock--horses > .list.card .list__row:not(.list__more) { flex-grow: 1; }
   .sumblock .list.card { max-height: none; overflow: visible; }
   .sumblock > .card > .empty { gap: 16px; }
   /* fewer blocks than columns in the last row: the last one spans the rest */

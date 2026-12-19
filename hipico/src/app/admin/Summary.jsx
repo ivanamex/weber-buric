@@ -182,7 +182,7 @@ export default function AdminSummary() {
       </div>
 
       </section>
-      <section className="sumblock">
+      <section className="sumblock sumblock--horses">
         <SectionTitle icon="horseHead">{t('summary.horsesDue')}</SectionTitle>
         {horseDue.length === 0 ? (
           <div className="card"><Empty icon="horseHead" title={t('summary.emptyHorses')}><Link to={`${base}/direccion/horario?vista=caballos`} className="link">{t('summary.seeHorses')}</Link></Empty></div>
