@@ -1522,7 +1522,11 @@
       "horseJungle": "A chestnut horse looks over the rope fence, in the jungle",
       "grazing": "A horse grazing at the club",
       "mareFoal": "A mare and her foal eating hay",
-      "coverBreeds": "Five horses of different breeds, from a Shetland pony to a Thoroughbred, by a fence in the tropics"
+      "coverBreeds": "Five horses of different breeds, from a Shetland pony to a Thoroughbred, by a fence in the tropics",
+      "coverFeeding": "A chestnut horse eats hay from a hay net next to a water bucket in an open stable",
+      "coverRiding": "A rider jumps a colourful fence on a bay horse in a sand arena at sunset",
+      "coverTack": "English saddle on a white saddle pad, a snaffle bridle, a helmet and boots in a tack room",
+      "coverColic": "A vet listens to a bay horse's belly with a stethoscope while a woman holds its lead rope"
     },
     "hero": {
       "label": "Welcome",

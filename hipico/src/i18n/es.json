@@ -1522,7 +1522,11 @@
       "horseJungle": "Un caballo alazán se asoma por la cerca de cuerda, entre la selva",
       "grazing": "Un caballo pastando en el club",
       "mareFoal": "Una yegua y su potro comiendo heno",
-      "coverBreeds": "Cinco caballos de distintas razas, del poni Shetland al Pura Sangre, junto a una cerca en el trópico"
+      "coverBreeds": "Cinco caballos de distintas razas, del poni Shetland al Pura Sangre, junto a una cerca en el trópico",
+      "coverFeeding": "Un caballo alazán come heno de una red junto a un cubo de agua en una caballeriza abierta",
+      "coverRiding": "Una amazona salta un obstáculo de colores con un caballo castaño en una pista de arena al atardecer",
+      "coverTack": "Silla inglesa sobre un sudadero blanco, brida con filete, casco y protectores en un cuarto de monturas",
+      "coverColic": "Un veterinario ausculta el vientre de un caballo castaño mientras una mujer lo sostiene del ramal"
     },
     "hero": {
       "label": "Bienvenida",
