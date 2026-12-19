@@ -2102,7 +2102,8 @@
       "adsHint": "Google Ads: si un mensaje o una inscripción llegó desde uno de nuestros anuncios.",
       "cookies": "Cookies"
     },
-    "privacyLine": "Qué datos guardamos, para qué y cómo pedirnos verlos o borrarlos."
+    "privacyLine": "Qué datos guardamos, para qué y cómo pedirnos verlos o borrarlos.",
+    "waFloat": "¿Dudas? Escríbenos"
   },
   "wa": {
     "of": " de {name}",

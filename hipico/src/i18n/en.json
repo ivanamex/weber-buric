@@ -2102,7 +2102,8 @@
       "adsHint": "Google Ads: whether a message or an enrolment came from one of our ads.",
       "cookies": "Cookies"
     },
-    "privacyLine": "What data we keep, what for, and how to ask us to see or delete it."
+    "privacyLine": "What data we keep, what for, and how to ask us to see or delete it.",
+    "waFloat": "Questions? Message us"
   },
   "wa": {
     "of": " for {name}",

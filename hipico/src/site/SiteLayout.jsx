@@ -456,6 +456,7 @@ export default function SiteLayout({ lang }) {
       <a className={`smobilecta sbtn sbtn--deep ${cta ? 'is-on' : ''}`} href={waLink(t('site.wa.trial'))}
         target="_blank" rel="noopener noreferrer" aria-hidden={cta ? undefined : 'true'}
         tabIndex={cta ? undefined : -1}><span className="sbtn__in"><SiteIcon name="whatsapp" size={20} /> {t('site.ctaTrial')}</span></a>
+      <WaFloat />
       <SiteFooter />
       <CookieBanner />
     </div>
@@ -469,6 +470,30 @@ const FOLLOW_TILES = [
   { ...PHOTOS.families, alt: 'families' }, { src: '/img/club/girl-riding-flamboyan-800.webp', w: 800, h: 1067, alt: 'riding' }, { src: '/img/gallery/hooves-sand-sunset.webp', w: 2000, h: 1091, alt: 'hooves' },
   { ...PHOTOS.fence, alt: 'fence' }, { src: '/img/club/horse-grazing.webp', w: 808, h: 1080, alt: 'grazing' }, { src: '/img/gallery/jump-sunset.webp', w: 2000, h: 1091, alt: 'jumpSunset' },
 ]
+
+/** STEP-105: the WhatsApp floater (computers only; phones have their bottom bar). Shows after the first screen,
+ * hides while the footer (which has WhatsApp twice) is on screen. */
+function WaFloat() {
+  const { t } = useI18n()
+  const [past, setPast] = useState(false)
+  const [footer, setFooter] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setPast(window.scrollY > window.innerHeight * 0.6)
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true })
+    const el = document.querySelector('.sfooter .smap')
+    const io = el && new IntersectionObserver(([e]) => setFooter(e.isIntersecting), { rootMargin: '0px 0px 120px 0px' })
+    if (el) io.observe(el)
+    return () => { window.removeEventListener('scroll', onScroll); io?.disconnect() }
+  }, [])
+  const on = past && !footer
+  return (
+    <a className={`swafloat ${on ? 'is-on' : ''}`} href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer"
+      aria-label={t('site.waFloat')} aria-hidden={on ? undefined : 'true'} tabIndex={on ? undefined : -1}>
+      <span className="swafloat__label" aria-hidden="true">{t('site.waFloat')}</span>
+      <span className="swafloat__dot"><SiteIcon name="whatsapp" size={30} /></span>
+    </a>
+  )
+}
 
 /** STEP-104: Síguenos — a card with Instagram and Facebook, and a carousel of club photos (each opens Instagram).
  * When the real feed is connected (Behold / Instagram API), the same carousel shows the latest posts. */

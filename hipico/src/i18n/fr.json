@@ -674,7 +674,8 @@
       "adsHint": "Google Ads : si un message ou une inscription vient de l'une de nos annonces.",
       "cookies": "Cookies"
     },
-    "privacyLine": "Quelles données nous gardons, pourquoi, et comment les consulter ou les supprimer."
+    "privacyLine": "Quelles données nous gardons, pourquoi, et comment les consulter ou les supprimer.",
+    "waFloat": "Une question ? Écrivez-nous"
   },
   "shop": {
     "nav": "Boutique",

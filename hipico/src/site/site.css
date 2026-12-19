@@ -1513,3 +1513,17 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 .smap__cols a { display: inline-block; }
 .smap__logo { transition: transform .25s ease, opacity .25s ease; }
 .smap__logo:is(:hover, :focus-visible) { transform: translateY(-2px); opacity: .85; }
+
+/* STEP-105: WhatsApp floater (900 px and up) */
+.swafloat { display: none; }
+@media (min-width: 900px) {
+  .swafloat { position: fixed; right: 28px; bottom: 28px; z-index: 45; display: flex; align-items: center; gap: 0; color: #fff; text-decoration: none; opacity: 0; transform: translateY(24px) scale(.9); pointer-events: none; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+  .swafloat.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .swafloat__dot { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: #25D366; box-shadow: 0 14px 30px -10px rgba(16,39,31,.55), 0 0 0 4px rgba(255,251,245,.9); transition: background-color .2s ease, transform .2s ease; }
+  .swafloat__label { max-width: 0; overflow: hidden; white-space: nowrap; margin-right: 0; padding: 0; border-radius: 999px; background: #FFFBF5; color: var(--ink); font-weight: 700; font-size: 15px; box-shadow: 0 10px 26px -12px rgba(16,39,31,.45); transition: max-width .35s ease, padding .35s ease, margin .35s ease; }
+  .swafloat:is(:hover, :focus-visible) .swafloat__label { max-width: 280px; padding: 12px 18px; margin-right: 12px; }
+  .swafloat:is(:hover, :focus-visible) .swafloat__dot { background: #1EBE5A; transform: scale(1.05); }
+  .swafloat:focus-visible { outline: none; }
+  .swafloat:focus-visible .swafloat__dot { box-shadow: 0 0 0 4px var(--mustard); }
+}
+@media (prefers-reduced-motion: reduce) { .swafloat, .swafloat__label, .swafloat__dot { transition: none; } }
