@@ -1508,3 +1508,5 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 .break { overflow-wrap: anywhere; }
 @media (max-width: 1199px) { .smap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } .smap__form { grid-column: 1 / -1; max-width: 520px; } }
 @media (max-width: 759px) { .smap { grid-template-columns: 1fr; } }
+/* STEP-100 fix: the card fills its slot at every width (a <button> with only an aspect ratio shrinks to nothing) */
+.club-team__slot > .club-tile { display: block; width: 100%; }
