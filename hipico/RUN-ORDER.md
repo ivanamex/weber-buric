@@ -6,11 +6,10 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 **Feature freeze (19 Dec): only bug fixes until the soft launch.**
 
-1. **STEP-107** (Codex): independent QA + no AI traces in what ships → `docs/QA-REPORT.md`
-2. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
-3. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
-4. **STEP-109F**: /plataforma lists the data the club must send per horse, instructor, groom and family (docs only)
-5. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
+1. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
+2. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
+3. **STEP-109F**: /plataforma lists the data the club must send per horse, instructor, groom and family (docs only)
+4. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
 
@@ -42,6 +41,7 @@ Prices · schedule · instructors · horses · plan rules · her email for manag
 
 ## Done
 
+STEP-107 Launch QA covered the four-language site, family app, management and database permissions. Fixes and remaining device and club checks are in `docs/QA-REPORT.md`.
 STEP-108 Ajustes → Usuarios de la dirección: Mara adds/removes managers by email (can't remove herself or the last one; database-enforced). Exception to the freeze.
 STEP-106 Profile cards (horses, team): one swipe gallery with small arrows, counter and dots instead of two stacked photos. WhatsApp floater made smaller (48 px).
 STEP-105 WhatsApp floater on computers (900 px+): round green button bottom-right, label "¿Dudas? Escríbenos" on hover, appears after the first screen, hides near the footer; phones keep their bottom bar.
