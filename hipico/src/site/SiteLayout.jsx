@@ -1,4 +1,5 @@
 import { InnerPage } from './InnerPage.jsx'
+import { LIVE_POSTS, learnIndexPath, postPath } from './learn/posts.js'
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
@@ -303,6 +304,43 @@ function Bag({ onOpen }) {
   )
 }
 
+/** STEP-90: the whole site, in the footer (what "Más" hides is here too). */
+function SiteMap() {
+  const { t, lang } = useI18n()
+  const label = key => pages.find(p => p.key === key)?.[lang].label || t(key === 'team' ? 'site.pages.about' : 'site.nav.' + key)
+  const link = key => <li key={key}><Link to={topicPath(key, lang)}>{label(key)}</Link></li>
+  const posts = [...LIVE_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4)
+  return (
+    <nav className="scontainer smap" aria-label={t('site.footer.map')}>
+      <div>
+        <h2 className="smap__title">{t('site.pages.club')}</h2>
+        <ul>{['home', 'team', 'horses', 'visit'].map(link)}</ul>
+      </div>
+      <div>
+        <h2 className="smap__title">{t('site.pages.activities')}</h2>
+        <ul>{['classes', 'services', 'competitions', 'therapy', 'boarding', 'community', 'app'].map(link)}</ul>
+      </div>
+      <div>
+        <h2 className="smap__title">{t('learn.blog')}</h2>
+        <ul>
+          {posts.map(p => <li key={p.id}><Link to={postPath(p, lang)}>{p[lang].title}</Link></li>)}
+          <li><Link className="smap__all" to={learnIndexPath(lang)}>{t('site.footer.allPosts')} <span aria-hidden="true">→</span></Link></li>
+        </ul>
+      </div>
+      <div>
+        <h2 className="smap__title">{t('site.footer.contact')}</h2>
+        <ul>
+          <li><a href={waLink(t('site.wa.general'))} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.phone}</a></li>
+          <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          <li><a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li className="smap__address">{CONTACT.address}</li>
+        </ul>
+      </div>
+    </nav>
+  )
+}
+
 function SiteFooter() {
   const footer = useRef(null)
   const near = useNearby(footer)
@@ -329,6 +367,7 @@ function SiteFooter() {
       </section>
       <p className="sfooter__slogan">{SLOGAN[lang] || SLOGAN.es}</p>
       <div ref={footer} className="sgallop" aria-hidden="true">{near && <CourseHorse />}</div>
+      <SiteMap />
       <div className="scontainer sfooter__row">
         <a href={`${homePath(lang)}#top`} ><Logo /></a>
         <div className="sfooter__social">

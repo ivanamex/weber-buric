@@ -1700,7 +1700,10 @@
     "footer": {
       "place": "Paamul, Riviera Maya",
       "download": "Get the app",
-      "admin": "Club staff"
+      "admin": "Club staff",
+      "map": "Site map",
+      "allPosts": "See the whole blog",
+      "contact": "Contact"
     },
     "learn": {
       "title": "Learn to ride",

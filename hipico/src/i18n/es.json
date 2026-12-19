@@ -1700,7 +1700,10 @@
     "footer": {
       "place": "Paamul, Riviera Maya",
       "download": "Descargar la app",
-      "admin": "Acceso del club"
+      "admin": "Acceso del club",
+      "map": "Mapa del sitio",
+      "allPosts": "Ver todo el blog",
+      "contact": "Contacto"
     },
     "learn": {
       "title": "Aprende a montar",

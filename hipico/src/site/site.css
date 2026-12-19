@@ -1317,3 +1317,14 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 
 /* STEP-94 */
 .club-profiles, .svisit2 { scroll-margin-top: var(--bar-h); }
+
+/* STEP-90: site map in the footer */
+.smap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 40px; padding-top: 16px; padding-bottom: 48px; }
+.smap__title { margin: 0 0 14px; font-family: inherit; font-stretch: 100%; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--jungle); }
+.smap ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.smap a { font-size: 16px; color: var(--deep); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s, color .2s; overflow-wrap: anywhere; }
+.smap a:is(:hover, :focus-visible) { color: var(--ink); text-decoration-color: var(--mustard); }
+.smap__all { font-weight: 700; }
+.smap__address { font-size: 15px; color: var(--bark); line-height: 1.5; }
+@media (max-width: 1023px) { .smap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 559px) { .smap { grid-template-columns: 1fr; gap: 28px; } }
