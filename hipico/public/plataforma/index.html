@@ -182,6 +182,7 @@ footer a{color:var(--surface)}
     <a href="#s16"><span>16</span>Lanzamiento suave y prueba</a>
     <a href="#s17"><span>17</span>Lo que falta del club</a>
     <a href="#s18"><span>18</span>Después del lanzamiento</a>
+    <a href="#s19"><span>19</span>Conclusión</a>
   </nav>
 
   <div>
@@ -298,7 +299,8 @@ footer a{color:var(--surface)}
           <ul>
             <li><strong>Transferencia.</strong> La familia ve los datos bancarios con botón de copiar, sube la foto o el PDF del comprobante, y la dirección lo aprueba o lo rechaza con una nota.</li>
             <li><strong>En el club.</strong> La familia avisa que paga en la oficina; el cargo queda marcado y los recordatorios siguen hasta que se cobra.</li>
-            <li><strong>Tarjeta.</strong> Con Mercado Pago, dentro de la misma página. El monto sale del cargo en la base de datos. El pago se confirma solo cuando Mercado Pago envía su aviso firmado y el servidor verifica la firma; un aviso repetido nunca cobra ni activa dos veces. Se enciende al conectar la cuenta del club.</li>
+            <li><strong>Tarjeta.</strong> Dentro de la misma página. El monto sale del cargo en la base de datos. El pago se confirma solo cuando el procesador envía su aviso firmado y el servidor verifica la firma; un aviso repetido nunca cobra ni activa dos veces. Hoy está construido con Mercado Pago y se enciende al conectar la cuenta del club.</li>
+            <li><strong>Renovación automática (siguiente paso).</strong> La familia guarda su tarjeta una vez y autoriza el cobro. Cada mes el sistema cobra solo lo que vence: el plan en su fecha, la pensión el día acordado. Si un cobro falla, la familia recibe un enlace para pagar y la dirección lo ve en Cobros. Transferencia y pago en el club siguen disponibles para quien no quiera guardar tarjeta.</li>
           </ul>
         </div>
         <div class="tw"><table>
@@ -405,7 +407,7 @@ footer a{color:var(--surface)}
 
       <section id="s12">
         <div class="sh"><span class="num">12</span><h2>Detrás del sistema: arquitectura y seguridad</h2></div>
-        <div class="prose"><p>El sistema corre en servicios profesionales, en las cuentas Pro de 20 North. El club no instala ni mantiene servidores.</p></div>
+        <div class="prose"><p>El sistema corre en servicios profesionales de nivel empresa. Hoy vive en las cuentas Pro de 20 North y pasa a las cuentas del club en el lanzamiento (sección 15). El club no instala ni mantiene servidores.</p></div>
         <div class="diagram">
           <svg viewBox="0 0 900 410" role="img" aria-labelledby="dt">
             <title id="dt">Arquitectura del sistema</title>
@@ -475,14 +477,8 @@ footer a{color:var(--surface)}
             <li><strong>Historial.</strong> Las bajas no borran: pagos, firmas y planes quedan para auditoría.</li>
             <li><strong>Respaldo.</strong> Copia diaria de la base de datos, guardada 7 días.</li>
           </ul>
-          <h3>Calidad antes de cada entrega</h3>
-          <ul>
-            <li>Construcción completa del sitio: si una página falla al generarse, no se publica nada.</li>
-            <li>Revisión automática de buscadores en cada página: título, descripción, idioma, e imágenes con texto alternativo y medidas.</li>
-            <li>Auditoría de interacción: unos 5,700 elementos revisados en computadora, cada uno con respuesta visible al cursor y nada pegado a los bordes.</li>
-            <li>Pruebas de la base de datos en una copia temporal donde se aplican todas las actualizaciones: firmas, reservas, permisos y usuarios.</li>
-            <li>Revisión independiente de errores, seguridad y textos antes de abrir (sección 16).</li>
-          </ul>
+          <h3>Revisión</h3>
+          <p>El sistema está en auditoría independiente y tendrá una doble revisión antes de abrir. Después viene un mes de lanzamiento suave, con familias reales, para encontrar y corregir errores (sección 16).</p>
         </div>
       </section>
 
@@ -499,7 +495,8 @@ footer a{color:var(--surface)}
           <tr><td data-l="Parte">Panel de dirección</td><td data-l="Estado"><span class="st">Terminado</span></td><td data-l="Qué falta">Correo de Mara como usuaria</td></tr>
           <tr><td data-l="Parte">Firmas y documentos</td><td data-l="Estado"><span class="st">Terminados</span></td><td data-l="Qué falta">Revisión legal de los textos; razón social, póliza y reglamento</td></tr>
           <tr><td data-l="Parte">Pago por transferencia</td><td data-l="Estado"><span class="st">Funciona</span></td><td data-l="Qué falta">Datos bancarios del club</td></tr>
-          <tr><td data-l="Parte">Pago con tarjeta</td><td data-l="Estado"><span class="st">Código listo</span></td><td data-l="Qué falta">Cuenta de Mercado Pago del club</td></tr>
+          <tr><td data-l="Parte">Pago con tarjeta</td><td data-l="Estado"><span class="st">Código listo</span></td><td data-l="Qué falta">Cuenta del club</td></tr>
+          <tr><td data-l="Parte">Renovación automática</td><td data-l="Estado"><span class="st">Diseñada</span></td><td data-l="Qué falta">Cuenta de Stripe del club; se construye después de la prueba</td></tr>
           <tr><td data-l="Parte">Recordatorios</td><td data-l="Estado"><span class="st">Corren cada día</span></td><td data-l="Qué falta">Remitente de correo; hoy se ven solo en la app</td></tr>
           <tr><td data-l="Parte">Caballos</td><td data-l="Estado"><span class="st">64 cargados</span></td><td data-l="Qué falta">Marcar los de escuela; fotos de 40</td></tr>
           <tr><td data-l="Parte">Tienda</td><td data-l="Estado"><span class="st">En línea</span></td><td data-l="Qué falta">Nada; 7 productos del club y 366 de FreeRide</td></tr>
@@ -513,36 +510,42 @@ footer a{color:var(--surface)}
 
       <section id="s14">
         <div class="sh"><span class="num">14</span><h2>Costos de operación</h2></div>
-        <div class="prose"><p>Hoy el sistema corre en las cuentas Pro de 20 North. Estos son los costos reales de operarlo, en dólares, a diciembre de 2026.</p></div>
+        <div class="prose"><p>Costos reales de operar el sistema en las cuentas del club, a diciembre de 2026.</p></div>
         <div class="tw"><table>
           <thead><tr><th>Servicio</th><th>Para qué</th><th>Costo</th></tr></thead>
           <tbody>
-          <tr><td data-l="Servicio">Vercel Pro</td><td data-l="Para qué">Publica la web, la app y el servidor</td><td data-l="Costo">20 USD al mes, con 20 USD de uso incluido. El plan gratuito no permite uso comercial</td></tr>
-          <tr><td data-l="Servicio">Supabase Pro</td><td data-l="Para qué">Base de datos, acceso y archivos</td><td data-l="Costo">25 USD al mes, con respaldo diario de 7 días. El plan gratuito se pausa tras una semana sin actividad y no tiene respaldo</td></tr>
-          <tr><td data-l="Servicio">Mercado Pago</td><td data-l="Para qué">Cobros con tarjeta</td><td data-l="Costo">Sin cuota mensual. Terminal Point: 3.5 % + IVA por venta. En línea: un porcentaje según el plazo en que se recibe el dinero, más 4 MXN + IVA por venta</td></tr>
+          <tr><td data-l="Servicio"><a href="https://vercel.com/pricing" target="_blank" rel="noopener">Vercel Pro</a></td><td data-l="Para qué">Publica la web, la app y el servidor</td><td data-l="Costo">20 USD al mes, con 20 USD de uso incluido. El plan gratuito no permite uso comercial</td></tr>
+          <tr><td data-l="Servicio"><a href="https://supabase.com/pricing" target="_blank" rel="noopener">Supabase Pro</a></td><td data-l="Para qué">Base de datos, acceso y archivos</td><td data-l="Costo">25 USD al mes, con respaldo diario de 7 días. El plan gratuito se pausa tras una semana sin actividad y no tiene respaldo</td></tr>
+          <tr><td data-l="Servicio"><a href="https://stripe.com/mx/pricing" target="_blank" rel="noopener">Stripe</a></td><td data-l="Para qué">Cobros con tarjeta y renovación automática</td><td data-l="Costo">Sin cuota mensual. 3.6 % + 3 MXN + IVA por cobro con tarjeta mexicana</td></tr>
+          <tr><td data-l="Servicio"><a href="https://www.mercadopago.com.mx/herramientas-para-vender/lectores-point" target="_blank" rel="noopener">Mercado Pago</a></td><td data-l="Para qué">Terminal en la oficina (opcional)</td><td data-l="Costo">Sin cuota mensual. Terminal Point: 3.5 % + IVA por venta.</td></tr>
           <tr><td data-l="Servicio">Correo</td><td data-l="Para qué">Recordatorios y avisos</td><td data-l="Costo">Sin costo con la cuenta de correo del club</td></tr>
           <tr><td data-l="Servicio">Dominio</td><td data-l="Para qué">hipicorivieramaya.com</td><td data-l="Costo">El que el club ya paga</td></tr>
           <tr><td data-l="Servicio">Behold (opcional)</td><td data-l="Para qué">Publicaciones de Instagram en vivo en la web</td><td data-l="Costo">10 USD al mes, después del lanzamiento</td></tr>
           </tbody>
         </table></div>
-        <div class="prose"><p>Costo fijo: 45 USD al mes. El soporte y las mejoras después del lanzamiento se acuerdan aparte.</p></div>
+        <div class="prose"><p>Costo fijo: 45 USD al mes. Las tarjetas solo cuestan cuando se cobra. El soporte y las mejoras después del lanzamiento se acuerdan aparte.</p></div>
       </section>
 
       <section id="s15">
         <div class="sh"><span class="num">15</span><h2>Accesos y cuentas del club</h2></div>
+        <div class="prose"><p>El club es dueño de sus cuentas. 20 North traspasa el sistema a ellas y lo sigue operando con un rol de administrador.</p></div>
         <div class="callout"><p><strong>Regla de seguridad.</strong> El club crea cada cuenta con su propio correo e invita a ivana@20north.art con un rol. Nunca se envían contraseñas ni claves por WhatsApp, correo o chat. Las claves secretas las copia 20 North directo a Vercel.</p></div>
         <div class="tw"><table>
-          <thead><tr><th>Servicio</th><th>Para qué</th><th>Qué hace el club</th><th>Prioridad</th></tr></thead>
+          <thead><tr><th>Cuenta</th><th>Para qué</th><th>Qué hace el club</th><th>Prioridad</th></tr></thead>
           <tbody>
-          <tr><td data-l="Servicio">Dominio</td><td data-l="Para qué">hipicorivieramaya.com apunta al sistema</td><td data-l="Qué hace el club">Dar acceso al panel donde está el dominio</td><td data-l="Prioridad"><span class="st">Alta</span></td></tr>
-          <tr><td data-l="Servicio">Correo del club</td><td data-l="Para qué">Remitente de recordatorios y avisos</td><td data-l="Qué hace el club">Decir qué dirección usar y autorizar el envío</td><td data-l="Prioridad"><span class="st">Alta</span></td></tr>
-          <tr><td data-l="Servicio">Mercado Pago</td><td data-l="Para qué">Cobros con tarjeta</td><td data-l="Qué hace el club">Cuenta de negocio verificada y credenciales de desarrollador</td><td data-l="Prioridad"><span class="st">Media</span></td></tr>
-          <tr><td data-l="Servicio">Google Search Console</td><td data-l="Para qué">Posicionamiento</td><td data-l="Qué hace el club">Verificar el dominio e invitar a Ivana</td><td data-l="Prioridad"><span class="st">Media</span></td></tr>
-          <tr><td data-l="Servicio">Google Analytics y Ads</td><td data-l="Para qué">Visitas, contactos y anuncios</td><td data-l="Qué hace el club">Crear las cuentas e invitar a Ivana</td><td data-l="Prioridad"><span class="st">Media</span></td></tr>
-          <tr><td data-l="Servicio">Perfil de Google</td><td data-l="Para qué">Ficha en Maps y reseñas</td><td data-l="Qué hace el club">Invitar a Ivana como administradora</td><td data-l="Prioridad"><span class="st">Media</span></td></tr>
-          <tr><td data-l="Servicio">Instagram</td><td data-l="Para qué">Publicaciones en la web</td><td data-l="Qué hace el club">Dar acceso a la cuenta del club</td><td data-l="Prioridad"><span class="st">Baja</span></td></tr>
+          <tr><td data-l="Cuenta"><a href="https://vercel.com/signup" target="_blank" rel="noopener">Vercel</a></td><td data-l="Para qué">Publica la web, la app y el servidor</td><td data-l="Qué hace el club">Crear el equipo, activar el plan Pro e invitar a Ivana</td><td data-l="Prioridad"><span class="st">Alta</span></td></tr>
+          <tr><td data-l="Cuenta"><a href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noopener">Supabase</a></td><td data-l="Para qué">Base de datos, acceso y archivos</td><td data-l="Qué hace el club">Crear la organización, activar el plan Pro e invitar a Ivana</td><td data-l="Prioridad"><span class="st">Alta</span></td></tr>
+          <tr><td data-l="Cuenta">Dominio</td><td data-l="Para qué">hipicorivieramaya.com apunta al sistema</td><td data-l="Qué hace el club">Dar acceso al panel de Wix donde está el dominio</td><td data-l="Prioridad"><span class="st">Alta</span></td></tr>
+          <tr><td data-l="Cuenta"><a href="https://resend.com/signup" target="_blank" rel="noopener">Resend</a></td><td data-l="Para qué">Correos desde @hipicorivieramaya.com</td><td data-l="Qué hace el club">Crear la cuenta e invitar a Ivana; 20 North verifica el dominio</td><td data-l="Prioridad"><span class="st">Alta</span></td></tr>
+          <tr><td data-l="Cuenta"><a href="https://dashboard.stripe.com/register" target="_blank" rel="noopener">Stripe</a></td><td data-l="Para qué">Tarjeta y renovación automática</td><td data-l="Qué hace el club">Crear y verificar la cuenta de empresa e invitar a Ivana como desarrolladora</td><td data-l="Prioridad"><span class="st">Media</span></td></tr>
+          <tr><td data-l="Cuenta"><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a></td><td data-l="Para qué">Posicionamiento</td><td data-l="Qué hace el club">Agregar el dominio e invitar a Ivana</td><td data-l="Prioridad"><span class="st">Media</span></td></tr>
+          <tr><td data-l="Cuenta"><a href="https://analytics.google.com" target="_blank" rel="noopener">Google Analytics</a></td><td data-l="Para qué">Visitas y contactos</td><td data-l="Qué hace el club">Crear la propiedad e invitar a Ivana como editora</td><td data-l="Prioridad"><span class="st">Media</span></td></tr>
+          <tr><td data-l="Cuenta"><a href="https://business.google.com" target="_blank" rel="noopener">Perfil de Google</a></td><td data-l="Para qué">Ficha en Maps y reseñas</td><td data-l="Qué hace el club">Invitar a Ivana como administradora</td><td data-l="Prioridad"><span class="st">Media</span></td></tr>
+          <tr><td data-l="Cuenta"><a href="https://ads.google.com" target="_blank" rel="noopener">Google Ads</a></td><td data-l="Para qué">Anuncios y su medición</td><td data-l="Qué hace el club">Crear la cuenta si va a anunciarse e invitar a Ivana</td><td data-l="Prioridad"><span class="st">Baja</span></td></tr>
+          <tr><td data-l="Cuenta">Instagram</td><td data-l="Para qué">Publicaciones en la web</td><td data-l="Qué hace el club">Dar acceso a la cuenta del club</td><td data-l="Prioridad"><span class="st">Baja</span></td></tr>
           </tbody>
         </table></div>
+        <div class="prose"><p>Las cuentas de prioridad alta son las que frenan el lanzamiento.</p></div>
       </section>
 
       <section id="s16">
@@ -565,6 +568,7 @@ footer a{color:var(--surface)}
         <div class="checks">
           <div><h3>Para abrir</h3><ul class="c">
             <li>Correo de Mara para el panel, y de quien más tenga acceso</li>
+            <li>Cuentas de Vercel, Supabase y Resend (sección 15)</li>
             <li>Datos bancarios: banco, titular y CLABE</li>
             <li>Horario real de clases y precios confirmados</li>
             <li>Precio de la pensión y mínimo de la renta parcial</li>
@@ -576,7 +580,7 @@ footer a{color:var(--surface)}
           <div><h3>Deseable</h3><ul class="c">
             <li>Fotos de los 40 caballos sin foto</li>
             <li>Acceso a Instagram</li>
-            <li>Cuenta de Mercado Pago</li>
+            <li>Cuenta de Stripe</li>
             <li>Revisión del veterinario de cólicos y calor</li>
           </ul></div>
           <div><h3>De 20 North</h3><ul class="c">
@@ -593,6 +597,7 @@ footer a{color:var(--surface)}
         <div class="prose">
           <p>Opciones para después de la prueba. Cada una se acuerda aparte.</p>
           <ul>
+            <li><strong>Renovación automática con tarjeta.</strong> Plan y pensión cobrados solos en su fecha, con Stripe (sección 6).</li>
             <li><strong>Google completo.</strong> Analytics, Ads, Clarity y Search Console a nombre del club.</li>
             <li><strong>Reseñas.</strong> Enlace por WhatsApp después de una clase y tarjeta QR en el club.</li>
             <li><strong>Inscripción anual y rentas en la app.</strong> Cuota proporcional, planes con pago del 1 al 5, rentas como cobro mensual.</li>
@@ -601,6 +606,19 @@ footer a{color:var(--surface)}
             <li><strong>Reglamento</strong> como cuarto documento para firmar.</li>
             <li><strong>WhatsApp automático</strong> para recordatorios, con la cuenta de empresa verificada.</li>
           </ul>
+        </div>
+      </section>
+      <section id="s19">
+        <div class="sh"><span class="num">19</span><h2>Conclusión</h2></div>
+        <div class="prose">
+          <p>Con este sistema, Hípico Riviera Maya deja de funcionar solo como un club querido y empieza a funcionar como una empresa: cobra a tiempo, sabe cuánto entra y de dónde, tiene sus documentos en regla y da a cada familia su propio espacio.</p>
+          <ul>
+            <li><strong>Para la dirección.</strong> Menos horas persiguiendo pagos y contestando mensajes. Los números del club en una pantalla, el día organizado y el personal pagado a tiempo.</li>
+            <li><strong>Para las familias.</strong> Reservar, pagar y firmar en un minuto desde el teléfono, y ver todo lo de sus jinetes y su caballo en un solo lugar.</li>
+            <li><strong>Para el negocio.</strong> Una web en cuatro idiomas que trae familias nuevas y mide de dónde llegan, y servicios que se cobran en línea: planes, paquetes, clases sueltas, pensión, tienda y campamentos.</li>
+            <li><strong>Para crecer.</strong> La misma base sirve para más familias y más servicios, y con desarrollo adicional, para otras sedes o un modelo de club en la República Mexicana.</li>
+          </ul>
+          <p>Y la comunidad que todos queremos funciona como debe: reglas claras, pagos al día y más tiempo para lo importante, los caballos y los jinetes.</p>
         </div>
       </section>
     </main>
