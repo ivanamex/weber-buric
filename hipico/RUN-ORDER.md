@@ -4,7 +4,8 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 ## Now
 
-2. **STEP-93**: blog illustrations from docs/blog-illustrations.md (Ivana runs Gemini, Claude places) · done: 6 covers, tack diagram (numbered), bits, saddles, colic signs (10/11); hay-net still to come
+1. **STEP-96**: cookie banner + Consent Mode v2, Aviso de privacidad, GA4, Google Ads, Clarity, Search Console, lead source; all off until IDs exist
+2. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
 3. **STEP-83I (rest)**: the Instagram posts/reels strip, once Mara chooses the source (Behold $10/mo or Instagram's API)
 4. **STEP-86**: Nosotros with the team: cards with the second photo on hover (as Eco Tours' tour cards)
 5. **STEP-87**: Caballos page + one page per horse, two photos each, coat illustrations when there is no photo
@@ -15,6 +16,7 @@ One at a time, check in the browser, then "ok".
 
 ## Next
 
+- **Google reviews (as Eco Tours):** review link, "Pedir reseña" by WhatsApp after a class, QR card for the club; needs the club's Google Business Profile
 - **Yearly fee and rentals in the app**: inscripción pro rata, monthly plans due days 1–5, rentals as monthly charges (packages: STEP-83J)
 - **STEP-88** (spec after the copy is written): Clases, Competencias, Pensión, Equinoterapia, Campamentos y Pony Friday, Preguntas frecuentes as pages; chat Claude writes the ES/EN copy in `data/copy/` first, from facts we have
 - **Reminder emails and the contact form:** add the email sender in Vercel (SMTP_USER + SMTP_PASS for Gmail) so the daily reminders and the website's messages go out by email, not only in the app
