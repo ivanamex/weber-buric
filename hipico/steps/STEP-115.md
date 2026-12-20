@@ -19,7 +19,7 @@ From Ivana's review of ChatGPT's concept site (20 Dec). We take its hero button 
 
 ## 4. Horses section line
 - Title **"{n} caballos. {n} historias."** with the live count of horses shown on the site (not a fixed 64).
-- Lead: "De Alaska a Churrito, cada caballo tiene su carácter y su caballerango. Busca a tu favorito por nombre." (both are real horses in `data/horses.md`).
+- Lead: "De Alaska a Churrito, cada caballo tiene su carácter y su caballerango." (both real horses in `data/horses.md`). The second sentence is open: it must work for visitors who don't know the horses yet (no "busca a tu favorito"). To discuss 21 Dec.
 - Our grid, search and A–Z stay as they are. Four languages.
 
 ## Open (decide before building)
