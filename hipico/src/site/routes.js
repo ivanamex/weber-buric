@@ -24,7 +24,7 @@ export const pages = [
       description: 'Бриджи, рубашки и аксессуары для верховой езды FreeRide для ваших занятий. Размеры, цвета и цены онлайн, а заказ можно забрать в клубе в Паамуле.' },
   },
   {
-    key: 'visit', image: '/video/paddock-herd.webp',
+    key: 'visit', image: '/img/visit/jungle-road.webp', alt: 'jungleRoad', position: '50% 74%',
     es: { path: '/visitanos', label: 'Visítanos', title: 'Cómo llegar a Paamul · Hípico Riviera Maya',
       description: 'Encuentra el Hípico Riviera Maya en Paamul, cerca de Playa del Carmen. Consulta el mapa, pide indicaciones o escríbenos para agendar tu clase muestra.' },
     en: { path: '/en/visit', label: 'Visit us', title: 'Directions to Paamul · Hípico Riviera Maya',

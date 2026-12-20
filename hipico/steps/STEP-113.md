@@ -10,3 +10,7 @@ Asked by Ivana for Mara (exception to the feature freeze, 19 Dec).
 
 ## To confirm with Mara
 Steps 2–3 come from the address ("int. Rancho San Francisco") and the video; she checks the wording. The home hero says "a 15 minutos de Playa del Carmen", this page 20 min from central Playa.
+
+## Round 2 (19 Dec)
+- Header photo: `public/img/visit/jungle-road.webp` (generated mood image: the view from the saddle on a jungle road; 1344×756), `objectPosition` 50% 74% so the ears stay in the frame (`page.position` in routes.js, read by InnerPage). Alt `site.alt.jungleRoad`.
+- The route video is cropped below the map image Mara had pasted on top (464×556); new poster from the drive.

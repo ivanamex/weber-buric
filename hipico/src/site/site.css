@@ -1570,7 +1570,7 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 .vtimes strong { font-family: var(--site-font); font-stretch: var(--ui-stretch); font-weight: 700; letter-spacing: .02em; }
 .svisitp { display: grid; gap: clamp(32px, 5vw, 64px); padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(24px, 4vw, 48px); }
 .svisitp__route { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
-.svisitp__thumb { position: relative; display: block; padding: 0; border: 0; border-radius: 22px; overflow: hidden; cursor: pointer; background: #000; box-shadow: var(--card-shadow); aspect-ratio: 464 / 832; transition: transform .22s ease, box-shadow .22s ease; }
+.svisitp__thumb { position: relative; display: block; padding: 0; border: 0; border-radius: 22px; overflow: hidden; cursor: pointer; background: #000; box-shadow: var(--card-shadow); aspect-ratio: 464 / 556; transition: transform .22s ease, box-shadow .22s ease; }
 .svisitp__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 .svisitp__thumb:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: var(--card-shadow-up); }
 .svisitp__thumb:is(:hover, :focus-visible) img { transform: scale(1.04); }

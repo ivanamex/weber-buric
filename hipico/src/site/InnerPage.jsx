@@ -32,7 +32,8 @@ export function InnerPage({ page, children, shopOn }) {
       <img className="shophero__img" src={hero} sizes="100vw" fetchPriority="high"
         width={fallback ? photo.w : shop ? 1916 : 1280} height={fallback ? photo.h : shop ? 821 : 720}
         {...(shop && !fallback ? { srcSet: '/img/shop/hero-960.webp 960w, /img/shop/hero.webp 1916w' } : responsive(hero, '100vw'))}
-        alt={t(fallback ? 'site.alt.riding' : shop ? 'shop.heroAlt' : 'site.alt.' + (page.alt || 'paddock'))} onError={() => setFallback(true)} />
+        alt={t(fallback ? 'site.alt.riding' : shop ? 'shop.heroAlt' : 'site.alt.' + (page.alt || 'paddock'))} onError={() => setFallback(true)}
+        style={page.position && !fallback ? { objectPosition: page.position } : undefined} />
       <div className="scontainer">
         <div className="shophero__in">
           <nav className="inner-crumbs" aria-label={t('site.pages.crumbs')}>

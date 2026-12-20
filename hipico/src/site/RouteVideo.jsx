@@ -4,9 +4,9 @@ import { useI18n } from '../i18n/I18nProvider.jsx'
 import { SiteIcon } from '../components/site/Icons.jsx'
 import { lockScroll } from '../lib/scrollLock.js'
 
-// Mara's video of the drive to the club (vertical, silent, 1 min). Opens over any page of the site; the short
+// Mara's video of the drive to the club (cropped below the map Mara had pasted on top: 464×556, silent, 1 min). Opens over any page of the site; the short
 // addresses /como-llegar · /en/directions · /fr/itineraire · /ru/kak-dobratsya land on the visit page with it open.
-export const ROUTE_VIDEO = { video: '/video/como-llegar.mp4', poster: '/video/como-llegar.webp', w: 464, h: 832 }
+export const ROUTE_VIDEO = { video: '/video/como-llegar.mp4', poster: '/video/como-llegar.webp', w: 464, h: 556 }
 export const ROUTE_PARAM = 'video'
 export const ROUTE_VALUE = 'como-llegar'
 const SHORT = { es: '/como-llegar', en: '/en/directions', fr: '/fr/itineraire', ru: '/ru/kak-dobratsya' }
