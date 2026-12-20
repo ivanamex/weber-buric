@@ -75,12 +75,12 @@ export const SECTIONS = [
   { key: 'classes', n: '01', es: 'clases', en: 'classes', fr: 'cours', ru: 'zanyatiya' },
   { key: 'services', n: '02', es: 'que-hacemos', en: 'what-we-do', fr: 'ce-que-nous-faisons', ru: 'chto-my-delaem' },
   { key: 'competitions', n: '03', es: 'competencias', en: 'show-jumping', fr: 'concours', ru: 'konkur' },
-  { key: 'team', n: '04', es: 'equipo', en: 'team', fr: 'equipe', ru: 'komanda' },
-  { key: 'horses', n: '05', es: 'caballos', en: 'horses', fr: 'chevaux', ru: 'loshadi' },
-  { key: 'therapy', n: '06', es: 'equinoterapia', en: 'equine-therapy', fr: 'equitherapie', ru: 'ippoterapiya' },
-  { key: 'boarding', n: '07', es: 'pension', en: 'boarding', fr: 'pension', ru: 'postoy' },
-  { key: 'community', n: '08', es: 'comunidad', en: 'community', fr: 'communaute', ru: 'soobshchestvo' },
-  { key: 'app', n: '09', es: 'app', en: 'app', fr: 'app', ru: 'prilozhenie' },
+  { key: 'team', n: null, es: 'equipo', en: 'team', fr: 'equipe', ru: 'komanda' },
+  { key: 'horses', n: null, es: 'caballos', en: 'horses', fr: 'chevaux', ru: 'loshadi' },
+  { key: 'therapy', n: '04', es: 'equinoterapia', en: 'equine-therapy', fr: 'equitherapie', ru: 'ippoterapiya' },
+  { key: 'boarding', n: '05', es: 'pension', en: 'boarding', fr: 'pension', ru: 'postoy' },
+  { key: 'community', n: '06', es: 'comunidad', en: 'community', fr: 'communaute', ru: 'soobshchestvo' },
+  { key: 'app', n: '07', es: 'app', en: 'app', fr: 'app', ru: 'prilozhenie' },
   { key: 'visit', n: '10', es: 'visitanos', en: 'visit', fr: 'nous-rendre-visite', ru: 'kontakty' },
 ]
 // Places inside a section that old links point to.

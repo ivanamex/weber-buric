@@ -113,7 +113,7 @@
       "label": "Bienvenue",
       "title": "Un club d'équitation dans la jungle de Paamul",
       "sub": "Cours d'équitation dès 2 ans, pension et saut d'obstacles, à 15 minutes de Playa del Carmen.",
-      "prices": "Voir les cours et les tarifs",
+      "prices": "Cours et tarifs",
       "scenes": {
         "jumps": {
           "alt": "Un cavalier saute un obstacle sur un cheval bai"
@@ -369,7 +369,8 @@
       "coaching": {
         "text": "Ateliers pour particuliers et équipes.",
         "go": "En savoir plus"
-      }
+      },
+      "kidsTitle": "Activités pour enfants"
     },
     "sheet": {
       "close": "Fermer",
@@ -707,6 +708,25 @@
       "doubt": "Un doute ? Regardez la vidéo : tout le trajet, en une minute.",
       "watch": "Voir la vidéo",
       "maps": "Ouvrir dans Google Maps"
+    },
+    "trial": {
+      "title": "Cours d'essai",
+      "facts": "15 à 20 min · Dès 2 ans · Sans forfait mensuel",
+      "rider": "Qui va monter (facultatif)",
+      "day": "Jour souhaité (facultatif)",
+      "note": "Le club vous confirme l'heure par WhatsApp.",
+      "whatsapp": "Continuer sur WhatsApp",
+      "pay": "Je préfère réserver et payer en ligne",
+      "waRider": "Cavalier : {name}",
+      "waDay": "Jour souhaité : {date}",
+      "heroBtn": "Cours d'essai · {price}"
+    },
+    "first": {
+      "title": "Première fois en carrière ?",
+      "text": "Essayez un cours avant de choisir un forfait. Dites-nous qui va monter et quel jour vous convient ; le club vous confirme l'heure par WhatsApp.",
+      "length": "15 à 20 min",
+      "age": "Dès 2 ans",
+      "cta": "Réserver un cours d'essai"
     }
   },
   "shop": {
@@ -1033,7 +1053,8 @@
     "byLetter": "Par lettre",
     "allLetters": "Tous",
     "drawn": "Dessin sur le site",
-    "horsesLead": "Ils sont {n}, chacun avec son nom, son caractère et son palefrenier. Nous en prenons soin tous les jours : ils mangent 7 fois par jour, le vétérinaire les suit et ils travaillent à leur rythme. Faites leur connaissance avant de les monter."
+    "horsesLead": "D'Alaska à Churrito, chacun a son nom, son caractère et son palefrenier. Nous en prenons soin tous les jours : ils mangent 7 fois par jour, le vétérinaire les suit et ils travaillent à leur rythme. Faites leur connaissance avant de les monter.",
+    "horsesTitle": "{n} chevaux. {n} histoires."
   },
   "common": {
     "language": "Langue",

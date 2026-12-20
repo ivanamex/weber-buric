@@ -52,7 +52,8 @@
     "byLetter": "By letter",
     "allLetters": "All",
     "drawn": "Drawing on the website",
-    "horsesLead": "There are {n} of them, each with a name, a character and a groom of their own. We care for them every day: they eat 7 times a day, the vet checks on them and they work at their own pace. Meet them before you ride."
+    "horsesLead": "From Alaska to Churrito, each one has a name, a character and a groom of their own. We care for them every day: they eat 7 times a day, the vet checks on them and they work at their own pace. Meet them before you ride.",
+    "horsesTitle": "{n} horses. {n} stories."
   },
   "common": {
     "language": "Language",
@@ -1541,7 +1542,7 @@
       "label": "Welcome",
       "title": "A riding club in the Paamul jungle",
       "sub": "Riding lessons from age 2, boarding and show jumping, 15 minutes from Playa del Carmen.",
-      "prices": "See lessons and prices",
+      "prices": "Classes and prices",
       "scenes": {
         "jumps": {
           "alt": "A rider jumps a fence on a bay horse"
@@ -1797,7 +1798,8 @@
       "coaching": {
         "text": "Workshops for individuals and teams.",
         "go": "Learn more"
-      }
+      },
+      "kidsTitle": "Kids' activities"
     },
     "sheet": {
       "close": "Close",
@@ -2135,6 +2137,25 @@
       "doubt": "Not sure? Watch the video: the whole way, in one minute.",
       "watch": "Watch the video",
       "maps": "Open in Google Maps"
+    },
+    "trial": {
+      "title": "Trial class",
+      "facts": "15 to 20 min · From age 2 · No monthly plan",
+      "rider": "Who will ride (optional)",
+      "day": "Preferred day (optional)",
+      "note": "The club confirms the time on WhatsApp.",
+      "whatsapp": "Continue on WhatsApp",
+      "pay": "I'd rather book and pay online",
+      "waRider": "Rider: {name}",
+      "waDay": "Preferred day: {date}",
+      "heroBtn": "Trial class · {price}"
+    },
+    "first": {
+      "title": "First time in the arena?",
+      "text": "Try one class before choosing a plan. Tell us who will ride and which day suits you; the club confirms the time on WhatsApp.",
+      "length": "15 to 20 min",
+      "age": "From age 2",
+      "cta": "Book a trial class"
     }
   },
   "wa": {

@@ -906,15 +906,15 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 @media (min-width: 1180px) {
   .sbar__inner { gap: 16px; }
   .sbar__nav { flex: 0 1 auto; margin-left: auto; gap: 0; }
-  .sbar__nav a { padding: 0 8px; font-size: 12px; letter-spacing: .06em; }
+  .sbar__nav a { padding: 0 8px; font-size: 13px; letter-spacing: .06em; }
   .sbar__nav a::after { left: 8px; right: 8px; height: 1.5px; }
   .sbar__line { height: 1.5px; }
   .sbar__nav a.sbar__shop { gap: 6px; margin-right: 12px; }
   .sbar__div { height: 14px; margin: 0 6px; }
   .sbar__end { gap: 14px; }
-  .sbar__login { font-size: 12px; letter-spacing: .06em; }
+  .sbar__login { font-size: 13px; letter-spacing: .06em; }
   .sbar__login::after { height: 1.5px; }
-  .sbar .langm__btn { font-size: 12px; letter-spacing: .06em; gap: 5px; background-size: 0 1.5px; }
+  .sbar .langm__btn { font-size: 13px; letter-spacing: .06em; gap: 5px; background-size: 0 1.5px; }
   .sbar .langm__btn:hover { background-size: 100% 1.5px; }
   .sbar__end .sbtn { min-width: 0; min-height: 36px; height: 36px; padding: 0 16px; font-size: 12px; }
 }
@@ -1599,3 +1599,45 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
   .vtimes li { padding: 6px 12px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .svisitp__thumb, .svisitp__thumb img { transition: none; } .svisitp__thumb:hover img { transform: none; } }
+
+/* STEP-115 · ¿Primera vez en la pista?: the answers, then one button; a club photo beside it. */
+.sfirst { padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(24px, 4vw, 48px); }
+.sfirst__grid { display: grid; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.sfirst__text { display: grid; gap: 20px; justify-items: start; }
+.sfirst__text .kinetic { margin: 0; }
+.sfirst__facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: 0; padding: 0; list-style: none; font-size: 18px; color: var(--deep); }
+.sfirst__facts li { padding: 2px 18px; border-left: 1px solid var(--line, #DDD3BE); }
+.sfirst__facts li:first-child { padding-left: 0; border-left: 0; }
+.sfirst__facts b { font-family: var(--site-font); font-stretch: var(--head-stretch); font-weight: 800; font-size: 28px; line-height: 1; }
+.sfirst__photo { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: var(--card-shadow); }
+.sfirst__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) { .sfirst__grid { grid-template-columns: 6fr 5fr; } }
+@media (max-width: 480px) { .sfirst__facts { font-size: 16px; } .sfirst__facts li { padding: 2px 12px; } .sfirst__facts b { font-size: 24px; } }
+
+/* STEP-115 · Qué hacemos: the kids' activities in one visible group, Desarrollo personal on its own. */
+.sboxes.sboxes--grouped { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.sboxes__kids { display: grid; gap: 12px; }
+.sboxes__h { margin: 8px 0 0; font-family: var(--site-font); font-stretch: var(--ui-stretch); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--bark); }
+.sboxes__row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.sboxes__solo { display: grid; }
+@media (min-width: 1000px) {
+  .sboxes.sboxes--grouped { grid-template-columns: 3fr 1fr; gap: 20px; align-items: end; }
+  .sboxes__row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .sboxes__solo, .sboxes__solo .sbox { height: 100%; }
+  .sboxes__kids { align-self: stretch; grid-template-rows: auto 1fr; }
+}
+
+/* STEP-115 · the trial window (SiteDialog variant "trial"). */
+.ssheet2--trial .ssheet2__panel { max-width: 860px; }
+.strial { display: grid; gap: 14px; align-content: center; justify-items: start; }
+.strial__title { margin: 0; font-family: var(--site-font); font-stretch: var(--head-stretch); font-weight: 800; font-size: clamp(36px, 4vw, 48px); line-height: 1; color: var(--deep); }
+.strial__price { margin: 0; font-family: var(--site-font); font-stretch: var(--head-stretch); font-weight: 800; font-size: 28px; color: var(--deep); }
+.strial__facts { margin: 0; font-size: 16px; color: var(--bark); }
+.strial__fields { display: grid; gap: 12px; width: 100%; margin-top: 4px; }
+.strial__note { margin: 0; font-size: 15px; color: var(--deep); }
+.strial__go { width: 100%; justify-content: center; }
+.strial__pay { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--jungle); cursor: pointer; }
+
+/* STEP-115 · the cookie card never covers the hero buttons: on a computer it sits bottom-right, above the WhatsApp button. */
+@media (min-width: 900px) { .ccookie { left: auto; right: 24px; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 899px) { .shero__inner { padding-bottom: calc(32px + var(--cookie-h, 0px)); } }

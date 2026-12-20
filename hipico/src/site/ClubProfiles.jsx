@@ -110,14 +110,15 @@ export function ClubProfiles({ onClasses }) {
   const horses = (data?.horses || []).map((h) => ({ ...h, title: [h.coat, h.level && t('levels.' + h.level)].filter(Boolean).join(' · '),
     subtitle: h.coat || '', line: pick(h, 'bio'), drawn: !h.photos?.length,
     photos: h.photos?.length ? h.photos.slice(0, 2) : coatArt(h.coat) }))
-    .sort((a, b) => String(a.name ?? '').localeCompare(String(b.name ?? ''), lang))
+    // STEP-115: horses with a real photo first, then the drawings ("Foto pronto"); A–Z inside each group.
+    .sort((a, b) => (a.drawn - b.drawn) || String(a.name ?? '').localeCompare(String(b.name ?? ''), lang))
   return <>
     {!!staff.length && <section className="club-profiles" id={sectionId('team', lang)} aria-labelledby="team-title">
       <h2 className="kinetic is-in" id="team-title">{t('profiles.team')}</h2>
       <div className="club-team">{staff.map((p, i) => <div className="club-team__slot" key={p.id} style={{ '--i': i }}><ProfileCard item={p} open={open} /></div>)}</div>
     </section>}
     {!!horses.length && <section className="club-profiles" id={sectionId('horses', lang)} aria-labelledby="horses-title">
-      <h2 className="kinetic is-in" id="horses-title">{t('profiles.horses')}</h2>
+      <h2 className="kinetic is-in" id="horses-title">{t('profiles.horsesTitle', { n: horses.length })}</h2>
       <p className="slead club-profiles__lead">{t('profiles.horsesLead', { n: horses.length })}</p>
       <Herd horses={horses} open={open} />
     </section>}

@@ -31,6 +31,14 @@ export default function CookieBanner() {
     if (isReopened()) closeCookies()
     setChoosing(false)
   }
+  // STEP-115: on phones the hero keeps its buttons above the card (the card's height as --cookie-h on <html>).
+  useEffect(() => {
+    const root = document.documentElement
+    if (!open || !box.current) { root.style.removeProperty('--cookie-h'); return undefined }
+    const ro = new ResizeObserver(([e]) => root.style.setProperty('--cookie-h', `${Math.ceil(e.borderBoxSize?.[0]?.blockSize ?? e.target.offsetHeight)}px`))
+    ro.observe(box.current)
+    return () => { ro.disconnect(); root.style.removeProperty('--cookie-h') }
+  }, [open])
   if (!open) return null
   return (
     <div className="ccookie" role="dialog" aria-modal="false" aria-labelledby="ccookie-title" ref={box} onKeyDown={onKeyDown} tabIndex={-1} data-clarity-mask="True">

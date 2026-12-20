@@ -2,6 +2,7 @@ import { InnerPage } from './InnerPage.jsx'
 import { ContactForm } from './ContactForm.jsx'
 import CookieBanner from './measure/CookieBanner.jsx'
 import { RouteVideo, RouteVideoLink } from './RouteVideo.jsx'
+import { TrialSheet, openTrial } from './TrialSheet.jsx'
 import { openCookies, pageView, startMeasure } from './measure/track.js'
 import { learnIndexPath, LIVE_POSTS, postPath } from './learn/posts.js'
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -479,13 +480,13 @@ export default function SiteLayout({ lang }) {
       <a href="#main" className="skip">{t('site.skip')}</a>
       <SiteBar scroll={scroll} progress={progress} onShop={onShop} shopOn={shopOn} />
       <main id="main">{current === lang ? <ScreenBoundary key={pathname}><Suspense fallback={<div className="route-wait" />}>{body}</Suspense></ScreenBoundary> : null}</main>
-      <a className={`smobilecta sbtn sbtn--deep ${cta ? 'is-on' : ''}`} href={waLink(t('site.wa.trial'))}
-        target="_blank" rel="noopener noreferrer" aria-hidden={cta ? undefined : 'true'}
-        tabIndex={cta ? undefined : -1}><span className="sbtn__in"><SiteIcon name="whatsapp" size={20} /> {t('site.ctaTrial')}</span></a>
+      <button type="button" className={`smobilecta sbtn sbtn--deep ${cta ? 'is-on' : ''}`} aria-haspopup="dialog" onClick={openTrial}
+        tabIndex={cta ? undefined : -1} aria-hidden={cta ? undefined : 'true'}><span className="sbtn__in"><SiteIcon name="calendar" size={20} /> {t('site.ctaTrial')}</span></button>
       <WaFloat />
       <SiteFooter />
       <CookieBanner />
       <RouteVideo />
+      <TrialSheet />
     </div>
   )
 }

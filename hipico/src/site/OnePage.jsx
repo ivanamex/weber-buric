@@ -17,6 +17,7 @@ import { FilmStrip } from './Gallery.jsx'
 import { ROUTE_VIDEO, RouteVideoLink, openRouteVideo } from './RouteVideo.jsx'
 import { ContactSheet, InfoPills, ServiceSheet } from './ServiceSheet.jsx'
 import { PACKS } from './Enroll.jsx'
+import { openTrial, useTrialPrice } from './TrialSheet.jsx'
 
 const wa = (text) => ({ href: waLink(text), target: '_blank', rel: 'noopener noreferrer' })
 const RATE = 0.75 // every clip plays in a soft slow motion
@@ -100,7 +101,8 @@ export function nextPonyFriday(today = todayKey()) {
  * cross-fade). Only the playing clip and the next one load. No scene buttons: the clips simply follow each other.
  */
 function Hero() {
-  const { t, lang } = useI18n()
+  const { t, lang, fmtMoney } = useI18n()
+  const trialPrice = useTrialPrice()
   const [on, setOn] = useState(0)
   const [still, setStill] = useState(true)
   const [visible, setVisible] = useState(true)
@@ -168,7 +170,7 @@ function Hero() {
           <Letters text={t('site.hero.title')} className="shero__title" />
           <p className="shero__sub">{t('site.hero.sub')}</p>
           <div className="shero__ctas">
-            <a className="sbtn sbtn--deep sbtn--lg" {...wa(t('site.wa.trial'))}><span className="sbtn__in"><SiteIcon name="whatsapp" size={20} /> {t('site.ctaTrial')}</span></a>
+            <button type="button" className="sbtn sbtn--deep sbtn--lg" aria-haspopup="dialog" onClick={openTrial}><span className="sbtn__in"><SiteIcon name="calendar" size={20} /> {trialPrice ? t('site.trial.heroBtn', { price: fmtMoney(trialPrice) }) : t('site.ctaTrial')}</span></button>
             <a className="sbtn sbtn--sage sbtn--lg" href={`#${sectionId('classes', lang)}`}>{t('site.hero.prices')}</a>
           </div>
         </div>
@@ -177,11 +179,37 @@ function Hero() {
   )
 }
 
+/** STEP-115: ¿Primera vez en la pista? Every answer a first-time family needs, then one button (the trial window). */
+function FirstTime() {
+  const { t, fmtMoney } = useI18n()
+  const price = useTrialPrice()
+  const ph = SERVICE_PHOTOS.early
+  return (
+    <section className="sec sfirst" data-tone="light" aria-labelledby="first-title">
+      <div className="scontainer sfirst__grid">
+        <div className="sfirst__text">
+          <Kinetic id="first-title" text={t('site.first.title')} />
+          <p className="slead">{t('site.first.text')}</p>
+          <ul className="sfirst__facts">
+            {price && <li><b>{fmtMoney(price)} MXN</b></li>}
+            <li>{t('site.first.length')}</li>
+            <li>{t('site.first.age')}</li>
+          </ul>
+          <button type="button" className="sbtn sbtn--deep sbtn--lg" aria-haspopup="dialog" onClick={openTrial}><span className="sbtn__in"><SiteIcon name="calendar" size={20} /> {t('site.first.cta')}</span></button>
+        </div>
+        <figure className="sfirst__photo" data-reveal="">
+          <img src={ph.src} {...responsive(ph.src, '(max-width: 900px) 100vw, 45vw')} width={ph.w} height={ph.h} alt={t('site.alt.' + ph.alt)} loading="lazy" decoding="async" style={{ objectPosition: ph.position }} />
+        </figure>
+      </div>
+    </section>
+  )
+}
+
 // White cards with a colored top edge and a tinted icon tile; hover fills them with their color glass.
 const BOXES = [
-  { key: 'camps', color: 'mustard', icon: 'tent' },
-  { key: 'pony', color: 'terracotta', icon: 'pony' },
-  { key: 'parties', color: 'plum', icon: 'balloons' },
+  { key: 'camps', color: 'mustard', icon: 'tent', kids: true },
+  { key: 'pony', color: 'terracotta', icon: 'pony', kids: true },
+  { key: 'parties', color: 'plum', icon: 'balloons', kids: true },
   { key: 'coaching', color: 'slate', icon: 'heartHand' },
 ]
 
@@ -203,6 +231,14 @@ function Services({ onOpen }) {
     parties: { title: t('site.boxes.parties.title'), go: t('site.boxes.parties.go'), wa: t('site.wa.parties') },
     coaching: { title: t('site.services.coaching.title'), go: t('site.boxes.coaching.go'), wa: t('site.wa.coaching') },
   }
+  const boxEl = (b) => (
+    <a key={b.key} className={`sbox c-${b.color}`} {...wa(box[b.key].wa)} data-reveal="">
+      <span className="sbox__tile"><SiteIcon name={b.icon} size={28} className="sbox__icon" /></span>
+      <h3>{box[b.key].title}</h3>
+      <p>{t(`site.boxes.${b.key}.text`)}</p>
+      <small>{box[b.key].go} <span className="sbox__arrow" aria-hidden="true">→</span></small>
+    </a>
+  )
   return (
     <Sec k="services" rail>
       <div className="shead">
@@ -222,15 +258,12 @@ function Services({ onOpen }) {
           )
         })}
       </div>
-      <div className="sboxes">
-        {BOXES.map((b) => (
-          <a key={b.key} className={`sbox c-${b.color}`} {...wa(box[b.key].wa)} data-reveal="">
-            <span className="sbox__tile"><SiteIcon name={b.icon} size={28} className="sbox__icon" /></span>
-            <h3>{box[b.key].title}</h3>
-            <p>{t(`site.boxes.${b.key}.text`)}</p>
-            <small>{box[b.key].go} <span className="sbox__arrow" aria-hidden="true">→</span></small>
-          </a>
-        ))}
+      <div className="sboxes sboxes--grouped">
+        <div className="sboxes__kids" role="group" aria-labelledby="kids-title">
+          <h3 id="kids-title" className="sboxes__h">{t('site.boxes.kidsTitle')}</h3>
+          <div className="sboxes__row">{BOXES.filter((b) => b.kids).map(boxEl)}</div>
+        </div>
+        <div className="sboxes__solo">{BOXES.filter((b) => !b.kids).map(boxEl)}</div>
       </div>
     </Sec>
   )
@@ -501,10 +534,10 @@ function Prices({ onOpen, onWrite }) {
           <h3 className="pcol__title"><SiteIcon name="helmet" size={24} />{t('site.enroll.tabSingle')}</h3>
           <ul className="prows">
             {singles.map((o) => <Row key={o.key} name={o.name} note={o.note} tag={o.key === 'trial' ? t('site.prices.start') : null}
-              value={money(o.amount)} onClick={() => open({ tab: 'single', single: o.key })} />)}
+              value={money(o.amount)} onClick={() => (o.key === 'trial' ? openTrial() : open({ tab: 'single', single: o.key }))} />)}
           </ul>
           <p className="pcol__note">{t('site.prices.singleNote')}</p>
-          <button type="button" className="sbtn sbtn--line pcol__cta" onClick={() => open({ tab: 'single', single: 'trial' })}><span className="sbtn__in">{t('site.prices.trialCta')}</span></button>
+          <button type="button" className="sbtn sbtn--line pcol__cta" aria-haspopup="dialog" onClick={openTrial}><span className="sbtn__in">{t('site.prices.trialCta')}</span></button>
         </article>
       </div>
       <div className="pask">
@@ -537,6 +570,7 @@ export default function OnePage() {
     <>
       {prints && <PageHoofprints />}
       <Hero />
+      <FirstTime />
       <Prices onOpen={setSheet} onWrite={() => setWriting(true)} />
       <Services onOpen={setSheet} />
       <Competitions onOpen={setSheet} />

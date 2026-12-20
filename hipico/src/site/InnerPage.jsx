@@ -1,21 +1,19 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nProvider.jsx'
-import { waLink } from '../components/ui.jsx'
 import { SiteIcon } from '../components/site/Icons.jsx'
 import { SERVICE_PHOTOS, PHOTOS } from './content.js'
 import { CLASS_PRICES } from '../data/prices.js'
 import { pages, topicPath } from './routes.js'
 import { POSTS } from './learn/posts.js'
 import { responsive } from './snapshot.js'
-import { ServiceSheet } from './ServiceSheet.jsx'
+import { openTrial } from './TrialSheet.jsx'
 
 // Drive times to the club (Paamul, highway 307 km 273), rounded; checked against road distances 19 Dec 2026.
 const VISIT_TIMES = [['puerto', '5 min'], ['akumal', '15 min'], ['playa', '20 min'], ['tulum', '35 min'], ['airport', '1 h']]
 
 export function InnerPage({ page, children, shopOn }) {
   const { t, lang } = useI18n()
-  const [booking, setBooking] = useState(false)
   const [fallback, setFallback] = useState(false)
   const shop = page.key === 'shop'
   const post = page.post && POSTS.find(p => p.id === page.post)
@@ -57,10 +55,7 @@ export function InnerPage({ page, children, shopOn }) {
           <h2>{t('site.pages.nextTitle')}</h2>
           <p>{t(trial ? 'site.pages.nextLine' : 'site.pages.nextLineNoPrice', { price: trial })}</p>
           <div className="inner-next__btns">
-            <button type="button" className="sbtn sbtn--deep" onClick={() => setBooking(true)}><span className="sbtn__in">{t('site.pages.trial')}</span></button>
-            <a className="sbtn sbtn--line" href={waLink(t('site.wa.trial'))} target="_blank" rel="noopener noreferrer">
-              <span className="sbtn__in"><SiteIcon name="whatsapp" size={20} />{t('site.pages.whatsapp')}</span>
-            </a>
+            <button type="button" className="sbtn sbtn--deep" aria-haspopup="dialog" onClick={openTrial}><span className="sbtn__in"><SiteIcon name="calendar" size={20} />{t('site.pages.trial')}</span></button>
           </div>
         </div>
       </div>
@@ -79,8 +74,6 @@ export function InnerPage({ page, children, shopOn }) {
         })}
       </div>
     </section>
-    {booking && <ServiceSheet service={{ key: 'classes', photo, alt: t('site.alt.' + photo.alt), position: photo.position,
-      initial: { tab: 'single', single: 'trial' } }} onClose={() => setBooking(false)} />}
   </>
 }
 

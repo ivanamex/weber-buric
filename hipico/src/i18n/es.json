@@ -52,7 +52,8 @@
     "byLetter": "Por letra",
     "allLetters": "Todos",
     "drawn": "Dibujo en la web",
-    "horsesLead": "Son {n} y cada uno tiene su nombre, su carácter y su caballerango. Los cuidamos todos los días con dedicación: comen 7 veces al día, los revisa el veterinario y trabajan a su ritmo. Conócelos antes de montarlos."
+    "horsesLead": "De Alaska a Churrito, cada uno tiene su nombre, su carácter y su caballerango. Los cuidamos todos los días con dedicación: comen 7 veces al día, los revisa el veterinario y trabajan a su ritmo. Conócelos antes de montarlos.",
+    "horsesTitle": "{n} caballos. {n} historias."
   },
   "common": {
     "language": "Idioma",
@@ -1541,7 +1542,7 @@
       "label": "Bienvenida",
       "title": "Club hípico en la selva de Paamul",
       "sub": "Clases de equitación desde los 2 años, pensión y salto, a 15 minutos de Playa del Carmen.",
-      "prices": "Ver clases y precios",
+      "prices": "Clases y precios",
       "scenes": {
         "jumps": {
           "alt": "Un jinete salta un obstáculo con un caballo castaño"
@@ -1797,7 +1798,8 @@
       "coaching": {
         "text": "Talleres para personas y equipos.",
         "go": "Más información"
-      }
+      },
+      "kidsTitle": "Actividades infantiles"
     },
     "sheet": {
       "close": "Cerrar",
@@ -2135,6 +2137,25 @@
       "doubt": "¿Dudas? Mira el video: es el camino completo, en un minuto.",
       "watch": "Ver el video",
       "maps": "Abrir en Google Maps"
+    },
+    "trial": {
+      "title": "Clase muestra",
+      "facts": "15 a 20 min · Desde los 2 años · Sin plan mensual",
+      "rider": "Quién va a montar (opcional)",
+      "day": "Día de preferencia (opcional)",
+      "note": "El club te confirma la hora por WhatsApp.",
+      "whatsapp": "Continuar en WhatsApp",
+      "pay": "Prefiero apartar y pagar en línea",
+      "waRider": "Va a montar: {name}",
+      "waDay": "Día de preferencia: {date}",
+      "heroBtn": "Clase muestra · {price}"
+    },
+    "first": {
+      "title": "¿Primera vez en la pista?",
+      "text": "Prueba una clase antes de elegir un plan. Dinos quién va a montar y qué día les gustaría venir; el club te confirma la hora por WhatsApp.",
+      "length": "15 a 20 min",
+      "age": "Desde los 2 años",
+      "cta": "Agendar clase muestra"
     }
   },
   "wa": {

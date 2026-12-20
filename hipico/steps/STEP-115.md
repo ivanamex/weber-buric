@@ -14,7 +14,7 @@ From Ivana's review of ChatGPT's concept site and its UI/UX audit (20 Dec). Buil
 - Second: **Clases y precios** → #clases.
 
 ## 3. "¿Primera vez en la pista?" (new block right under the hero, before 01 Clases y precios)
-- Text left, a club photo without children right.
+- Text left, a club photo right (the grooming hands photo already on the site).
 - "Prueba una clase antes de elegir un plan. Dinos quién va a montar y qué día les gustaría venir; el club te confirma la hora por WhatsApp."
 - One row of facts: **$250 MXN · 15 a 20 min · Desde los 2 años** (Mara's 2027 list). One button: **Agendar clase muestra** → the trial window.
 
@@ -23,12 +23,12 @@ From Ivana's review of ChatGPT's concept site and its UI/UX audit (20 Dec). Buil
 
 ## 5. Horses
 - Title **"{n} caballos. {n} historias."** with the live count of horses shown.
-- Lead: "De Alaska a Churrito, cada caballo tiene su carácter y su caballerango." Second sentence left out until Ivana picks one (it must work for visitors who don't know the horses).
+- Lead: "De Alaska a Churrito, cada uno tiene su nombre, su carácter y su caballerango." + the existing care sentences ("Los cuidamos todos los días… Conócelos antes de montarlos."), which work for visitors who don't know the horses. Ivana can still swap the ending.
 - Horses with a real photo come first in the grid (drawings "Foto pronto" after them).
 
 ## 6. Audit quick fixes
 - **Cookie card** never covers the hero buttons: on a computer it moves bottom-right, above the WhatsApp button; on phones it stays at the bottom and the hero keeps its buttons above it.
-- **Section numbers**: Equipo (04) and Caballos (05) get their side number, so the rail reads 01–09 without a jump.
+- **Section numbers**: Equipo and Caballos have no side number (they have no rail column), so the others are renumbered 01–07 without a jump (Equinoterapia 04, Pensión 05, Comunidad 06, La app 07).
 - **Nav on a computer**: links 13 px (from 12), checked on one line at 1180/1280/1440 in ES and EN, readable over the brightest hero frame.
 
 ## Not in this step (waiting on Mara / Ivana)
