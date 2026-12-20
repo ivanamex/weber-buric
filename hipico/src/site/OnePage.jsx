@@ -14,7 +14,7 @@ import { CLIPS, CONTACT, HERO_SCENES, PHOTOS, SERVICE_PHOTOS, mapDirections, map
 import { PageHoofprints } from './Hoofprints.jsx'
 import { planList, useSiteData } from './siteData.js'
 import { FilmStrip } from './Gallery.jsx'
-import { RouteVideoLink } from './RouteVideo.jsx'
+import { ROUTE_VIDEO, RouteVideoLink, openRouteVideo } from './RouteVideo.jsx'
 import { ContactSheet, InfoPills, ServiceSheet } from './ServiceSheet.jsx'
 import { PACKS } from './Enroll.jsx'
 
@@ -374,9 +374,53 @@ function TheApp() {
 export function VisitPage() {
   const [writing, setWriting] = useState(false)
   return <>
-    <Visit standalone onWrite={() => setWriting(true)} />
+    <VisitFull onWrite={() => setWriting(true)} />
     {writing && <ContactSheet onClose={() => setWriting(false)} />}
   </>
+}
+
+/** STEP-113: /visitanos. "Fácil de llegar" (three steps + the route video's thumbnail), then the contact panel
+ *  beside a smaller map. The drive times sit in the page's header (InnerPage, VISIT_TIMES). */
+function VisitFull({ onWrite }) {
+  const { t, lang } = useI18n()
+  return (
+    <section id={sectionId('visit', lang)} className="scontainer svisitp" aria-labelledby="visit-title">
+      <div className="svisitp__route">
+        <button type="button" className="svisitp__thumb" onClick={openRouteVideo} aria-label={t('site.route.open')}>
+          <img src={ROUTE_VIDEO.poster} width={ROUTE_VIDEO.w} height={ROUTE_VIDEO.h} alt={t('site.route.title')} loading="lazy" />
+          <span className="svisitp__play" aria-hidden="true"><SiteIcon name="play" size={28} /></span>
+          <span className="svisitp__len">1:01</span>
+        </button>
+        <div className="svisitp__how">
+          <h2 className="svisitp__h">{t('site.visitPage.howTitle')}</h2>
+          <ol className="svisitp__steps">
+            {[1, 2, 3].map((n) => <li key={n}><span className="svisitp__n">{n}</span><span>{t(`site.visitPage.step${n}`)}</span></li>)}
+          </ol>
+          <p className="svisitp__doubt">{t('site.visitPage.doubt')}</p>
+          <div className="svisitp__btns">
+            <button type="button" className="sbtn sbtn--deep" onClick={openRouteVideo}><span className="sbtn__in"><SiteIcon name="play" size={18} />{t('site.visitPage.watch')}</span></button>
+            <a className="sbtn sbtn--line" href={mapDirections} target="_blank" rel="noopener noreferrer"><span className="sbtn__in"><SiteIcon name="map" size={18} />{t('site.visitPage.maps')}</span></a>
+          </div>
+        </div>
+      </div>
+      <div className="svisitp__contact">
+        <div className="svisitp__panel">
+          <Kinetic id="visit-title" text={t('site.visit.title')} />
+          <ul className="slist">
+            <li><SiteIcon name="pin" size={22} /><span>{CONTACT.address}</span></li>
+            {CONTACT.hours && <li><SiteIcon name="clock" size={22} /><span>{CONTACT.hours}</span></li>}
+            <li><SiteIcon name="call" size={22} /><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
+            <li><SiteIcon name="mail" size={22} /><a className="break" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+            <li><SiteIcon name="instagram" size={22} /><a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">{CONTACT.instagramHandle}</a></li>
+          </ul>
+          <InfoPills waText={t('site.wa.general')} onMessage={onWrite} />
+        </div>
+        <div className="svisitp__map">
+          <iframe src={mapEmbed} title={t('site.mapTitle')} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        </div>
+      </div>
+    </section>
+  )
 }
 
 function Visit({ onWrite, standalone }) {

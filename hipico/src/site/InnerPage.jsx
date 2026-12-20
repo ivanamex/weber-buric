@@ -10,6 +10,9 @@ import { POSTS } from './learn/posts.js'
 import { responsive } from './snapshot.js'
 import { ServiceSheet } from './ServiceSheet.jsx'
 
+// Drive times to the club (Paamul, highway 307 km 273), rounded; checked against road distances 19 Dec 2026.
+const VISIT_TIMES = [['puerto', '5 min'], ['akumal', '15 min'], ['playa', '20 min'], ['tulum', '35 min'], ['airport', '1 h']]
+
 export function InnerPage({ page, children, shopOn }) {
   const { t, lang } = useI18n()
   const [booking, setBooking] = useState(false)
@@ -38,7 +41,10 @@ export function InnerPage({ page, children, shopOn }) {
           </nav>
           <p className="shophero__eyebrow">{t(shop ? 'shop.eyebrow' : 'site.pages.eyebrow')}</p>
           <h1>{shop ? t('shop.title') : page.key === 'learn' ? t('learn.title') : label(page.key)}</h1>
-          <p>{t(shop ? 'shop.heroLine' : page.key === 'learn' ? 'learn.line' : page.key === 'privacy' ? 'site.privacyLine' : 'site.pages.line')}</p>
+          <p>{t(shop ? 'shop.heroLine' : page.key === 'learn' ? 'learn.line' : page.key === 'privacy' ? 'site.privacyLine' : page.key === 'visit' ? 'site.visitPage.line' : 'site.pages.line')}</p>
+          {page.key === 'visit' && <ul className="vtimes" aria-label={t('site.visitPage.timesLabel')}>
+            {VISIT_TIMES.map(([k, time]) => <li key={k}><strong>{time}</strong><span>{t('site.visitPage.from.' + k)}</span></li>)}
+          </ul>}
         </div>
       </div>
     </header>

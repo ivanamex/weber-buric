@@ -1563,3 +1563,40 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 .sroute__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 .sroute__share { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s, border-color .2s; }
 .sroute__share:is(:hover, :focus-visible) { background: rgba(255,255,255,.24); border-color: var(--mustard); }
+
+/* STEP-113: /visitanos — drive times in the header, "Fácil de llegar" with the route video, the panel beside a smaller map. */
+.vtimes { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.vtimes li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(255,255,255,.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-size: 14px; }
+.vtimes strong { font-family: var(--site-font); font-stretch: var(--ui-stretch); font-weight: 700; letter-spacing: .02em; }
+.svisitp { display: grid; gap: clamp(32px, 5vw, 64px); padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(24px, 4vw, 48px); }
+.svisitp__route { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.svisitp__thumb { position: relative; display: block; padding: 0; border: 0; border-radius: 22px; overflow: hidden; cursor: pointer; background: #000; box-shadow: var(--card-shadow); aspect-ratio: 464 / 832; transition: transform .22s ease, box-shadow .22s ease; }
+.svisitp__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.svisitp__thumb:is(:hover, :focus-visible) { transform: translateY(-4px); box-shadow: var(--card-shadow-up); }
+.svisitp__thumb:is(:hover, :focus-visible) img { transform: scale(1.04); }
+.svisitp__thumb:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+.svisitp__play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; display: grid; place-items: center; border-radius: 50%; background: var(--mustard); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.svisitp__play .sicon { margin-left: 4px; }
+.svisitp__len { position: absolute; right: 12px; bottom: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font-size: 13px; font-weight: 600; }
+.svisitp__how { display: grid; gap: 18px; justify-items: start; }
+.svisitp__h { margin: 0; font-family: var(--site-font); font-stretch: var(--head-stretch); font-weight: 800; font-size: clamp(32px, 4vw, 48px); line-height: 1.02; color: var(--deep); }
+.svisitp__steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; max-width: 560px; }
+.svisitp__steps li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; font-size: 17px; line-height: 1.5; }
+.svisitp__n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sage, #8A8E75); color: #fff; font-family: var(--site-font); font-weight: 700; font-size: 15px; }
+.svisitp__doubt { margin: 0; font-size: 17px; color: var(--deep); }
+.svisitp__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.svisitp__contact { display: grid; grid-template-columns: minmax(300px, 460px) 1fr; gap: clamp(24px, 3vw, 40px); align-items: stretch; }
+.svisitp__panel { display: grid; gap: 18px; align-content: start; justify-items: start; padding: clamp(24px, 2.4vw, 36px); background: var(--mist); border-radius: 22px; }
+.svisitp__panel .kinetic { margin: 0; }
+.svisitp__map { min-height: 420px; border-radius: 22px; overflow: hidden; }
+.svisitp__map iframe { display: block; width: 100%; height: 100%; min-height: 420px; border: 0; background: #DDD2BC; filter: grayscale(.85) sepia(.12); transition: filter .5s ease; }
+.svisitp__map:is(:hover, :focus-within) iframe { filter: none; }
+@media (max-width: 899px) {
+  .svisitp__route { grid-template-columns: 1fr; }
+  .svisitp__thumb { width: min(240px, 62vw); justify-self: center; }
+  .svisitp__route { justify-items: stretch; }
+  .svisitp__contact { grid-template-columns: 1fr; }
+  .svisitp__map, .svisitp__map iframe { min-height: 320px; }
+  .vtimes li { padding: 6px 12px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .svisitp__thumb, .svisitp__thumb img { transition: none; } .svisitp__thumb:hover img { transform: none; } }

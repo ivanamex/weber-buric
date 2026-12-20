@@ -688,6 +688,24 @@
       "note": "Tout le trajet jusqu'à l'entrée du club.",
       "share": "Partager",
       "copied": "Lien copié"
+    },
+    "visitPage": {
+      "line": "Au cœur de la Riviera Maya, à Paamul, sur la route fédérale 307. Facile à trouver.",
+      "timesLabel": "Temps en voiture jusqu’au club",
+      "from": {
+        "puerto": "Puerto Aventuras",
+        "akumal": "Akumal",
+        "playa": "Playa del Carmen",
+        "tulum": "Tulum",
+        "airport": "Aéroport de Cancún"
+      },
+      "howTitle": "Facile d’accès",
+      "step1": "Prenez la route fédérale 307 (Cancún–Tulum) jusqu’au km 273, à Paamul.",
+      "step2": "Entrez vers Rancho San Francisco.",
+      "step3": "Suivez le chemin de terre jusqu’à l’entrée du club.",
+      "doubt": "Un doute ? Regardez la vidéo : tout le trajet, en une minute.",
+      "watch": "Voir la vidéo",
+      "maps": "Ouvrir dans Google Maps"
     }
   },
   "shop": {
