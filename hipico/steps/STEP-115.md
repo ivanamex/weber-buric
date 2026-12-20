@@ -17,6 +17,11 @@ From Ivana's review of ChatGPT's concept site (20 Dec). We take its hero button 
 - Campamentos, Pony Friday and Fiestas infantiles sit under one heading **Actividades infantiles**, each with its line and button always visible (no accordion, no click to read).
 - Desarrollo personal con caballos stays beside them as its own box (it is not only for children).
 
+## 4. Horses section line
+- Title **"{n} caballos. {n} historias."** with the live count of horses shown on the site (not a fixed 64).
+- Lead: "De Alaska a Churrito, cada caballo tiene su carácter y su caballerango. Busca a tu favorito por nombre." (both are real horses in `data/horses.md`).
+- Our grid, search and A–Z stay as they are. Four languages.
+
 ## Open (decide before building)
 - Trial booking: keep today's flow (details + pay online) or put **Continuar en WhatsApp** first and paying online second, for the trial class only.
 
