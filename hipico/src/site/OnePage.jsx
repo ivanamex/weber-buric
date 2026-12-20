@@ -427,9 +427,6 @@ function Visit({ onWrite, standalone }) {
   const { t, lang } = useI18n()
   return (
     <section id={sectionId('visit', lang)} className="sec svisit2" data-tone="light" aria-labelledby="visit-title">
-      <div className="svisit2__map">
-        <iframe src={mapEmbed} title={t('site.mapTitle')} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-      </div>
       <div className="scontainer svisit2__inner">
         <div className="svisit2__panel">
           <Kinetic id="visit-title" text={t('site.visit.title')} />
@@ -444,6 +441,9 @@ function Visit({ onWrite, standalone }) {
           <a className="slinkarrow" href={mapDirections} target="_blank" rel="noopener noreferrer"><SiteIcon name="map" size={20} /> {t('site.directions')}</a>
           <RouteVideoLink />
           {!standalone && <MoreLink topic="visit" />}
+        </div>
+        <div className="svisit2__map">
+          <iframe src={mapEmbed} title={t('site.mapTitle')} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </div>
     </section>

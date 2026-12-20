@@ -422,19 +422,18 @@ html.has-mouse .sfilm__arrow { display: grid; } /* only once a real mouse moved 
 }
 @media (max-width: 859px) { .ssheet2__close { position: fixed; top: 28px; right: 28px; } }
 
-/* ───────── Te esperamos en Paamul: the map full width and flat, the details on a parchment panel ───────── */
-.svisit2 { padding: 0; }
-.svisit2__map { height: 60svh; min-height: 360px; }
-.svisit2__map iframe { display: block; width: 100%; height: 100%; border: 0; background: #DDD2BC; filter: grayscale(.85) sepia(.12); transition: filter .5s ease; }
-.svisit2__map:hover iframe, .svisit2__map:focus-within iframe { filter: none; }
-.svisit2__panel { display: grid; gap: 18px; justify-items: start; padding: 40px 0 48px; background: var(--mist); }
+/* ───────── Te esperamos en Paamul (STEP-114): the details panel and the map side by side as one card; the map never sits under the panel ───────── */
+.svisit2 { padding: clamp(40px, 6vw, 80px) 0; }
+.svisit2__inner { display: grid; grid-template-columns: 1fr; }
+.svisit2__panel { display: grid; gap: 18px; align-content: center; justify-items: start; padding: 32px var(--pad-m, 20px); background: var(--mist); border-radius: 22px 22px 0 0; }
 .svisit2__panel .kinetic { margin: 0; }
-@media (max-width: 899px) { .svisit2 { display: flex; flex-direction: column-reverse; } }
+.svisit2__map { min-height: 340px; border-radius: 0 0 22px 22px; overflow: hidden; background: #DDD2BC; }
+.svisit2__map iframe { display: block; width: 100%; height: 100%; min-height: inherit; border: 0; background: #DDD2BC; filter: grayscale(.85) sepia(.12); transition: filter .5s ease; }
+.svisit2__map:hover iframe, .svisit2__map:focus-within iframe { filter: none; }
 @media (min-width: 900px) {
-  .svisit2 { position: relative; min-height: 680px; }
-  .svisit2__map { position: absolute; inset: 0; height: auto; min-height: 0; }
-  .svisit2__inner { position: relative; z-index: 1; pointer-events: none; display: flex; align-items: center; min-height: 680px; }
-  .svisit2__panel { pointer-events: auto; width: min(460px, 42%); padding: 40px 40px 36px; border-radius: 4px; }
+  .svisit2__inner { grid-template-columns: minmax(380px, 460px) 1fr; align-items: stretch; }
+  .svisit2__panel { padding: 40px 40px 36px; border-radius: 22px 0 0 22px; }
+  .svisit2__map { min-height: 600px; border-radius: 0 22px 22px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sbtn--deep::after { display: none; }

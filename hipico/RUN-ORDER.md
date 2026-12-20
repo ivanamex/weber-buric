@@ -8,7 +8,7 @@ Live: https://hipico-riviera-maya.vercel.app · Specs: `hipico/steps/`, so type 
 
 1. **STEP-93**: blog illustrations, all 11 placed; only the colic-signs image to redo (horse looking at its flank)
 2. Mara/vet review Cólicos and Calor (content/aprende, shown at /blog once live), then `live: true` in src/site/learn/posts.js
-3. **STEP-113**: /visitanos: drive times in the header, Fácil de llegar with the video, smaller map
+3. **STEP-114**: home Visítanos: panel and map side by side, map no longer under the panel
 4. Fill in what Mara gives us (bank details, prices, schedule, instructors, horses, her email)
 
 One at a time, check in the browser, then "ok".
