@@ -139,6 +139,10 @@ export function activate(setState, inMemory = false) {
       return { ...h, name: rename || h.name, ...((h.photos || []).length ? {} : { photos: f.photos, photosPublic: f.photosPublic }) }
     }) })
   }
+  // STEP-116: Emi's new profile photo (only where the old one is still set).
+  if (state.version < 17 && !memoryOnly) {
+    state = persist({ ...state, version: 17, instructors: (state.instructors || []).map((i) => (i.photo === '/img/team/club/emi.webp' ? { ...i, photo: '/img/team/club/emi-2.webp' } : i)) })
+  }
   // Demo states saved before FreeRide's catalog: add the sample piece of it once.
   if (!state.freCatalog && !memoryOnly) {
     state = persist({ ...state, freCatalog: freCatalogSeed(), settings: { freMxnFactor: FRE_DEFAULTS.factor, freDiscount: FRE_DEFAULTS.discount, freHiddenTypes: [], freLastSync: now(), freLastCount: 19, ...state.settings } })

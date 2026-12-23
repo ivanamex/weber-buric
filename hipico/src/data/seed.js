@@ -25,7 +25,7 @@ const instructors = [
     'Si quieres saltar más alto, es con él.', "If you want to jump higher, he's your coach.", '/img/team/club/ro.webp', '/img/team/club/ro-riding.webp'),
   person('i1', 'Emi', 'instructor', 2, 'Instructora', 'Instructor',
     'Estricta en la pista, por eso tus bases quedan firmes; su sonrisa llega cuando lo haces bien.', 'Strict in the arena, which is why your basics stick; her smile comes when you get it right.',
-    '/img/team/club/emi.webp', '/img/team/club/emi-candid.webp'),
+    '/img/team/club/emi-2.webp', '/img/team/club/emi-candid.webp'),
   person('nati', 'Nati', 'instructor', 3, 'Instructora', 'Instructor',
     'Joven, pero ya es una amazona estelar: compite y gana.', 'Young, but already a stellar rider: she competes and wins.', '/img/team/club/nati.webp', null),
   person('nico', 'Nico', 'staff', 5, 'Café del club', 'Club café',
@@ -340,7 +340,7 @@ export function createSeed() {
   payments.push(...shop.payments)
 
   return {
-    version: 16,
+    version: 17,
     seededAt: new Date().toISOString(),
     session: null,
     instructors,
