@@ -27,17 +27,20 @@ input:focus, select:focus { outline: 3px solid rgba(217,164,65,.35); border-colo
 .note { font-size: 12px; color: var(--bark); }
 .stage { container-type: inline-size; }
 .cert { position: relative; width: 100%; aspect-ratio: 1491 / 1055; background: center / 100% 100% no-repeat; box-shadow: 0 20px 50px rgba(51,53,42,.18); overflow: hidden; }
-.cert__logo { position: absolute; left: 50%; top: 10%; width: 8.6cqw; transform: translate(-50%, -50%); }
-.cert__body { position: absolute; left: 14%; right: 14%; top: 23%; bottom: 31%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .9cqw; }
+.cert__logo { position: absolute; transform: translate(-50%, -50%); }
+.cert__body { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .55cqw; }
 .cert__club { font-family: 'Archivo', sans-serif; font-stretch: 80%; font-weight: 600; font-size: 1.35cqw; letter-spacing: .28em; text-transform: uppercase; color: var(--bark); }
-.cert__title { font-family: 'Archivo', sans-serif; font-stretch: 66%; font-weight: 800; font-size: 5.4cqw; line-height: 1; color: var(--olive); }
+.cert__title { font-family: 'Archivo', sans-serif; font-stretch: 66%; font-weight: 800; font-size: 4.8cqw; line-height: 1; color: var(--olive); }
 .cert__level { font-family: 'Archivo', sans-serif; font-stretch: 80%; font-weight: 700; font-size: 1.9cqw; letter-spacing: .06em; color: var(--ink); }
 .cert__to { margin-top: .8cqw; font-size: 1.35cqw; color: var(--bark); }
-.cert__name { font-family: 'Archivo', sans-serif; font-stretch: 66%; font-weight: 800; font-size: 4.6cqw; line-height: 1.05; color: var(--ink); padding: 0 2cqw .4cqw; border-bottom: .12cqw solid var(--olive); min-width: 40%; }
+.cert__name { font-family: 'Archivo', sans-serif; font-stretch: 66%; font-weight: 800; font-size: 4cqw; line-height: 1.05; color: var(--ink); padding: 0 2cqw .4cqw; border-bottom: .12cqw solid var(--olive); min-width: 40%; }
 .cert__why { max-width: 70%; font-size: 1.4cqw; line-height: 1.4; color: var(--ink); }
 .cert__date { font-size: 1.2cqw; color: var(--bark); }
-.cert__signs { position: absolute; left: 25%; right: 25%; bottom: 15%; display: flex; justify-content: space-between; pointer-events: none; }
-.sign { width: 30%; text-align: center; font-size: 1.1cqw; color: var(--ink); }
+.cert__mark { display: flex; gap: .9cqw; justify-content: center; margin-top: .6cqw; color: var(--olive); }
+.cert__mark svg { width: 3.4cqw; height: 3.4cqw; display: block; }
+.cert__mark--stars svg { width: 2.2cqw; height: 2.2cqw; }
+.cert__signs { position: absolute; display: flex; justify-content: space-between; gap: 4cqw; pointer-events: none; }
+.sign { flex: 1; text-align: center; font-size: 1.1cqw; color: var(--ink); }
 .sign b { display: block; border-top: .1cqw solid var(--olive); padding-top: .5cqw; font-weight: 700; }
 .sign span { color: var(--bark); }
 @media (max-width: 900px) { .tool { grid-template-columns: 1fr; padding: 16px; } .form { position: static; } }
@@ -59,12 +62,12 @@ input:focus, select:focus { outline: 3px solid rgba(217,164,65,.35); border-colo
     <label>Idioma
       <span class="seg" role="group"><button type="button" data-lang="es" aria-pressed="true">Español</button><button type="button" data-lang="en" aria-pressed="false">English</button></span>
     </label>
+    <label>Diseño <select id="design"></select></label>
     <label>Nivel <select id="level"></select></label>
     <label>Nombre del jinete <input id="name" autocomplete="off" placeholder="Nombre y apellido"></label>
     <label>Fecha <input id="date" type="date"></label>
     <label>Instructora <input id="coach" autocomplete="off" placeholder="Nombre de la instructora"></label>
     <button type="button" class="print" id="print">Imprimir o guardar PDF</button>
-    <p class="note">Solo aparecen los niveles cuyo diseño ya está listo.</p>
   </form>
   <div class="stage">
     <section class="cert" id="cert" aria-label="Vista previa del certificado">
@@ -77,6 +80,7 @@ input:focus, select:focus { outline: 3px solid rgba(217,164,65,.35); border-colo
         <div class="cert__name" id="t-name"></div>
         <div class="cert__why" id="t-why"></div>
         <div class="cert__date" id="t-date"></div>
+        <div class="cert__mark" id="t-mark" aria-hidden="true"></div>
       </div>
       <div class="cert__signs">
         <div class="sign"><b>Mara</b><span id="t-founder"></span></div>
@@ -86,14 +90,21 @@ input:focus, select:focus { outline: 3px solid rgba(217,164,65,.35); border-colo
   </div>
 </main>
 <script>
-// Levels: art/<key>.jpg = the background made for that level. A level shows in the list only once its art exists.
-const LEVELS = [
-  { key: 'potrillos', es: 'Potrillos', en: 'Potrillos' },
-  { key: 'herradura-1', es: 'Herradura 1 · Primeros pasos', en: 'Horseshoe 1 · First steps' },
-  { key: 'herradura-2', es: 'Herradura 2 · Jinete', en: 'Horseshoe 2 · Rider' },
-  { key: 'herradura-3', es: 'Herradura 3 · Salto', en: 'Horseshoe 3 · Jumping' },
-  { key: 'herradura-4', es: 'Herradura 4 · Competencia', en: 'Horseshoe 4 · Competition' },
+// One background per design (generated art: frame, medallion ring, the rider); everything exact is drawn here:
+// the logo, the text, the signatures and the level mark (horseshoes 1–4, six stars for Potrillos).
+const DESIGNS = [
+  { key: 'escudo-a', name: 'Escudo A', logo: { x: 50, y: 25.7, w: 8 }, body: { l: 20, r: 20, t: 41.5, b: 20.5 }, signs: { l: 56, r: 12, b: 12.6 } },
+  { key: 'escudo-b', name: 'Escudo B', logo: { x: 50, y: 14.2, w: 9.2 }, body: { l: 20, r: 20, t: 30.5, b: 21 }, signs: { l: 55, r: 10, b: 13 } },
 ]
+const LEVELS = [
+  { key: 'potrillos', es: 'Potrillos', en: 'Potrillos', mark: 'stars' },
+  { key: 'herradura-1', es: 'Herradura 1 · Primeros pasos', en: 'Horseshoe 1 · First steps', mark: 1 },
+  { key: 'herradura-2', es: 'Herradura 2 · Jinete', en: 'Horseshoe 2 · Rider', mark: 2 },
+  { key: 'herradura-3', es: 'Herradura 3 · Salto', en: 'Horseshoe 3 · Jumping', mark: 3 },
+  { key: 'herradura-4', es: 'Herradura 4 · Competencia', en: 'Horseshoe 4 · Competition', mark: 4 },
+]
+const SHOE = 'M3.4 3.2H8.6L8 11A4 4 0 0 0 16 11L15.4 3.2H20.6L20 11A8 8 0 0 1 4 11ZM5.20 5.2a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0M5.25 8.4a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0M5.90 13.4a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0M17.20 5.2a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0M17.15 8.4a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0M16.50 13.4a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0'
+const STAR = 'M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z'
 const T = {
   es: { title: 'Certificado', to: 'Se otorga a', place: 'Paamul, Quintana Roo', founder: 'Fundadora', coach: 'Instructora', name: 'Nombre del jinete',
         why: (l) => l.key === 'potrillos' ? 'por completar las seis estrellas de Potrillos en la Escuela Hípico.' : `por completar la ${l.es.split(' · ')[0]} de la Escuela Hípico.` },
@@ -102,28 +113,34 @@ const T = {
 }
 let lang = 'es'
 const $ = (id) => document.getElementById(id)
-const sel = $('level')
+const q = new URLSearchParams(location.search)
+$('design').innerHTML = DESIGNS.map((d) => `<option value="${d.key}">${d.name}</option>`).join('')
+$('level').innerHTML = LEVELS.map((l) => `<option value="${l.key}">${l.es}</option>`).join('')
+if (DESIGNS.some((d) => d.key === q.get('diseno'))) $('design').value = q.get('diseno')
+if (LEVELS.some((l) => l.key === q.get('nivel'))) $('level').value = q.get('nivel')
 $('date').value = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10)
+const pos = (el, o) => Object.entries(o).forEach(([k, v]) => { el.style[{ l: 'left', r: 'right', t: 'top', b: 'bottom', x: 'left', y: 'top', w: 'width' }[k]] = v + '%' })
 
-async function loadLevels() {
-  const ok = await Promise.all(LEVELS.map((l) => fetch(`art/${l.key}.jpg`, { method: 'HEAD' }).then((r) => r.ok && (r.headers.get('content-type') || '').startsWith('image')).catch(() => false)))
-  const avail = LEVELS.filter((_, i) => ok[i])
-  sel.innerHTML = avail.map((l) => `<option value="${l.key}">${l.es}</option>`).join('')
-  const want = new URLSearchParams(location.search).get('nivel')
-  if (want && avail.some((l) => l.key === want)) sel.value = want
-  render()
-}
 function render() {
-  const l = LEVELS.find((x) => x.key === sel.value) || LEVELS[0]
+  const d = DESIGNS.find((x) => x.key === $('design').value) || DESIGNS[0]
+  const l = LEVELS.find((x) => x.key === $('level').value) || LEVELS[0]
   const t = T[lang]
-  $('cert').style.backgroundImage = `url(art/${l.key}.jpg)`
+  $('cert').style.backgroundImage = `url(art/${d.key}.jpg)`
+  pos(document.querySelector('.cert__logo'), d.logo)
+  const body = document.querySelector('.cert__body'); body.removeAttribute('style'); pos(body, d.body)
+  const signs = document.querySelector('.cert__signs'); signs.removeAttribute('style'); pos(signs, d.signs)
   $('t-title').textContent = t.title
   $('t-level').textContent = l[lang]
   $('t-to').textContent = t.to
   $('t-name').textContent = $('name').value.trim() || t.name
   $('t-why').textContent = t.why(l)
-  const d = $('date').value ? new Date($('date').value + 'T12:00:00') : null
-  $('t-date').textContent = `${t.place}${d ? ' · ' + d.toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}`
+  const dt = $('date').value ? new Date($('date').value + 'T12:00:00') : null
+  $('t-date').textContent = `${t.place}${dt ? ' · ' + dt.toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}`
+  const mark = $('t-mark')
+  mark.className = 'cert__mark' + (l.mark === 'stars' ? ' cert__mark--stars' : '')
+  mark.innerHTML = l.mark === 'stars'
+    ? Array.from({ length: 6 }, () => `<svg viewBox="0 0 24 24"><path d="${STAR}" fill="currentColor"/></svg>`).join('')
+    : Array.from({ length: l.mark }, () => `<svg viewBox="0 0 24 24"><path d="${SHOE}" fill="currentColor" fill-rule="evenodd"/></svg>`).join('')
   $('t-founder').textContent = t.founder
   $('t-coach').textContent = $('coach').value.trim() || '\u00a0'
   $('t-coachrole').textContent = t.coach
@@ -132,12 +149,12 @@ function render() {
 document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => {
   lang = b.dataset.lang
   document.querySelectorAll('[data-lang]').forEach((x) => x.setAttribute('aria-pressed', x === b))
-  sel.querySelectorAll('option').forEach((o) => { o.textContent = LEVELS.find((l) => l.key === o.value)[lang] })
+  $('level').querySelectorAll('option').forEach((o) => { o.textContent = LEVELS.find((l) => l.key === o.value)[lang] })
   render()
 }))
-;['level', 'name', 'date', 'coach'].forEach((id) => $(id).addEventListener('input', render))
+;['design', 'level', 'name', 'date', 'coach'].forEach((id) => $(id).addEventListener('input', render))
 $('print').addEventListener('click', () => window.print())
-loadLevels()
+render()
 </script>
 </body>
 </html>

@@ -11,3 +11,8 @@ Asked by Ivana (31 Dec). One printable certificate per level: Potrillos, Herradu
 
 ## Not in this step
 - A link from the panel (Dirección) and saving who got which Herradura: later, with the app's progress tracking.
+
+## Round 2 (31 Dec): one background, the level mark in code
+- Ivana chose the formal guilloche frame with one rider jumping in the lower-left corner. Two candidates are on the page as **Diseño**: Escudo A (`art/escudo-a.jpg`, Gemini, 2346 px) and Escudo B (`art/escudo-b.jpg`, ChatGPT, 1491 px); `?diseno=` preselects one. The flowered Potrillos art is gone.
+- Every level uses the same background; the level mark is drawn in code under the date: 1–4 horseshoes (the club's `HORSESHOE_D`), six stars for Potrillos ("las seis estrellas"). All five levels are available.
+- Each design carries its own positions (logo inside the ring, text block, signatures at the bottom right) in `DESIGNS`.
